@@ -26,7 +26,7 @@ const origin = "https://acqueprofumeria.it";
 const SIZE = /(?<![\d.,])(\d+)\s?ml\b/i;
 const SIZES = new RegExp(SIZE, "gi");
 const CONCENTRATION =
-  /(?<!\p{L})(?:eau\s+de\s+(?:parfum|toilette|cologne)|extrait\s+de\s+parfum|parfum)(?!\p{L})/giu;
+  /(?<!\p{L})(?:eau\s+de\s+(?:parfum|toilette|cologne)|agua\s+de\s+colonia|extrait\s+de\s+parfum|parfum)(?!\p{L})/giu;
 const FOR_WHOM = /\b(?:(?:da|per)\s+)?(?:uomo|donna|unisex)\b/gi;
 /** Of the bottle or the box, not of the perfume. */
 const FORMAT =
@@ -36,15 +36,20 @@ const SET = /\bcofanetto\b|\bset\s+regalo\b|\+/i;
 const REFILL = /\bricaric(?:a|he)\b|\brefill\b/i;
 // "Scartato", unwrapped: the page of one says "questo articolo è un tester".
 const NO_BOX =
-  /\btester\b|\bsen[sz]a\s+(?:la\s+)?scat\w+|\bno\s+scatol[ao]\b|\bscartat[oa]\b/i;
-const NO_CAP = /\b(?:senza|no|manca\s+inoltre\s+il)\s+tappo\b|\bno\s+cap\b/i;
+  /\btester\b|\bsen[sz]a\s+(?:la\s+)?scat\w+|\bno\s+scatol[ao]\b|\bscartat[oa]\b|\bpriv[oi]\s+di\s+scatola\b/i;
+const NO_CAP =
+  /\b(?:senza|no|manca\s+inoltre\s+il|priv[oi]\s+di)\s+tappo\b|\bno\s+cap\b/i;
 /** A label with nothing more to say than its size: "90 ml", "90ml
  * (RIFILLABLE)", or a new box that was opened, "(SENZA CELLOPHANE)". */
 const PLAIN =
   /^\W*(?:(?:promo\W+)?(?:senza|no)\s+cel+ophan+e|r[ie]fillable|ricaricabile)?\W*$/i;
 const SAMPLE = /miniatur|campioncin/i;
 const SEVERAL_SMALL = /\d\s*x\s*\d/i;
+/** Bottles from years ago; "fascino vintage" is only a style. */
+const OLD = /\bprodotto\s+vintage\b|\bedizione:?\s+(?:limitata\s+)?vintage\b/i;
 const SMALLEST_ML = 10;
+/** No title is this long. */
+const LONGEST_TITLE = 300;
 
 /** What a label says is for sale. */
 export interface Sold {
@@ -74,6 +79,7 @@ export function readProduct(
   text: string,
   labels: string[],
 ): ReadProduct | null {
+  if (title.length > LONGEST_TITLE) return null;
   // Before the dash the perfume, after it what it is like.
   const [head] = title.split(" – ");
   const concentration = [...head.matchAll(CONCENTRATION)].at(-1);
@@ -81,7 +87,10 @@ export function readProduct(
     return null;
   }
   const set = SET.test(title);
-  if (/\bvintage\b/i.test(head) || (!set && NOT_PERFUME.test(head))) {
+  if (
+    /\bvintage\b/i.test(title) || OLD.test(text) ||
+    (!set && NOT_PERFUME.test(head))
+  ) {
     return null;
   }
 
@@ -100,10 +109,9 @@ export function readProduct(
   const him = /\buomo\b/i, her = /\bdonna\b/i;
   const forWhom = him.test(said) || her.test(said) || /\bunisex\b/i.test(said)
     ? said
-    : text.match(/genere:\s*[^.]{0,20}/i)?.[0].replace(
-      /(uomo|donna)(?=\p{Lu})/giu,
-      "$1 ",
-    ) ?? "";
+    : [...text.matchAll(
+      /(?:genere:\s*|profumo\s+(?:da\s+)?|parfum\s+da\s+)(uomo|donna)/gi,
+    )].map(([, who]) => who).join(" ");
   const house = houseOf(before, vendor, text);
   const name = [
     house.name,
@@ -112,7 +120,15 @@ export function readProduct(
     him.test(forWhom) && !her.test(forWhom) ? "para homem" : "",
     her.test(forWhom) && !him.test(forWhom) ? "para mulher" : "",
   ].join(" ").replace(/\s+/g, " ").trim();
-  if (!parseName(name)) return null;
+  const perfume = parseName(name);
+  if (!perfume) return null;
+  // The text may say another concentration than the title: neither is sure.
+  const other = text.match(
+    /concentrazione:\s*(eau\s+de\s+(?:parfum|toilette|cologne)|(?:extrait\s+de\s+)?parfum)/i,
+  );
+  if (
+    other && parseName(`x ${other[1]}`)?.concentration !== perfume.concentration
+  ) return null;
 
   const offers = labels.map((label) =>
     readLabel(label, labels.length === 1, title, head, text)
@@ -192,7 +208,9 @@ function houseOf(
     )
     .replace(/^(?=terre\s+d['’]herm[eè]s)/i, "Hermès ");
   // On some products the shop puts itself; their text may know better.
-  const house = /^acque profumeria$/i.test(vendor)
+  const house = /^mancera\b/i.test(name)
+    ? "Mancera"
+    : /^acque profumeria$/i.test(vendor)
     ? text.match(/marca:\s*(.{2,40}?)\s*concentrazione:/i)?.[1] ?? ""
     : vendor;
   if (!house) return { brand: "", name };

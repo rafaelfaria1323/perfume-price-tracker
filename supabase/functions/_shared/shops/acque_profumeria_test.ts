@@ -174,6 +174,11 @@ Deno.test("Acque Profumeria: what a size's label says", () => {
     "gift_set",
     "90ml + Gel Doccia 80ml",
   ]);
+  assertEquals(sold("", "X Y Eau de Parfum Unisex 90ml Ricarica – Cuoiata"), [
+    90,
+    "refill",
+    null,
+  ]);
   // Samples, and what we do not know.
   for (
     const label of [
@@ -234,12 +239,24 @@ Deno.test("Acque Profumeria: its text says what the label does not", () => {
     "tester",
     null,
   ]);
+  const promo = "GLI ARTICOLI PROMO SONO PRIVI DI SCATOLA PROPRIA";
+  assertEquals(sold("", title, promo), [80, "tester", null]);
+  // Of several sizes, it does not say which one.
+  for (const text of [promo, "Tester senza scatola", "Nota: senza tappo"]) {
+    assertEquals(
+      read(title, { labels: ["50 ml", "80 ml", "30 ml (TESTER)"], text })
+        ?.offers.map((o) => o?.offerType),
+      ["bottle", "bottle", "tester"],
+      text,
+    );
+  }
   for (
     const text of [
       "Confezione: Senza scatola e senza tappo",
       "Manca inoltre il tappo.",
       "fornito senza tappo (no cap)",
       "⚠️ Nota: No tappo",
+      "questo articolo è privo di tappo",
     ]
   ) {
     assertEquals(
@@ -347,6 +364,23 @@ Deno.test("Acque Profumeria: its names", () => {
       "Chloé",
       ["Chloe Lumineuse", "eau de parfum", "w"],
     ],
+    // The last concentration is the bottle's.
+    [
+      "Elie Saab Le Parfum Eau de Parfum 90 ml – Profumo Donna",
+      "Elie Saab",
+      ["Elie Saab le Parfum", "eau de parfum", "w"],
+    ],
+    [
+      "Alvarez Gomez Agua De Colonia Concentrada 150ml Unisex",
+      "Alvarez Gomez",
+      ["Alvarez Gomez Concentrada", "eau de cologne", ""],
+    ],
+    // The shop puts it under Montale.
+    [
+      "Mancera Sicily Eau de Parfum 120 ml – Profumo Unisex",
+      "MONTALE",
+      ["Mancera Sicily", "eau de parfum", ""],
+    ],
     // How the shop writes some houses, and how the others do.
     [
       "Christian Dior Homme Intense Eau de Parfum 100ml",
@@ -402,6 +436,8 @@ Deno.test("Acque Profumeria: its names", () => {
   const plain = "Burberry London Eau de Parfum 100 ml";
   assertEquals(named(plain, "Burberry", "Genere: DonnaFamiglia")?.[2], "w");
   assertEquals(named(plain, "Burberry", "100 mlGenere: Uomo")?.[2], "m");
+  assertEquals(named(plain, "Burberry", "Eau de Parfum da Donna")?.[2], "w");
+  assertEquals(named(plain, "Burberry", "un profumo donna")?.[2], "w");
   assertEquals(named(plain, "Burberry", "Genere: Unisex")?.[2], "");
 });
 
@@ -437,6 +473,7 @@ Deno.test("Acque Profumeria: what is no new, full perfume is left out", () => {
       "Chopard Happy Lemon Dulci Eau de Parfum Donna – Miniatura 10ml Fragranza Fresca",
       "Reminiscence Rem Trio Eau de Toilette 3x20ml – Vaporizzatori da Borsa",
       "Estée Lauder Cinnabar Eau de Parfum 50ml Vintage – Profumo Donna Raro",
+      "Krizia Uomo Eau de Toilette 100 ml – Profumo Uomo Aromatico Vintage 1984",
       "Hermès Terre d'Hermès Gel Doccia 200 ml – Shower Gel Uomo",
       "Victoria's Secret Amour Body Mist Donna 250ml – Eau de Parfum",
       "X Eau de Parfum Deodorante 150 ml",
@@ -444,4 +481,33 @@ Deno.test("Acque Profumeria: what is no new, full perfume is left out", () => {
       "Christian Dior Dior Homme Cologne 125ml – Profumo Uomo",
     ]
   ) assertEquals(named(title), null, title);
+});
+
+Deno.test("Acque Profumeria: a bottle from years ago is left out", () => {
+  const title = "Cerruti 1881 Amber Eau de Toilette 50 ml – Profumo Uomo";
+  for (
+    const text of [
+      "⚠ PRODOTTO VINTAGE — Edizione del 1997",
+      "Edizione: Vintage",
+      "Edizione Limitata Vintage Sigillata",
+    ]
+  ) assertEquals(sold("", title, text), null, text);
+  assertEquals(sold("", title, "dal fascino vintage"), [50, "bottle", null]);
+});
+
+Deno.test("Acque Profumeria: two concentrations for one bottle are nobody's", () => {
+  const title = "Dior Miss Dior Eau de Parfum 20 ml – Profumo Donna";
+  const says = (text: string) => sold("", title, `Concentrazione: ${text}`);
+  assertEquals(says("Eau de Toilette  Formato: 20 ml"), null);
+  assertEquals(says("Parfum  Formato: 20 ml"), null);
+  assertEquals(says("Eau de ParfumFormato: 20 ml"), [20, "bottle", null]);
+  assertEquals(says("alta"), [20, "bottle", null]);
+});
+
+Deno.test("Acque Profumeria: a barcode of 12 digits", () => {
+  const html = noBox.replace('"gtin13": "0', '"gtin12": "');
+  assertEquals(
+    acqueProfumeria.parsePage(html, noBoxUrl).offers[0].gtin,
+    "0737052352046",
+  );
 });

@@ -55,7 +55,7 @@ Delivery is to mainland Portugal: the cost, then the order it is free from.
 | profumitester.it, venditatesterprofumi.com | Italy | Named as tester shops (search; the second is linked by Outlet del Profumo, read) | ? | ? | Not checked |
 | Elnino Parfum | Czechia | Many; sold "not for personal use" (search) | ? | ? | No Portuguese site found |
 | Parfimo | Czechia | Yes (search) | ? Portugal not in the countries seen (search) | ? | No Portuguese site found |
-| **Acque Profumeria**, `acqueprofumeria.it` | Italy (Catania) | 184 in its list, nearly all in stock: "senza scatola", new and never used, such as Boss Bottled Night 100 ml at 59.90 €, 53.91 € with a Christmas discount taken off in the basket (read). 4.4 of 5 on Trustpilot; complaints of damaged bottles, and of testers not announced as such (users) | **20 € (Rafael)**. Its pages say 5.50 €, free from 60 € (70 € in its terms): that is for Italy (read) | Its sale terms say nothing about it; robots.txt says product pages may be read (read) | **In use** (`sources.md`) |
+| **Acque Profumeria**, `acqueprofumeria.it` | Italy (Catania) | 184 in its list, nearly all in stock: "senza scatola", new and never used, such as Boss Bottled Night 100 ml at 59.90 €, 53.91 € with a Christmas discount taken off in the basket (read). 4.4 of 5 on Trustpilot; complaints of damaged bottles, and of testers not announced as such (users) | **20 € (Rafael)**. Its pages say 5.50 € for Italy and Europe, free from 60 € (70 € in its terms) (read); its checkout says otherwise | Its sale terms say nothing about it; robots.txt says product pages may be read (read) | **In use** (`sources.md`) |
 | **Franyu**, `franyu.es` | Spain (Plasencia) | Mostly testers and unboxed bottles, among 450+ products; some boxed ones and cosmetics too. Manifesto 90 ml at 109.90 €, with the batch codes and dates of its bottles (read). 4 of 5, only 3 reviews (users, Trustpilot) | "To all of Spain", says its contact page; other places and the cost only at the checkout; free from 200 € (read). **Doubtful: Rafael confirms** | Reproduction and commercial use need permission "when legally necessary"; robots.txt says product pages may be read (read) | Candidate: price and stock on the page (read) |
 | **Almacén de Perfumes Outlet** | Spain | An asterisk marks them, among 1,053 products: Bvlgari Pour Homme 100 ml at 71.28 € (read). A user complains that PayPal is refused (users, Trustpilot) | Mainland Spain 6 €; "rest of Europe: ask" (read). **Rafael asks** | Its terms open in a window we did not read; robots.txt allows all (read) | Candidate, after its answer and once its terms are read. Its "Zona Outlet" prices are for two bottles (read) |
 | Coloniastock, `coloniastock.com` | Spain | 70, mostly older and cheaper names: Cabotine 100 ml at 16 € (read). 4.7 of 5, some 35 reviews (users, Trustpilot) | "We ship to Europe"; free from 25 € in mainland Spain only (read) | Forbidden without authorisation (read) | Written yes |
@@ -204,10 +204,11 @@ the price includes Portuguese VAT.
   that forbids copying, shows a robot check or answers 403 is not read, and its
   check is not worked around.
 - Che Profumo and Liberty run on Shopify, and their robots.txt and `agents.md`
-  are its standard text, as are Acque Profumeria's (read). `agents.md` asks AI agents acting for a buyer
-  to sign their requests, even for reading only. We take that not to cover our
-  reader, a plain program that reads public pages under its own name and never
-  buys. That is our reading, not the shops' word: Rafael decides.
+  are its standard text, as are Acque Profumeria's (read). `agents.md` asks AI
+  agents acting for a buyer to sign their requests, even for reading only. We
+  take that not to cover our reader, a plain program that reads public pages
+  under its own name and never buys. That is our reading, not the shops' word:
+  Rafael decides.
 - A tester needs its own type in the reader. "Tester", "testeur", "sin caja",
   "senza scatola" and "unboxed" are the words shops use. An unboxed bottle is
   not always a tester: Liberty's have their cap, some testers have none.

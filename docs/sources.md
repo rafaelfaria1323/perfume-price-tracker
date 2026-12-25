@@ -118,27 +118,29 @@ checkout (2026-12-25).
   Profumo, and are taken the same way.
 - **List**: `/products.json`, 250 products a page, 7 requests once a week. It
   names each size and says whether it is in stock. 1,278 products, cosmetics
-  included; the app takes 516 perfumes: 294 as testers, 206 bottles, 15 sets
+  included; the app takes 510 perfumes: 292 as testers, 202 bottles, 15 sets
   and 1 refill. A perfume with several sizes counts as the first in stock.
 - **Product page**: every size on one page, with its price, stock and barcode.
 - **Testers**: most say "PROMO/SENZA SCATOLA" in the size: new and unused,
-  without the box, "from remainders, stocks or samples". "PROMO/SCARTATO" means
-  the same: such a page says "questo articolo è un tester". Without its cap
+  without the box, "from remainders, stocks or samples". "PROMO/SCARTATO" is
+  taken as the same: 3 of the 23 such pages say "questo articolo è un tester",
+  the others say nothing. Without its cap
   (only in the description) it is shown as "Sem tampa". "SENZA CELLOPHANE" is
   a new bottle in its box, opened.
 - **Barcodes**: the shop often repeats one size's barcode on the others. When
   two sizes share one, neither keeps it.
 - **Left out**: miniatures and bottles under 10 ml, vintage, what has no size
-  anywhere, a size marked only "PROMO", and one whose title, label and text
-  name different sizes (one in stock on that day).
-- **By brand and name**: of 222 names of well-known houses, 177 are a perfume
-  the app already had.
+  anywhere, a size marked only "PROMO", and a perfume whose title, label and
+  text disagree on the size (1 in stock on that day) or the concentration (2).
+- **By brand and name**: of the well-known houses' perfumes, about four in five
+  were in the app already.
 - **Price**: the listed one. A discount taken off in the basket, such as the
   Christmas one of 10 % to 30 % until 6 January, is not counted: the shop may
   be cheaper than shown.
 - **Delivery** to Portugal: 20 € (Rafael, 2026-12-25). Whether a large order
-  goes free is not known, so the 20 € are always counted. The 5.50 € on its
-  pages is for Italy.
+  goes free is not known, so the 20 € are always counted. Its shipping page
+  says 5.50 €, free from 60 €, for Italy and Europe alike; the checkout is what
+  counts.
 
 ## Scento (perfume information), read on 2026-12-25
 

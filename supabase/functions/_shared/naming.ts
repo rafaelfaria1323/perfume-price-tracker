@@ -182,7 +182,7 @@ export function brandAndName(
   brand: string,
 ): { brand: string; name: string } {
   const words = title.split(" ");
-  for (let n = words.length - 1; n > 0; n--) {
+  for (let n = 1; n < words.length; n++) {
     if (!sameHouse(brand, words.slice(0, n).join(" "))) continue;
     const name = words.slice(n).join(" ");
     // One shop shouts its brands.
