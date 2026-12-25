@@ -3,8 +3,9 @@
 Personal web app (owner: Rafael): search a perfume, see its information and
 which shops sell it at what price, follow it, be alerted when it gets cheap.
 Design: `docs/superpowers/specs/`; plan: `docs/superpowers/plans/`; what may
-be read, and why: `docs/sources.md`; accounts and secrets: `docs/hosting.md`;
-how the app looks, and why: `docs/look.md`.
+be read, and why: `docs/sources.md`; other shops found, for later:
+`docs/shops.md`; accounts and secrets: `docs/hosting.md`; how the app looks,
+and why: `docs/look.md`.
 
 ## Working on it
 

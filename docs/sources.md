@@ -55,3 +55,4 @@ answers. So: one lookup per perfume when it is opened, cached, never a bulk copy
 
 - Price lookup services (paid), affiliate feeds, and shops that need an
   agreement. Testers depend mostly on these.
+- Every other shop found, with testers, delivery and terms: `shops.md`.
