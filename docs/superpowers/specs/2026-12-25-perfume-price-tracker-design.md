@@ -52,11 +52,13 @@ price and spot fake discounts.
 
 ## Sources
 
-- 3 to 5 shops that sell to Portugal to start with. Each is added only after
-  its robots.txt and terms have been read and recorded in `docs/sources.md`.
-- Order of preference **(call)**: official feed or API, then a price lookup
-  service, then shop pages where the terms allow it.
-- Anything paid needs Rafael's approval first.
+- **Free sources only for now (Rafael, 2026-12-25).** Start with Primor and
+  Perfumes & Companhia, read from their public product lists and pages.
+- Later, not in this version: paid price lookup services, affiliate feeds and
+  shops that need an agreement. Testers depend mostly on these; the app
+  supports and labels them from the start, but may show few or none.
+- A shop is added only after its robots.txt and terms have been read and
+  recorded in `docs/sources.md`.
 - Perfume information: Scento's free API is the first candidate. Its terms,
   coverage and limits have not been read yet.
 
@@ -67,7 +69,7 @@ price and spot fake discounts.
 - **(call)** Search runs on our own catalogue, built from the shops' public
   product lists; opening a perfume then reads its product pages.
 - Neither candidate names any tester in its product list, so testers need a
-  further source. Still open, as are Scento's terms.
+  further source, left for later. Scento's terms are still to be read.
 
 ## How it is built (call)
 
