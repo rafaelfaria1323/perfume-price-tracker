@@ -52,7 +52,7 @@ The same Cloudflare account as another project will do.
 4. **Actions > Cloudflare check > Run workflow** says in a few seconds whether
    the two secrets work, and if not, what is wrong with them.
 5. **Actions > Deploy > Run workflow**. The log of its last step gives the
-   address, normally <https://perfume-price-tracker.pages.dev>. Every merge
+   address: <https://perfume-price-tracker-bnf.pages.dev>. Every merge
    publishes the app again.
 
 On the phone, "Add to home screen" in the browser's menu makes it an app.
