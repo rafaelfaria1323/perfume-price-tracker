@@ -59,6 +59,21 @@ The project's address and its publishable key are in `app/env/web.json`. They
 are public: every visitor's browser sends them. What protects the data is that
 only accounts you add can sign in, and what the database lets them do.
 
+## 5. Schedules and notifications (stage 3)
+
+Nothing to do by hand: Deploy puts what they need in the database's Vault,
+including the key pair for notifications, which it makes once.
+
+| When (UTC) | What |
+|---|---|
+| every day, 05:00 to 07:50 | the followed perfumes' prices |
+| every day, 08:05 | the alerts, and from 08:10 their notifications |
+| Mondays, 03:00 | Primor's list |
+| Wednesdays, 03:00 | Perfumes & Companhia's list |
+
+**Integrations > Cron** in Supabase shows whether each one ran. On an iPhone,
+notifications work only in the app added to the home screen.
+
 ## Replacing a secret
 
 Make the new one where the old one came from, replace it in GitHub, then run

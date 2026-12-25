@@ -1,7 +1,8 @@
 {
   "imports": {
     "@std/assert": "jsr:@std/assert@^1.0.0",
-    "postgres": "npm:postgres@^3.4.5"
+    "postgres": "npm:postgres@^3.4.5",
+    "web-push": "npm:web-push@^3.6.7"
   },
   "fmt": { "exclude": ["_shared/shops/fixtures"] }
 }

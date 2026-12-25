@@ -18,6 +18,7 @@ function call(
       ),
     catalogue: (_, from) =>
       Promise.resolve({ listed: 2, added: 1, next: from + 120 }),
+    followed: () => Promise.resolve({ refreshed: 3, left: 0 }),
     ...deps,
   })(
     new Request("https://x.test/refresh", {
@@ -82,6 +83,16 @@ Deno.test("only the service refreshes a catalogue", async () => {
       .status,
     401,
   );
+});
+
+Deno.test("only the service refreshes what is followed", async () => {
+  const body = { followed: true };
+  assertEquals((await call({ headers: user, body })).status, 403);
+  const answer = await call({ headers: service, body });
+  assertEquals([answer.status, await answer.json()], [200, {
+    refreshed: 3,
+    left: 0,
+  }]);
 });
 
 Deno.test("what is asked must make sense", async () => {

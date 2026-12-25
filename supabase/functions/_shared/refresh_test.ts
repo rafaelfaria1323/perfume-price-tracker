@@ -4,6 +4,7 @@ import {
   type Deps,
   type Listed,
   refreshCatalogue,
+  refreshFollowed,
   refreshPerfume,
   type ShopStatus,
   type Store,
@@ -56,6 +57,12 @@ class MemoryStore implements Store {
   info: unknown[] = [];
   catalogue: Listed[][] = [];
   counts = { today: 1, lately: 1 };
+  progress: (number | null)[] = [];
+  due: number[] = [];
+  saveListProgress = (_: ShopId, next: number | null) => (
+    this.progress.push(next), Promise.resolve()
+  );
+  followedDue = () => Promise.resolve(this.due);
   productsOf = (id: number) => Promise.resolve(id === 7 ? this.products : null);
   claimProduct(id: number) {
     const mine = !this.read.has(id);
@@ -265,8 +272,10 @@ Deno.test("a long list is read in parts, each going on from the last", async () 
   const now = () => (clock += 60_000);
   const part = await refreshCatalogue("pc", 120, { ...t.deps, now });
   assertEquals([part.listed, part.next], [6, 360]);
+  assertEquals(t.store.progress, [240, 360]);
   assertEquals((await refreshCatalogue("pc", 360, t.deps)).next, null);
   assertEquals(t.asked.length, 3);
+  assertEquals(t.store.progress, [240, 360, null]);
 });
 
 Deno.test("a list with nothing, or half of what it had, is reported", async () => {
@@ -284,6 +293,7 @@ Deno.test("a list with nothing, or half of what it had, is reported", async () =
     Error,
     "1 of 3",
   );
+  assertEquals(half.store.progress, [], "not read");
 });
 
 Deno.test("what happened to the last reading is told to who comes next", async () => {
@@ -339,4 +349,57 @@ Deno.test("one reference twice on a page is one offer", async () => {
     "67088",
     "67085",
   ]);
+});
+
+Deno.test("followed perfumes one after the other, until the time is up", async () => {
+  const t = setUp({
+    "-152472.html": primorPage,
+    "/20536M.html": pcPage,
+    ...sizes,
+  });
+  // 8 was merged into another since the list was made.
+  t.store.due = [8, 7, 7, 7];
+  let clock = 0;
+  const asked: number[] = [];
+  const productsOf = t.store.productsOf;
+  t.store.productsOf = (id) => {
+    asked.push(id);
+    clock += 40_000;
+    return productsOf(id);
+  };
+  assertEquals(await refreshFollowed({ ...t.deps, now: () => clock }), {
+    refreshed: 2,
+    left: 1,
+  });
+  assertEquals(asked, [8, 7, 7]);
+});
+
+Deno.test("one followed perfume that fails does not stop the next", async () => {
+  const t = setUp({
+    "-152472.html": primorPage,
+    "/20536M.html": pcPage,
+    ...sizes,
+  });
+  t.store.due = [9, 7];
+  const productsOf = t.store.productsOf;
+  t.store.productsOf = (id) =>
+    id === 9 ? Promise.reject(new Error("database")) : productsOf(id);
+  assertEquals(await refreshFollowed(t.deps), { refreshed: 1, left: 0 });
+  assertEquals(t.store.saved.size, 2);
+});
+
+Deno.test("no page is begun for a followed perfume after the run's own time", async () => {
+  const t = setUp({
+    "-152472.html": primorPage,
+    "/20536M.html": pcPage,
+    ...sizes,
+  });
+  let clock = 0;
+  const { shops } = (await refreshPerfume(
+    7,
+    { ...t.deps, now: () => (clock += 1000) },
+    500,
+  ))!;
+  assertEquals(shops.map((s) => s.status), ["failed", "failed"]);
+  assertEquals(t.store.saved.size, 0);
 });

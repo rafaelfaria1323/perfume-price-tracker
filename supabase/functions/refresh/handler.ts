@@ -1,6 +1,7 @@
-// POST {"perfume": 12} by a signed-in user; {"catalogue": "pc", "from": 0} by
-// the schedule, which knows the secret and asks again from "next" until null.
-import type { ListRead, Refreshed } from "../_shared/refresh.ts";
+// POST {"perfume": 12} by a signed-in user; {"followed": true} and
+// {"catalogue": "pc", "from": 0} by the schedule, which knows the secret.
+import type { FollowedRead, ListRead, Refreshed } from "../_shared/refresh.ts";
+import { sameSecret } from "../_shared/secret.ts";
 import type { ShopId } from "../_shared/types.ts";
 
 export interface HandlerDeps {
@@ -11,6 +12,7 @@ export interface HandlerDeps {
   /** Null when there is no such perfume. */
   perfume(id: number): Promise<Refreshed | null>;
   catalogue(shop: ShopId, start: number): Promise<ListRead>;
+  followed(): Promise<FollowedRead>;
 }
 
 const CORS = {
@@ -22,20 +24,6 @@ const CORS = {
 
 const answer = (status: number, body: unknown) =>
   Response.json(body, { status, headers: CORS });
-
-/** Compares without telling, by its time, how much was right. */
-async function sameSecret(
-  given: string | null,
-  secret: string,
-): Promise<boolean> {
-  if (!given || !secret) return false;
-  const digest = async (text: string) =>
-    new Uint8Array(
-      await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)),
-    );
-  const [a, b] = await Promise.all([digest(given), digest(secret)]);
-  return a.reduce((difference, byte, i) => difference | (byte ^ b[i]), 0) === 0;
-}
 
 export const handler =
   (deps: HandlerDeps) => async (request: Request): Promise<Response> => {
@@ -58,6 +46,10 @@ export const handler =
         }
       }
       const asked = await request.json().catch(() => null);
+      if (asked?.followed !== undefined) {
+        if (!service) return answer(403, { error: "not for users" });
+        return answer(200, await deps.followed());
+      }
       if (asked?.catalogue !== undefined) {
         if (!service) return answer(403, { error: "not for users" });
         if (asked.catalogue !== "primor" && asked.catalogue !== "pc") {

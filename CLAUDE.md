@@ -33,7 +33,8 @@ The app needs Flutter (`app/.fvmrc`): `make app-check` (format, analyze, test),
 screens; CI keeps them with each pull request).
 
 Merging to `main` applies the new migrations, deploys the function and publishes
-the app (`deploy.yml`); the shops' lists are read by `catalogue.yml`, started by hand.
+the app (`deploy.yml`); the shops' lists are read weekly and the followed perfumes daily
+by pg_cron (`docs/hosting.md`, 5); `catalogue.yml` reads the lists by hand.
 
 ## Fetching rules (do not loosen without asking Rafael)
 

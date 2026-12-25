@@ -8,6 +8,7 @@ import type {
   ShopStatus,
   Store,
 } from "./refresh.ts";
+import type { PendingPush, PushStore, VapidKeys } from "./push.ts";
 import type { PerfumeInfo } from "./scento.ts";
 import type { ParsedOffer } from "./shops/adapter.ts";
 import type { ShopId } from "./types.ts";
@@ -102,6 +103,60 @@ export class PostgresStore implements Store {
     const [row] = await this.#sql`
       select public.save_catalogue(${shop}, ${this.#sql.json(rows)}) as added`;
     return row.added;
+  }
+
+  async saveListProgress(shop: ShopId, next: number | null): Promise<void> {
+    await this.#sql`select public.save_list_progress(${shop}, ${next})`;
+  }
+
+  async followedDue(): Promise<number[]> {
+    const rows = await this.#sql<{ id: number }[]>`
+      select id::int from public.followed_due() with ordinality as due(id, place) order by place`;
+    return rows.map((row) => row.id);
+  }
+}
+
+export class PostgresPushStore implements PushStore {
+  #sql: Sql;
+
+  constructor(sql: Sql) {
+    this.#sql = sql;
+  }
+
+  async pending(): Promise<PendingPush[]> {
+    const rows = await this.#sql<PendingPush[]>`
+      select alert::int, perfume::int, brand, name, offer_type as "offerType", size_ml as "sizeMl",
+        shop, total_cents as "totalCents", delivery_known as "deliveryKnown",
+        endpoint, p256dh, auth, language, app
+      from public.pending_pushes() with ordinality as p(alert, perfume, brand, name, offer_type,
+        size_ml, shop, total_cents, delivery_known, endpoint, p256dh, auth, language, app, place)
+      order by place`;
+    return rows.map((row) => ({ ...row }));
+  }
+
+  async markPushed(alert: number): Promise<void> {
+    await this
+      .#sql`update public.alerts set pushed_at = now() where id = ${alert}`;
+  }
+
+  async removeDevice(endpoint: string): Promise<void> {
+    await this
+      .#sql`delete from public.push_devices where endpoint = ${endpoint}`;
+  }
+
+  async keys(): Promise<VapidKeys> {
+    const rows = await this.#sql<{ name: string; value: string }[]>`
+      select name, decrypted_secret as value from vault.decrypted_secrets
+      where name in ('vapid_public_key', 'vapid_private_key')`;
+    const key = (name: string) => {
+      const row = rows.find((row) => row.name === name);
+      if (!row) throw new Error(`${name} is not in Vault: run Deploy again`);
+      return row.value;
+    };
+    return {
+      publicKey: key("vapid_public_key"),
+      privateKey: key("vapid_private_key"),
+    };
   }
 }
 
