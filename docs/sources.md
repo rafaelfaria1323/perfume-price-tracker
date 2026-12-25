@@ -20,7 +20,11 @@ A few pages per shop, read once with an honest user agent. Not legal advice.
 - Both publish price, currency, stock status and barcode as structured data
   on the product page (one page of each checked). Primor lists every size on
   one page.
-- Both publish product lists (sitemaps), which can feed our own search.
+- Their product lists feed our own search. Primor: its product sitemap. Perfumes
+  & Companhia: its perfume section, 120 products a page, at the address its
+  "Carregar mais Produtos" button uses (allowed by its robots.txt, read on
+  2026-12-25). Not its sitemap: of 28 perfumes linked from pages we had, 21
+  were missing there, Libre and Boss Bottled among them.
   Perfumes & Companhia's robots.txt refuses its search pages, and Primor's
   refuses its search parameters, so those are never used.
 - Primor's Spanish list: 38,159 products, about 3,380 with a fragrance word
@@ -35,8 +39,10 @@ A few pages per shop, read once with an honest user agent. Not legal advice.
   structured data. Its robots.txt refuses search parameters, not products.
 - Perfumes & Companhia shows one size per page; the others have their own
   address in the size buttons.
-- Delivery costs to Portugal: not found yet for either shop. Until they are
-  read, the app shows them as unknown.
+- Delivery to mainland Portugal, read on 2026-12-25. Perfumes & Companhia: 3 €,
+  free above 35 € (its terms page). Primor: free from 25 € (its product
+  pages); the cost below that is on a help site we do not read, so the app
+  shows it as unknown.
 
 ## Scento (perfume information), read on 2026-12-25
 

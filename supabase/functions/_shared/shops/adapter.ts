@@ -1,0 +1,38 @@
+import type { OfferType, ShopId } from "../types.ts";
+
+export interface ParsedOffer {
+  sku: string;
+  gtin: string | null;
+  sizeMl: number | null;
+  offerType: OfferType;
+  priceCents: number;
+  inStock: boolean;
+  /** What a gift set holds, when the page says it without ambiguity. */
+  contents: string | null;
+}
+
+export interface ParsedPage {
+  brand: string;
+  offers: ParsedOffer[];
+  /** Addresses of the sizes this page does not show. */
+  moreUrls: string[];
+}
+
+export type Get = (url: string) => Promise<string>;
+
+export interface ShopAdapter {
+  id: ShopId;
+  origin: string;
+  /** Product addresses of the shop's public list from `start` on, and where to
+   * go on: null at the end. One request. */
+  readList(
+    get: Get,
+    start: number,
+  ): Promise<{ urls: string[]; next: number | null }>;
+  /** Throws PageNotUnderstood rather than guess. */
+  parsePage(body: string, url: string): ParsedPage;
+}
+
+export class PageNotUnderstood extends Error {
+  override name = "PageNotUnderstood";
+}

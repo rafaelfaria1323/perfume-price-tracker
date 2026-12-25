@@ -1,0 +1,342 @@
+import { assert, assertEquals, assertRejects } from "@std/assert";
+import { PageGone, type Source, SourcePaused } from "./fetcher.ts";
+import {
+  type Deps,
+  type Listed,
+  refreshCatalogue,
+  refreshPerfume,
+  type ShopStatus,
+  type Store,
+} from "./refresh.ts";
+import { fixture } from "./shops/fixtures/read.ts";
+import type { ParsedOffer } from "./shops/adapter.ts";
+import type { ShopId } from "./types.ts";
+
+const primorUrl =
+  "https://pt.primor.eu/pt_pt/carolina-herrera-coffret-good-girl-blush-eau-de-parfum-152472.html";
+const pcUrl =
+  "https://www.perfumesecompanhia.pt/pt/carolina-herrera-good-girl-blush-eau-de-parfum/20536M.html";
+const primorPage = await fixture("primor_set.html");
+const pcPage = (await fixture("pc_bottle.html")).replace(
+  '"Givenchy"',
+  '"Carolina Herrera"',
+);
+const pcSize = await fixture("pc_size.json");
+
+class MemoryStore implements Store {
+  products: { id: number; shop: ShopId; url: string; title: string }[] = [
+    {
+      id: 1,
+      shop: "primor",
+      url: primorUrl,
+      title: "Carolina Herrera Good Girl Blush",
+    },
+    {
+      id: 2,
+      shop: "pc",
+      url: pcUrl,
+      title: "Carolina Herrera Good Girl Blush",
+    },
+  ];
+  read = new Set<number>();
+  saved = new Map<
+    number,
+    { offers: ParsedOffer[]; complete: boolean; brand: string; name: string }
+  >();
+  failures: [number, boolean][] = [];
+  /** What claimProduct answers when the page is not for this caller. */
+  otherwise: ShopStatus = "fresh";
+  perfume = {
+    id: 7,
+    brand: "",
+    name: "",
+    concentration: "eau de parfum" as const,
+    infoDue: true,
+  };
+  info: unknown[] = [];
+  catalogue: Listed[][] = [];
+  counts = { today: 1, lately: 1 };
+  productsOf = (id: number) => Promise.resolve(id === 7 ? this.products : null);
+  claimProduct(id: number) {
+    const mine = !this.read.has(id);
+    this.read.add(id);
+    return Promise.resolve(mine ? "read" as const : this.otherwise);
+  }
+  savePage(
+    id: number,
+    offers: ParsedOffer[],
+    complete: boolean,
+    brand: string,
+    name: string,
+  ) {
+    this.saved.set(id, { offers, complete, brand, name });
+    if (brand && !this.perfume.brand) {
+      Object.assign(this.perfume, { brand, name });
+    }
+    return Promise.resolve(7);
+  }
+  markFailed = (id: number, unreadable: boolean) => (
+    this.failures.push([id, unreadable]), Promise.resolve()
+  );
+  perfumeOf = () => Promise.resolve(this.perfume);
+  saveInfo = (
+    _: number,
+    info: unknown,
+  ) => (this.info.push(info), Promise.resolve());
+  listCounts = () => Promise.resolve(this.counts);
+  saveCatalogue = (_: ShopId, listed: Listed[]) => (
+    this.catalogue.push(listed), Promise.resolve(listed.length)
+  );
+}
+
+async function refreshed(id: number, deps: Deps) {
+  const result = await refreshPerfume(id, deps);
+  assert(result);
+  return result;
+}
+
+type Pages = Record<string, string | Error>;
+/** Answers by the end of the address; Scento knows nothing unless told. */
+function setUp(pages: Pages) {
+  const store = new MemoryStore();
+  const asked: string[] = [];
+  const get = (_: Source, url: string) => {
+    asked.push(url);
+    const key = Object.keys(pages).find((k) => url.endsWith(k));
+    const answer = key
+      ? pages[key]
+      : JSON.stringify({ detail: { matches: [] } });
+    return answer instanceof Error
+      ? Promise.reject(answer)
+      : Promise.resolve(answer);
+  };
+  return { store, asked, deps: { store, get, now: Date.now } };
+}
+const sizes = {
+  "capacidade=35ml&pid=20536M&quantity=1": pcSize,
+  "capacidade=50ml&pid=20536M&quantity=1": pcSize.replace("67085", "67086"),
+};
+
+Deno.test("opening a perfume reads both shops and every size", async () => {
+  const t = setUp({
+    "-152472.html": primorPage,
+    "/20536M.html": pcPage,
+    ...sizes,
+  });
+  assertEquals(await refreshPerfume(7, t.deps), {
+    perfume: 7,
+    shops: [{ shop: "primor", status: "updated" }, {
+      shop: "pc",
+      status: "updated",
+    }],
+  });
+  assertEquals(t.store.saved.get(1)?.offers.length, 3);
+  assertEquals(t.store.saved.get(2)?.offers.map((o) => o.sku), [
+    "67088",
+    "67085",
+    "67086",
+  ]);
+  assertEquals(t.store.saved.get(2)?.complete, true);
+  assertEquals([t.store.perfume.brand, t.store.perfume.name], [
+    "Carolina Herrera",
+    "Good Girl Blush",
+  ]);
+  assertEquals(t.store.info, [null], "asked Scento once, and it knows nothing");
+});
+
+Deno.test("a page read a moment ago is not read again", async () => {
+  const t = setUp({});
+  t.store.read = new Set([1, 2]);
+  t.store.perfume.infoDue = false;
+  const { shops } = await refreshed(7, t.deps);
+  assertEquals(shops.map((s) => s.status), ["fresh", "fresh"]);
+  assertEquals(t.asked, []);
+});
+
+Deno.test("one shop refusing leaves the other's prices", async () => {
+  const t = setUp({
+    "-152472.html": new SourcePaused("no"),
+    "/20536M.html": pcPage,
+    ...sizes,
+  });
+  const { shops } = await refreshed(7, t.deps);
+  assertEquals(shops.map((s) => s.status), ["paused", "updated"]);
+  assertEquals([t.store.saved.has(1), t.store.failures], [false, []]);
+});
+
+Deno.test("a page that makes no sense is marked, not saved", async () => {
+  const t = setUp({
+    "-152472.html": "<html></html>",
+    "/20536M.html": new Error("HTTP 500"),
+  });
+  const { shops } = await refreshed(7, t.deps);
+  assertEquals(shops.map((s) => s.status), ["failed", "failed"]);
+  assertEquals([t.store.saved.size, t.store.failures], [0, [[1, true], [
+    2,
+    false,
+  ]]]);
+});
+
+Deno.test("a size we could not read: the others are saved, as a part", async () => {
+  const t = setUp({
+    "/20536M.html": pcPage,
+    "35ml&pid=20536M&quantity=1": pcSize,
+    "50ml&pid=20536M&quantity=1": new Error("slow"),
+    "-152472.html": primorPage,
+  });
+  const { shops } = await refreshed(7, t.deps);
+  assertEquals(shops[1].status, "failed");
+  assertEquals(t.store.saved.get(2)?.offers.length, 2);
+  assertEquals(t.store.saved.get(2)?.complete, false);
+});
+
+Deno.test("a page that is gone: nothing of it is sold any more", async () => {
+  const t = setUp({
+    "-152472.html": new PageGone("x"),
+    "/20536M.html": pcPage,
+    ...sizes,
+  });
+  const { shops } = await refreshed(7, t.deps);
+  assertEquals(shops[0].status, "updated");
+  assertEquals(t.store.saved.get(1), {
+    offers: [],
+    complete: true,
+    brand: "",
+    name: "",
+  });
+});
+
+Deno.test("stops starting new pages when the time is up", async () => {
+  const t = setUp({ "-152472.html": primorPage });
+  let clock = 0;
+  const { shops } = await refreshed(7, {
+    ...t.deps,
+    now: () => (clock += 200_000),
+  });
+  assertEquals(shops.map((s) => s.status), ["failed", "failed"]);
+  assertEquals(t.asked, []);
+});
+
+Deno.test("Scento failing changes nothing for the prices, and is asked again next time", async () => {
+  const t = setUp({
+    "-152472.html": primorPage,
+    "/20536M.html": pcPage,
+    ...sizes,
+    "kind=perfume": new SourcePaused("no"),
+  });
+  const { shops } = await refreshed(7, t.deps);
+  assertEquals(shops.map((s) => s.status), ["updated", "updated"]);
+  assertEquals(t.store.info, []);
+});
+
+Deno.test("an unknown perfume", async () => {
+  assertEquals(await refreshPerfume(8, setUp({}).deps), null);
+});
+
+const xml = (...urls: string[]) =>
+  `<urlset>${urls.map((u) => `<url><loc>${u}</loc></url>`).join("")}</urlset>`;
+const scissors = "https://pt.primor.eu/pt_pt/lola-tesoura-2.html";
+
+Deno.test("the shop's list: the perfumes only", async () => {
+  const t = setUp({ "product_product.xml": xml(primorUrl, scissors) });
+  assertEquals(await refreshCatalogue("primor", 0, t.deps), {
+    listed: 1,
+    added: 1,
+    next: null,
+  });
+  assertEquals(t.store.catalogue, [[{
+    url: primorUrl,
+    title: "Carolina Herrera Good Girl Blush",
+    match_key: "blush carolina girl good herrera",
+    concentration: "eau de parfum",
+    gender: "",
+    offer_type: "gift_set",
+  }]]);
+});
+
+Deno.test("a long list is read in parts, each going on from the last", async () => {
+  const page = await fixture("pc_list.html");
+  const t = setUp({
+    "start=120&sz=120": page,
+    "start=240&sz=120": page,
+    "start=360&sz=120": "<div></div>",
+  });
+  let clock = 0;
+  const now = () => (clock += 60_000);
+  const part = await refreshCatalogue("pc", 120, { ...t.deps, now });
+  assertEquals([part.listed, part.next], [6, 360]);
+  assertEquals((await refreshCatalogue("pc", 360, t.deps)).next, null);
+  assertEquals(t.asked.length, 3);
+});
+
+Deno.test("a list with nothing, or half of what it had, is reported", async () => {
+  const none = setUp({ "product_product.xml": xml(scissors) });
+  none.store.counts = { today: 0, lately: 0 };
+  await assertRejects(
+    () => refreshCatalogue("primor", 0, none.deps),
+    Error,
+    "0 of 0",
+  );
+  const half = setUp({ "product_product.xml": xml(primorUrl) });
+  half.store.counts = { today: 1, lately: 3 };
+  await assertRejects(
+    () => refreshCatalogue("primor", 0, half.deps),
+    Error,
+    "1 of 3",
+  );
+});
+
+Deno.test("what happened to the last reading is told to who comes next", async () => {
+  const t = setUp({});
+  t.store.read = new Set([1, 2]);
+  for (const status of ["paused", "failed", "reading"] as const) {
+    t.store.otherwise = status;
+    const { shops } = await refreshed(7, t.deps);
+    assertEquals(shops.map((s) => s.status), [status, status]);
+  }
+  assertEquals(t.asked.filter((url) => !url.includes("scento")), []);
+});
+
+Deno.test("a size that is gone takes nothing else with it", async () => {
+  const t = setUp({
+    "/20536M.html": pcPage,
+    "35ml&pid=20536M&quantity=1": new PageGone("x"),
+    "50ml&pid=20536M&quantity=1": pcSize,
+    "-152472.html": primorPage,
+  });
+  const { shops } = await refreshed(7, t.deps);
+  assertEquals(shops[1].status, "updated");
+  const saved = t.store.saved.get(2);
+  assertEquals([saved?.offers.length, saved?.complete], [2, true]);
+});
+
+Deno.test("a page of sizes only, and none could be read", async () => {
+  const none = await fixture("pc_no_size.html");
+  const gone = Object.fromEntries(
+    [30, 50, 90, 150].map((
+      ml,
+    ) => [`${ml}ml&pid=23678M&quantity=1`, new PageGone("x")]),
+  );
+  const t = setUp({ "/23678M.html": none, ...gone });
+  t.store.products = [{
+    ...t.store.products[1],
+    url: pcUrl.replace("20536M", "23678M"),
+  }];
+  const { shops } = await refreshed(7, t.deps);
+  assertEquals(shops[0].status, "failed");
+  assertEquals([t.store.saved.size, t.store.failures], [0, [[2, true]]]);
+});
+
+Deno.test("one reference twice on a page is one offer", async () => {
+  const t = setUp({
+    "/20536M.html": pcPage,
+    "35ml&pid=20536M&quantity=1": pcSize,
+    "50ml&pid=20536M&quantity=1": pcSize,
+    "-152472.html": primorPage,
+  });
+  await refreshed(7, t.deps);
+  assertEquals(t.store.saved.get(2)?.offers.map((o) => o.sku), [
+    "67088",
+    "67085",
+  ]);
+});

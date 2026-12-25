@@ -1,0 +1,234 @@
+// What happens when a perfume is opened, and once a week for each shop's list.
+import { PageGone, type Source, SourcePaused } from "./fetcher.ts";
+import { brandAndName, parseAddress } from "./naming.ts";
+import { lookUpInfo, type PerfumeInfo } from "./scento.ts";
+import {
+  PageNotUnderstood,
+  type ParsedOffer,
+  type ShopAdapter,
+} from "./shops/adapter.ts";
+import { perfumesCompanhia } from "./shops/perfumes_companhia.ts";
+import { primor } from "./shops/primor.ts";
+import type { Concentration, Gender, OfferType, ShopId } from "./types.ts";
+
+export interface Product {
+  id: number;
+  shop: ShopId;
+  url: string;
+  title: string;
+}
+
+/** A row for save_catalogue(). */
+export interface Listed {
+  url: string;
+  title: string;
+  match_key: string;
+  gender: Gender;
+  concentration: Concentration;
+  offer_type: OfferType;
+}
+
+export interface PerfumeRow {
+  brand: string;
+  name: string;
+  concentration: Concentration;
+  /** Its notes were never looked up, or too long ago. */
+  infoDue: boolean;
+}
+
+export interface Store {
+  /** Null when there is no such perfume. */
+  productsOf(perfume: number): Promise<Product[] | null>;
+  /** "read" for the one caller to read the page now, else how it stands. */
+  claimProduct(product: number): Promise<"read" | ShopStatus>;
+  /** Returns the perfume, which changes when two turn out to be one. */
+  savePage(
+    product: number,
+    offers: ParsedOffer[],
+    complete: boolean,
+    brand: string,
+    name: string,
+  ): Promise<number>;
+  markFailed(product: number, unreadable: boolean): Promise<void>;
+  perfumeOf(perfume: number): Promise<PerfumeRow>;
+  saveInfo(perfume: number, info: PerfumeInfo | null): Promise<void>;
+  /** How many of the shop's addresses were listed today, and in three weeks. */
+  listCounts(shop: ShopId): Promise<{ today: number; lately: number }>;
+  /** Returns how many were new. */
+  saveCatalogue(shop: ShopId, listed: Listed[]): Promise<number>;
+}
+
+export interface Deps {
+  store: Store;
+  /** Fetcher.get. */
+  get(source: Source, url: string): Promise<string>;
+  now(): number;
+}
+
+export interface ListRead {
+  listed: number;
+  added: number;
+  /** Where the next call goes on; null when the list was read to its end. */
+  next: number | null;
+}
+
+/** "reading": someone else is, just now. */
+export type ShopStatus = "fresh" | "updated" | "reading" | "failed" | "paused";
+export interface Refreshed {
+  perfume: number;
+  shops: { shop: ShopId; status: ShopStatus }[];
+}
+
+const ADAPTERS: Record<ShopId, ShopAdapter> = { primor, pc: perfumesCompanhia };
+// An Edge Function may run 150 s; a page with all its sizes takes up to 40 s.
+const BUDGET_MS = 90_000;
+const BATCH = 500;
+
+export async function refreshPerfume(
+  perfume: number,
+  deps: Deps,
+): Promise<Refreshed | null> {
+  const products = await deps.store.productsOf(perfume);
+  if (!products) return null;
+  const until = deps.now() + BUDGET_MS;
+  const ids: number[] = [perfume];
+  const shops = [...new Set(products.map((p) => p.shop))];
+  // The shops side by side, the pages of one shop one after the other.
+  const results = await Promise.all(
+    shops.map(async (shop): Promise<Refreshed["shops"][number]> => {
+      const statuses: ShopStatus[] = [];
+      for (const product of products.filter((p) => p.shop === shop)) {
+        statuses.push(
+          deps.now() > until
+            ? "failed"
+            : await refreshProduct(product, deps, (id) => ids.push(id)),
+        );
+        if (statuses.includes("paused")) break;
+      }
+      const worst = (["paused", "failed", "reading", "updated"] as const).find((
+        s,
+      ) => statuses.includes(s));
+      return { shop, status: worst ?? "fresh" };
+    }),
+  );
+  const current = Math.min(...ids);
+  await refreshInfo(current, deps);
+  return { perfume: current, shops: results };
+}
+
+async function refreshProduct(
+  product: Product,
+  { store, get }: Deps,
+  savedAs: (perfume: number) => void,
+): Promise<ShopStatus> {
+  const claim = await store.claimProduct(product.id);
+  if (claim !== "read") return claim;
+  const adapter = ADAPTERS[product.shop];
+  try {
+    const page = adapter.parsePage(
+      await get(product.shop, product.url),
+      product.url,
+    );
+    const offers = [...page.offers];
+    let problem: unknown = null;
+    for (const url of page.moreUrls) {
+      try {
+        offers.push(
+          ...adapter.parsePage(await get(product.shop, url), url).offers,
+        );
+      } catch (error) {
+        // One size no longer sold says nothing about the others.
+        if (error instanceof PageGone) continue;
+        problem = error;
+        break;
+      }
+    }
+    if (offers.length === 0) {
+      throw problem ?? new PageNotUnderstood("no size could be read");
+    }
+    const { brand, name } = brandAndName(product.title, page.brand);
+    savedAs(
+      await store.savePage(
+        product.id,
+        [...new Map(offers.map((offer) => [offer.sku, offer])).values()],
+        problem === null,
+        brand,
+        name,
+      ),
+    );
+    if (problem === null) return "updated";
+    console.error(`${product.url}, in part: ${problem}`);
+    return problem instanceof SourcePaused ? "paused" : "failed";
+  } catch (error) {
+    if (error instanceof SourcePaused) return "paused";
+    if (error instanceof PageGone) {
+      savedAs(await store.savePage(product.id, [], true, "", ""));
+      return "updated";
+    }
+    await store.markFailed(product.id, error instanceof PageNotUnderstood);
+    console.error(`${product.url}: ${error}`);
+    return "failed";
+  }
+}
+
+async function refreshInfo(id: number, { store, get }: Deps): Promise<void> {
+  const perfume = await store.perfumeOf(id);
+  if (!perfume.infoDue || !perfume.brand) return;
+  const { brand, name, concentration } = perfume;
+  try {
+    const info = await lookUpInfo(
+      brand,
+      name,
+      concentration,
+      (url) => get("scento", url),
+    );
+    await store.saveInfo(id, info);
+  } catch (error) {
+    // The prices matter more; the notes are asked for again next time.
+    console.error(`Scento, ${brand} ${name}: ${error}`);
+  }
+}
+
+/** Reads the shop's list from `start` until it ends (next: null) or the time does. */
+export async function refreshCatalogue(
+  shop: ShopId,
+  start: number,
+  { store, get, now }: Deps,
+): Promise<ListRead> {
+  const until = now() + BUDGET_MS;
+  const read: ListRead = { listed: 0, added: 0, next: start };
+  while (read.next !== null) {
+    const { urls, next } = await ADAPTERS[shop].readList(
+      (url) => get(shop, url),
+      read.next,
+    );
+    const listed = urls.flatMap((url) => listedAs(shop, url));
+    for (let i = 0; i < listed.length; i += BATCH) {
+      read.added += await store.saveCatalogue(shop, listed.slice(i, i + BATCH));
+    }
+    read.listed += listed.length;
+    read.next = next;
+    if (now() > until) break;
+  }
+  if (read.next === null) {
+    // Nothing is ever removed, but a list this short means its page changed.
+    const { today, lately } = await store.listCounts(shop);
+    if (today === 0 || today < lately / 2) {
+      throw new Error(`${shop}'s list has only ${today} of ${lately} perfumes`);
+    }
+  }
+  return read;
+}
+
+function listedAs(shop: ShopId, url: string): Listed[] {
+  const perfume = parseAddress(shop, url);
+  if (!perfume) return [];
+  return [{
+    url,
+    title: perfume.title,
+    match_key: perfume.matchKey,
+    gender: perfume.gender,
+    concentration: perfume.concentration,
+    offer_type: perfume.offerType,
+  }];
+}

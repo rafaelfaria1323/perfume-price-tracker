@@ -1,0 +1,9 @@
+.superpowers/
+.env
+*.env
+node_modules/
+.dart_tool/
+build/
+# Saved shop pages and lists are never committed.
+saved/
+__pycache__/

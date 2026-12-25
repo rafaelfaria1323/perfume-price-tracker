@@ -1,0 +1,5 @@
+# The function checks who is calling itself: a signed-in user, or the schedule
+# with its secret (refresh/handler.ts).
+[functions.refresh]
+verify_jwt = false
+import_map = "./functions/deno.json"

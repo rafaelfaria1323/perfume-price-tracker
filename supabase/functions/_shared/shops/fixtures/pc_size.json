@@ -1,0 +1,66 @@
+{
+ "action": "Product-Variation",
+ "product": {
+  "id": "67085",
+  "productName": "Eau de Parfum",
+  "productType": "variant",
+  "brand": "GIVENCHY",
+  "available": true,
+  "readyToOrder": true,
+  "selectedProductUrl": "/pt/givenchy-linterdit-eau-de-parfum/20536M.html?dwvar_20536M_capacidade=35ml&quantity=1",
+  "ean": false,
+  "productFormat": "Não recarregável",
+  "variationAttributes": [
+   {
+    "attributeId": "size",
+    "displayName": "Capacidade",
+    "id": "capacidade",
+    "swatchable": false,
+    "displayValue": "35ml",
+    "values": [
+     {
+      "id": "35ml",
+      "description": null,
+      "displayValue": "35ml",
+      "value": "35ml",
+      "selected": true,
+      "selectable": true,
+      "url": "https://www.perfumesecompanhia.pt/on/demandware.store/Sites-PC-Site/pt_PT/Product-Variation?dwvar_20536M_capacidade=&pid=20536M&quantity=1",
+      "productFormat": "Não recarregável"
+     },
+     {
+      "id": "50ml",
+      "description": null,
+      "displayValue": "50ml",
+      "value": "50ml",
+      "selected": false,
+      "selectable": true,
+      "url": "https://www.perfumesecompanhia.pt/on/demandware.store/Sites-PC-Site/pt_PT/Product-Variation?dwvar_20536M_capacidade=50ml&pid=20536M&quantity=1",
+      "productFormat": "Não recarregável"
+     },
+     {
+      "id": "80ml",
+      "description": null,
+      "displayValue": "80ml",
+      "value": "80ml",
+      "selected": false,
+      "selectable": true,
+      "url": "https://www.perfumesecompanhia.pt/on/demandware.store/Sites-PC-Site/pt_PT/Product-Variation?dwvar_20536M_capacidade=80ml&pid=20536M&quantity=1",
+      "productFormat": "Não recarregável"
+     }
+    ],
+    "resetUrl": "https://www.perfumesecompanhia.pt/on/demandware.store/Sites-PC-Site/pt_PT/Product-Variation?dwvar_20536M_capacidade=&pid=20536M&quantity=1"
+   }
+  ],
+  "price": {
+   "sales": {
+    "value": 57.35,
+    "currency": "EUR"
+   },
+   "list": {
+    "value": 88.3,
+    "currency": "EUR"
+   }
+  }
+ }
+}
