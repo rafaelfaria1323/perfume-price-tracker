@@ -88,7 +88,7 @@ Portugal, and agreed to the app reading it (2026-12-25).
 - **List**: by concentration, for women and for men, then the gift sets: 118
   pages of 28 products, once a week. A list shows 1,000 products at most, and
   that of women's eau de parfum has 1,149, so some 150 are not seen there.
-  2,720 products on that day: 2,212 bottles, 505 sets and 3 refills on pages of
+  2,718 products on that day: 2,210 bottles, 505 sets and 3 refills on pages of
   their own. No testers.
 - **Product page**: every size on one page, with its price, barcode and stock,
   refills too.
