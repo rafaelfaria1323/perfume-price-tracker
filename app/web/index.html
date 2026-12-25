@@ -27,9 +27,13 @@
 <body>
   <div id="opening" role="status">A abrir…</div>
   <script>
-    addEventListener('flutter-first-frame', function () {
+    // Goes when Flutter's view comes: its flutter-first-frame event cannot be
+    // relied on, and what stays is read out by screen readers.
+    new MutationObserver(function (_, watch) {
+      if (!document.querySelector('flutter-view')) return;
+      watch.disconnect();
       document.getElementById('opening').remove();
-    }, { once: true });
+    }).observe(document.body, { childList: true, subtree: true });
   </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
