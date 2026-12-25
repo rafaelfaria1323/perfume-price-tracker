@@ -40,6 +40,7 @@ abstract final class AppTheme {
           fontSize: size,
           fontWeight: weight,
           height: height,
+          letterSpacing: 0,
           color: AppColors.ink,
         );
     final text = TextTheme(

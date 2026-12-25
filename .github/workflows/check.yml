@@ -83,8 +83,16 @@ jobs:
           flutter-version-file: app/.fvmrc
           cache: true
       - run: make app-build
+      - run: make app-smoke
       - uses: actions/upload-artifact@v7
         with:
           name: web
           path: app/build/web
           retention-days: 7
+      - name: The picture, as text
+        if: always() && github.event_name == 'workflow_dispatch'
+        run: |
+          [ -f app/build/smoke.png ] || exit 0
+          echo "BEGIN-FILE smoke.png"
+          base64 -w 1000 app/build/smoke.png
+          echo "END-FILE"

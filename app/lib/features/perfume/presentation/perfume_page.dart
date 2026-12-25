@@ -44,6 +44,8 @@ class const PerfumePage({super.key}) extends StatelessWidget {
                     alignment: Alignment.centerLeft,
                     child: IconButton(
                       tooltip: strings.back,
+                      padding: EdgeInsets.zero,
+                      alignment: Alignment.centerLeft,
                       icon: const Icon(Icons.arrow_back),
                       onPressed: () => context.go('/'),
                     ),
@@ -194,7 +196,12 @@ class const _Choices(final PerfumeState state) extends StatelessWidget {
           if (types.length > 1)
             _ChoiceRow(strings.types, [
               for (final type in types)
+                // Ticked, unlike the sizes: several can be on at once.
                 FilterChip(
+                  showCheckmark: true,
+                  checkmarkColor: AppColors.ink,
+                  selectedColor: AppColors.paleJuice,
+                  labelStyle: Theme.of(context).textTheme.labelLarge,
                   label: Text(typeName(strings, type)),
                   selected: !state.hidden.contains(type),
                   onSelected: (_) => cubit.toggleType(type),

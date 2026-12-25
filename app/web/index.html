@@ -26,6 +26,11 @@
 </head>
 <body>
   <div id="opening" role="status">A abrir…</div>
+  <script>
+    addEventListener('flutter-first-frame', function () {
+      document.getElementById('opening').remove();
+    }, { once: true });
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

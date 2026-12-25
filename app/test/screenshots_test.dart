@@ -46,43 +46,41 @@ void main() {
         concentration: 'eau de toilette',
       ),
     ];
-  final perfumes = FakePerfumes()
-    ..saved = details(
-      perfume: const Perfume(
-        id: 1,
-        brand: 'Givenchy',
-        name: "L'Interdit",
-        concentration: 'eau de parfum',
-        gender: 'w',
-        notes: PerfumeNotes(
-          family: 'Floral',
-          top: ['Pear', 'Bergamot'],
-          heart: ['Tuberose', 'Orange blossom', 'Jasmine'],
-          base: ['Patchouli', 'Vanilla', 'Vetiver'],
-          page: 'https://www.scento.com/',
-        ),
+  final saved = details(
+    perfume: const Perfume(
+      id: 1,
+      brand: 'Givenchy',
+      name: "L'Interdit",
+      concentration: 'eau de parfum',
+      gender: 'w',
+      notes: PerfumeNotes(
+        family: 'Floral',
+        top: ['Pear', 'Bergamot'],
+        heart: ['Tuberose', 'Orange blossom', 'Jasmine'],
+        base: ['Patchouli', 'Vanilla', 'Vetiver'],
+        page: 'https://www.scento.com/',
       ),
-      offers: [
-        offer(1, type: .tester, price: 7000, delivery: 499),
-        offer(2, price: 8750),
-        offer(3, price: 5495, size: 35, shop: 'pc'),
-        offer(
-          4,
-          type: .giftSet,
-          price: 8990,
-          shop: 'pc',
-          contents: 'EDP 80 ml + leite corporal 75 ml',
-        ),
-        offer(5, type: .refill, price: 2290, size: 100, delivery: null),
-        offer(6, price: 9900, size: 100, inStock: false),
-      ],
-      lowest: [
-        lowest(.bottle, 80, 8250),
-        lowest(.tester, 80, 6900),
-        lowest(.giftSet, 80, 8990),
-      ],
-    );
-  perfumes.finish({'primor': .updated, 'pc': .paused});
+    ),
+    offers: [
+      offer(1, type: .tester, price: 7000, delivery: 499),
+      offer(2, price: 8750),
+      offer(3, price: 5495, size: 35, shop: 'pc'),
+      offer(
+        4,
+        type: .giftSet,
+        price: 8990,
+        shop: 'pc',
+        contents: 'EDP 80 ml + leite corporal 75 ml',
+      ),
+      offer(5, type: .refill, price: 2290, size: 100, delivery: null),
+      offer(6, price: 9900, size: 100, inStock: false),
+    ],
+    lowest: [
+      lowest(.bottle, 80, 8250),
+      lowest(.tester, 80, 6900),
+      lowest(.giftSet, 80, 8990),
+    ],
+  );
 
   Future<void> picture(String name) => expectLater(
     find.byType(MaterialApp),
@@ -106,26 +104,32 @@ void main() {
   });
 
   testWidgets('perfume', (tester) async {
+    final perfumes = FakePerfumes()..saved = saved;
     await tester.pumpApp(
       perfumes: perfumes,
       at: '/perfume/1',
       size: const Size(390, 1700),
       pixelRatio: 2,
     );
+    await picture('perfume_reading');
+    perfumes.finish({'primor': .updated, 'pc': .paused});
     await tester.settle();
     await picture('perfume');
+    await tester.tap(find.text('Recarga').first);
     await tester.tap(find.text('80\u00a0ml').last);
     await tester.settle();
     await picture('perfume_80ml');
   });
 
   testWidgets('perfume on a computer, in English', (tester) async {
+    final perfumes = FakePerfumes()..saved = saved;
     await tester.pumpApp(
       perfumes: perfumes,
       at: '/perfume/1',
       size: const Size(1200, 900),
       language: 'en',
     );
+    perfumes.finish();
     await tester.settle();
     await picture('perfume_wide_en');
   });

@@ -79,7 +79,9 @@ extension PumpApp on WidgetTester {
     await pump();
   }
 
+  /// A tap, what it changes, and the page that change opens.
   Future<void> settle() async {
+    await pump();
     await pump();
     await pump(const Duration(milliseconds: 500));
   }

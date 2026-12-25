@@ -1,6 +1,6 @@
 DENO ?= deno
 
-.PHONY: help check db-test functions-test tool-test app-get app-check app-build app-run app-screenshots
+.PHONY: help check db-test functions-test tool-test app-get app-check app-build app-smoke app-run app-screenshots
 help: ## Show the commands
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | sed -E 's/:.*## /\t/'
 
@@ -20,7 +20,7 @@ tool-test: ## Test and lint the scripts in tool/
 	shellcheck tool/*.sh
 
 app-get: ## Install the app's packages and make its texts
-	cd app && flutter pub get
+	cd app && flutter pub get --enforce-lockfile
 
 app-check: app-get ## Format, analyze and test the app
 	cd app && dart format --output=none --set-exit-if-changed lib test
@@ -29,6 +29,9 @@ app-check: app-get ## Format, analyze and test the app
 
 app-build: app-get ## The app for the web, in app/build/web
 	cd app && flutter build web --release --dart-define-from-file=env/web.json
+
+app-smoke: ## Whether the built app starts in a real Chrome
+	tool/app_smoke.sh app/build/web app/build/smoke.png
 
 app-run: app-get ## Run the app in Chrome
 	cd app && flutter run -d chrome --dart-define-from-file=env/web.json
