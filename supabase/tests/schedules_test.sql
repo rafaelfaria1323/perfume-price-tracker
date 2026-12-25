@@ -57,7 +57,7 @@ end $$;
 
 do $$ begin
   assert (select array_agg(jobname order by jobname) from cron.job where jobname <> 'push')
-    = '{alerts,followed,list-pc,list-primor}';
+    = '{alerts,followed,list-cheprofumo,list-pc,list-primor}';
   assert not has_function_privilege('authenticated', 'ask_function(text, jsonb)', 'execute')
     and not has_function_privilege('authenticated', 'ask_followed()', 'execute')
     and not has_function_privilege('anon', 'ask_list(text)', 'execute')

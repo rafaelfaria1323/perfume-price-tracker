@@ -5,6 +5,8 @@ import type { FollowedRead, ListRead, Refreshed } from "../_shared/refresh.ts";
 import { sameSecret } from "../_shared/secret.ts";
 import type { ShopId } from "../_shared/types.ts";
 
+const SHOPS: ReadonlySet<ShopId> = new Set(["primor", "pc", "cheprofumo"]);
+
 export interface HandlerDeps {
   /** What the schedule sends in x-refresh-secret; "" lets nobody in. */
   secret: string;
@@ -34,7 +36,7 @@ export const handler =
       }
       if (asked?.catalogue !== undefined) {
         if (!service) return answer(403, { error: "not for users" });
-        if (asked.catalogue !== "primor" && asked.catalogue !== "pc") {
+        if (!SHOPS.has(asked.catalogue)) {
           return answer(400, { error: "unknown shop" });
         }
         const from = asked.from ?? 0;

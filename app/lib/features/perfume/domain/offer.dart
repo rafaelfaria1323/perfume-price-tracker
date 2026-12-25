@@ -11,7 +11,11 @@ enum OfferType(final String code) {
 }
 
 /// The shops, by their id in the database.
-const shopNames = {'primor': 'Primor', 'pc': 'Perfumes & Companhia'};
+const shopNames = {
+  'primor': 'Primor',
+  'pc': 'Perfumes & Companhia',
+  'cheprofumo': 'Che Profumo',
+};
 
 /// One size of a perfume in one shop (the view `perfume_offers`).
 class const Offer({
@@ -27,7 +31,8 @@ class const Offer({
   /// Null when it is not known: never shown as free.
   required final int? deliveryCents,
 
-  /// What a gift set holds, when the page says it.
+  /// What a gift set holds, when the page says it; [noCap] for a tester
+  /// without one.
   final String? contents,
   required final bool inStock,
   required final DateTime checkedAt,
@@ -49,6 +54,9 @@ class const Offer({
   static const columns =
       'offer_id, shop_name, url, size_ml, offer_type, price_cents, '
       'delivery_cents, contents, in_stock, checked_at';
+
+  /// What the database writes in [contents] for a bottle without its cap.
+  static const noCap = 'no cap';
 
   /// What is paid: with delivery when that is known.
   int get amountCents => priceCents + (deliveryCents ?? 0);

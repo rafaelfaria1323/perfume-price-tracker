@@ -18,17 +18,24 @@ export interface ParsedPage {
   moreUrls: string[];
 }
 
+/** A product of a shop's list. */
+export interface ListedProduct {
+  url: string;
+  /** What the list calls it, where the address does not say enough. */
+  name?: string;
+}
+
 export type Get = (url: string) => Promise<string>;
 
 export interface ShopAdapter {
   id: ShopId;
   origin: string;
-  /** Product addresses of the shop's public list from `start` on, and where to
-   * go on: null at the end. One request. */
+  /** The products of the shop's public list from `start` on, and where to go
+   * on: null at the end. One request. */
   readList(
     get: Get,
     start: number,
-  ): Promise<{ urls: string[]; next: number | null }>;
+  ): Promise<{ products: ListedProduct[]; next: number | null }>;
   /** Throws PageNotUnderstood rather than guess. */
   parsePage(body: string, url: string): ParsedPage;
 }

@@ -130,16 +130,18 @@ async function readList(get: Get, start: number) {
   const tiles = html.split(TILE).filter((part) =>
     part.startsWith('<div class="product pc-')
   );
-  const urls = tiles.flatMap((tile) => {
+  const products = tiles.flatMap((tile) => {
     // The link is to the size on show, which changes; the event has the
     // product's own number, which its page answers to as well.
     const link = tile.match(
       /<a href="(?:https:\/\/[^/"]+)?(\/pt\/[^/"]+\/)(\d+M?)\.html/,
     );
     const number = tile.match(/&quot;id&quot;:&quot;(\d+M)&quot;/);
-    return link ? [`${origin}${link[1]}${number?.[1] ?? link[2]}.html`] : [];
+    return link
+      ? [{ url: `${origin}${link[1]}${number?.[1] ?? link[2]}.html` }]
+      : [];
   });
-  return { urls, next: urls.length ? start + PER_PAGE : null };
+  return { products, next: products.length ? start + PER_PAGE : null };
 }
 
 export const perfumesCompanhia: ShopAdapter = {

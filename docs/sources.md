@@ -32,7 +32,7 @@ A few pages per shop, read once with an honest user agent. Not legal advice.
 - Perfumes & Companhia: 11084 products, about 871 with a fragrance word
   in the address, 478 with "coffret" (not only perfume sets).
 - **No address in either list contains a tester word.** Testers may still
-  exist under another name; not checked.
+  exist under another name; not checked. They come from Che Profumo, below.
 - Primor's Portuguese site, `pt.primor.eu`, is the one to use. No ban found
   in its general conditions. 37,704 products, about 3,680 with a fragrance
   word in the address; none names a tester. Sizes and barcodes are in its GS1
@@ -43,6 +43,35 @@ A few pages per shop, read once with an honest user agent. Not legal advice.
   free above 35 € (its terms page). Primor: free from 25 € (its product
   pages); the cost below that is on a help site we do not read, so the app
   shows it as unknown.
+
+## Che Profumo (testers), read on 2026-12-25
+
+`www.cheprofumo.com`, Italy. Rafael found at its checkout that it delivers to
+Portugal, and agreed to the app reading it (2026-12-25).
+
+- **Terms**: its conditions of sale say nothing about reading, copying or
+  programs; its legal notice is empty. That is silence, as with the two above,
+  not a permission.
+- **robots.txt** opens the product pages and the list to every program.
+  `agents.md`, Shopify's standard text, asks AI agents that act for a buyer to
+  sign their requests, even for reading. We take that not to cover this app, a
+  plain program that reads public pages under its own name and never buys:
+  our reading, which Rafael accepted, not the shop's word. If the shop refuses
+  or objects, it is no longer read.
+- **List**: `/products.json`, 250 products a page, 18 requests once a week.
+  It has what the addresses and the sitemap lack: the brand, and what is in
+  stock. 4,205 products, 1,706 in stock; the app takes 1,147 of them: 776
+  testers, 360 bottles and 11 sets.
+- **Left out**: samples, miniatures, vintage and part-used bottles ("pieno al
+  90%"), which would look like the cheapest offer for the wrong reason;
+  products with several sizes or concentrations under one name (5); what is
+  sold out when the list is read.
+- **Testers**: "TESTER" in the name, and new bottles sold without their box
+  ("no scatola"). "no cap" is shown as "Sem tampa".
+- **Barcodes** are on some pages only (1 of 4 testers looked at), so most
+  products meet the other shops' by brand and name: 313 did on that day.
+- **Delivery** to Portugal: not known, and shown so. The 5 €, free from
+  79.99 €, is for Italy.
 
 ## Scento (perfume information), read on 2026-12-25
 

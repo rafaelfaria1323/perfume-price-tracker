@@ -13,6 +13,10 @@ String typeName(AppLocalizations strings, OfferType type) => switch (type) {
 String sizeName(AppLocalizations strings, int? sizeMl) =>
     sizeMl == null ? strings.sizeUnknown : strings.size('$sizeMl');
 
+/// What a set holds, in the shop's words, or that the bottle has no cap.
+String? contentsText(AppLocalizations strings, Offer offer) =>
+    offer.contents == Offer.noCap ? strings.noCap : offer.contents;
+
 /// What the delivery adds: nothing is free unless the shop says so.
 String deliveryText(
   AppLocalizations strings,

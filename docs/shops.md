@@ -17,11 +17,9 @@ Delivery is to mainland Portugal: the cost, then the order it is free from.
 
 ## The short answer
 
-1. **Che Profumo is the one to add first**: an Italian shop with 775 products
-   in its tester section. It delivers to Portugal, its terms say nothing about
-   reading or copying, and its robots.txt opens its product pages to programs.
-   Still to know: what delivery to Portugal costs, and how many of the 775 are
-   in stock.
+1. **Che Profumo was the one to add first**, and is in use (`sources.md`): an
+   Italian shop with 776 testers in stock, which delivers to Portugal. Still to
+   know: what that delivery costs.
 2. **Liberty Niche Boutique** is a second, small candidate: Portuguese, niche
    brands, 7 unboxed bottles. The one opened was sold out.
 3. The other big sellers need more: Makeup, MyPerfumeShop and El Roble forbid
@@ -33,7 +31,7 @@ Delivery is to mainland Portugal: the cost, then the order it is free from.
 
 | Shop | Country | Testers | Delivery to Portugal | Copying | Way in |
 |---|---|---|---|---|---|
-| **Che Profumo**, `www.cheprofumo.com` | Italy | 775 in its tester section, designer and niche, such as Amor Amor 100 ml at 44.50 €; the 20 on the first page could be ordered, the one opened was sold out (read) | Delivers (Rafael); cost to Portugal ?. The 5 €, free from 79.99 €, is for Italy (read) | Its terms say nothing about it, and its legal notice is empty; robots.txt says product pages may be read (read) | **Candidate for direct reading** |
+| **Che Profumo**, `www.cheprofumo.com` | Italy | 776 in stock, designer and niche, such as Amor Amor 100 ml at 44.50 € (read) | Delivers (Rafael); cost to Portugal ?. The 5 €, free from 79.99 €, is for Italy (read) | Its terms say nothing about it, and its legal notice is empty; robots.txt says product pages may be read (read) | **In use** (`sources.md`) |
 | Makeup, `makeupstore.pt` | Poland, Portuguese site | Many, designer and niche; several seen were sold out (search) | Home 4.90 €, free from 25 €; pickup 2.50 €, free from 19 € (read) | Forbidden, rules 12.7 and 13.3 (read); a product page came back empty, as robot checks do | Written yes |
 | Notino, `notino.pt` | Czechia, Portuguese site | Some, on its Spanish site; those seen were sold out (search) | ? | Not read; the site refuses programs (403) | Affiliate programme on CJ (search); one directory lists a feed (search) |
 | Worten marketplace, `worten.pt` | Portugal | At least one, from a partner shop; how many is unknown (read) | Depends on the seller | Texts and images need its permission (read) | Affiliate programme on Awin (read); feed ? |
@@ -119,11 +117,7 @@ the price includes Portuguese VAT.
 
 ## What to do next, in order
 
-1. **Add Che Profumo**, once Rafael says yes: a new shop to read is a change of
-   the fetching rules. Its pages have the price, the stock, the size and the
-   word TESTER in the name, and the barcode inside a longer code (one page
-   seen). First record the check in
-   `sources.md`, with what delivery to Portugal costs.
+1. **Che Profumo**: done. Find out what delivery to Portugal costs.
 2. **Add Liberty Niche Boutique** the same way, if its few bottles are worth it.
    Tell its pre-orders and sold-out bottles apart.
 3. **Write to Makeup** for permission: many testers, cheap delivery. The
@@ -150,9 +144,9 @@ the price includes Portuguese VAT.
 - A tester needs its own type in the reader. "Tester", "testeur", "sin caja",
   "senza scatola" and "unboxed" are the words shops use. An unboxed bottle is
   not always a tester: Liberty's have their cap, some testers have none.
-- Barcodes: Worten and Liberty give one on the page, JD in half of its
-  addresses. A tester may share the bottle's barcode or have its own, so the
-  barcode alone must not decide the type.
+- Barcodes: Worten and Liberty give one on the page, Che Profumo on some, JD in
+  half of its addresses. A tester may share the bottle's barcode or have its
+  own, so the barcode alone must not decide the type.
 
 ## How this was checked
 
