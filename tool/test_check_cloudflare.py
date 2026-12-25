@@ -83,7 +83,9 @@ class CheckCloudflare(unittest.TestCase):
         self.check(1, "32", account="me@example.com")
         self.check(1, "32", account=ACCOUNT + "\n")
         self.check(1, "same", token=ACCOUNT)
-        for token in ("two words", "dots…", "zero\u200bwidth"):
+        for token in ("two words", "dots…", "zero\u200bwidth",
+                      # The publishing tool would show such a token in its error.
+                      "\n" + TOKEN, TOKEN + "\u00a0"):
             self.check(1, "paste", token=token)
         self.assertEqual(Cloudflare.asked, [])
 
@@ -99,6 +101,11 @@ class CheckCloudflare(unittest.TestCase):
         self.check(1, "another account", answers={
             USER: good({"status": "active"}), "/accounts": good([{"id": OTHER, "name": OTHER}])})
 
+    def test_an_id_in_capitals(self):
+        said = self.check(1, "Edit", account=ACCOUNT.upper(), answers={
+            USER: good({"status": "active"}), "/accounts": good([{"id": ACCOUNT}])})
+        self.assertNotIn("CLOUDFLARE_ACCOUNT_ID", said)
+
     def test_no_permission(self):
         active = good({"status": "active"})
         said = self.check(1, "Edit", answers={USER: active, "/accounts": good([{"id": ACCOUNT}])})
@@ -108,9 +115,10 @@ class CheckCloudflare(unittest.TestCase):
         self.check(1, "Edit", answers={OWNED: active})
 
     def test_cloudflare_in_trouble_says_nothing_about_the_secrets(self):
-        for answer in ((500, b""), (503, {}), (429, {}), (200, b"<html>"), (200, [])):
+        for answer in ((500, b""), (503, REFUSED[1]), (429, REFUSED[1]), (200, b"<html>"), (200, [])):
             self.check(2, "try again", answers={PAGES: answer})
         self.check(2, "try again", port=1)
+        self.check(2, "try again", port="no port")
 
 
 if __name__ == "__main__":

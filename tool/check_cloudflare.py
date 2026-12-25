@@ -24,9 +24,9 @@ class NoAnswer(Exception):
 
 def ask(path, token):
     """(result or None when refused, why it was refused)"""
-    request = urllib.request.Request(API + path, headers={
-        "Authorization": f"Bearer {token}", "User-Agent": "perfume-price-tracker"})
     try:
+        request = urllib.request.Request(API + path, headers={
+            "Authorization": f"Bearer {token}", "User-Agent": "perfume-price-tracker"})
         try:
             with urllib.request.urlopen(request, timeout=30) as answer:
                 status, said = answer.status, json.load(answer)
@@ -79,7 +79,8 @@ def problems(token, account):
 
 def main():
     try:
-        found = problems(os.environ.get("CLOUDFLARE_API_TOKEN", "").strip(),
+        # The publishing tool leaves out a line break at the end, and only there.
+        found = problems(os.environ.get("CLOUDFLARE_API_TOKEN", "").rstrip(" \t\r\n"),
                          os.environ.get("CLOUDFLARE_ACCOUNT_ID", ""))
     except (NoAnswer, KeyError, TypeError, AttributeError):
         print("::warning::Cloudflare did not answer properly, so its secrets were not checked: "
