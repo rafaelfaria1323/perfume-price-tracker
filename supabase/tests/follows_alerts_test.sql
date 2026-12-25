@@ -22,7 +22,11 @@ set local role authenticated;
 set local test.uid = '00000000-0000-0000-0000-00000000000b';
 insert into follows (perfume_id, size_ml, target_cents) values (1, 80, 6000);
 set local test.uid = '00000000-0000-0000-0000-00000000000a';
-insert into follows (perfume_id, size_ml, target_cents, types) values (1, 80, 9200, '{bottle}');
+insert into follows (perfume_id, size_ml, target_cents) values (1, 50, 100);
+-- As the app changes it.
+insert into follows (perfume_id, size_ml, target_cents, types) values (1, 80, 9200, '{bottle}')
+  on conflict (user_id, perfume_id) do update set perfume_id = excluded.perfume_id,
+    size_ml = excluded.size_ml, target_cents = excluded.target_cents, types = excluded.types;
 do $$ declare n int; begin
   assert (select count(*) from follows) = 1, 'only mine';
   assert (select types from follows) = '{bottle}';
