@@ -117,6 +117,31 @@ Deno.test("Che Profumo: the list, only what is in stock and full size", async ()
   });
 });
 
+Deno.test("Che Profumo: the list, one product at a time", async () => {
+  const listed = async (change: Record<string, unknown>) => {
+    const [product] = JSON.parse(list).products;
+    const body = JSON.stringify({ products: [{ ...product, ...change }] });
+    const read = await cheProfumo.readList(() => Promise.resolve(body), 0);
+    return read.products.length;
+  };
+  const variant = { available: true };
+  assertEquals(await listed({ variants: [variant] }), 1);
+  // A few have no type at all.
+  assertEquals(await listed({ variants: [variant], product_type: "" }), 1);
+  assertEquals(
+    await listed({ variants: [variant], product_type: "Makeup Viso" }),
+    0,
+  );
+  assertEquals(await listed({ variants: [variant, variant] }), 0);
+  assertEquals(await listed({ variants: [{ available: false }] }), 0);
+});
+
+Deno.test("Che Profumo: sold out since it was listed", () => {
+  const html = tester.replace(/schema\.org\/InStock/g, "schema.org/OutOfStock");
+  assertEquals(html === tester, false);
+  assertEquals(cheProfumo.parsePage(html, url).offers[0].inStock, false);
+});
+
 Deno.test("Che Profumo: the list ends with an empty page, and nothing else", async () => {
   const read = (body: string) =>
     cheProfumo.readList(() => Promise.resolve(body), 17);
@@ -158,6 +183,36 @@ Deno.test("Che Profumo: its names", () => {
     named("Gioia Intense Flacone Nuovo - TESTER Eau de Parfum Intense 50 ml"),
     ["X Gioia Intense", "eau de parfum", "", "tester"],
   );
+  // A refill has no spray of its own: that matters more than its missing box.
+  assertEquals(
+    named("Bergamote - Ricarica TESTER Eau de Toilette Donna 100 ml"),
+    ["X Bergamote", "eau de toilette", "w", "refill"],
+  );
+  assertEquals(
+    named("Alien - Flacone Ricaricabile Eau de Parfum Donna 90 ml"),
+    ["X Alien", "eau de parfum", "w", "bottle"],
+  );
+  assertEquals(
+    named("Angel Etoile Rechargeable Eau de Toilette Donna 100 ml"),
+    ["X Angel Etoile", "eau de toilette", "w", "bottle"],
+  );
+  assertEquals(
+    named("Teint De Neige Eau De Parfum Unisex Adulto 100ml"),
+    ["X Teint de Neige", "eau de parfum", "", "bottle"],
+  );
+  // For whom it is comes after the last concentration.
+  assertEquals(
+    named("Uno Parfum Uomo - TESTER Parfum Donna 50 ml")?.[2],
+    "w",
+  );
+  assertEquals(
+    named("Mon Paris edp 50ml + Body Lotion 50ml  Donna Confezione"),
+    ["X Mon Paris", "eau de parfum", "w", "gift_set"],
+  );
+  assertEquals(
+    readTitle("X", "Confezione Tova Eau de Parfum 50 ml Donna")?.name,
+    "X Tova Eau de Parfum coffret para mulher",
+  );
   // One shop's Bulgari is another's Bvlgari.
   assertEquals(
     [
@@ -191,6 +246,13 @@ Deno.test("Che Profumo: samples, miniatures, vintage and part-used bottles are l
       "Madame Lozione Corpo Eau de Parfum Donna 200 ml",
       "Coeur de Eau Deodorante Parfumée Eau de Parfum Donna 100 ml",
       "Classique - TESTER (no cap) pieno al 90% Eau de Toilette Donna 100ml",
+      "Light Blue Flacone Vecchio - TESTER Eau de Toilette Donna 100 ml",
+      "Essence (scatola leggermente danneggiata) Eau de Toilette Uomo 100 ml",
+      // A concentration the app has no word for.
+      "Caleche Atomiseur Parfum De Toilette Donna 120 ml",
+      "Parfum D'Interieur Boutique - TESTER Eau de Parfum Donna 75 ml",
+      "L'Eau By Lait Corporel - TESTER Eau de Parfum Donna 200 ml",
+      "Teint Idole Ultra Cushion Eau de Parfum Donna 5 ml",
       "Libre Eau de Parfum Donna",
     ]
   ) assertEquals(named(title), null, title);

@@ -60,16 +60,17 @@ Portugal, and agreed to the app reading it (2026-12-25).
   or objects, it is no longer read.
 - **List**: `/products.json`, 250 products a page, 18 requests once a week.
   It has what the addresses and the sitemap lack: the brand, and what is in
-  stock. 4,205 products, 1,706 in stock; the app takes 1,147 of them: 776
-  testers, 360 bottles and 11 sets.
+  stock. 4,205 products, 1,706 in stock; the app takes 1,145 of them: 771
+  testers, 355 bottles, 11 sets and 8 refills.
 - **Left out**: samples, miniatures, vintage and part-used bottles ("pieno al
-  90%"), which would look like the cheapest offer for the wrong reason;
+  90%") and damaged boxes, which would look like the cheapest offer for the
+  wrong reason; "parfum de toilette", for which the app has no word;
   products with several sizes or concentrations under one name (5); what is
   sold out when the list is read.
 - **Testers**: "TESTER" in the name, and new bottles sold without their box
   ("no scatola"). "no cap" is shown as "Sem tampa".
 - **Barcodes** are on some pages only (1 of 4 testers looked at), so most
-  products meet the other shops' by brand and name: 313 did on that day.
+  products meet the other shops' by brand and name: 315 did on that day.
 - **Delivery** to Portugal: not known, and shown so. The 5 €, free from
   79.99 €, is for Italy.
 
@@ -83,5 +84,5 @@ answers. So: one lookup per perfume when it is opened, cached, never a bulk copy
 ## Later, not in the first version (Rafael, 2026-12-25: free sources only)
 
 - Price lookup services (paid), affiliate feeds, and shops that need an
-  agreement. Testers depend mostly on these.
+  agreement. More testers than Che Profumo's depend mostly on these.
 - Every other shop found, with testers, delivery and terms: `shops.md`.

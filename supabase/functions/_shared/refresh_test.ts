@@ -10,7 +10,7 @@ import {
   type Store,
 } from "./refresh.ts";
 import { fixture } from "./shops/fixtures/read.ts";
-import type { ParsedOffer } from "./shops/adapter.ts";
+import { PageNotUnderstood, type ParsedOffer } from "./shops/adapter.ts";
 import type { ShopId } from "./types.ts";
 
 const primorUrl =
@@ -280,6 +280,17 @@ Deno.test("a list that names its products itself", async () => {
     gender: "w",
     offer_type: "tester",
   });
+});
+
+Deno.test("a list that is no list is not asked for again and again", async () => {
+  for (const body of ["<html></html>", '{"errors":"no"}']) {
+    const t = setUp({ "products.json": body });
+    await assertRejects(
+      () => refreshCatalogue("cheprofumo", 0, t.deps),
+      PageNotUnderstood,
+    );
+    assertEquals(t.store.progress, [null]);
+  }
 });
 
 Deno.test("a long list is read in parts, each going on from the last", async () => {

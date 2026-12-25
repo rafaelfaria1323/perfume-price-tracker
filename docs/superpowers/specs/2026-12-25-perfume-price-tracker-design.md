@@ -73,8 +73,8 @@ price and spot fake discounts.
 - **(call)** Search runs on our own catalogue, built from the shops' public
   product lists; opening a perfume then reads its product pages.
 - Neither candidate names any tester in its product list, so testers need a
-  further source, left for later. Scento's terms are read and
-  suit this use.
+  further source: Che Profumo, added on the same day (`docs/sources.md`).
+  Scento's terms are read and suit this use.
 
 ## How it is built (call)
 

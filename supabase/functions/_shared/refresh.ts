@@ -232,11 +232,19 @@ export async function refreshCatalogue(
 ): Promise<ListRead> {
   const until = now() + BUDGET_MS;
   const read: ListRead = { listed: 0, added: 0, next: start };
+  const readPart = async (shop: ShopId, from: number) => {
+    try {
+      return await ADAPTERS[shop].readList((url) => get(shop, url), from);
+    } catch (error) {
+      // Not a list any more: asked for again next week, not in five minutes.
+      if (error instanceof PageNotUnderstood) {
+        await store.saveListProgress(shop, null);
+      }
+      throw error;
+    }
+  };
   while (read.next !== null) {
-    const { products, next } = await ADAPTERS[shop].readList(
-      (url) => get(shop, url),
-      read.next,
-    );
+    const { products, next } = await readPart(shop, read.next);
     const listed = products.flatMap((product) => listedAs(shop, product));
     for (let i = 0; i < listed.length; i += BATCH) {
       read.added += await store.saveCatalogue(shop, listed.slice(i, i + BATCH));

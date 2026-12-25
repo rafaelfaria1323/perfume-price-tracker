@@ -73,6 +73,8 @@ const SPELLINGS: [RegExp, string][] = [
   [word("(giorgio|emporio)-armani"), "armani"],
   [word("paco-rabanne"), "rabanne"],
   [word("one-million"), "1-million"],
+  // Another perfume than Marc Jacobs' "Bang": words said twice count once.
+  [word("bang-bang"), "bangbang"],
   [word("bulgari"), "bvlgari"],
   [word("thierry-mugler"), "mugler"],
   [word("yves-saint-laurent-ysl"), "yves-saint-laurent"],

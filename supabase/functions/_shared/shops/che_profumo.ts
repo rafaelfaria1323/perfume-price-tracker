@@ -26,13 +26,16 @@ const NO_CAP = /\bno\s+cap\b/i;
 const SET = /\bcofanetto\b|\bset\b|\bconfezione\b|\+/i;
 /** What is said of the box, the cap or the bottle, not of the perfume. */
 const REMARK =
-  /\([^)]*(?:scatol|\bcap\b|\braro\b|\bpack\b|flacone|produzione)[^)]*\)|\bflacone\s+nuovo\b|\bnuovo\s+flacone\b/gi;
+  /\([^)]*(?:scatol|\bcap\b|\bpack\b|flacone|produzione)[^)]*\)|\bflacone\s+(?:nuovo|ricaricabile)\b|\bnuovo\s+flacone\b|\brechargeable\b|\braro\b/gi;
+const REFILL = /\bricaric(?:a|he)\b|\brefill\b/i;
 // Beside a new, full bottle these would be the cheapest for the wrong reason:
-// samples, miniatures, old bottles, part-used ones.
+// samples, miniatures, old bottles, part-used ones, damaged boxes.
 const NOT_LIKE_THE_OTHERS =
-  /campioncin|miniatur|\bvintage\b|flacone\s+vecchio|\bpien[oa]\s+al\b|\d\s*x\s*\d/i;
+  /campioncin|miniatur|\bvintage\b|flacone\s+vecchio|\bpien[oa]\s+al\b|danneggiat|\d\s*x\s*\d/i;
 const NOT_PERFUME =
-  /\b(?:corpo|lozione|crema|deodorante|doccia|bagnoschiuma|dopobarba|ambiente|candela|sapone|capelli)\b/i;
+  /\b(?:corpo|lozione|crema|deodorante|doccia|bagnoschiuma|dopobarba|ambiente|candela|sapone|capelli|int[eé]rieur|lait\s+corporel|teint\s+idole|cushion)\b/i;
+// Between two concentrations: neither would be true.
+const UNKNOWN_CONCENTRATION = /\bparfum\s+de\s+toilette\b/i;
 
 export interface ReadTitle {
   /** In the words parseName() knows. */
@@ -44,7 +47,9 @@ export interface ReadTitle {
 
 /** Null when it is not a new, full bottle or a set with one. */
 export function readTitle(brand: string, title: string): ReadTitle | null {
-  if (NOT_LIKE_THE_OTHERS.test(title)) return null;
+  if (NOT_LIKE_THE_OTHERS.test(title) || UNKNOWN_CONCENTRATION.test(title)) {
+    return null;
+  }
   const set = SET.test(title);
   if (!set && NOT_PERFUME.test(title)) return null;
 
@@ -69,6 +74,9 @@ export function readTitle(brand: string, title: string): ReadTitle | null {
   const forWhom = `${after} ${title.slice(bottle.length)}`;
   const type = set
     ? "coffret"
+    // It names itself; that its box is missing matters less.
+    : REFILL.test(title)
+    ? ""
     : /\btester\b/i.test(title) || NO_BOX.test(title)
     ? "tester"
     : "";
@@ -151,7 +159,8 @@ async function readList(get: Get, start: number) {
     if (variants.length !== 1 || variants[0].available !== true || !handle) {
       return [];
     }
-    if (!/^(?:profum|set regalo)/i.test(textOf(product.product_type))) {
+    // A few have no type: their title decides.
+    if (!/^(?:profum|set regalo|$)/i.test(textOf(product.product_type))) {
       return [];
     }
     const read = readTitle(textOf(product.vendor), textOf(product.title));

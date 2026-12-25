@@ -18,7 +18,7 @@ Delivery is to mainland Portugal: the cost, then the order it is free from.
 ## The short answer
 
 1. **Che Profumo was the one to add first**, and is in use (`sources.md`): an
-   Italian shop with 776 testers in stock, which delivers to Portugal. Still to
+   Italian shop with 771 testers in stock, which delivers to Portugal. Still to
    know: what that delivery costs.
 2. **Liberty Niche Boutique** is a second, small candidate: Portuguese, niche
    brands, 7 unboxed bottles. The one opened was sold out.
@@ -31,7 +31,7 @@ Delivery is to mainland Portugal: the cost, then the order it is free from.
 
 | Shop | Country | Testers | Delivery to Portugal | Copying | Way in |
 |---|---|---|---|---|---|
-| **Che Profumo**, `www.cheprofumo.com` | Italy | 776 in stock, designer and niche, such as Amor Amor 100 ml at 44.50 € (read) | Delivers (Rafael); cost to Portugal ?. The 5 €, free from 79.99 €, is for Italy (read) | Its terms say nothing about it, and its legal notice is empty; robots.txt says product pages may be read (read) | **In use** (`sources.md`) |
+| **Che Profumo**, `www.cheprofumo.com` | Italy | 771 in stock, designer and niche, such as Amor Amor 100 ml at 44.50 € (read) | Delivers (Rafael); cost to Portugal ?. The 5 €, free from 79.99 €, is for Italy (read) | Its terms say nothing about it, and its legal notice is empty; robots.txt says product pages may be read (read) | **In use** (`sources.md`) |
 | Makeup, `makeupstore.pt` | Poland, Portuguese site | Many, designer and niche; several seen were sold out (search) | Home 4.90 €, free from 25 €; pickup 2.50 €, free from 19 € (read) | Forbidden, rules 12.7 and 13.3 (read); a product page came back empty, as robot checks do | Written yes |
 | Notino, `notino.pt` | Czechia, Portuguese site | Some, on its Spanish site; those seen were sold out (search) | ? | Not read; the site refuses programs (403) | Affiliate programme on CJ (search); one directory lists a feed (search) |
 | Worten marketplace, `worten.pt` | Portugal | At least one, from a partner shop; how many is unknown (read) | Depends on the seller | Texts and images need its permission (read) | Affiliate programme on Awin (read); feed ? |
@@ -53,7 +53,8 @@ Delivery is to mainland Portugal: the cost, then the order it is free from.
 | Le Parfum Secret, Arabic Parfums | Spain, ? | The first writes about testers, the second has a section (search) | ? | ? | Not checked |
 | Petit Parfums, Nosey Scents | ? | Testers and samples (search) | EU, free from 50 or 75 € (search); ? | ? | Not checked |
 | Beautinow, Aromadeal | Netherlands, Germany | Yes (search) | EU (search) | ? | Businesses only |
-| Venba Fragrance, FragranceX, Maxaroma | USA | Yes (search) | FragranceX: worldwide; the others ? (search) | ? | Duty and VAT on top |
+| FragranceX | USA | Yes (search) | More than 220 countries, duty and VAT on top (search) | Not read; refused (403) | None directly: it refuses programs |
+| Venba Fragrance, Maxaroma | USA | Yes (search) | ? | ? | Duty and VAT on top |
 | Etsy, OLX, eBay | Marketplaces | Many, private sellers too (search) | Depends on the seller | ? | Real or fake can't be judged. eBay has an official interface, for approved partners (search) |
 
 ## Normal shops that deliver to Portugal
@@ -65,6 +66,7 @@ were seen, unless it says so.
 |---|---|---|---|---|
 | **Primor** | Spain | in `sources.md` | in `sources.md` | **In use** |
 | **Perfumes & Companhia** | Portugal | in `sources.md` | in `sources.md` | **In use** |
+| **My Origines**, `my-origines.com/pt` | France, Portuguese site | CTT 4.95 €, free from 59 €; express 5.95 € (read) | Terms not read: robots.txt keeps programs out of that page, so Rafael must read it | **Candidate for direct reading**: robots.txt allows the products and the list; the product page opened gives price, stock, size and barcode (read). No testers: none named in 19,714 addresses |
 | Parfumdreams, `parfumdreams.pt` | Germany | 5.95 €, free from 49 € (read) | Terms not read | Feed on Awin, a CSV renewed daily (search) |
 | Tendance Parfums | France | Pickup 7 €, 3.90 € from 60 €; home 15.90 €, 9.90 € from 60 € (read) | Needs permission beyond strictly private use; the photos never (read) | Ask. Its "testeurs" page shows mostly small sizes and normal products (read) |
 | Druni | Spain | 3.95 €, free from 25 € (read) | Forbidden (read) | Written yes |
@@ -81,12 +83,12 @@ were seen, unless it says so.
 | Don Perfume | Spain | 4.95 €, free from 35 € (search) | ? | To check |
 | Perfumerias.com | Spain | 4.95 €, free from 69 € (search) | ? | Bad reviews: 2.5 of 5 (search) |
 | easyCosmetic | Germany | 9.99 € (search) | ? | To check |
-| Parfum-Zentrum | Germany | 13.70 € (search) | ? | To check |
+| Parfum-Zentrum | Germany | 13.70 €, never free: the free delivery from 99 € is for Germany only (read) | ? | None directly: it refused our third page (403). No testers: it sells no display products (search) |
 | Parfumgroup | Germany | 13.90 € (search) | ? | To check |
 | Parfumdo | France | 15.80 €, free from 120 € (search) | ? | To check |
 | La Tua Profumeria | Italy | 20 € (search) | ? | To check |
 | Brasty | Czechia | ? Sells in 14 EU countries (search) | ? | To check |
-| My Origines, Incenza | France | ? More than 15 countries for the first (search) | ? | To check |
+| Incenza | France | ? | ? | To check |
 | Soperfumes, Newscent, Perfumes Árabes, CNobre, Loja Glamourosa, Dolce Care | Portugal | ? | ? | Named on Trustpilot (search) |
 | Strawberrynet, Perfume.com | Outside the EU | Worldwide (search) | ? | Duty and VAT may be added |
 
@@ -118,11 +120,13 @@ the price includes Portuguese VAT.
 ## What to do next, in order
 
 1. **Che Profumo**: done. Find out what delivery to Portugal costs.
-2. **Add Liberty Niche Boutique** the same way, if its few bottles are worth it.
+2. **My Origines**, for normal bottles and gift sets, once Rafael has read its
+   terms.
+3. **Add Liberty Niche Boutique** the same way, if its few bottles are worth it.
    Tell its pre-orders and sold-out bottles apart.
-3. **Write to Makeup** for permission: many testers, cheap delivery. The
+4. **Write to Makeup** for permission: many testers, cheap delivery. The
    Tabaccheria della Porta too, once Rafael has read its terms.
-4. **Affiliate networks, only if Rafael decides so**: `sources.md` leaves feeds
+5. **Affiliate networks, only if Rafael decides so**: `sources.md` leaves feeds
    for later and allows free sources only. They need an identity and a bank
    account. Awin has Worten, Parfumdreams and Primor, and takes a small deposit
    (its pages say 1 € or £5) that comes back with the first payment for sales,

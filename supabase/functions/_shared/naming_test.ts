@@ -1,5 +1,10 @@
 import { assert, assertEquals, assertNotEquals } from "@std/assert";
-import { brandAndName, offerTypeOf, parseAddress } from "./naming.ts";
+import {
+  brandAndName,
+  offerTypeOf,
+  parseAddress,
+  parseName,
+} from "./naming.ts";
 
 const primor = (slug: string) =>
   parseAddress("primor", `https://pt.primor.eu/pt_pt/${slug}.html`);
@@ -217,4 +222,14 @@ Deno.test("One Million and 1 Million are one", () => {
   const other = pc("rabanne-1-million-eau-de-toilette/37772M");
   assertEquals(one?.matchKey, other?.matchKey);
   assertEquals(one?.title, "Rabanne 1 Million");
+});
+
+Deno.test("a name said twice may be another perfume", () => {
+  const key = (name: string) => parseName(name)?.matchKey;
+  assertEquals(key("Marc Jacobs Bang Eau de Toilette"), "bang jacobs marc");
+  assertEquals(
+    key("Marc Jacobs Bang Bang Eau de Toilette"),
+    "bangbang jacobs marc",
+  );
+  assertEquals(key("Cacharel Amor Amor Eau de Toilette"), "amor cacharel");
 });
