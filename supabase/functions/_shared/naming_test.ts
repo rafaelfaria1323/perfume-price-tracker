@@ -1,0 +1,171 @@
+import { assert, assertEquals, assertNotEquals } from "@std/assert";
+import { offerTypeOf, parseAddress } from "./naming.ts";
+
+const primor = (slug: string) =>
+  parseAddress("primor", `https://pt.primor.eu/pt_pt/${slug}.html`);
+const pc = (path: string) =>
+  parseAddress("pc", `https://www.perfumesecompanhia.pt/pt/${path}.html`);
+
+/** Both are perfumes, and the same one. */
+function same(a: ReturnType<typeof primor>, b: ReturnType<typeof primor>) {
+  assert(a && b);
+  assertEquals([a.matchKey, a.concentration], [b.matchKey, b.concentration]);
+}
+
+Deno.test("a gift set and a bottle of one perfume share its key", () => {
+  const set = primor(
+    "carolina-herrera-coffret-good-girl-blush-eau-de-parfum-152472",
+  );
+  const bottle = pc("carolina-herrera-good-girl-blush-eau-de-parfum/12345M");
+  same(set, bottle);
+  assertEquals([set?.offerType, bottle?.offerType], ["gift_set", "bottle"]);
+});
+
+Deno.test("shops writing a name differently still match", () => {
+  same(
+    pc("baldessarini-baldessarini-uomo-coffret-eau-de-toilette/61906M"),
+    primor("baldessarini-uomo-eau-de-toilette-1"),
+  );
+  same(
+    primor("givenchy-l-interdit-eau-de-parfum-2"),
+    pc("givenchy-linterdit-eau-de-parfum/67088"),
+  );
+  same(
+    primor("issey-miyake-l-eau-d-issey-pour-homme-eau-de-parfum-1"),
+    pc("issey-miyake-leau-dissey-pour-homme-eau-de-parfum---recarga/64047M"),
+  );
+  same(
+    primor("dolce-gabbana-the-one-eau-de-parfum-3"),
+    pc("dolceandgabbana-the-one-eau-de-parfum/38574M"),
+  );
+  same(
+    primor("armani-si-eau-de-parfum-4"),
+    pc("giorgio-armani-armani-si-eau-de-parfum/5M"),
+  );
+  same(
+    primor("dior-dior-j-adore-eau-de-parfum-para-mulher-111892"),
+    pc("dior-jadore-eau-de-parfum/9M"),
+  );
+  same(
+    primor("yves-saint-laurent-libre-le-parfum-perfume-feminino-112033"),
+    pc("yves-saint-laurent-libre-le-parfum/9M"),
+  );
+});
+
+Deno.test("flankers and concentrations stay apart", () => {
+  const pairs = [
+    [
+      "carolina-herrera-good-girl-eau-de-parfum-1",
+      "carolina-herrera-good-girl-blush-eau-de-parfum-1",
+    ],
+    ["dior-sauvage-eau-de-parfum-1", "dior-sauvage-eau-de-toilette-1"],
+    ["dior-sauvage-eau-de-parfum-1", "dior-sauvage-elixir-1"],
+    ["dior-sauvage-parfum-1", "dior-sauvage-extrait-1"],
+    ["dior-sauvage-parfum-1", "dior-sauvage-elixir-1"],
+    [
+      "dior-j-adore-eau-de-parfum-1",
+      "dior-j-adore-eau-de-parfum-infinissime-1",
+    ],
+    [
+      "armaf-club-de-nuit-women-eau-de-parfum-1",
+      "armaf-club-de-nuit-man-eau-de-parfum-1",
+    ],
+  ];
+  for (const [a, b] of pairs) {
+    const [x, y] = [primor(a), primor(b)];
+    assert(x && y, `${a} / ${b}`);
+    assertNotEquals([x.matchKey, x.concentration], [
+      y.matchKey,
+      y.concentration,
+    ]);
+  }
+});
+
+Deno.test("concentrations", () => {
+  const of = (slug: string) => primor(slug)?.concentration;
+  assertEquals(of("x-y-eau-de-parfum-1"), "eau de parfum");
+  assertEquals(of("x-y-edp-1"), "eau de parfum");
+  assertEquals(of("x-y-eau-de-perfume-1"), "eau de parfum");
+  assertEquals(of("x-y-eau-toilette-1"), "eau de toilette");
+  assertEquals(of("x-y-agua-de-colonia-1"), "eau de cologne");
+  assertEquals(of("tabac-tabac-colonia-para-homem-1"), "eau de cologne");
+  assertEquals(of("x-y-extrait-de-parfum-1"), "parfum");
+  assertEquals(of("dior-sauvage-elixir-1"), "elixir");
+});
+
+Deno.test("offer types", () => {
+  assertEquals(
+    offerTypeOf("Power of You Eau de Parfum Estojo de presente"),
+    "gift_set",
+  );
+  assertEquals(offerTypeOf("Conjunto Black Eau de Toilette"), "gift_set");
+  assertEquals(offerTypeOf("Tester Good Girl"), "tester");
+  assertEquals(offerTypeOf("Good Girl sem caixa"), "tester");
+  assertEquals(offerTypeOf("Good Girl recarga 150 ml"), "refill");
+  assertEquals(offerTypeOf("Good Girl frasco recarregável"), "bottle");
+  assertEquals(offerTypeOf("good-girl-recarregavel"), "bottle");
+  assertEquals(offerTypeOf("Good Girl"), "bottle");
+});
+
+Deno.test("what is not a perfume is left out", () => {
+  for (
+    const slug of [
+      "lola-tesoura-de-barba-e-nariz-1747",
+      "x-desodorizante-eau-de-parfum-1",
+      "beauty-formulas-elixir-bucal-daily-defence-1",
+      "gliss-champo-elixir-de-oleo-1",
+      "revlon-elixir-de-orofluido-1",
+      "neutrogena-creme-sem-perfume-1",
+      "acqua-di-parma-colonia-essenza-deodorant-spray-1",
+      "kerastase-chronologiste-lhuile-de-parfum-1",
+    ]
+  ) assertEquals(primor(slug), null, slug);
+  assertEquals(pc("max-factor-colour-elixir---batom/70304M"), null);
+});
+
+Deno.test("a gift set with a shower gel is still a perfume set", () => {
+  assertEquals(
+    primor("x-y-coffret-eau-de-parfum-gel-de-banho-1")?.offerType,
+    "gift_set",
+  );
+});
+
+Deno.test("titles read as brand and name", () => {
+  assertEquals(
+    primor("carolina-herrera-coffret-good-girl-blush-eau-de-parfum-152472")
+      ?.title,
+    "Carolina Herrera Good Girl Blush",
+  );
+  assertEquals(
+    pc("chanel-bleu-de-chanel-eau-de-parfum/1M")?.title,
+    "Chanel Bleu de Chanel",
+  );
+  assertEquals(
+    primor("dior-dior-homme-eau-de-toilette-para-homem-1")?.title,
+    "Dior Homme",
+  );
+  assertEquals(
+    primor("carolina-herrera-212-vip-eau-de-toilette-1")?.title,
+    "Carolina Herrera 212 Vip",
+  );
+});
+
+Deno.test("an address that is not a product page is no perfume", () => {
+  assertEquals(parseAddress("primor", "not an address"), null);
+  assertEquals(parseAddress("primor", "https://pt.primor.eu/"), null);
+});
+
+Deno.test("spellings seen in the shops' lists", () => {
+  assertEquals(pc("chanel-chance-parfum-cheveux/19460M"), null);
+  assertEquals(pc("dior-miss-dior-parfum-solide/63248M"), null);
+  assertEquals(
+    pc(
+      "jean-paul-gaultier-scandal-him-pour-homme-eau-de-toilette-reffil/31732M",
+    )?.offerType,
+    "refill",
+  );
+  same(
+    pc("gucci-gucci-guilty-pour-homme-edt-vap-150-ml/32417M"),
+    primor("gucci-guilty-pour-homme-eau-de-toilette-1"),
+  );
+});

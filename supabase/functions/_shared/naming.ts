@@ -1,0 +1,147 @@
+// Reads a product's address ("carolina-herrera-coffret-good-girl-blush-eau-de-
+// parfum-152472") into the perfume it is about. The shops' lists give nothing
+// else, and reading every page to find out would be thousands of requests.
+import type { Concentration, OfferType, ParsedName, ShopId } from "./types.ts";
+
+/** Lower case, no accents, words joined by single hyphens. */
+function slugOf(text: string): string {
+  return text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()
+    .replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+const word = (pattern: string) =>
+  new RegExp(`(?<![a-z0-9])(?:${pattern})(?![a-z0-9])`, "g");
+const has = (slug: string, pattern: RegExp) => slug.search(pattern) >= 0;
+
+const TESTER = word("testers?|sem-caixa|sin-caja");
+const GIFT_SET = word(
+  "coffrets?|estojos?(-de-(presente|oferta))?|cofres?|conjuntos?|estuches?|gift-sets?",
+);
+const REFILL = word("recargas?|refills?|reffils?");
+
+export function offerTypeOf(text: string): OfferType {
+  const slug = slugOf(text);
+  if (has(slug, TESTER)) return "tester";
+  if (has(slug, GIFT_SET)) return "gift_set";
+  if (has(slug, REFILL)) return "refill";
+  return "bottle";
+}
+
+// The first that matches wins; `keep` stays in the name, because an extrait
+// and a parfum of one perfume are different products.
+const CONCENTRATIONS: { pattern: RegExp; is: Concentration; keep?: string }[] =
+  [
+    { pattern: word("eau-(de-)?(parfum|perfume)|edp"), is: "eau de parfum" },
+    { pattern: word("eau-(de-)?toilette|edt"), is: "eau de toilette" },
+    {
+      pattern: word("(eau|aguas?)-(de-)?(cologne|colonia)|edc"),
+      is: "eau de cologne",
+    },
+    { pattern: word("extrait(-de-parfum)?"), is: "parfum", keep: "extrait" },
+    { pattern: word("(le-)?parfum"), is: "parfum" },
+  ];
+// Words that name a perfume only in the right company: soap, mouthwash and
+// lipstick are called "elixir" too.
+const COLONIA = word("colonia");
+const ELIXIR = word("elixir");
+const ELIXIR_BRANDS = word(
+  "dior|yves-saint-laurent|dolce-gabbana|dolceandgabbana|rabanne|armani|jean-paul-gaultier|" +
+    "carolina-herrera|valentino|burberry|givenchy|azzaro|montblanc|parfums-de-marly",
+);
+
+const NOT_PERFUME = word(
+  "desodorizantes?|deodorant|stick|gel|cremes?|creme|locao|leite|champo|sabonetes?|velas?|corporal|" +
+    "body|cabelo|hair|oleo|l?huile|bucal|boca|batom|barba|cheveux|solide|banho|duche|balm|serum|maquilhagem",
+);
+
+const GENDER_AND_FORMAT = word(
+  "para-(ele|ela)|para|homem|homens|mulher|mulheres|hombre|mujer|masculino|feminino|perfume|" +
+    "unisex|unisexo|unissexo|\\d+-?ml|vap|spray|vaporizador|recarregave(l|is)|refillable",
+);
+// One brand, several spellings.
+const SPELLINGS: [RegExp, string][] = [
+  [word("dolceandgabbana"), "dolce-gabbana"],
+  [word("(giorgio|emporio)-armani"), "armani"],
+  [word("paco-rabanne"), "rabanne"],
+];
+const FILLER = new Set(["de", "da", "do", "di", "and", "e"]);
+const LOWER_IN_TITLES = new Set([
+  "de",
+  "da",
+  "do",
+  "di",
+  "la",
+  "le",
+  "les",
+  "and",
+  "pour",
+  "of",
+]);
+
+/** "carolina-herrera-carolina-herrera-ch" -> "carolina-herrera-ch". */
+function withoutRepeatedBrand(words: string[]): string[] {
+  for (let n = Math.min(4, Math.floor(words.length / 2)); n > 0; n--) {
+    if (words.slice(0, n).join() === words.slice(n, 2 * n).join()) {
+      return words.slice(n);
+    }
+  }
+  return words;
+}
+
+const LISTED_AS: Record<ShopId, RegExp> = {
+  primor: /\/([^/]+)-\d+\.html$/,
+  pc: /\/([^/]+)\/\d+M?\.html$/,
+};
+
+/** The perfume a product address is about, or null when it is not a perfume. */
+export function parseAddress(shop: ShopId, url: string): ParsedName | null {
+  const address = URL.canParse(url)
+    ? decodeURIComponentSafely(new URL(url).pathname)
+    : "";
+  const listed = address.match(LISTED_AS[shop]);
+  if (!listed) return null;
+  let slug = slugOf(listed[1]);
+  const offerType = offerTypeOf(slug);
+
+  let concentration: Concentration | null = null;
+  for (const { pattern, is, keep } of CONCENTRATIONS) {
+    if (!has(slug, pattern)) continue;
+    concentration = is;
+    slug = slug.replace(pattern, keep ?? "-");
+    break;
+  }
+  if (!concentration && has(slug, COLONIA)) concentration = "eau de cologne";
+  if (!concentration && has(slug, ELIXIR) && has(slug, ELIXIR_BRANDS)) {
+    concentration = "elixir";
+    slug = slug.replace(ELIXIR, "-");
+  }
+  // A set may well hold a shower gel.
+  if (!concentration || (offerType !== "gift_set" && has(slug, NOT_PERFUME))) {
+    return null;
+  }
+
+  for (const pattern of [TESTER, GIFT_SET, REFILL, GENDER_AND_FORMAT]) {
+    slug = slug.replace(pattern, "-");
+  }
+  for (const [pattern, brand] of SPELLINGS) slug = slug.replace(pattern, brand);
+  // "l-interdit" and "j-adore" are written "linterdit" and "jadore" elsewhere.
+  slug = slugOf(slug).replace(/(?<![a-z0-9])([ldj])-(?=[a-z])/g, "$1");
+
+  const words = withoutRepeatedBrand(slug.split("-").filter(Boolean));
+  const key = [...new Set(words)].filter((w) => !FILLER.has(w)).sort();
+  if (key.length === 0) return null;
+  const title = words
+    .map((w, i) =>
+      i > 0 && LOWER_IN_TITLES.has(w) ? w : w[0].toUpperCase() + w.slice(1)
+    )
+    .join(" ");
+  return { title, matchKey: key.join(" "), concentration, offerType };
+}
+
+function decodeURIComponentSafely(text: string): string {
+  try {
+    return decodeURIComponent(text);
+  } catch {
+    return text;
+  }
+}
