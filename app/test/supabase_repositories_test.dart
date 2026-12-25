@@ -249,6 +249,7 @@ void main() {
       'push_key': 'BPublic',
       'save_push_device': null,
       'push_devices': null,
+      'push': {'sent': true},
     }, asked);
     final repository = SupabaseAlertsRepository(client);
     final alert = (await repository.load()).single;
@@ -274,6 +275,8 @@ void main() {
       'language': 'en',
       'app': 'https://app.example',
     });
+    await repository.testDevice('https://push.example/1');
+    expect(jsonDecode(asked.last.body), {'test': 'https://push.example/1'});
     await repository.removeDevice('https://push.example/1');
     expect(
       asked.last.url.queryParameters['endpoint'],

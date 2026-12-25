@@ -1,28 +1,30 @@
-// Called by the schedule after the morning's alerts, with its secret.
+import { authUser } from "../_shared/http.ts";
 import { connect, PostgresPushStore } from "../_shared/postgres_store.ts";
-import { request, sendAlerts } from "../_shared/push.ts";
-import { sameSecret } from "../_shared/secret.ts";
+import { request, type Send, sendAlerts, sendTest } from "../_shared/push.ts";
+import { handler } from "./handler.ts";
 
-const url = Deno.env.get("SUPABASE_DB_URL");
-if (!url) throw new Error("SUPABASE_DB_URL is not set");
-const store = new PostgresPushStore(connect(url));
+const env = (name: string): string => {
+  const value = Deno.env.get(name);
+  if (!value) throw new Error(`${name} is not set`);
+  return value;
+};
 
-Deno.serve(async (asked) => {
-  const secret = Deno.env.get("REFRESH_SECRET") ?? "";
-  if (!await sameSecret(asked.headers.get("x-refresh-secret"), secret)) {
-    return Response.json({ error: "not for you" }, { status: 401 });
-  }
-  try {
-    const keys = await store.keys();
-    const result = await sendAlerts(store, async (device, payload) => {
-      const { url, init } = request(device, payload, keys);
-      const response = await fetch(url, init);
-      await response.body?.cancel();
-      return response.status;
-    });
-    return Response.json(result);
-  } catch (error) {
-    console.error(error);
-    return Response.json({ error: "failed" }, { status: 500 });
-  }
-});
+const store = new PostgresPushStore(connect(env("SUPABASE_DB_URL")));
+
+async function sender(): Promise<Send> {
+  const keys = await store.keys();
+  return async (device, payload) => {
+    const { url, init } = request(device, payload, keys);
+    const response = await fetch(url, init);
+    await response.body?.cancel();
+    return response.status;
+  };
+}
+
+Deno.serve(handler({
+  secret: Deno.env.get("REFRESH_SECRET") ?? "",
+  user: authUser(env("SUPABASE_URL")),
+  alerts: async () => sendAlerts(store, await sender()),
+  test: async (user, endpoint) =>
+    sendTest(store, await sender(), user, endpoint),
+}));

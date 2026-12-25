@@ -190,6 +190,8 @@ class FakeAlerts implements AlertsRepository {
   List<PriceAlert> alerts = const [];
   Object? error;
   final markedRead = <int>[];
+  final tested = <String>[];
+  Object? testError;
   Object? keyError;
 
   /// Saving a device ends when the test says so.
@@ -221,6 +223,12 @@ class FakeAlerts implements AlertsRepository {
     await saving?.future;
     if (error case final error?) return await Future.error(error);
     devices[device.endpoint] = language;
+  }
+
+  @override
+  Future<void> testDevice(String endpoint) async {
+    tested.add(endpoint);
+    if (testError case final error?) return await Future.error(error);
   }
 
   @override

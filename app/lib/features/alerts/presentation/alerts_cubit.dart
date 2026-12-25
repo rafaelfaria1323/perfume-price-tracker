@@ -7,6 +7,8 @@ import '../domain/device_push.dart';
 
 enum AlertsStatus { loading, ready, failed }
 
+enum PushTest { none, sending, sent, failed }
+
 class const AlertsState({
   final AlertsStatus status = .loading,
   final List<PriceAlert> alerts = const [],
@@ -19,6 +21,9 @@ class const AlertsState({
 
   /// That did not work.
   final bool pushFailed = false,
+
+  /// A notification sent to try them out.
+  final PushTest test = .none,
 }) extends Equatable {
   int get unread => alerts.where((alert) => !alert.read).length;
 
@@ -28,16 +33,18 @@ class const AlertsState({
     PushStatus? push,
     bool? pushBusy,
     bool? pushFailed,
+    PushTest? test,
   }) => AlertsState(
     status: status ?? this.status,
     alerts: alerts ?? this.alerts,
     push: push ?? this.push,
     pushBusy: pushBusy ?? this.pushBusy,
     pushFailed: pushFailed ?? this.pushFailed,
+    test: test ?? this.test,
   );
 
   @override
-  List<Object?> get props => [status, alerts, push, pushBusy, pushFailed];
+  List<Object?> get props => [status, alerts, push, pushBusy, pushFailed, test];
 }
 
 /// The account's alerts, for every page, and this device's notifications.
@@ -128,6 +135,25 @@ class AlertsCubit extends Cubit<AlertsState> {
     if (endpoint != null) await _repository.removeDevice(endpoint);
   });
 
+  /// Sends a notification to this device, to see whether alerts would arrive.
+  Future<void> test() async {
+    if (state.test == .sending || state.pushBusy) return;
+    final account = _account;
+    emit(state.copyWith(test: .sending));
+    var result = PushTest.sent;
+    try {
+      await _saving;
+      // Saving it at the start may have failed.
+      if (_endpoint == null) await _save();
+      await _repository.testDevice(_endpoint!);
+    } on Object {
+      result = .failed;
+    }
+    // Signed out, or turned off meanwhile.
+    if (isClosed || account != _account || state.test != .sending) return;
+    emit(state.copyWith(test: result));
+  }
+
   /// The notifications speak the app's language.
   Future<void> languageChanged() async {
     if (_endpoint != null) await _saveAgain();
@@ -187,7 +213,7 @@ class AlertsCubit extends Cubit<AlertsState> {
   Future<void> _change(Future<void> Function() change) async {
     if (state.pushBusy) return;
     final reading = _reading;
-    emit(state.copyWith(pushBusy: true, pushFailed: false));
+    emit(state.copyWith(pushBusy: true, pushFailed: false, test: .none));
     var failed = false;
     try {
       await change();

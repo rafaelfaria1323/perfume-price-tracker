@@ -128,12 +128,32 @@ class const _Notifications(final AlertsState state) extends StatelessWidget {
                 ),
               ],
               if (push == .on)
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: TextButton(
-                    onPressed: state.pushBusy ? null : cubit.turnOff,
-                    child: Text(strings.pushTurnOff),
-                  ),
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    TextButton(
+                      onPressed: state.pushBusy || state.test == .sending
+                          ? null
+                          : cubit.test,
+                      child: Text(strings.pushTest),
+                    ),
+                    TextButton(
+                      onPressed: state.pushBusy ? null : cubit.turnOff,
+                      child: Text(strings.pushTurnOff),
+                    ),
+                  ],
+                ),
+              if (state.test == .sent || state.test == .failed)
+                Semantics(
+                  liveRegion: true,
+                  child: state.test == .sent
+                      ? Text(strings.pushTestSent, style: text.bodyMedium)
+                      : Text(
+                          strings.pushTestFailed,
+                          style: text.bodyMedium!.copyWith(
+                            color: AppColors.warning,
+                          ),
+                        ),
                 ),
             ],
           ),

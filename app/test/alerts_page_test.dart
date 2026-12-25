@@ -83,6 +83,26 @@ void main() {
     expect(find.textContaining('Não foi possível mudar'), findsOneWidget);
   });
 
+  testWidgets('a test notification', (tester) async {
+    final alerts = FakeAlerts();
+    await tester.pumpApp(
+      alerts: alerts,
+      push: FakePush()..current = .on,
+      at: '/alerts',
+    );
+    await tester.settle();
+    await tester.tap(find.text('Enviar teste'));
+    await tester.settle();
+    expect(alerts.tested, hasLength(1));
+    expect(find.textContaining('Teste enviado'), findsOneWidget);
+
+    alerts.testError = StateError('gone');
+    await tester.tap(find.text('Enviar teste'));
+    await tester.settle();
+    expect(find.textContaining('Teste enviado'), findsNothing);
+    expect(find.textContaining('Não foi possível enviar'), findsOneWidget);
+  });
+
   testWidgets('what to do where notifications cannot work', (tester) async {
     for (final (status, words) in [
       (PushStatus.needsHomeScreen, 'Adicionar ao ecrã principal'),
@@ -154,6 +174,12 @@ void main() {
           language: language,
         );
         await tester.settle();
+        if (status == .on) {
+          await tester.tap(
+            find.text(language == 'pt' ? 'Enviar teste' : 'Send a test'),
+          );
+          await tester.settle();
+        }
       }
     });
   }

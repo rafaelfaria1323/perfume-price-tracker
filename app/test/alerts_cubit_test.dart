@@ -52,6 +52,45 @@ void main() {
     expect(repository.devices, isEmpty);
   });
 
+  test('a test goes to this device and says how it went', () async {
+    push.current = .on;
+    await cubit.load();
+    await cubit.test();
+    expect(repository.tested, ['https://push.example/1']);
+    expect(cubit.state.test, PushTest.sent);
+
+    repository.testError = StateError('gone');
+    final again = cubit.test();
+    expect(cubit.state.test, PushTest.sending);
+    await cubit.test();
+    await again;
+    expect(repository.tested, hasLength(2), reason: 'one at a time');
+    expect(cubit.state.test, PushTest.failed);
+
+    await cubit.turnOff();
+    expect(cubit.state.test, PushTest.none);
+  });
+
+  test('a device the server never heard of is saved before its test', () async {
+    push.current = .on;
+    repository.keyError = StateError('offline');
+    await cubit.load();
+    expect(repository.devices, isEmpty);
+    repository.keyError = null;
+    await cubit.test();
+    expect(repository.devices, hasLength(1));
+    expect(cubit.state.test, PushTest.sent);
+  });
+
+  test('a test that ends after signing out says nothing', () async {
+    push.current = .on;
+    await cubit.load();
+    final late = cubit.test();
+    cubit.clear();
+    await late;
+    expect(cubit.state.test, PushTest.none);
+  });
+
   test('a refusal says so, and what the browser says now', () async {
     await cubit.load();
     push.refuses = true;

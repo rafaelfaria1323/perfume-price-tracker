@@ -8,8 +8,8 @@ function call(
   const method = init.method ?? "POST";
   return handler({
     secret: "s3cret",
-    isUser: (token, apikey) =>
-      Promise.resolve(token === "good" && apikey === "public"),
+    user: (token, apikey) =>
+      Promise.resolve(token === "good" && apikey === "public" ? "me" : null),
     perfume: (id) =>
       Promise.resolve(
         id === 7

@@ -34,6 +34,12 @@ export interface PushStore {
   removeDevice(endpoint: string): Promise<void>;
 }
 
+export interface DeviceStore {
+  /** Null unless the device is this user's. */
+  deviceOf(user: string, endpoint: string): Promise<Device | null>;
+  removeDevice(endpoint: string): Promise<void>;
+}
+
 /** Answers with the push service's HTTP status. */
 export type Send = (device: Device, payload: string) => Promise<number>;
 
@@ -108,6 +114,56 @@ export function message(
   };
 }
 
+export type TestResult = "sent" | "unknown" | "gone" | "failed";
+
+/** To the device a user holds, to see whether alerts would arrive. */
+export async function sendTest(
+  store: DeviceStore,
+  send: Send,
+  user: string,
+  endpoint: string,
+): Promise<TestResult> {
+  const device = await store.deviceOf(user, endpoint);
+  if (!device) return "unknown";
+  const pt = device.language === "pt";
+  const payload = JSON.stringify({
+    web_push: 8030,
+    notification: {
+      title: pt ? "Notificação de teste" : "Test notification",
+      body: pt
+        ? "Funciona! Os alertas de preço chegam assim."
+        : "It works! Price alerts arrive like this.",
+      navigate: `${device.app}/#/alerts`,
+      lang: pt ? "pt-PT" : "en-GB",
+    },
+  });
+  const status = await answered(send, device, payload);
+  if (status >= 200 && status < 300) return "sent";
+  if (status !== 404 && status !== 410) return "failed";
+  await store.removeDevice(endpoint);
+  return "gone";
+}
+
+/** The push service's status, 0 without one; what went wrong is in the log. */
+async function answered(
+  send: Send,
+  device: Device,
+  payload: string,
+): Promise<number> {
+  try {
+    const status = await send(device, payload);
+    if (status >= 300 && status !== 404 && status !== 410) {
+      console.error(
+        `push: ${new URL(device.endpoint).host} answered ${status}`,
+      );
+    }
+    return status;
+  } catch (error) {
+    console.error(`push: ${error}`);
+    return 0;
+  }
+}
+
 export async function sendAlerts(
   store: PushStore,
   send: Send,
@@ -117,12 +173,7 @@ export async function sendAlerts(
   let sent = 0;
   for (const push of await store.pending()) {
     if (gone.has(push.endpoint)) continue;
-    let status = 0;
-    try {
-      status = await send(push, message(push).payload);
-    } catch (error) {
-      console.error(`push: ${error}`);
-    }
+    const status = await answered(send, push, message(push).payload);
     if (status >= 200 && status < 300) {
       sent++;
       // One device is enough: trying again would tell this one twice.
@@ -131,8 +182,6 @@ export async function sendAlerts(
     } else if (status === 404 || status === 410) {
       gone.add(push.endpoint);
       await store.removeDevice(push.endpoint);
-    } else if (status) {
-      console.error(`push: ${new URL(push.endpoint).host} answered ${status}`);
     }
   }
   return { sent, removed: gone.size };
