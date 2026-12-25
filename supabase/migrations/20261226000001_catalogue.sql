@@ -128,8 +128,9 @@ as $$
     select public.squash(w) as word
     from regexp_split_to_table(coalesce(q, ''), '\s+') w
   ), words as (
-    select case word when 'edp' then 'eaudeparfum' when 'edt' then 'eaudetoilette'
-      when 'edc' then 'eaudecologne' else word end as word
+    select case when word = 'one' and exists (select from written where word = 'million') then '1'
+      else case word when 'edp' then 'eaudeparfum' when 'edt' then 'eaudetoilette'
+      when 'edc' then 'eaudecologne' else word end end as word
     from written
     where word not in ('', 'and')
       and not (word = 'paco' and exists (select from written where word = 'rabanne'))

@@ -66,11 +66,12 @@ const GENDER_AND_FORMAT = word(
   "para-(ele|ela)|para|homem|homens|mulher|mulheres|hombre|mujer|masculino|feminino|perfume|" +
     "unisex|unisexo|unissexo|\\d+-?ml|vap|spray|vaporizador|recarregave(l|is)|refillable",
 );
-// One brand, several spellings.
+// One brand or name, several spellings; search_perfumes() knows them too.
 const SPELLINGS: [RegExp, string][] = [
   [word("dolceandgabbana"), "dolce-gabbana"],
   [word("(giorgio|emporio)-armani"), "armani"],
   [word("paco-rabanne"), "rabanne"],
+  [word("one-million"), "1-million"],
 ];
 const FILLER = new Set(["de", "da", "do", "di", "and", "e"]);
 const LOWER_IN_TITLES = new Set([

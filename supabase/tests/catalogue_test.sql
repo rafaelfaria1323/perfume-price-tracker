@@ -113,6 +113,7 @@ do $$ begin
   update perfumes set brand = null, name = 'Armani Si', concentration = 'eau de parfum' where id = 2;
   update perfumes set brand = null, name = 'Dolce Gabbana Light Blue', concentration = 'eau de toilette' where id = 3;
   assert (select id from search_perfumes('paco rabanne 1 million')) = 1;
+  assert (select id from search_perfumes('One Million')) = 1;
   assert (select id from search_perfumes('giorgio armani sì edp')) = 2;
   assert (select id from search_perfumes('emporio armani si')) = 2;
   assert (select id from search_perfumes('dolce and gabbana light blue')) = 3;

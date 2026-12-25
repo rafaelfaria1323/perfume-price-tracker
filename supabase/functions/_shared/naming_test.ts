@@ -211,3 +211,10 @@ Deno.test("a refill in Primor's words", () => {
   assertEquals(offerTypeOf("Refil EDP 100ml"), "refill");
   assertEquals(offerTypeOf("150 ml Não recarregável"), "bottle");
 });
+
+Deno.test("One Million and 1 Million are one", () => {
+  const one = primor("rabanne-one-million-eau-de-toilette-para-hombre-112288");
+  const other = pc("rabanne-1-million-eau-de-toilette/37772M");
+  assertEquals(one?.matchKey, other?.matchKey);
+  assertEquals(one?.title, "Rabanne 1 Million");
+});
