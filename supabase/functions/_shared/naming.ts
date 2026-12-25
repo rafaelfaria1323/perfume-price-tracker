@@ -73,11 +73,17 @@ const SPELLINGS: [RegExp, string][] = [
   [word("(giorgio|emporio)-armani"), "armani"],
   [word("paco-rabanne"), "rabanne"],
   [word("one-million"), "1-million"],
-  // Another perfume than Marc Jacobs' "Bang": words said twice count once.
+  // Words said twice count once; these are other perfumes than "Bang", "Noir"
+  // and "Juicy Couture".
   [word("bang-bang"), "bangbang"],
+  [word("noir-de-noir"), "noirdenoir"],
+  [word("couture-couture-couture"), "couture-couturecouture"],
+  // Two perfumes of the house Margot & Tita.
+  [word("secrets-de-margot"), "secretsdemargot"],
+  [word("secrets-de-tita"), "secretsdetita"],
   [word("bulgari"), "bvlgari"],
   [word("thierry-mugler"), "mugler"],
-  [word("yves-saint-laurent-ysl"), "yves-saint-laurent"],
+  [word("yves-saint-laurent-ysl|yves-st-laurent(-ysl)?"), "yves-saint-laurent"],
 ];
 const FILLER = new Set(["de", "da", "do", "di", "and", "e"]);
 const LOWER_IN_TITLES = new Set([

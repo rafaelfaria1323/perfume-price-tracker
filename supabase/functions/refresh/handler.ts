@@ -5,7 +5,12 @@ import type { FollowedRead, ListRead, Refreshed } from "../_shared/refresh.ts";
 import { sameSecret } from "../_shared/secret.ts";
 import type { ShopId } from "../_shared/types.ts";
 
-const SHOPS: ReadonlySet<ShopId> = new Set(["primor", "pc", "cheprofumo"]);
+const SHOPS: ReadonlySet<ShopId> = new Set([
+  "primor",
+  "pc",
+  "cheprofumo",
+  "myorigines",
+]);
 
 export interface HandlerDeps {
   /** What the schedule sends in x-refresh-secret; "" lets nobody in. */

@@ -66,7 +66,7 @@ were seen, unless it says so.
 |---|---|---|---|---|
 | **Primor** | Spain | in `sources.md` | in `sources.md` | **In use** |
 | **Perfumes & Companhia** | Portugal | in `sources.md` | in `sources.md` | **In use** |
-| **My Origines**, `my-origines.com/pt` | France, Portuguese site | CTT 4.95 €, free from 59 €; express 5.95 € (read) | Terms not read: robots.txt keeps programs out of that page, so Rafael must read it | **Candidate for direct reading**: robots.txt allows the products and the list; the product page opened gives price, stock, size and barcode (read). No testers found: none named in the French site's 19,714 addresses; the Portuguese list was not read whole |
+| **My Origines**, `my-origines.com/pt` | France, Portuguese site | CTT 4.95 €, free from 59 €; express 5.95 € (read) | Its terms say nothing about it (Rafael); robots.txt says products and lists may be read (read) | **In use** (`sources.md`). No testers |
 | Parfumdreams, `parfumdreams.pt` | Germany | 5.95 €, free from 49 € (read) | Terms not read | Feed on Awin, a CSV renewed daily (search) |
 | Tendance Parfums | France | Pickup 7 €, 3.90 € from 60 €; home 15.90 €, 9.90 € from 60 € (read) | Needs permission beyond strictly private use; the photos never (read) | Ask. Its "testeurs" page shows mostly small sizes and normal products (read) |
 | Druni | Spain | 3.95 €, free from 25 € (read) | Forbidden (read) | Written yes |
@@ -120,8 +120,7 @@ the price includes Portuguese VAT.
 ## What to do next, in order
 
 1. **Che Profumo**: done.
-2. **My Origines**, for normal bottles and gift sets, once Rafael has read its
-   terms.
+2. **My Origines**: done.
 3. **Add Liberty Niche Boutique** the same way, if its few bottles are worth it.
    Tell its pre-orders and sold-out bottles apart.
 4. **Write to Makeup** for permission: many testers, cheap delivery. The

@@ -231,5 +231,23 @@ Deno.test("a name said twice may be another perfume", () => {
     key("Marc Jacobs Bang Bang Eau de Toilette"),
     "bangbang jacobs marc",
   );
+  assertEquals(key("Tom Ford Noir Eau de Parfum"), "ford noir tom");
+  assertEquals(
+    key("Tom Ford Noir de Noir Eau de Parfum"),
+    "ford noirdenoir tom",
+  );
+  assertEquals(
+    key("Juicy Couture Couture Couture Eau de Parfum"),
+    "couture couturecouture juicy",
+  );
+  assertEquals(
+    key("Juicy Couture Juicy Couture Eau de Parfum"),
+    "couture juicy",
+  );
   assertEquals(key("Cacharel Amor Amor Eau de Toilette"), "amor cacharel");
+  // The house is called by both names.
+  assertNotEquals(
+    key("Margot & Tita Les Secrets de Margot Eau de Parfum"),
+    key("Margot & Tita Les Secrets de Tita Eau de Parfum"),
+  );
 });

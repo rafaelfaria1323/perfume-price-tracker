@@ -1,5 +1,5 @@
 import { assert, assertEquals, assertRejects } from "@std/assert";
-import { PageGone, type Source, SourcePaused } from "./fetcher.ts";
+import { NotAllowed, PageGone, type Source, SourcePaused } from "./fetcher.ts";
 import {
   type Deps,
   type Listed,
@@ -284,13 +284,25 @@ Deno.test("a list that names its products itself", async () => {
 
 Deno.test("a list that is no list is not asked for again and again", async () => {
   for (const body of ["<html></html>", '{"errors":"no"}']) {
-    const t = setUp({ "products.json": body });
+    const t = setUp({ "products.json?limit=250&page=1": body });
     await assertRejects(
       () => refreshCatalogue("cheprofumo", 0, t.deps),
       PageNotUnderstood,
     );
     assertEquals(t.store.progress, [null]);
   }
+  // Its address is gone, or leads where robots.txt says no.
+  for (const error of [new PageGone("/pt/x"), new NotAllowed("/pt/x?prefn1")]) {
+    const t = setUp({ "products.json?limit=250&page=1": error });
+    await assertRejects(() => refreshCatalogue("cheprofumo", 0, t.deps));
+    assertEquals(t.store.progress, [null]);
+  }
+  // Refused for a day: it goes on from here after it.
+  const t = setUp({
+    "products.json?limit=250&page=1": new SourcePaused("HTTP 429"),
+  });
+  await assertRejects(() => refreshCatalogue("cheprofumo", 0, t.deps));
+  assertEquals(t.store.progress, []);
 });
 
 Deno.test("a long list is read in parts, each going on from the last", async () => {
