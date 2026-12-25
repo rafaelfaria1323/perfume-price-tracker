@@ -62,8 +62,14 @@ class const SupabaseAlertsRepository(final SupabaseClient _client)
       );
 
   @override
-  Future<void> testDevice(String endpoint) async {
-    await _client.functions.invoke('push', body: {'test': endpoint});
+  Future<bool> testDevice(String endpoint) async {
+    try {
+      await _client.functions.invoke('push', body: {'test': endpoint});
+      return true;
+    } on FunctionException catch (error) {
+      if (error.status == 404) return false;
+      rethrow;
+    }
   }
 
   @override

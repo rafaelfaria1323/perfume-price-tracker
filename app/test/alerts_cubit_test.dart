@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:perfume_price_tracker/core/app_language.dart';
 import 'package:perfume_price_tracker/features/alerts/domain/device_push.dart';
@@ -67,6 +68,16 @@ void main() {
     expect(repository.tested, hasLength(2), reason: 'one at a time');
     expect(cubit.state.test, PushTest.failed);
 
+    // Only then does turning them off and on again help.
+    repository
+      ..testError = null
+      ..knowsDevice = false;
+    await cubit.test();
+    expect(cubit.state.test, PushTest.lost);
+
+    cubit.forgetTest();
+    expect(cubit.state.test, PushTest.none);
+    await cubit.test();
     await cubit.turnOff();
     expect(cubit.state.test, PushTest.none);
   });
@@ -79,6 +90,57 @@ void main() {
     repository.keyError = null;
     await cubit.test();
     expect(repository.devices, hasLength(1));
+    expect(cubit.state.test, PushTest.sent);
+  });
+
+  test('turned off during a test, they stay off', () async {
+    push.current = .on;
+    repository.keyError = StateError('offline');
+    await cubit.load();
+    repository
+      ..keyError = null
+      ..saving = Completer();
+    final testing = cubit.test();
+    await Future<void>.delayed(Duration.zero);
+    final off = cubit.turnOff();
+    await Future<void>.delayed(Duration.zero);
+    repository.saving!.complete();
+    await testing;
+    await off;
+    expect(push.current, PushStatus.off);
+    expect(cubit.state.push, PushStatus.off);
+    expect(repository.devices, isEmpty);
+    expect(repository.tested, isEmpty);
+  });
+
+  test('a saving that never ends does not keep them on', () {
+    fakeAsync((async) {
+      push.current = .on;
+      repository.saving = Completer();
+      unawaited(cubit.load());
+      async.flushMicrotasks();
+      unawaited(cubit.turnOff());
+      async.elapse(const Duration(seconds: 6));
+      expect(cubit.state.push, PushStatus.off);
+      expect(cubit.state.pushBusy, isFalse);
+    });
+  });
+
+  test('the answer to an earlier test is not taken for this one', () async {
+    push.current = .on;
+    await cubit.load();
+    final first = repository.testing = Completer();
+    final early = cubit.test();
+    await Future<void>.delayed(Duration.zero);
+    await cubit.turnOff();
+    await cubit.turnOn();
+    repository.testing = Completer();
+    final late = cubit.test();
+    first.complete();
+    await early;
+    expect(cubit.state.test, PushTest.sending);
+    repository.testing!.complete();
+    await late;
     expect(cubit.state.test, PushTest.sent);
   });
 

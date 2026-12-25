@@ -100,7 +100,22 @@ void main() {
     await tester.tap(find.text('Enviar teste'));
     await tester.settle();
     expect(find.textContaining('Teste enviado'), findsNothing);
-    expect(find.textContaining('Não foi possível enviar'), findsOneWidget);
+    expect(find.textContaining('mais tarde'), findsOneWidget);
+
+    alerts
+      ..testError = null
+      ..knowsDevice = false;
+    await tester.tap(find.text('Enviar teste'));
+    await tester.settle();
+    expect(find.textContaining('volte a ativá-las'), findsOneWidget);
+
+    // Told once.
+    await tester.tap(find.byTooltip('Voltar à pesquisa'));
+    await tester.settle();
+    await tester.tap(find.text('Alertas'));
+    await tester.settle();
+    expect(find.text('Enviar teste'), findsOneWidget);
+    expect(find.textContaining('volte a ativá-las'), findsNothing);
   });
 
   testWidgets('what to do where notifications cannot work', (tester) async {
@@ -160,9 +175,13 @@ void main() {
 
   for (final language in ['pt', 'en']) {
     testWidgets('fits 320 px with text at 200 % ($language)', (tester) async {
-      for (final status in PushStatus.values) {
+      for (final (status, knowsDevice) in [
+        for (final status in PushStatus.values) (status, true),
+        (PushStatus.on, false),
+      ]) {
         await tester.pumpApp(
           alerts: FakeAlerts()
+            ..knowsDevice = knowsDevice
             ..alerts = [
               alert(1),
               alert(2, type: .giftSet, sizeMl: null, deliveryKnown: false),

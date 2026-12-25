@@ -23,18 +23,30 @@ class _AlertsPageState extends State<AlertsPage> {
   /// Those that were new when this page showed them stay marked until it is
   /// left.
   final _new = <int>{};
+  late final AlertsCubit _cubit;
+
+  @override
+  void initState() {
+    super.initState();
+    _cubit = context.read();
+  }
+
+  @override
+  void dispose() {
+    _cubit.forgetTest();
+    super.dispose();
+  }
 
   Future<void> _show() async {
-    final cubit = context.read<AlertsCubit>();
-    await cubit.load();
+    await _cubit.load();
     if (!mounted) return;
     setState(
       () => _new.addAll([
-        for (final alert in cubit.state.alerts)
+        for (final alert in _cubit.state.alerts)
           if (!alert.read) alert.id,
       ]),
     );
-    await cubit.markRead();
+    await _cubit.markRead();
   }
 
   @override
@@ -94,6 +106,12 @@ class const _Notifications(final AlertsState state) extends StatelessWidget {
     final strings = context.strings;
     final text = Theme.of(context).textTheme;
     final cubit = context.read<AlertsCubit>();
+    final tested = switch (state.test) {
+      .none || .sending => null,
+      .sent => strings.pushTestSent,
+      .lost => strings.pushTestLost,
+      .failed => strings.pushTestFailed,
+    };
     return Column(
       crossAxisAlignment: .stretch,
       children: [
@@ -127,7 +145,7 @@ class const _Notifications(final AlertsState state) extends StatelessWidget {
                   ),
                 ),
               ],
-              if (push == .on)
+              if (push == .on) ...[
                 Wrap(
                   spacing: 8,
                   children: [
@@ -143,18 +161,17 @@ class const _Notifications(final AlertsState state) extends StatelessWidget {
                     ),
                   ],
                 ),
-              if (state.test == .sent || state.test == .failed)
-                Semantics(
-                  liveRegion: true,
-                  child: state.test == .sent
-                      ? Text(strings.pushTestSent, style: text.bodyMedium)
-                      : Text(
-                          strings.pushTestFailed,
-                          style: text.bodyMedium!.copyWith(
-                            color: AppColors.warning,
-                          ),
-                        ),
-                ),
+                if (tested != null)
+                  Semantics(
+                    liveRegion: true,
+                    child: Text(
+                      tested,
+                      style: state.test == .sent
+                          ? text.bodyMedium
+                          : text.bodyMedium!.copyWith(color: AppColors.warning),
+                    ),
+                  ),
+              ],
             ],
           ),
         ),

@@ -275,13 +275,35 @@ void main() {
       'language': 'en',
       'app': 'https://app.example',
     });
-    await repository.testDevice('https://push.example/1');
+    expect(await repository.testDevice('https://push.example/1'), isTrue);
     expect(jsonDecode(asked.last.body), {'test': 'https://push.example/1'});
     await repository.removeDevice('https://push.example/1');
     expect(
       asked.last.url.queryParameters['endpoint'],
       'eq.https://push.example/1',
     );
+  });
+
+  test('a test for a device that is gone, and one that failed', () async {
+    Future<bool> tested(int status) => SupabaseAlertsRepository(
+      SupabaseClient(
+        'https://project.example',
+        'publishable',
+        authOptions: const AuthClientOptions(autoRefreshToken: false),
+        httpClient: MockClient(
+          (request) async => Response(
+            '{"error": "x"}',
+            status,
+            headers: {'content-type': 'application/json'},
+            request: request,
+          ),
+        ),
+      ),
+    ).testDevice('https://push.example/1');
+    expect(await tested(404), isFalse);
+    for (final status in [401, 500, 502]) {
+      await expectLater(tested(status), throwsA(isA<FunctionException>()));
+    }
   });
 
   test('signing in: a wrong password, a refusal, no connection', () async {

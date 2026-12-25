@@ -192,6 +192,10 @@ class FakeAlerts implements AlertsRepository {
   final markedRead = <int>[];
   final tested = <String>[];
   Object? testError;
+  bool knowsDevice = true;
+
+  /// A test ends when the test says so.
+  Completer<void>? testing;
   Object? keyError;
 
   /// Saving a device ends when the test says so.
@@ -226,9 +230,11 @@ class FakeAlerts implements AlertsRepository {
   }
 
   @override
-  Future<void> testDevice(String endpoint) async {
+  Future<bool> testDevice(String endpoint) async {
     tested.add(endpoint);
+    await testing?.future;
     if (testError case final error?) return await Future.error(error);
+    return knowsDevice;
   }
 
   @override
