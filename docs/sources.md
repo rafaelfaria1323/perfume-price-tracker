@@ -114,8 +114,9 @@ checkout (2026-12-25).
 
 - **Terms**: its conditions of sale say nothing about reading, copying or
   programs. That is silence, not a permission.
-- **robots.txt** and `agents.md` are Shopify's standard text, as at Che
-  Profumo, and are taken the same way.
+- **robots.txt** opens the product pages and the list to every program, as at
+  Che Profumo. `agents.md` says that reading store data needs no
+  authentication.
 - **List**: `/products.json`, 250 products a page, 7 requests once a week. It
   names each size and says whether it is in stock. 1,278 products, cosmetics
   included; the app takes 510 perfumes: 292 as testers, 202 bottles, 15 sets
