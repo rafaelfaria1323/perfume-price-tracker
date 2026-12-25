@@ -45,8 +45,9 @@ export function centsOf(price: unknown, currency: unknown): number {
 export const inStock = (availability: unknown): boolean =>
   /\/(InStock|LimitedAvailability|OnlineOnly)$/.test(textOf(availability));
 
+/** A barcode as 13 digits (14 stay 14): shops drop the leading zero. */
 export const gtinOf = (value: unknown): string | null =>
-  /^\d{8,14}$/.test(textOf(value)) ? textOf(value) : null;
+  /^\d{8,14}$/.test(textOf(value)) ? textOf(value).padStart(13, "0") : null;
 
 /** The list of a set's items: "EDT 50 ml + Shower gel 200 ml". */
 export function contentsOf(description: unknown): string | null {
