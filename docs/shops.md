@@ -24,8 +24,8 @@ Delivery is to mainland Portugal: the cost, then the order it is free from.
    21 €: the cheapest only when the discount is large.
 2. **Acque Profumeria** is the best next one (second search): an Italian shop
    with 184 testers and unboxed bottles, barcodes on the page, and delivery "in
-   all of Europe" at 5.50 €, free from 60 €. **Rafael checks
-   Portugal at its checkout first.**
+   all of Europe" at 5.50 €, free from 60 € (70 € in its terms). **Rafael
+   checks Portugal at its checkout first.**
 3. **Franyu** and **Almacén de Perfumes Outlet**, both Spanish, come after it,
    if they deliver at all: Franyu's contact page speaks only of Spain.
 4. **Liberty Niche Boutique** is a small candidate: Portuguese, niche
