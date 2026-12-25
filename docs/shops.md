@@ -9,6 +9,8 @@ How each fact is known:
 - **read**: on the shop's own page, on 2026-12-25.
 - **search**: only in a search engine's summary, which can be old or wrong.
   Check it on the shop's page before relying on it.
+- **users**: what buyers wrote in a forum or a review, with where. One
+  person's experience, often years old: it warns or reassures, it proves nothing.
 - **Rafael**: checked by Rafael at the shop's checkout, on 2026-12-25.
 - **?**: not known. It never means "no".
 
@@ -20,9 +22,15 @@ Delivery is to mainland Portugal: the cost, then the order it is free from.
 1. **Che Profumo was the one to add first**, and is in use (`sources.md`): an
    Italian shop with 771 testers in stock, which delivers to Portugal for
    21 €: the cheapest only when the discount is large.
-2. **Liberty Niche Boutique** is a second, small candidate: Portuguese, niche
+2. **Acque Profumeria** is the best next one (second search): an Italian shop
+   with up to about 190 testers and unboxed bottles, barcodes on the page, and
+   delivery "in all of Europe" at 5.50 €, free from 60 €. **Rafael checks
+   Portugal at its checkout first.**
+3. **Franyu** and **Almacén de Perfumes Outlet**, both Spanish, come after it,
+   also once Rafael knows whether they deliver.
+4. **Liberty Niche Boutique** is a small candidate: Portuguese, niche
    brands, 7 unboxed bottles. The one opened was sold out.
-3. The other big sellers need more: Makeup, MyPerfumeShop and El Roble forbid
+5. The other big sellers need more: Makeup, MyPerfumeShop and El Roble forbid
    copying; Worten and JD want permission; most of the others' terms are not
    read yet. Notino and Worten have affiliate programmes, but whether those
    give a price list is known only after joining.
@@ -43,19 +51,58 @@ Delivery is to mainland Portugal: the cost, then the order it is free from.
 | Tabaccheria della Porta | San Marino | Yes, the classics: One Million, Boss Bottled, Le Male, Light Blue (read) | 16 €; free from 3 products, not said if abroad too (read) | Terms not read. robots.txt blocks a list of named programs, Claude's among them; its general rule is switched off (read) | **Rafael reads its terms first**, then ask |
 | Outlet del Profumo | San Marino (read) | Yes, a section of its own (read) | Does not deliver (Rafael) | Not read | None |
 | OnlyTester | Italy | Yes (search) | ? | Not read; refused (403) | Ask: delivery |
-| Profumi Tester Online | San Marino | Yes (search) | ? | ? | Ask: delivery |
+| Profumi Tester Online | San Marino | Yes, for women and men: D&G The One Gold at 59.90 € (read). Mostly good reviews (users, Trustpilot) | 5.90 €, free from 100 €, but its times name only Italian places (read) | Forbids systematic or automatic data collection (read) | Written yes |
 | Tester Parfum, `testerparfum.it` | Italy | Yes (search) | ? | ? | Ask: delivery |
 | profumitester.it, venditatesterprofumi.com | Italy | Named as tester shops (search; the second is linked by Outlet del Profumo, read) | ? | ? | Not checked |
 | Elnino Parfum | Czechia | Many; sold "not for personal use" (search) | ? | ? | No Portuguese site found |
 | Parfimo | Czechia | Yes (search) | ? Portugal not in the countries seen (search) | ? | No Portuguese site found |
+| **Acque Profumeria**, `acqueprofumeria.it` | Italy (Catania) | 16 pages of 12, so up to about 190: "senza scatola", new and never used, such as Boss Bottled Night 100 ml at 59.90 € (read). 4.4 of 5 on Trustpilot; complaints of damaged bottles, and of testers not announced as such (users) | "All Italy and Europe", 5.50 €, free from 60 € (read). **Portugal: Rafael confirms** | Its sale terms say nothing about it; robots.txt says product pages may be read (read) | **Best candidate for direct reading**: Shopify, price and barcode on the page (read) |
+| **Franyu**, `franyu.es` | Spain (Plasencia) | "Tester y sin caja" is the whole shop, 450+ products: Manifesto 90 ml at 109.90 €, with the batch codes and dates of its bottles (read). 4 of 5, only 3 reviews (users, Trustpilot) | Free from 200 €; places and cost only at the checkout (read). **Rafael confirms** | Reproduction and commercial use need permission "when legally necessary"; robots.txt says product pages may be read (read) | Candidate: price and stock on the page (read) |
+| **Almacén de Perfumes Outlet** | Spain | An asterisk marks them, among 1,053 products: Bvlgari Pour Homme 100 ml at 71.28 € (read). A user complains that PayPal is refused (users, Trustpilot) | Spain 6 €; "rest of Europe: ask" (read). **Rafael asks** | No terms page found; robots.txt allows all (read) | Candidate, after its answer |
+| Coloniastock, `coloniastock.com` | Spain | 70, mostly older and cheaper names: Cabotine 100 ml at 16 € (read). 4.7 of 5, some 35 reviews (users, Trustpilot) | "We ship to Europe"; free from 25 € in mainland Spain only (read) | Forbidden without authorisation (read) | Written yes |
+| Europarfemy, `europarfemy.cz` | Czechia | A section of its own (read) | Czechia and Slovakia only (read) | Not looked for | None |
+| 1perfumery, `1perfumery.co.uk` | United Kingdom, sends from Poland (search) | A section for men and one for women (search) | All the EU in 2 or 5 working days (search) | Not read: the connection was cut | Rafael looks at it |
+| Profumino, `profumino.it` | Italy, sent from Slovenia (users) | Yes (users) | ? | ? | Leave out: on Parfumo and Trustpilot some got real perfume, others "diluted" testers (users, 2016 to 2019) |
+| ElitParfum | Hungary | Yes; buyers complain of getting one without knowing (users, árukereső.hu) | ? | ? | Not checked |
+| Parfum Tester, Parfumuri Testere, Parfumuri-tester.ro | Romania | Yes, the first says 300+ (search) | Romania only for the last (search); the others only name Romania | ? | None |
+| Luxury Fragrances, `luxuryfragrances.nl` | Netherlands | Yes (search) | Netherlands and Belgium only (search) | ? | None |
 | E-Glamour, Perfumeria.pl, PerfumyiTestery | Poland | Yes (search) | ? Only Polish prices seen (search) | ? | Ask: delivery |
 | MF Parfums | Spain | Only testers (search) | ? Spain only in what was seen (search) | ? | Paid on delivery or by WhatsApp: be careful |
 | Le Parfum Secret, Arabic Parfums | Spain, ? | The first writes about testers, the second has a section (search) | ? | ? | Not checked |
 | Petit Parfums, Nosey Scents | ? | Testers and samples (search) | EU, free from 50 or 75 € (search); ? | ? | Not checked |
-| Beautinow, Aromadeal | Netherlands, Germany | Yes (search) | EU (search) | ? | Businesses only |
+| Beautinow | Netherlands | Yes, but "only for our members": the page was empty for us (read). Parfumo users name it for testers; Trustpilot has praise and also lost or late orders (users) | EU (read); cost ? | robots.txt forbids its product pages (read) | None directly; ask |
+| Aromadeal | Germany | Yes (search) | EU (search) | ? | Businesses only |
 | FragranceX | USA | Yes (search) | More than 220 countries, duty and VAT on top (search) | Not read; refused (403) | None directly: it refuses programs |
 | Venba Fragrance, Maxaroma | USA | Yes (search) | ? | ? | Duty and VAT on top |
 | Etsy, OLX, eBay | Marketplaces | Many, private sellers too (search) | Depends on the seller | ? | Real or fake can't be judged. eBay has an official interface, for approved partners (search) |
+
+### Tester shops to avoid
+
+| Shop | Why |
+|---|---|
+| testery-perfumy.pl | Bleu de Chanel L'Exclusif 100 ml "tester" at 139 zł, some 33 € (read). A price far too low for the real one: probably copies (our judgement) |
+| galeria-perfum.pl | My Way Parfum 90 ml "tester" at 109 zł, some 26 €, and paid only on delivery (read). The same judgement |
+| testerki24.pl | "Up to 70 % off" (read) and only Polish couriers and lockers (read); the page read names no company |
+| profumitesterstore.com | 1.5 of 5 on Trustpilot; many say fake, diluted or never sent (users) |
+| testerlikeshop.it | 2 of 5 on Trustpilot; "not original" (users) |
+| autenticaprofumeriait.com | Called a fraud, 3 reviews (users, Trustpilot) |
+| Nichetesters.com | Several reports of orders never confirmed (users, Shopify's forum) |
+| profumitesteritalia.com | Now only sells by collection in its shop in Capua (read); older reviews mixed (users, Trustpilot) |
+| parfumtester-online.de | Its address answers "not found" (read) |
+
+### What buyers say about testers
+
+- Reddit could not be read: it refuses our search tool, and no search returned
+  one of its threads. Fragrantica and Basenotes refused too (403). What
+  follows is from Parfumo's forum (read), and from Trustpilot (search only).
+- A real tester smells the same as the bottle. What differs: a plain box or
+  none, sometimes no cap, "tester" printed on it, and an unknown age.
+- **Copies are often sold as testers**, because nobody expects a proper box.
+  eBay is the place most warned about, and Tom Ford and Creed are named (Creed
+  read, Tom Ford search).
+- Some say selling testers is not legal in Germany, and that Dutch shops do it
+  openly (users, no source given). Not checked.
+- Che Profumo: one Parfumo member had read of a good purchase (users, 2023).
 
 ## Normal shops that deliver to Portugal
 
@@ -90,13 +137,25 @@ were seen, unless it says so.
 | Brasty | Czechia | ? Sells in 14 EU countries (search) | ? | To check |
 | Incenza | France | ? | ? | To check |
 | Soperfumes, Newscent, Perfumes Árabes, CNobre, Loja Glamourosa, Dolce Care | Portugal | ? | ? | Named on Trustpilot (search) |
+| Mazzolari, `mazzolari.com` | Italy | ? Its site is in five languages, prices in dollars for us (read); a Parfumo user trusts it (users, 2021) | ? | Niche. To check |
+| Niche Story, `nichestory.eu` | Germany | "Selected EU countries", cost at the checkout, free from 150 € (read) | robots.txt names Claude's own program among those it blocks (read) | Niche, 75 to 290 € a bottle, no testers seen (read) |
+| ParfuMaria | Netherlands | ? | ? | Niche; Parfumo users recommend it (users, 2021), one has read of testers there; none seen on its front page (read) |
+| Nose, Premiere Avenue | France | ? | ? | Recommended on Parfumo (users, 2021) |
+| Parfas.be | Belgium | ? | ? | Recommended on Parfumo (users, 2021) |
+| Aus Liebe zum Duft, Essenza Nobile | Germany | ? | ? | Niche; praised on Parfumo, for samples too (users) |
+| Parfumswinkel | Netherlands | ? | ? | Good reviews on Trusted Shops (users) |
+| Parfemy.cz | Czechia | ? | ? | 7,210 perfumes; its tester page is gone (read) |
+| Perfume Click | United Kingdom | ? | ? | From outside the EU: duty and VAT |
+| Perfumaria Online, Essência do Perfume | Portugal | ? | ? | Named in lists of shops (search). To check |
 | Strawberrynet, Perfume.com | Outside the EU | Worldwide (search) | ? | Duty and VAT may be added |
 
 Not useful: Nocibé and Parfum.de (do not deliver to Portugal, search);
 Allbeauty (stopped most of the EU, search, old); FragranceNet (sources
 disagree on Portugal); Scento, Scentsation, 10ml, Fragrant World, Scents Angel
 and TestYourParfum (small decants or samples, not full bottles); La Botica de
-los Perfumes and OK Perfumes (their own versions, not the brand's perfume);
+los Perfumes and OK Perfumes (their own versions, not the brand's perfume); Dary země (its own oils); Vincent Parfums (niche and Arab
+brands, no testers); Parfum Europe and Perfume Europe (businesses only);
+Parfumsamples, Parfumsampletjes, Parfum-oud, Visionary Fragrances (samples);
 Paco Perfumerías, Marvimundo, Júlia, Arenal and Aromas (delivery to Portugal
 not found).
 
@@ -121,11 +180,17 @@ the price includes Portuguese VAT.
 
 1. **Che Profumo**: done.
 2. **My Origines**: done.
-3. **Add Liberty Niche Boutique** the same way, if its few bottles are worth it.
+3. **Rafael checks delivery to Portugal**, with one tester in the basket:
+   Acque Profumeria, Franyu, 1perfumery. Almacén de Perfumes
+   Outlet has to be asked (its page gives an email and a telephone).
+4. **Add Acque Profumeria** if it delivers: the same kind of shop as Che
+   Profumo. Its tester list is called `offerte-profumi-smart`, and "senza
+   scatola" is in the size, not in the name.
+5. **Add Liberty Niche Boutique** the same way, if its few bottles are worth it.
    Tell its pre-orders and sold-out bottles apart.
-4. **Write to Makeup** for permission: many testers, cheap delivery. The
+6. **Write to Makeup** for permission: many testers, cheap delivery. The
    Tabaccheria della Porta too, once Rafael has read its terms.
-5. **Affiliate networks, only if Rafael decides so**: `sources.md` leaves feeds
+7. **Affiliate networks, only if Rafael decides so**: `sources.md` leaves feeds
    for later and allows free sources only. They need an identity and a bank
    account. Awin has Worten, Parfumdreams and Primor, and takes a small deposit
    (its pages say 1 € or £5) that comes back with the first payment for sales,
@@ -158,3 +223,10 @@ a time per shop, robots.txt first, and a review by a second agent. The first rou
 program name by mistake. Perfumário, OnlyTester, KuantoKusta and Perfumerías
 Chic refused in that round, and Makeup's product page came back empty, so the
 wrong name may be part of the reason.
+
+A second search the same day, for testers, buyers' experiences and shops not
+yet listed: some 30 more searches in twelve languages, then up to 8 pages of 26
+sites, in the same way and under our own name. Fragrantica and Basenotes
+refused (403), 1perfumery cut the connection, and Parfumo's German side
+answered one of seven pages with "too many requests, wait". They are not to be
+tried again.
