@@ -1,0 +1,148 @@
+import 'dart:async';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:perfume_price_tracker/features/perfume/domain/perfume_repository.dart';
+import 'package:perfume_price_tracker/features/perfume/presentation/perfume_cubit.dart';
+
+import 'support/fixtures.dart';
+
+void main() {
+  late FakePerfumes repository;
+  late PerfumeCubit cubit;
+  setUp(() {
+    repository = FakePerfumes();
+    cubit = PerfumeCubit(repository, 1);
+  });
+  Future<void> settle() => Future<void>.delayed(Duration.zero);
+
+  test('shows the saved prices at once, then the fresh ones', () async {
+    repository.saved = details(offers: [offer(1, price: 9000)]);
+    unawaited(cubit.load());
+    await settle();
+    expect(cubit.state.status, PerfumeStatus.ready);
+    expect(cubit.state.refreshing, isTrue);
+    expect(cubit.state.visible.single.priceCents, 9000);
+
+    repository.saved = details(offers: [offer(1, price: 8000)]);
+    repository.finish();
+    await settle();
+    expect(cubit.state.refreshing, isFalse);
+    expect(cubit.state.visible.single.priceCents, 8000);
+    expect(cubit.state.notRefreshed, isEmpty);
+  });
+
+  test('a paused or failed shop keeps its offers and is named', () async {
+    repository.saved = details(
+      offers: [
+        offer(1),
+        offer(2, shop: 'pc'),
+      ],
+    );
+    unawaited(cubit.load());
+    await settle();
+    repository.finish({'primor': .paused, 'pc': .failed});
+    await settle();
+    expect(cubit.state.visible, hasLength(2));
+    expect(cubit.state.notRefreshed, {
+      'primor': ShopStatus.paused,
+      'pc': ShopStatus.failed,
+    });
+  });
+
+  test('a shop being read by someone else is named too', () async {
+    unawaited(cubit.load());
+    await settle();
+    repository.finish({'primor': .reading, 'pc': .fresh});
+    await settle();
+    expect(cubit.state.notRefreshed, {'primor': ShopStatus.reading});
+  });
+
+  test('when the refresh fails the saved prices stay', () async {
+    repository.saved = details(offers: [offer(1)]);
+    unawaited(cubit.load());
+    await settle();
+    repository.refreshing.completeError(StateError('offline'));
+    await settle();
+    expect(cubit.state.refreshFailed, isTrue);
+    expect(cubit.state.refreshing, isFalse);
+    expect(cubit.state.visible, hasLength(1));
+
+    repository.refreshing = Completer();
+    unawaited(cubit.refresh());
+    expect(cubit.state.refreshFailed, isFalse);
+    expect(cubit.state.refreshing, isTrue);
+  });
+
+  test('two refreshes at once ask the shops once', () async {
+    unawaited(cubit.load());
+    await settle();
+    unawaited(cubit.refresh());
+    await settle();
+    expect(repository.refreshed, [1]);
+  });
+
+  test('a perfume that is not there is not refreshed', () async {
+    repository.saved = null;
+    await cubit.load();
+    expect(cubit.state.status, PerfumeStatus.missing);
+    expect(repository.refreshed, isEmpty);
+  });
+
+  test('a failure to open can be tried again', () async {
+    repository.loadError = StateError('offline');
+    await cubit.load();
+    expect(cubit.state.status, PerfumeStatus.failed);
+    repository.loadError = null;
+    unawaited(cubit.load());
+    await settle();
+    expect(cubit.state.status, PerfumeStatus.ready);
+  });
+
+  test('two perfumes found to be one: says which one it is now', () async {
+    cubit = PerfumeCubit(repository, 7);
+    unawaited(cubit.load());
+    await settle();
+    repository.finish({'primor': .updated}, 1);
+    await settle();
+    expect(cubit.state.movedTo, 1);
+  });
+
+  test('a size and the hidden types choose what is shown', () async {
+    repository.saved = details(
+      offers: [
+        offer(1, size: 35),
+        offer(2),
+        offer(3, type: .tester),
+      ],
+    );
+    unawaited(cubit.load());
+    await settle();
+    cubit.selectSize(80);
+    expect(cubit.state.visible.map((o) => o.id), [2, 3]);
+    cubit.toggleType(.tester);
+    expect(cubit.state.visible.map((o) => o.id), [2]);
+    cubit.toggleType(.tester);
+    cubit.selectSize(null);
+    expect(cubit.state.visible, hasLength(3));
+  });
+
+  test('a chosen size that is gone after the refresh is let go', () async {
+    repository.saved = details(offers: [offer(1, size: 35), offer(2)]);
+    unawaited(cubit.load());
+    await settle();
+    cubit.selectSize(35);
+    repository.saved = details(offers: [offer(2)]);
+    repository.finish();
+    await settle();
+    expect(cubit.state.sizeMl, isNull);
+    expect(cubit.state.visible, hasLength(1));
+  });
+
+  test('leaving the page before the answer is fine', () async {
+    unawaited(cubit.load());
+    await settle();
+    await cubit.close();
+    repository.finish();
+    await settle();
+  });
+}

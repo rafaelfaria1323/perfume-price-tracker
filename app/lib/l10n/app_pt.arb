@@ -1,0 +1,145 @@
+{
+  "@@locale": "pt",
+  "appName": "Preços de perfumes",
+  "email": "Email",
+  "password": "Palavra-passe",
+  "signIn": "Entrar",
+  "signInMissing": "Escreva o email e a palavra-passe.",
+  "signInRefused": "Email ou palavra-passe errados.",
+  "signInFailed": "Não foi possível entrar. Verifique a ligação e tente de novo.",
+  "signOut": "Terminar sessão",
+  "menu": "Opções",
+  "back": "Voltar à pesquisa",
+  "searchHint": "Nome ou marca",
+  "clearSearch": "Limpar a pesquisa",
+  "searchIntro": "Escreva o nome de um perfume para ver quem o vende mais barato: em frasco, tester, conjunto ou recarga.",
+  "nothingFound": "Nenhum perfume com “{query}”.",
+  "@nothingFound": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingFoundHelp": "Experimente só parte do nome, ou só a marca.",
+  "searchFailed": "Não foi possível pesquisar. Verifique a ligação.",
+  "retry": "Tentar de novo",
+  "fromPrice": "desde {price}",
+  "@fromPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "noPriceYet": "Abra para ver os preços",
+  "forMen": "para homem",
+  "forWomen": "para mulher",
+  "bottle": "Frasco",
+  "tester": "Tester",
+  "giftSet": "Conjunto",
+  "refill": "Recarga",
+  "size": "{ml} ml",
+  "@size": {
+    "placeholders": {
+      "ml": {
+        "type": "String"
+      }
+    }
+  },
+  "sizeUnknown": "tamanho não indicado",
+  "allSizes": "Todos",
+  "sizes": "Tamanho",
+  "types": "Mostrar",
+  "offers": "Onde comprar",
+  "refreshing": "A ler os preços nas lojas. Pode demorar um minuto.",
+  "noOffers": "Nenhuma loja tem preços para este perfume.",
+  "noOffersShown": "Nenhuma oferta com estes filtros.",
+  "shopNotRefreshed": "Não foi possível atualizar a {shop}. Os preços dela são os da última verificação.",
+  "@shopNotRefreshed": {
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      }
+    }
+  },
+  "shopBeingRead": "A {shop} já está a ser lida. Atualize daqui a um minuto.",
+  "@shopBeingRead": {
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      }
+    }
+  },
+  "refreshFailed": "Não foi possível atualizar os preços. Estes são os da última verificação.",
+  "refresh": "Atualizar",
+  "freeDelivery": "portes grátis",
+  "withDelivery": "{price} + {delivery} de portes",
+  "@withDelivery": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "delivery": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryUnknown": "portes desconhecidos",
+  "outOfStock": "Esgotado",
+  "checkedNow": "Verificado agora mesmo",
+  "checkedMinutes": "Verificado há {count} min",
+  "@checkedMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "checkedHours": "Verificado há {count} h",
+  "@checkedHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "checkedOn": "Verificado a {date}",
+  "@checkedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "openShop": "Abrir a página da {shop}",
+  "@openShop": {
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      }
+    }
+  },
+  "lowestSeen": "Preço mais baixo visto",
+  "lowestSeenNote": "Sem portes.",
+  "lowestOn": "{price} a {date}",
+  "@lowestOn": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notes": "Notas",
+  "family": "Família",
+  "topNotes": "Topo",
+  "heartNotes": "Coração",
+  "baseNotes": "Fundo",
+  "notesSource": "Ver no Scento",
+  "perfumeMissing": "Este perfume já não está na lista.",
+  "perfumeFailed": "Não foi possível abrir o perfume. Verifique a ligação.",
+  "startFailed": "Não foi possível abrir a aplicação. Verifique a ligação e recarregue a página."
+}
