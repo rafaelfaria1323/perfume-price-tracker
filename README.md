@@ -4,9 +4,9 @@ Search a perfume and see which shops sell it, at what price: normal bottles,
 testers, gift sets and refills in one ranking, each labelled. A private,
 personal project.
 
-**Status:** the catalogue, the prices and the app (search and a perfume's page)
-are built; following a perfume and its alerts come next. How to set it up:
-`docs/hosting.md`.
+Follow a perfume, with a target price if you like: its prices are checked every
+morning, and an alert comes to the app and to the phone when a shop reaches the
+target. A chart shows how the price moved. How to set it up: `docs/hosting.md`.
 
 - `app/`: the web app (Flutter), Portuguese and English
 - `supabase/`: database migrations, their tests, and the Edge Functions that

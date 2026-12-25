@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:perfume_price_tracker/features/alerts/domain/device_push.dart';
 
 import 'support/app.dart';
