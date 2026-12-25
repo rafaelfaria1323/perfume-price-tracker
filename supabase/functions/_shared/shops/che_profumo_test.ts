@@ -197,6 +197,10 @@ Deno.test("Che Profumo: its names", () => {
     ["X Angel Etoile", "eau de toilette", "w", "bottle"],
   );
   assertEquals(
+    named("Dolly Girl On The Beach Eau de Toilette Donna 50 ml Raro")?.[0],
+    "X Dolly Girl On The Beach",
+  );
+  assertEquals(
     named("Teint De Neige Eau De Parfum Unisex Adulto 100ml"),
     ["X Teint de Neige", "eau de parfum", "", "bottle"],
   );

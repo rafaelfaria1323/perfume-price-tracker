@@ -59,8 +59,8 @@ price and spot fake discounts.
 - **Free sources only for now (Rafael, 2026-12-25).** Start with Primor and
   Perfumes & Companhia, read from their public product lists and pages.
 - Later, not in this version: paid price lookup services, affiliate feeds and
-  shops that need an agreement. Testers depend mostly on these; the app
-  supports and labels them from the start, but may show few or none.
+  shops that need an agreement. More testers than Che Profumo's (added on the
+  same day, `docs/sources.md`) depend mostly on these.
 - A shop is added only after its robots.txt and terms have been read and
   recorded in `docs/sources.md`.
 - Perfume information: Scento's free API, looked up per perfume, cached and
