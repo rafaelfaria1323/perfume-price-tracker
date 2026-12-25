@@ -17,8 +17,9 @@ Delivery is to mainland Portugal: the cost, then the order it is free from.
 ## The short answer
 
 1. **No shop was confirmed that has many testers, delivers to Portugal and
-   leaves its prices free to read.** The three tester sellers whose terms were
-   read forbid copying; most of the others' terms are not read yet.
+   leaves its prices free to read.** Makeup, MyPerfumeShop and
+   El Roble forbid copying; Worten and JD want permission; most of the others'
+   terms are not read yet.
 2. **The likely ways to many testers** are a shop's written yes, or an
    official product list (a feed). Notino and Worten both have testers and an
    affiliate programme, but a feed is known only after joining.
@@ -39,7 +40,7 @@ Delivery is to mainland Portugal: the cost, then the order it is free from.
 | El Roble Perfumado | Spain | Almost only testers (read) | 11 €, free from 160 €; smallest order 110 € (read) | Forbidden without authorisation (read) | Not worth it: the smallest order |
 | Perfumerías Chic | Spain | Yes, designer and niche (search) | ? | Not read; it says our address is on its blocked list (403) | Ask by email; do not try again |
 | Tabaccheria della Porta | San Marino | Yes, the classics: One Million, Boss Bottled, Le Male, Light Blue (read) | 16 €; free from 3 products, not said if abroad too (read) | Terms not read. robots.txt blocks a list of named programs, Claude's among them; its general rule is switched off (read) | **Rafael reads its terms first**, then ask |
-| Outlet del Profumo | San Marino (read) | Yes, a section of its own (read) | ? Its delivery page gives prices for Italy only (read) | No terms page found; robots.txt allows everything (read) | Ask: delivery and permission |
+| Outlet del Profumo | San Marino (read) | Yes, a section of its own (read) | ? Its delivery page gives prices for Italy only (read) | Terms not read: mentioned, but no link found; robots.txt allows everything (read) | Ask: delivery and permission |
 | Che Profumo | Italy | Many (search) | ? Italy only in what was seen (search) | ? | Ask: delivery |
 | OnlyTester | Italy | Yes (search) | ? | Not read; refused (403) | Ask: delivery |
 | Profumi Tester Online | San Marino | Yes (search) | ? | ? | Ask: delivery |
@@ -74,7 +75,7 @@ were seen, unless it says so.
 | Sephora | France, Portuguese site | 2.95 €, free from 39 € (search, 5 years old) | ? | To check |
 | Fnac, El Corte Inglés, Auchan | Portuguese sites | Auchan from 5.90 € (search); the others ? | ? | To check |
 | Perfume's Club | Spain, Portuguese site | ? | Forbidden (`sources.md`) | Its Portuguese programme on Awin seems closed (search) |
-| Douglas | Germany, Portuguese site | ? | Forbidden (`sources.md`) | Feed, if there is one |
+| Douglas | Germany, Portuguese site | Free from 35 €; the cost below that ? (read) | Forbidden (`sources.md`) | Feed, if there is one |
 | Beauty The Shop | Spain, Portuguese site | ? | Terms not read; robots.txt blocks AI training programs, not ordinary readers (read) | Read its terms |
 | Perfumes París | Spain | 4.99 to 6 €, free from 89 € (search) | ? | To check |
 | Don Perfume | Spain | 4.95 €, free from 35 € (search) | ? | To check |
@@ -120,15 +121,16 @@ the price includes Portuguese VAT.
 2. **Ask three shops by email** whether they deliver to Portugal, at what
    price, and whether we may read their prices: Outlet del Profumo, Che Profumo
    and Perfumerías JD. Tabaccheria della Porta too, once its terms are read.
-3. **Liberty Niche Boutique**: record the check in `sources.md`, then add it.
-   Tell its pre-orders and sold-out bottles apart. It also publishes rules for
-   AI shopping programs (`agents.md`); they are about buying, which the app
-   never does.
+3. **Liberty Niche Boutique**: ask it by email too. Its `agents.md` lets AI
+   shopping programs read public product pages if they identify themselves with
+   signed requests (read); it does not say whether that covers a plain price
+   reader like ours. With a yes, record it in `sources.md` and add the shop,
+   telling pre-orders and sold-out bottles apart.
 4. **Affiliate networks, only if Rafael decides so**: `sources.md` leaves feeds
    for later and allows free sources only. They need an identity and a bank
    account. Awin has Worten, Parfumdreams and Primor, and takes a small deposit
    (its pages say 1 € or £5) that comes back with the first payment for sales,
-   so perhaps never (search). CJ has Notino and is free (search). Both want to
+   or if the application is refused or the account closed (search). CJ has Notino and is free (search). Both want to
    know the website, and each shop decides whom it accepts: an app behind a
    sign-in may be refused. Before using a feed, read its rules on price
    comparison.
