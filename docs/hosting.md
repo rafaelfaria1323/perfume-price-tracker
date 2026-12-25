@@ -41,7 +41,23 @@ Never paste these in a chat, an issue or a file: the repository may be public.
 
 ## 4. Cloudflare Pages (stage 2)
 
-Only when there is an app to host. The steps come with it.
+The same Cloudflare account as another project will do.
+
+1. <https://dash.cloudflare.com> > **Workers & Pages**: copy the **Account ID**
+   (right-hand column).
+2. **My Profile > API Tokens > Create Token > Create Custom Token**:
+   permission *Account, Cloudflare Pages, Edit*, limited to that account.
+3. Two more GitHub secrets, as in step 2 above: `CLOUDFLARE_ACCOUNT_ID` and
+   `CLOUDFLARE_API_TOKEN`.
+4. **Actions > Deploy > Run workflow**. The log of its last step gives the
+   address, normally <https://perfume-price-tracker.pages.dev>. Every merge
+   publishes the app again.
+
+On the phone, "Add to home screen" in the browser's menu makes it an app.
+
+The project's address and its publishable key are in `app/env/web.json`. They
+are public: every visitor's browser sends them. What protects the data is that
+only accounts you add can sign in, and what the database lets them do.
 
 ## Replacing a secret
 

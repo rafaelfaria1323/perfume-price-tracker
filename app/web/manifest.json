@@ -1,0 +1,15 @@
+{
+  "name": "Preços de perfumes",
+  "short_name": "Perfumes",
+  "description": "Veja onde um perfume está mais barato.",
+  "lang": "pt-PT",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#DDCB62",
+  "theme_color": "#DDCB62",
+  "icons": [
+    { "src": "icons/Icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/Icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/Icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

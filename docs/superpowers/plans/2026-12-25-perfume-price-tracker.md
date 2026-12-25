@@ -234,13 +234,13 @@ interface PerfumeInfo { family: string | null; top: string[]; heart: string[]; b
 
 **Interfaces:**
 - Consumes: `search_perfumes`
-- Produces: `PerfumeSummary({required int id, String? brand, required String name, required String concentration, int? lowestCents})`; `abstract interface class SearchRepository { Future<List<PerfumeSummary>> search(String query); }`; `Formatters.price(int cents, AppLanguage language)`; routes `/login`, `/`, `/perfume/:id`, `/following`, `/alerts`
+- Produces: `PerfumeSummary({required int id, String? brand, required String name, required String concentration, int? lowestCents})`; `abstract interface class SearchRepository { Future<List<PerfumeSummary>> search(String query); }`; `Formatters.price(int cents, AppLanguage language)`; routes `/login`, `/`, `/perfume/:id` (`/following` and `/alerts` come with tasks 9 and 10)
 
-- [ ] **Step 1: Write the failing tests:** `Formatters.price(8990, pt)` is `89,90 €` and in English `€89.90`; `SearchCubit` waits 300 ms after typing, searches from 2 letters, and ignores an answer that arrives after a newer search; the page shows results, "nothing found" and a retry on error, at 320 px wide with text at 200 % and no overflow; a signed-out visitor to `/` lands on `/login`.
-- [ ] **Step 2:** CI `flutter test`. Expected: FAIL.
-- [ ] **Step 3:** Implement with `material_ui`, as in the motorcycle tracker. Plan the look with the `frontend-design` skill first.
-- [ ] **Step 4:** CI. Expected: PASS.
-- [ ] **Step 5:** Commit `feat(app): login and search`.
+- [x] **Step 1: Write the failing tests:** `Formatters.price(8990, pt)` is `89,90 €` and in English `€89.90`; `SearchCubit` waits 300 ms after typing, searches from 2 letters, and ignores an answer that arrives after a newer search; the page shows results, "nothing found" and a retry on error, at 320 px wide with text at 200 % and no overflow; a signed-out visitor to `/` lands on `/login`.
+- [x] **Step 2:** CI `flutter test`. Expected: FAIL.
+- [x] **Step 3:** Implement with `material_ui`, as in the motorcycle tracker. Plan the look with the `frontend-design` skill first.
+- [x] **Step 4:** CI. Expected: PASS.
+- [x] **Step 5:** Commit `feat(app): login and search`.
 
 ### Task 8: The perfume page
 
@@ -252,24 +252,24 @@ interface PerfumeInfo { family: string | null; top: string[]; heart: string[]; b
 - Consumes: `perfume_offers`, `perfume_lowest`, `POST refresh`
 - Produces: `Offer` (fields of `perfume_offers`), `enum OfferType { bottle, tester, giftSet, refill }`, `List<Offer> rankOffers(List<Offer> offers, {int? sizeMl, Set<OfferType> hidden = const {}})`
 
-- [ ] **Step 1: Write the failing tests:**
+- [x] **Step 1: Write the failing tests:**
 ```dart
 // rankOffers: by total; without a total, by price; out of stock last
 // tester 7000+499, bottle 8750+0, set 8990+0 -> tester, bottle, set
 // hidden {tester} -> bottle, set; sizeMl 80 -> only 80 ml, plus sets with no stated size
 ```
   The cubit shows saved prices at once, then refreshes; when a shop is `paused` or `failed`, its old offers stay and the page says "Não foi possível atualizar a Primor" with the old check time. The page shows a label on every type but `bottle`, "portes desconhecidos" for unknown delivery, each check time, the notes with a Scento link, and nothing about notes when there are none.
-- [ ] **Step 2:** CI. Expected: FAIL.
-- [ ] **Step 3:** Implement: header, notes, size chips, type filter, offers, lowest seen (overall and per type). An offer opens the shop's page in a new tab.
-- [ ] **Step 4:** CI. Expected: PASS.
-- [ ] **Step 5:** Commit `feat(app): perfume page with offers`.
+- [x] **Step 2:** CI. Expected: FAIL.
+- [x] **Step 3:** Implement: header, notes, size chips, type filter, offers, lowest seen (overall and per type). An offer opens the shop's page in a new tab.
+- [x] **Step 4:** CI. Expected: PASS.
+- [x] **Step 5:** Commit `feat(app): perfume page with offers`.
 
 ## Milestone 3: following
 
 ### Task 9: Follow, daily check and history
 
 **Files:**
-- Create: `supabase/migrations/20261226000003_follows_alerts.sql`, `supabase/migrations/20261226000004_schedules.sql`, `supabase/tests/follows_alerts_test.sql`, `app/lib/features/follows/**`
+- Create: `supabase/migrations/20261227000001_follows_alerts.sql`, `supabase/migrations/20261227000002_schedules.sql`, `supabase/tests/follows_alerts_test.sql`, `app/lib/features/follows/**`
 - Modify: `app/lib/features/perfume/presentation/perfume_page.dart`
 - Test: `app/test/follows_cubit_test.dart`, `app/test/price_history_test.dart`
 
@@ -286,7 +286,7 @@ interface PerfumeInfo { family: string | null; top: string[]; heart: string[]; b
 ### Task 10: Alerts on the phone
 
 **Files:**
-- Create: `supabase/migrations/20261226000005_push.sql`, `supabase/functions/push/index.ts`, `_shared/push.ts`, `app/lib/features/alerts/**`, `app/web/push-worker.js`
+- Create: `supabase/migrations/20261227000003_push.sql`, `supabase/functions/push/index.ts`, `_shared/push.ts`, `app/lib/features/alerts/**`, `app/web/push-worker.js`
 - Test: `_shared/push_test.ts`, `supabase/tests/push_test.sql`, `app/test/alerts_page_test.dart`
 
 **Interfaces:**

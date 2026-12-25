@@ -1,0 +1,91 @@
+import 'package:equatable/equatable.dart';
+
+enum OfferType(final String code) {
+  bottle('bottle'),
+  tester('tester'),
+  giftSet('gift_set'),
+  refill('refill');
+
+  static OfferType fromCode(String code) =>
+      values.firstWhere((type) => type.code == code);
+}
+
+/// The shops, by their id in the database.
+const shopNames = {'primor': 'Primor', 'pc': 'Perfumes & Companhia'};
+
+/// One size of a perfume in one shop (the view `perfume_offers`).
+class const Offer({
+  required final int id,
+  required final String shopName,
+  required final String url,
+
+  /// Null for a gift set whose page does not say it.
+  required final int? sizeMl,
+  required final OfferType type,
+  required final int priceCents,
+
+  /// Null when it is not known: never shown as free.
+  required final int? deliveryCents,
+
+  /// What a gift set holds, when the page says it.
+  final String? contents,
+  required final bool inStock,
+  required final DateTime checkedAt,
+}) extends Equatable {
+  factory Offer.fromJson(Map<String, dynamic> json) => Offer(
+    id: json['offer_id'] as int,
+    shopName: json['shop_name'] as String,
+    url: json['url'] as String,
+    sizeMl: json['size_ml'] as int?,
+    type: OfferType.fromCode(json['offer_type'] as String),
+    priceCents: json['price_cents'] as int,
+    deliveryCents: json['delivery_cents'] as int?,
+    contents: json['contents'] as String?,
+    inStock: json['in_stock'] as bool,
+    checkedAt: DateTime.parse(json['checked_at'] as String),
+  );
+
+  /// The columns [Offer.fromJson] reads.
+  static const columns =
+      'offer_id, shop_name, url, size_ml, offer_type, price_cents, '
+      'delivery_cents, contents, in_stock, checked_at';
+
+  /// What is paid: with delivery when that is known.
+  int get amountCents => priceCents + (deliveryCents ?? 0);
+
+  @override
+  List<Object?> get props => [
+    id,
+    shopName,
+    url,
+    sizeMl,
+    type,
+    priceCents,
+    deliveryCents,
+    contents,
+    inStock,
+    checkedAt,
+  ];
+}
+
+/// The lowest price seen in stock for a size, without delivery
+/// (`perfume_lowest`). A null [type] is the lowest of every type.
+class const LowestPrice({
+  required final OfferType? type,
+  required final int? sizeMl,
+  required final int cents,
+  required final DateTime seenAt,
+}) extends Equatable {
+  factory LowestPrice.fromJson(Map<String, dynamic> json) => LowestPrice(
+    type: switch (json['offer_type']) {
+      final String code => OfferType.fromCode(code),
+      _ => null,
+    },
+    sizeMl: json['size_ml'] as int?,
+    cents: json['lowest_cents'] as int,
+    seenAt: DateTime.parse(json['observed_at'] as String),
+  );
+
+  @override
+  List<Object?> get props => [type, sizeMl, cents, seenAt];
+}

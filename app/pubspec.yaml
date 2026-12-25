@@ -1,0 +1,48 @@
+name: perfume_price_tracker
+description: "Search a perfume and see which shops sell it, at what price."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  bloc: ^9.0.0
+  clock: ^1.1.2
+  equatable: ^3.0.0
+  flutter_bloc: ^9.1.4
+  go_router: ^18.2.1
+  intl: ^0.20.2
+  # Material, out of the SDK since Flutter 3.50.
+  material_ui: ^1.14.0
+  shared_preferences: ^2.5.6
+  supabase_flutter: ^2.18.5
+  url_launcher: ^6.3.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  fake_async: ^1.3.3
+  flutter_lints: ^6.0.0
+  http: ^1.6.0
+
+flutter:
+  generate: true
+  uses-material-design: true
+  # Jost (SIL Open Font License, assets/fonts/OFL.txt): the geometric letters
+  # of perfume boxes. Bundled, so no font is fetched from elsewhere.
+  fonts:
+    - family: Jost
+      fonts:
+        - asset: assets/fonts/Jost-Regular.ttf
+        - asset: assets/fonts/Jost-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Jost-SemiBold.ttf
+          weight: 600
+    # The web engine downloads Roboto from Google when no family has its name.
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Jost-Regular.ttf
