@@ -1,9 +1,15 @@
 import 'dart:async';
 
 import 'package:clock/clock.dart';
+import 'package:perfume_price_tracker/features/alerts/domain/alerts_repository.dart';
+import 'package:perfume_price_tracker/features/alerts/domain/device_push.dart';
+import 'package:perfume_price_tracker/features/follows/domain/follow.dart';
+import 'package:perfume_price_tracker/features/follows/domain/follows_repository.dart';
 import 'package:perfume_price_tracker/features/perfume/domain/offer.dart';
 import 'package:perfume_price_tracker/features/perfume/domain/perfume.dart';
 import 'package:perfume_price_tracker/features/perfume/domain/perfume_repository.dart';
+import 'package:perfume_price_tracker/features/perfume/domain/price_history.dart';
+import 'package:perfume_price_tracker/features/search/domain/search_repository.dart';
 
 Offer offer(
   int id, {
@@ -55,11 +61,19 @@ class FakePerfumes implements PerfumeRepository {
   Object? loadError;
   Completer<Refresh> refreshing = Completer();
   final refreshed = <int>[];
+  Map<int, List<PricePoint>> points = const {};
+  Object? historyError;
 
   @override
   Future<PerfumeDetails?> load(int id) async {
     if (loadError case final error?) return await Future.error(error);
     return saved;
+  }
+
+  @override
+  Future<List<PricePoint>> history(int id, int sizeMl) async {
+    if (historyError case final error?) return await Future.error(error);
+    return points[sizeMl] ?? const [];
   }
 
   @override
@@ -72,4 +86,162 @@ class FakePerfumes implements PerfumeRepository {
     Map<String, ShopStatus> shops = const {'primor': .updated},
     int perfume = 1,
   ]) => refreshing.complete(Refresh(perfume: perfume, shops: shops));
+}
+
+/// A day of December 2026.
+PricePoint point(int day, int cents, [OfferType type = .bottle]) =>
+    PricePoint(day: DateTime.utc(2026, 12, day), type: type, cents: cents);
+
+FollowChoice choice({
+  int? sizeMl,
+  int? targetCents,
+  Set<OfferType> types = allTypes,
+}) => FollowChoice(sizeMl: sizeMl, targetCents: targetCents, types: types);
+
+Follow follow(
+  int perfumeId, {
+  String? brand = 'Givenchy',
+  String name = "L'Interdit",
+  int? sizeMl,
+  int? targetCents,
+  Set<OfferType> types = allTypes,
+  int? lowestCents,
+}) => Follow(
+  perfumeId: perfumeId,
+  brand: brand,
+  name: name,
+  concentration: 'eau de parfum',
+  gender: 'w',
+  choice: choice(sizeMl: sizeMl, targetCents: targetCents, types: types),
+  lowest: lowestCents == null
+      ? null
+      : LowestOffer(
+          cents: lowestCents,
+          type: .tester,
+          sizeMl: 80,
+          deliveryKnown: true,
+          checkedAt: clock.now().subtract(const Duration(hours: 2)),
+        ),
+);
+
+class FakeFollows implements FollowsRepository {
+  List<Follow> follows = const [];
+  Object? error;
+
+  @override
+  Future<List<Follow>> load() async {
+    if (error case final error?) return await Future.error(error);
+    return follows;
+  }
+
+  @override
+  Future<void> save(int perfumeId, FollowChoice choice) async {
+    if (error case final error?) return await Future.error(error);
+    follows = [
+      for (final other in follows)
+        if (other.perfumeId != perfumeId) other,
+      follow(
+        perfumeId,
+        sizeMl: choice.sizeMl,
+        targetCents: choice.targetCents,
+        types: choice.types,
+      ),
+    ];
+  }
+
+  @override
+  Future<void> remove(int perfumeId) async {
+    if (error case final error?) return await Future.error(error);
+    follows = [
+      for (final other in follows)
+        if (other.perfumeId != perfumeId) other,
+    ];
+  }
+}
+
+PriceAlert alert(
+  int id, {
+  OfferType type = .tester,
+  int? sizeMl = 80,
+  bool deliveryKnown = true,
+  bool read = false,
+}) => PriceAlert(
+  id: id,
+  perfumeId: 1,
+  brand: 'Givenchy',
+  name: "L'Interdit",
+  shopName: 'Primor',
+  type: type,
+  sizeMl: sizeMl,
+  totalCents: 7499,
+  deliveryKnown: deliveryKnown,
+  createdAt: DateTime(2026, 12, 25, 8, 5),
+  read: read,
+);
+
+class FakeAlerts implements AlertsRepository {
+  List<PriceAlert> alerts = const [];
+  Object? error;
+  final markedRead = <int>[];
+
+  /// The language of each device's notifications.
+  final devices = <String, String>{};
+
+  @override
+  Future<List<PriceAlert>> load() async {
+    if (error case final error?) return await Future.error(error);
+    return alerts;
+  }
+
+  @override
+  Future<void> markRead(List<int> ids) async {
+    if (error case final error?) return await Future.error(error);
+    markedRead.addAll(ids);
+  }
+
+  @override
+  Future<String> pushKey() async {
+    if (error case final error?) return await Future.error(error);
+    return 'key';
+  }
+
+  @override
+  Future<void> saveDevice(PushDevice device, String language) async {
+    if (error case final error?) return await Future.error(error);
+    devices[device.endpoint] = language;
+  }
+
+  @override
+  Future<void> removeDevice(String endpoint) async {
+    if (error case final error?) return await Future.error(error);
+    devices.remove(endpoint);
+  }
+}
+
+class FakePush implements DevicePush {
+  PushStatus current = .off;
+  bool refuses = false;
+  String? key;
+
+  @override
+  Future<PushStatus> status() async => current;
+
+  @override
+  Future<PushDevice> turnOn(String publicKey) async {
+    if (refuses) {
+      current = .denied;
+      return await Future.error(StateError('permission denied'));
+    }
+    key = publicKey;
+    current = .on;
+    return (
+      endpoint: 'https://push.example/1',
+      p256dh: 'p',
+      auth: 'a',
+      app: 'https://app.example',
+    );
+  }
+
+  @override
+  Future<void> turnOff() async => current = .off;
 }

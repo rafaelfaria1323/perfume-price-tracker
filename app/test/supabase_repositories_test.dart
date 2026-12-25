@@ -3,11 +3,15 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart';
 import 'package:http/testing.dart';
+import 'package:perfume_price_tracker/features/alerts/data/supabase_alerts_repository.dart';
 import 'package:perfume_price_tracker/features/auth/data/supabase_auth_repository.dart';
 import 'package:perfume_price_tracker/features/auth/domain/auth_repository.dart';
+import 'package:perfume_price_tracker/features/follows/data/supabase_follows_repository.dart';
+import 'package:perfume_price_tracker/features/follows/domain/follow.dart';
 import 'package:perfume_price_tracker/features/perfume/data/supabase_perfume_repository.dart';
 import 'package:perfume_price_tracker/features/perfume/domain/offer.dart';
 import 'package:perfume_price_tracker/features/perfume/domain/perfume_repository.dart';
+import 'package:perfume_price_tracker/features/perfume/domain/price_history.dart';
 import 'package:perfume_price_tracker/features/search/data/supabase_search_repository.dart';
 import 'package:perfume_price_tracker/features/search/domain/search_repository.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -158,6 +162,120 @@ void main() {
       'primor': ShopStatus.paused,
       'pc': ShopStatus.failed,
     });
+  });
+
+  test('the history of a size, day by day', () async {
+    final asked = <Request>[];
+    final client = _client({
+      'price_history': [
+        {'day': '2026-12-24', 'offer_type': 'gift_set', 'lowest_cents': 7000},
+      ],
+    }, asked);
+    final points = await SupabasePerfumeRepository(client).history(1, 80);
+    expect(jsonDecode(asked.single.body), {'perfume': 1, 'size': 80});
+    expect(points, [
+      PricePoint(day: DateTime.utc(2026, 12, 24), type: .giftSet, cents: 7000),
+    ]);
+  });
+
+  test('what is followed, saved and removed', () async {
+    final asked = <Request>[];
+    final client = _client({
+      'my_follows': [
+        {
+          'perfume_id': 1,
+          'brand': 'Dior',
+          'name': 'Sauvage',
+          'gender': 'm',
+          'concentration': 'parfum',
+          'size_ml': 100,
+          'target_cents': 7000,
+          'types': ['tester', 'gift_set'],
+          'lowest_cents': null,
+          'lowest_type': null,
+          'lowest_size_ml': null,
+          'lowest_delivery_known': null,
+          'lowest_checked_at': null,
+        },
+      ],
+      'follows': null,
+    }, asked);
+    final repository = SupabaseFollowsRepository(client);
+    final follow = (await repository.load()).single;
+    expect(
+      follow.choice,
+      const FollowChoice(
+        sizeMl: 100,
+        targetCents: 7000,
+        types: {.tester, .giftSet},
+      ),
+    );
+    expect(follow.lowest, isNull);
+    await repository.save(1, follow.choice);
+    // The follow of the same perfume is changed, not made twice.
+    expect(asked.last.url.queryParameters['on_conflict'], 'user_id,perfume_id');
+    expect(jsonDecode(asked.last.body), {
+      'perfume_id': 1,
+      'size_ml': 100,
+      'target_cents': 7000,
+      'types': ['tester', 'gift_set'],
+    });
+    await repository.remove(1);
+    expect(asked.last.method, 'DELETE');
+    expect(asked.last.url.queryParameters['perfume_id'], 'eq.1');
+  });
+
+  test('alerts, and the device they go to', () async {
+    final asked = <Request>[];
+    final client = _client({
+      'my_alerts': [
+        {
+          'id': 4,
+          'perfume_id': 1,
+          'brand': null,
+          'name': 'Sauvage',
+          'shop_name': 'Primor',
+          'offer_type': 'refill',
+          'size_ml': null,
+          'total_cents': 6500,
+          'delivery_known': false,
+          'created_at': '2026-12-25T08:05:00+00:00',
+          'read_at': null,
+        },
+      ],
+      'alerts': null,
+      'push_key': 'BPublic',
+      'save_push_device': null,
+      'push_devices': null,
+    }, asked);
+    final repository = SupabaseAlertsRepository(client);
+    final alert = (await repository.load()).single;
+    expect(alert.type, OfferType.refill);
+    expect(alert.read, isFalse);
+    expect(alert.createdAt, DateTime.utc(2026, 12, 25, 8, 5));
+    await repository.markRead([4]);
+    expect(asked.last.method, 'PATCH');
+    expect(asked.last.url.queryParameters['id'], contains('4'));
+    expect(jsonDecode(asked.last.body), {'read_at': isA<String>()});
+    expect(await repository.pushKey(), 'BPublic');
+    await repository.saveDevice((
+      endpoint: 'https://push.example/1',
+      p256dh: 'p',
+      auth: 'a',
+      app: 'https://app.example',
+    ), 'en');
+    expect(jsonDecode(asked.last.body), {
+      'endpoint': 'https://push.example/1',
+      'p256dh': 'p',
+      'auth': 'a',
+      'language': 'en',
+      'app': 'https://app.example',
+    });
+    await repository.removeDevice('https://push.example/1');
+    expect(
+      asked.last.url.queryParameters['endpoint'],
+      'eq.https://push.example/1',
+    );
   });
 
   test('signing in: a wrong password, a refusal, no connection', () async {

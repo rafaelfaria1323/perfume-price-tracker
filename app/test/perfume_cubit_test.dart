@@ -191,6 +191,67 @@ void main() {
     });
   });
 
+  test('what counts is the age of the prices, tried once an hour', () async {
+    var now = DateTime(2026, 12, 25, 10);
+    await withClock(Clock(() => now), () async {
+      repository.saved = details(
+        offers: [
+          offer(1, age: const Duration(hours: 5)),
+          offer(2),
+        ],
+      );
+      unawaited(cubit.load());
+      await settle();
+      repository.finish();
+      await settle();
+      now = DateTime(2026, 12, 25, 10, 59);
+      unawaited(cubit.refreshIfOld());
+      expect(repository.refreshed, [1]);
+      now = DateTime(2026, 12, 25, 11);
+      unawaited(cubit.refreshIfOld());
+      expect(repository.refreshed, [1, 1]);
+    });
+  });
+
+  test('the history of the chosen size, or the only one', () async {
+    repository
+      ..saved = details(offers: [offer(1), offer(2, size: 50)])
+      ..points = {
+        80: [point(1, 9000), point(2, 8000)],
+      };
+    unawaited(cubit.load());
+    await settle();
+    expect(cubit.state.shownSize, isNull);
+    expect(cubit.state.history, isNull);
+    cubit.selectSize(80);
+    await settle();
+    expect(cubit.state.history!.isEnough, isTrue);
+    cubit.selectSize(50);
+    await settle();
+    expect(cubit.state.history!.isEnough, isFalse);
+    // Read again with the prices: there is one more day now.
+    cubit.selectSize(80);
+    repository
+      ..saved = details(offers: [offer(1)])
+      ..points = {
+        80: [point(1, 9000), point(2, 8000), point(3, 7000)],
+      }
+      ..finish();
+    await settle();
+    expect(cubit.state.shownSize, 80);
+    expect(cubit.state.history!.last.day, 3);
+  });
+
+  test('a history that cannot be read is no reason to fail', () async {
+    repository
+      ..saved = details(offers: [offer(1)])
+      ..historyError = StateError('offline');
+    unawaited(cubit.load());
+    await settle();
+    expect(cubit.state.status, PerfumeStatus.ready);
+    expect(cubit.state.history, isNull);
+  });
+
   test('back on a page that never opened does nothing', () async {
     repository.saved = null;
     await cubit.load();

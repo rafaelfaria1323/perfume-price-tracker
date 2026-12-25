@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 
 import 'offer.dart';
 import 'perfume.dart';
+import 'price_history.dart';
 
 class const PerfumeDetails({
   required final Perfume perfume,
@@ -24,6 +25,9 @@ class const Refresh({
 abstract interface class PerfumeRepository {
   /// What is saved; null when there is no such perfume.
   Future<PerfumeDetails?> load(int id);
+
+  /// The last year's prices of one size.
+  Future<List<PricePoint>> history(int id, int sizeMl);
 
   /// Has the shops' pages read again where that is due.
   Future<Refresh> refresh(int id);
