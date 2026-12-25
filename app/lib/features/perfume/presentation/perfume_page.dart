@@ -12,7 +12,6 @@ import '../../../core/theme.dart';
 import '../../../core/widgets.dart';
 import '../domain/offer.dart';
 import '../domain/perfume.dart';
-import '../domain/perfume_repository.dart';
 import 'offer_text.dart';
 import 'perfume_cubit.dart';
 
