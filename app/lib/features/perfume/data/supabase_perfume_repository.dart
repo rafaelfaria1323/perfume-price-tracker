@@ -3,6 +3,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../domain/offer.dart';
 import '../domain/perfume.dart';
 import '../domain/perfume_repository.dart';
+import '../domain/price_history.dart';
 
 class const SupabasePerfumeRepository(final SupabaseClient _client)
     implements PerfumeRepository {
@@ -26,6 +27,15 @@ class const SupabasePerfumeRepository(final SupabaseClient _client)
           .map(LowestPrice.fromJson)
           .toList(),
     );
+  }
+
+  @override
+  Future<List<PricePoint>> history(int id, int sizeMl) async {
+    final days = await _client.rpc<List<dynamic>>(
+      'price_history',
+      params: {'perfume': id, 'size': sizeMl},
+    );
+    return days.cast<Map<String, dynamic>>().map(PricePoint.fromJson).toList();
   }
 
   @override

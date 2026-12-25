@@ -1,66 +1,54 @@
 import 'dart:async';
 
-import 'package:clock/clock.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/formatters.dart';
 import '../../../core/language_cubit.dart';
 import '../../../core/strings.dart';
+import '../../../core/theme.dart';
 import '../../../core/widgets.dart';
+import '../../alerts/presentation/alerts_cubit.dart';
 import '../../auth/domain/auth_repository.dart';
-import '../../perfume/domain/perfume.dart';
-import '../../perfume/presentation/offer_text.dart';
+import '../../follows/presentation/follows_cubit.dart';
+import '../../perfume/presentation/perfume_row.dart';
 import '../domain/search_repository.dart';
 import 'search_cubit.dart';
 
 /// Expects a [SearchCubit] above it.
 class const SearchPage({super.key, required final AuthRepository auth})
-    extends StatefulWidget {
-  @override
-  State<SearchPage> createState() => _SearchPageState();
-}
-
-class _SearchPageState extends State<SearchPage> {
-  bool _onTop = true;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final onTop = ModalRoute.isCurrentOf(context) ?? true;
-    if (onTop && !_onTop) {
-      unawaited(context.read<SearchCubit>().searchAgain());
-    }
-    _onTop = onTop;
-  }
-
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
-    body: Column(
-      children: [
-        JuiceBand(
-          child: Column(
-            crossAxisAlignment: .stretch,
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      context.strings.appName,
-                      style: Theme.of(context).textTheme.titleLarge,
+    body: OnShow(
+      // Prices may be known since it was left. The first time there is
+      // nothing to search for yet.
+      onShow: () => unawaited(context.read<SearchCubit>().searchAgain()),
+      child: Column(
+        children: [
+          JuiceBand(
+            child: Column(
+              crossAxisAlignment: .stretch,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        context.strings.appName,
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
                     ),
-                  ),
-                  _Menu(widget.auth),
-                ],
-              ),
-              const SizedBox(height: 8),
-              const _SearchField(),
-            ],
+                    _Menu(auth),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                const _SearchField(),
+              ],
+            ),
           ),
-        ),
-        const Expanded(child: _Results()),
-      ],
+          const Expanded(child: _Results()),
+        ],
+      ),
     ),
   );
 }
@@ -77,7 +65,10 @@ class const _Menu(final AuthRepository auth) extends StatelessWidget {
         child: Text(context.language == .portuguese ? 'English' : 'Português'),
       ),
       MenuItemButton(
-        onPressed: auth.signOut,
+        onPressed: () async {
+          await context.read<AlertsCubit>().leaving();
+          await auth.signOut();
+        },
         child: Text(context.strings.signOut),
       ),
     ],
@@ -140,7 +131,12 @@ class const _Results() extends StatelessWidget {
     return BlocBuilder<SearchCubit, SearchState>(
       builder: (context, state) => switch (state) {
         SearchState(status: .idle) => _message(
-          PageMessage(text: strings.searchIntro),
+          Column(
+            children: [
+              PageMessage(text: strings.searchIntro),
+              const _Shortcuts(),
+            ],
+          ),
         ),
         SearchState(status: .failed) => _message(
           PageMessage(
@@ -171,7 +167,12 @@ class const _Results() extends StatelessWidget {
                       results.length + (results.length < searchLimit ? 0 : 1),
                   separatorBuilder: (_, _) => const Divider(),
                   itemBuilder: (_, index) => index < results.length
-                      ? _Result(results[index])
+                      ? PerfumeRow(
+                          perfume: results[index],
+                          noPrice: strings.noPriceYet,
+                          onTap: () =>
+                              context.go('/perfume/${results[index].id}'),
+                        )
                       : PageMessage(text: strings.moreResults(searchLimit)),
                 ),
               ),
@@ -185,86 +186,77 @@ class const _Results() extends StatelessWidget {
   Widget _message(Widget message) => SingleChildScrollView(child: message);
 }
 
-class const _Result(final PerfumeSummary perfume) extends StatelessWidget {
+/// What else there is, while nothing is searched for.
+class const _Shortcuts() extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = context.strings;
-    final text = Theme.of(context).textTheme;
-    final lowest = perfume.lowest;
-    final name = Column(
-      crossAxisAlignment: .start,
+    final follows = context.watch<FollowsCubit>().state;
+    final alerts = context.watch<AlertsCubit>().state;
+    return Column(
       children: [
-        if (perfume.brand case final brand?)
-          Text(brand, style: text.bodyMedium),
-        Text(perfume.name, style: text.titleSmall),
-        Text(
-          perfumeKind(
-            strings,
-            concentrationName(perfume.concentration),
-            perfume.gender,
-          ),
-          style: text.bodySmall,
+        const Divider(),
+        _Shortcut(
+          Icons.favorite_border,
+          strings.following,
+          follows.status == .ready
+              ? strings.followingCount(follows.follows.length)
+              : null,
+          '/following',
         ),
+        const Divider(),
+        _Shortcut(
+          Icons.notifications_none,
+          strings.alerts,
+          alerts.status == .ready ? strings.alertsNew(alerts.unread) : null,
+          '/alerts',
+          strong: alerts.unread > 0,
+        ),
+        const Divider(),
       ],
     );
-    final price = lowest == null
-        ? null
-        : Text(
-            strings.fromPrice(Formatters.price(lowest.cents, context.language)),
-            style: text.titleSmall!.copyWith(fontWeight: FontWeight.w600),
-          );
-    // Beside the name while the text leaves room for both.
-    final beside = MediaQuery.textScalerOf(context).scale(16) < 21;
-    return InkWell(
-      onTap: () => context.go('/perfume/${perfume.id}'),
-      child: PageWidth(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-        child: Column(
-          crossAxisAlignment: .stretch,
-          children: [
-            if (beside && price != null)
-              Row(
-                crossAxisAlignment: .end,
-                children: [
-                  Expanded(child: name),
-                  const SizedBox(width: 16),
-                  price,
-                ],
-              )
-            else ...[
-              name,
-              ?price,
-            ],
-            const SizedBox(height: 2),
-            if (lowest == null)
-              Text(strings.noPriceYet, style: text.bodySmall)
-            else ...[
-              Wrap(
-                alignment: beside ? .end : .start,
-                crossAxisAlignment: .center,
-                spacing: 8,
-                runSpacing: 4,
-                children: [
-                  if (lowest.type != .bottle)
-                    TypeTag(typeName(strings, lowest.type)),
-                  Text(_what(strings, lowest), style: text.bodySmall),
-                ],
-              ),
-              Text(
-                checkedText(strings, lowest.checkedAt, clock.now()),
-                style: text.bodySmall,
-                textAlign: beside ? .end : .start,
+  }
+}
+
+class const _Shortcut(
+  final IconData icon,
+  final String name,
+  final String? count,
+  final String page, {
+  final bool strong = false,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return Material(
+      color: strong ? AppColors.paleJuice : Colors.transparent,
+      child: InkWell(
+        onTap: () => context.go(page),
+        child: PageWidth(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+          child: Row(
+            children: [
+              Icon(icon),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Wrap(
+                  alignment: .spaceBetween,
+                  crossAxisAlignment: .center,
+                  spacing: 12,
+                  children: [
+                    Text(name, style: text.titleSmall),
+                    if (count case final count?)
+                      Text(
+                        count,
+                        style: strong ? text.labelLarge : text.bodySmall,
+                      ),
+                  ],
+                ),
               ),
             ],
-          ],
+          ),
         ),
       ),
     );
   }
-
-  static String _what(AppLocalizations strings, LowestOffer lowest) => [
-    if (lowest.type == .bottle) typeName(strings, lowest.type),
-    sizeName(strings, lowest.sizeMl),
-    if (!lowest.deliveryKnown) strings.deliveryUnknown,
-  ].join(', ');
 }

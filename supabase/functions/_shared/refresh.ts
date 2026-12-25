@@ -1,4 +1,5 @@
-// What happens when a perfume is opened, and once a week for each shop's list.
+// What happens when a perfume is opened, every morning for the followed ones,
+// and once a week for each shop's list.
 import { PageGone, type Source, SourcePaused } from "./fetcher.ts";
 import { brandAndName, parseAddress } from "./naming.ts";
 import { lookUpInfo, type PerfumeInfo } from "./scento.ts";
@@ -56,6 +57,10 @@ export interface Store {
   listCounts(shop: ShopId): Promise<{ today: number; lately: number }>;
   /** Returns how many were new. */
   saveCatalogue(shop: ShopId, listed: Listed[]): Promise<number>;
+  /** Where the schedule goes on; null when the list was read to its end. */
+  saveListProgress(shop: ShopId, next: number | null): Promise<void>;
+  /** Followed perfumes with a page to read, the longest unread first. */
+  followedDue(): Promise<number[]>;
 }
 
 export interface Deps {
@@ -70,6 +75,12 @@ export interface ListRead {
   added: number;
   /** Where the next call goes on; null when the list was read to its end. */
   next: number | null;
+}
+
+export interface FollowedRead {
+  refreshed: number;
+  /** For the next run. */
+  left: number;
 }
 
 /** "reading": someone else is, just now. */
@@ -87,10 +98,11 @@ const BATCH = 500;
 export async function refreshPerfume(
   perfume: number,
   deps: Deps,
+  /** No page is begun after this. */
+  until = deps.now() + BUDGET_MS,
 ): Promise<Refreshed | null> {
   const products = await deps.store.productsOf(perfume);
   if (!products) return null;
-  const until = deps.now() + BUDGET_MS;
   const ids: number[] = [perfume];
   const shops = [...new Set(products.map((p) => p.shop))];
   // The shops side by side, the pages of one shop one after the other.
@@ -189,6 +201,23 @@ async function refreshInfo(id: number, { store, get }: Deps): Promise<void> {
   }
 }
 
+/** The followed perfumes that are due, as many as fit in one run. */
+export async function refreshFollowed(deps: Deps): Promise<FollowedRead> {
+  const until = deps.now() + BUDGET_MS;
+  const due = await deps.store.followedDue();
+  let refreshed = 0;
+  for (const [index, perfume] of due.entries()) {
+    if (deps.now() > until) return { refreshed, left: due.length - index };
+    try {
+      // Null: merged into another since the list was made.
+      if (await refreshPerfume(perfume, deps, until)) refreshed++;
+    } catch (error) {
+      console.error(`perfume ${perfume}: ${error}`);
+    }
+  }
+  return { refreshed, left: 0 };
+}
+
 /** Reads the shop's list from `start` until it ends (next: null) or the time does. */
 export async function refreshCatalogue(
   shop: ShopId,
@@ -208,10 +237,13 @@ export async function refreshCatalogue(
     }
     read.listed += listed.length;
     read.next = next;
+    if (next !== null) await store.saveListProgress(shop, next);
     if (now() > until) break;
   }
   if (read.next === null) {
     // Nothing is ever removed, but a list this short means its page changed.
+    // Read it was, either way: asking again now would read the same pages.
+    await store.saveListProgress(shop, null);
     const { today, lately } = await store.listCounts(shop);
     if (today === 0 || today < lately / 2) {
       throw new Error(`${shop}'s list has only ${today} of ${lately} perfumes`);

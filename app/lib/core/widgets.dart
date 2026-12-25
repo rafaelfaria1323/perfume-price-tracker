@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'strings.dart';
@@ -35,6 +36,87 @@ class const JuiceBand({super.key, required final Widget child})
       ),
     ),
   );
+}
+
+/// The top of a page under the search: the way back and its name.
+class const PageHeader(final String title, {super.key})
+    extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) => JuiceBand(
+    child: Column(
+      crossAxisAlignment: .stretch,
+      children: [
+        Align(
+          alignment: Alignment.centerLeft,
+          child: BackArrow(context.strings.back, to: '/'),
+        ),
+        Semantics(
+          header: true,
+          child: Text(title, style: Theme.of(context).textTheme.titleLarge),
+        ),
+      ],
+    ),
+  );
+}
+
+class const BackArrow(final String name, {super.key, required final String to})
+    extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) => IconButton(
+    tooltip: name,
+    padding: EdgeInsets.zero,
+    alignment: Alignment.centerLeft,
+    icon: const Icon(Icons.arrow_back),
+    onPressed: () => context.go(to),
+  );
+}
+
+/// Calls [onShow] when its page is shown, also on the way back to it and when
+/// the app comes back to the front.
+class const OnShow({
+  super.key,
+  required final VoidCallback onShow,
+  required final Widget child,
+}) extends StatefulWidget {
+  @override
+  State<OnShow> createState() => _OnShowState();
+}
+
+class _OnShowState extends State<OnShow> {
+  bool _shown = false;
+  late final AppLifecycleListener _lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(
+      onResume: () {
+        if (_shown) widget.onShow();
+      },
+    );
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final shown = ModalRoute.isCurrentOf(context) ?? true;
+    if (shown && !_shown) {
+      // Not while the page is being built.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) widget.onShow();
+      });
+    }
+    _shown = shown;
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 /// White paper with one thin line inside its edge.

@@ -4,6 +4,7 @@ library;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:perfume_price_tracker/features/perfume/domain/perfume.dart';
+import 'package:perfume_price_tracker/features/perfume/domain/price_history.dart';
 import 'package:perfume_price_tracker/features/search/domain/search_repository.dart';
 
 import 'support/app.dart';
@@ -84,6 +85,52 @@ void main() {
     ],
   );
 
+  final follows = FakeFollows()
+    ..follows = [
+      follow(1, targetCents: 7500, lowestCents: 7499),
+      follow(
+        2,
+        name: "L'Interdit Rouge",
+        targetCents: 6000,
+        sizeMl: 80,
+        types: {.bottle, .tester},
+        lowestCents: 6990,
+      ),
+      follow(3, brand: 'Dior', name: 'Sauvage'),
+    ];
+  final alerts = FakeAlerts()
+    ..alerts = [
+      alert(3),
+      alert(2, type: .giftSet, sizeMl: null, deliveryKnown: false),
+      alert(1, type: .bottle, read: true),
+    ];
+  // Four months, with a sale, and a tester that sold out for a while.
+  final points = [
+    for (var day = 0; day < 120; day++) ...[
+      PricePoint(
+        day: DateTime.utc(2026, 8, 28 + day),
+        type: .bottle,
+        cents: day < 40
+            ? 9400
+            : day < 62
+            ? 8250
+            : 8750,
+      ),
+      if (day > 20 && (day < 70 || day > 84))
+        PricePoint(
+          day: DateTime.utc(2026, 8, 28 + day),
+          type: .tester,
+          cents: day < 70 ? 7600 : 7000,
+        ),
+      if (day > 95)
+        PricePoint(
+          day: DateTime.utc(2026, 8, 28 + day),
+          type: .giftSet,
+          cents: 8990,
+        ),
+    ],
+  ];
+
   Future<void> picture(String name) => expectLater(
     find.byType(MaterialApp),
     matchesGoldenFile('../build/screenshots/$name.png'),
@@ -121,6 +168,74 @@ void main() {
     await tester.tap(find.text('80\u00a0ml').last);
     await tester.settle();
     await picture('perfume_80ml');
+  });
+
+  testWidgets('following', (tester) async {
+    final perfumes = FakePerfumes()
+      ..saved = saved
+      ..points = {80: points};
+    await tester.pumpApp(
+      perfumes: perfumes,
+      follows: follows,
+      alerts: alerts,
+      size: phone,
+      pixelRatio: 2,
+    );
+    await picture('home');
+    await tester.tap(find.text('A seguir'));
+    await tester.settle();
+    await picture('following');
+    await tester.tap(find.text("L'Interdit"));
+    await tester.settle();
+    await tester.tap(find.byTooltip('A seguir. Alterar'));
+    await tester.settle();
+    await picture('follow_sheet');
+  });
+
+  testWidgets('the history', (tester) async {
+    final perfumes = FakePerfumes()
+      ..saved = saved
+      ..points = {80: points};
+    await tester.pumpApp(
+      perfumes: perfumes,
+      follows: follows,
+      at: '/perfume/1',
+      size: const Size(390, 2100),
+      pixelRatio: 2,
+    );
+    perfumes.finish();
+    await tester.tap(find.text('80\u00a0ml').last);
+    await tester.settle();
+    await picture('perfume_history');
+  });
+
+  testWidgets('alerts', (tester) async {
+    await tester.pumpApp(
+      alerts: alerts,
+      at: '/alerts',
+      size: phone,
+      pixelRatio: 2,
+    );
+    await tester.settle();
+    await picture('alerts');
+  });
+
+  testWidgets('narrow, with text twice as large', (tester) async {
+    final perfumes = FakePerfumes()
+      ..saved = saved
+      ..points = {80: points};
+    await tester.pumpApp(
+      perfumes: perfumes,
+      follows: follows,
+      alerts: alerts,
+      at: '/perfume/1',
+      size: const Size(320, 5200),
+      textScale: 2,
+    );
+    perfumes.finish();
+    await tester.tap(find.text('80\u00a0ml').last);
+    await tester.settle();
+    await picture('large_history');
   });
 
   testWidgets('perfume on a computer, in English', (tester) async {

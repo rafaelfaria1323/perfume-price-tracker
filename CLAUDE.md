@@ -32,8 +32,10 @@ The app needs Flutter (`app/.fvmrc`): `make app-check` (format, analyze, test),
 `make app-build`, `make app-run`, `make app-screenshots` (pictures of the
 screens; CI keeps them with each pull request).
 
-Merging to `main` applies the new migrations, deploys the function and publishes
-the app (`deploy.yml`); the shops' lists are read by `catalogue.yml`, started by hand.
+Merging to `main` applies the new migrations, keeps what the schedules need in
+Vault (`tool/save_vault.sh`), deploys the functions and publishes the app
+(`deploy.yml`); the shops' lists are read weekly and the followed perfumes daily
+by pg_cron (`docs/hosting.md`, 5); `catalogue.yml` reads the lists by hand.
 
 ## Fetching rules (do not loosen without asking Rafael)
 
@@ -47,9 +49,10 @@ the app (`deploy.yml`); the shops' lists are read by `catalogue.yml`, started by
 
 ## Database rules
 
-- Only the Edge Functions write, over their own database connection; signed-in
-  users read.
-  A new table needs its own `grant` and row-level security.
+- Only the Edge Functions and the database's own jobs write prices and alerts;
+  signed-in users read, and write what is their own: whom they follow, what
+  they have read, their devices. A new table needs its own `grant` and row-level
+  security.
 - Functions `set search_path = ''` with fully qualified names; executable only
   by whom they are granted to.
 - Money is integer cents (EUR), sizes integer ml. Unknown delivery is null and

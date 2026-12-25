@@ -1,5 +1,5 @@
-# Reads the shops' product lists into the database. Started by hand until the
-# weekly schedule of stage 3.
+# Reads the shops' product lists into the database, by hand. The database's own
+# schedule does it every week (migration 20261227000002).
 name: Catalogue
 
 on:

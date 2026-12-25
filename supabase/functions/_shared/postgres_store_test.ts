@@ -1,8 +1,9 @@
 // Against the database tool/db_test.sh leaves behind (migrations, no rows).
-import { assert, assertEquals } from "@std/assert";
+import { assert, assertEquals, assertRejects } from "@std/assert";
 import {
   connect,
   PostgresFetchState,
+  PostgresPushStore,
   PostgresStore,
 } from "./postgres_store.ts";
 import type { ParsedOffer } from "./shops/adapter.ts";
@@ -105,6 +106,64 @@ Deno.test({ name: "the store, on a real database", ignore: !url }, async () => {
       true,
     );
 
+    // What the schedule needs.
+    await sql`insert into auth.users (id) values ('00000000-0000-0000-0000-00000000000a')`;
+    assertEquals(await store.followedDue(), []);
+    await sql`insert into follows (user_id, perfume_id) values ('00000000-0000-0000-0000-00000000000a', ${id})`;
+    assertEquals(await store.followedDue(), [], "read a moment ago");
+    await sql`update shop_products set retry_at = now()`;
+    assertEquals(await store.followedDue(), [id]);
+    await store.saveListProgress("primor", 240);
+    const progress = async () => ({
+      ...(await sql`select list_from, list_read_at is not null as read from shops where id = 'primor'`)[
+        0
+      ],
+    });
+    assertEquals(await progress(), { list_from: 240, read: false });
+    await store.saveListProgress("primor", null);
+    assertEquals(await progress(), { list_from: 0, read: true });
+
+    // A notification.
+    const push = new PostgresPushStore(sql);
+    await assertRejects(() => push.keys(), Error, "vapid_public_key");
+    await sql`select vault.create_secret('public', 'vapid_public_key'),
+      vault.create_secret('private', 'vapid_private_key')`;
+    assertEquals(await push.keys(), {
+      publicKey: "public",
+      privateKey: "private",
+    });
+    const device = {
+      endpoint: "https://web.push.apple.com/x",
+      p256dh: "k",
+      auth: "a",
+      language: "pt" as const,
+      app: "https://app.example",
+    };
+    await sql`insert into push_devices ${
+      sql({ ...device, user_id: "00000000-0000-0000-0000-00000000000a" })
+    }`;
+    await sql`insert into alerts (user_id, offer_id, total_cents, delivery_known)
+      select user_id, offers.id, 8000, true from follows, offers`;
+    const [alert] = await push.pending();
+    assertEquals(alert, {
+      ...device,
+      alert: alert.alert,
+      perfume: id,
+      brand: "Dior",
+      name: "Un",
+      concentration: "eau de parfum",
+      gender: "",
+      offerType: "bottle",
+      sizeMl: 80,
+      shop: "Primor",
+      totalCents: 8000,
+      deliveryKnown: true,
+    });
+    await push.markPushed(alert.alert);
+    assertEquals(await push.pending(), []);
+    await push.removeDevice(device.endpoint);
+    assertEquals((await sql`select from push_devices`).length, 0);
+
     // The turns.
     assertEquals(await state.robots("primor"), null);
     await state.saveRobots("primor", "User-agent: *");
@@ -118,7 +177,10 @@ Deno.test({ name: "the store, on a real database", ignore: !url }, async () => {
     assertEquals(await state.claim("primor"), -1);
     assertEquals(await state.robots("primor"), null);
   } finally {
-    await sql`truncate price_points, offers, shop_products, perfumes restart identity`;
+    await sql`truncate alerts, follows, price_points, offers, shop_products, perfumes restart identity`;
+    await sql`delete from auth.users`;
+    await sql`delete from vault.secrets`;
+    await sql`update shops set list_from = 0, list_read_at = null`;
     await sql`update fetch_state set paused_until = null, pause_reason = null, robots = null,
       robots_at = null, free_at = now(), requests_today = 0`;
     await sql.end();

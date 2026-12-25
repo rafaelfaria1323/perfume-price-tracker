@@ -7,7 +7,10 @@ import 'core/language_cubit.dart';
 import 'core/strings.dart';
 import 'core/theme.dart';
 import 'core/widgets.dart';
+import 'features/alerts/data/browser_push.dart';
+import 'features/alerts/data/supabase_alerts_repository.dart';
 import 'features/auth/data/supabase_auth_repository.dart';
+import 'features/follows/data/supabase_follows_repository.dart';
 import 'features/perfume/data/supabase_perfume_repository.dart';
 import 'features/search/data/supabase_search_repository.dart';
 
@@ -27,6 +30,9 @@ Future<void> main() async {
         auth: SupabaseAuthRepository(client),
         search: SupabaseSearchRepository(client),
         perfumes: SupabasePerfumeRepository(client),
+        follows: SupabaseFollowsRepository(client),
+        alerts: SupabaseAlertsRepository(client),
+        push: const BrowserPush(),
         language: LanguageCubit(preferences),
       ),
     );

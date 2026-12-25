@@ -11,6 +11,13 @@ abstract final class AppColors {
   static const line = Color(0xFFC3CDD2);
   static const label = Color(0xFFFFFFFF);
   static const warning = Color(0xFF8A2342);
+
+  // The price chart's lines, told apart also by who does not see every
+  // colour (docs/look.md): change them together.
+  static const bottleLine = Color(0xFF1757AC);
+  static const testerLine = Color(0xFFD95A16);
+  static const giftSetLine = Color(0xFF00A888);
+  static const refillLine = Color(0xFFA8347A);
 }
 
 /// Labels are cut paper: their corners are nearly square.

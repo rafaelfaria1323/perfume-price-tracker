@@ -21,4 +21,27 @@ void main() {
     expect(AppLanguage.fromCode('fr'), AppLanguage.portuguese);
     expect(AppLanguage.fromCode(null), AppLanguage.portuguese);
   });
+
+  test('a typed price, in either way of writing it', () {
+    for (final (text, cents) in [
+      ('74,99', 7499),
+      ('74.9', 7490),
+      (' 70 € ', 7000),
+      ('€70', 7000),
+      ('0,50', 50),
+    ]) {
+      expect(Formatters.parsePrice(text), cents, reason: text);
+    }
+    expect(Formatters.parsePrice(Formatters.typed(7405, .portuguese)), 7405);
+    expect(Formatters.typed(7405, .english), '74.05');
+    for (final text in ['', '0', 'x', '-5', '1.200', '7,999', '7,', '123456']) {
+      expect(Formatters.parsePrice(text), isNull, reason: text);
+    }
+  });
+
+  test('whole euros, and a day as it is', () {
+    expect(Formatters.euros(12000, .portuguese), '120\u00a0€');
+    expect(Formatters.euros(12000, .english), '€120');
+    expect(Formatters.day(DateTime.utc(2026, 6)), '01/06/2026');
+  });
 }

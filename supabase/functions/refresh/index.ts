@@ -7,6 +7,7 @@ import {
 import {
   type Deps,
   refreshCatalogue,
+  refreshFollowed,
   refreshPerfume,
 } from "../_shared/refresh.ts";
 import { handler } from "./handler.ts";
@@ -47,4 +48,5 @@ Deno.serve(handler({
   isUser,
   perfume: (id) => refreshPerfume(id, deps),
   catalogue: (shop, from) => refreshCatalogue(shop, from, deps),
+  followed: () => refreshFollowed(deps),
 }));

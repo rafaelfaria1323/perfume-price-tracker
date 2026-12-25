@@ -159,5 +159,95 @@
   "notesSource": "Ver no Scento",
   "perfumeMissing": "Este perfume já não está na lista.",
   "perfumeFailed": "Não foi possível abrir o perfume. Verifique a ligação.",
+  "goBack": "Voltar",
+  "follow": "Seguir",
+  "followed": "A seguir. Alterar",
+  "followTitle": "Seguir este perfume",
+  "anySize": "Qualquer",
+  "followTypes": "Tipos",
+  "typeMissing": "Escolha pelo menos um tipo.",
+  "target": "Preço-alvo (€)",
+  "targetHelp": "Portes incluídos, quando a loja os indica. Deixe vazio para seguir sem alertas.",
+  "targetWrong": "Escreva um preço, por exemplo 74,99.",
+  "followNote": "Os preços são verificados todas as manhãs. Quando uma loja chega ao preço-alvo, o alerta aparece em Alertas, onde pode ativar as notificações.",
+  "save": "Guardar",
+  "unfollow": "Deixar de seguir",
+  "notSaved": "Não foi possível guardar. Verifique a ligação e tente de novo.",
+  "following": "A seguir",
+  "followingCount": "{count, plural, =0{nenhum} =1{1 perfume} other{{count} perfumes}}",
+  "@followingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "followingEmpty": "Ainda não segue nenhum perfume.",
+  "followingEmptyHelp": "Abra um perfume e toque no coração para o seguir e indicar o seu preço-alvo.",
+  "followingFailed": "Não foi possível abrir a lista. Verifique a ligação.",
+  "followNoPrice": "Sem preços, neste momento, para o que escolheu.",
+  "targetIs": "Alvo: {price}",
+  "@targetIs": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "targetReached": "Alvo atingido: {price}",
+  "@targetReached": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "noTarget": "Sem preço-alvo",
+  "alerts": "Alertas",
+  "alertsNew": "{count, plural, =0{nenhum novo} =1{1 novo} other{{count} novos}}",
+  "@alertsNew": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "alertsEmpty": "Ainda não há alertas.",
+  "alertsEmptyHelp": "Siga um perfume com um preço-alvo. Quando uma loja lá chegar, o alerta aparece aqui.",
+  "alertsFailed": "Não foi possível abrir os alertas. Verifique a ligação.",
+  "alertNew": "Novo",
+  "alertWhere": "{size} na {shop}",
+  "@alertWhere": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "shop": {
+        "type": "String"
+      }
+    }
+  },
+  "alertOn": "Alerta de {date}",
+  "@alertOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pushOff": "Receba os alertas como notificações neste dispositivo.",
+  "pushTurnOn": "Ativar notificações",
+  "pushOn": "As notificações estão ativas neste dispositivo.",
+  "pushTurnOff": "Desativar",
+  "pushDenied": "As notificações estão bloqueadas para esta aplicação. Permita-as nas definições do navegador ou do telemóvel.",
+  "pushNeedsHomeScreen": "No iPhone, as notificações só funcionam com a aplicação no ecrã principal. No Safari, toque em Partilhar e depois em “Adicionar ao ecrã principal”.",
+  "pushUnsupported": "Este navegador não tem notificações. Os alertas aparecem aqui.",
+  "pushFailed": "Não foi possível mudar as notificações. Tente de novo.",
+  "history": "Evolução do preço",
+  "historyChoose": "Escolha um tamanho para ver como o preço evoluiu.",
+  "historyShort": "Ainda só há preços de um dia.",
+  "historyNone": "Sem preços para mostrar.",
+  "historyNote": "O mais baixo de cada dia, sem portes. Entre duas verificações vale o preço da primeira. Toque no gráfico para ver outro dia.",
+  "historyNoPrice": "sem preço",
   "startFailed": "Não foi possível abrir a aplicação. Verifique a ligação e recarregue a página."
 }

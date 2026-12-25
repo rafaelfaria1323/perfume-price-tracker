@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bloc/bloc.dart';
 import 'package:clock/clock.dart';
 import 'package:equatable/equatable.dart';
@@ -5,6 +7,7 @@ import 'package:equatable/equatable.dart';
 import '../domain/offer.dart';
 import '../domain/offer_ranking.dart';
 import '../domain/perfume_repository.dart';
+import '../domain/price_history.dart';
 
 enum PerfumeStatus { loading, ready, missing, failed }
 
@@ -23,11 +26,20 @@ class const PerfumeState({
   final int? movedTo,
   final int? sizeMl,
   final Set<OfferType> hidden = const {},
+
+  /// Of each size that was shown.
+  final Map<int, PriceHistory> histories = const {},
 }) extends Equatable {
   List<Offer> get visible =>
       rankOffers(details?.offers ?? const [], sizeMl: sizeMl, hidden: hidden);
 
   List<int> get sizes => sizesOf(details?.offers ?? const []);
+
+  /// The size chosen, or the only one there is.
+  int? get shownSize => sizeMl ?? (sizes.length == 1 ? sizes.single : null);
+
+  /// Of [shownSize], once it is read.
+  PriceHistory? get history => histories[shownSize]?.without(hidden);
 
   /// The types on offer, in one fixed order.
   List<OfferType> get types => [
@@ -46,6 +58,7 @@ class const PerfumeState({
     int? movedTo,
     int? Function()? sizeMl,
     Set<OfferType>? hidden,
+    Map<int, PriceHistory>? histories,
   }) => PerfumeState(
     status: status,
     details: details ?? this.details,
@@ -55,6 +68,7 @@ class const PerfumeState({
     movedTo: movedTo ?? this.movedTo,
     sizeMl: sizeMl == null ? this.sizeMl : sizeMl(),
     hidden: hidden ?? this.hidden,
+    histories: histories ?? this.histories,
   );
 
   @override
@@ -67,6 +81,7 @@ class const PerfumeState({
     movedTo,
     sizeMl,
     hidden,
+    histories,
   ];
 }
 
@@ -102,7 +117,10 @@ class PerfumeCubit extends Cubit<PerfumeState> {
     }
     if (isClosed) return;
     emit(opened);
-    if (opened.status == .ready) await refresh();
+    if (opened.status == .ready) {
+      unawaited(_readHistory());
+      await refresh();
+    }
   }
 
   Future<void> refresh() async {
@@ -152,19 +170,43 @@ class PerfumeCubit extends Cubit<PerfumeState> {
         sizeMl: refreshed.sizes.contains(refreshed.sizeMl) ? null : () => null,
       ),
     );
+    await _readHistory();
   }
 
-  /// Back on a page left open: a price checked in the last six hours is not
-  /// read again, so asking sooner changes nothing.
+  /// Back on a page left open. The shops are only read for prices checked six
+  /// hours ago or more; one that cannot be read is not asked for more than
+  /// once an hour.
   Future<void> refreshIfOld() async {
     final asked = _askedAt;
     if (state.status != .ready || asked == null) return;
-    if (clock.now().difference(asked) >= const Duration(hours: 6)) {
-      await refresh();
+    final now = clock.now();
+    if (now.difference(asked) < const Duration(hours: 1)) return;
+    var oldest = asked;
+    for (final offer in state.details?.offers ?? const <Offer>[]) {
+      if (offer.checkedAt.isBefore(oldest)) oldest = offer.checkedAt;
+    }
+    if (now.difference(oldest) >= const Duration(hours: 6)) await refresh();
+  }
+
+  void selectSize(int? sizeMl) {
+    emit(state.copyWith(sizeMl: () => sizeMl));
+    if (!state.histories.containsKey(state.shownSize)) {
+      unawaited(_readHistory());
     }
   }
 
-  void selectSize(int? sizeMl) => emit(state.copyWith(sizeMl: () => sizeMl));
+  /// Without it the page only lacks its chart.
+  Future<void> _readHistory() async {
+    final (id, size) = (_id, state.shownSize);
+    if (id == null || size == null) return;
+    try {
+      final history = PriceHistory(await _repository.history(id, size));
+      if (isClosed) return;
+      emit(state.copyWith(histories: {...state.histories, size: history}));
+    } on Object {
+      // Read again with the next refresh.
+    }
+  }
 
   void toggleType(OfferType type) => emit(
     state.copyWith(

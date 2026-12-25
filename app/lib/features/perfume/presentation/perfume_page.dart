@@ -10,10 +10,13 @@ import '../../../core/formatters.dart';
 import '../../../core/strings.dart';
 import '../../../core/theme.dart';
 import '../../../core/widgets.dart';
+import '../../follows/presentation/follow_button.dart';
+import '../../follows/presentation/follows_cubit.dart';
 import '../domain/offer.dart';
 import '../domain/perfume.dart';
 import 'offer_text.dart';
 import 'perfume_cubit.dart';
+import 'price_history_chart.dart';
 
 /// Shop pages and Scento open in a new tab; nothing but https does.
 Future<void> _open(String address) async {
@@ -22,19 +25,27 @@ Future<void> _open(String address) async {
   await launchUrl(uri, webOnlyWindowName: '_blank');
 }
 
-/// Expects a [PerfumeCubit] above it.
-class const PerfumePage({super.key}) extends StatelessWidget {
+/// Expects a [PerfumeCubit] above it. [under]: the page it was opened from,
+/// '' for the search.
+class const PerfumePage({super.key, final String under = ''})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = context.strings;
+    final back = under.isEmpty ? strings.back : strings.goBack;
+    final backTo = under.isEmpty ? '/' : under;
     return Scaffold(
       body: BlocConsumer<PerfumeCubit, PerfumeState>(
         listenWhen: (before, now) => before.movedTo != now.movedTo,
         // In place of this address, which leads nowhere from now on.
-        listener: (context, state) => Router.neglect(
-          context,
-          () => context.go('/perfume/${state.movedTo}'),
-        ),
+        listener: (context, state) {
+          // Who followed this one follows the other now.
+          unawaited(context.read<FollowsCubit>().load());
+          Router.neglect(
+            context,
+            () => context.go('$under/perfume/${state.movedTo}'),
+          );
+        },
         builder: (context, state) => ListView(
           padding: EdgeInsets.only(
             bottom: 32 + MediaQuery.paddingOf(context).bottom,
@@ -44,15 +55,17 @@ class const PerfumePage({super.key}) extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: .stretch,
                 children: [
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: IconButton(
-                      tooltip: strings.back,
-                      padding: EdgeInsets.zero,
-                      alignment: Alignment.centerLeft,
-                      icon: const Icon(Icons.arrow_back),
-                      onPressed: () => context.go('/'),
-                    ),
+                  Row(
+                    mainAxisAlignment: .spaceBetween,
+                    children: [
+                      BackArrow(back, to: backTo),
+                      if (state.details case final details?)
+                        FollowButton(
+                          perfumeId: details.perfume.id,
+                          sizes: state.sizes,
+                          sizeMl: state.sizeMl,
+                        ),
+                    ],
                   ),
                   if (state.details case final details?)
                     _BottleLabel(details.perfume, state),
@@ -64,8 +77,8 @@ class const PerfumePage({super.key}) extends StatelessWidget {
               .missing => [
                 PageMessage(
                   text: strings.perfumeMissing,
-                  action: strings.back,
-                  onAction: () => context.go('/'),
+                  action: back,
+                  onAction: () => context.go(backTo),
                 ),
               ],
               .failed => [
@@ -119,6 +132,7 @@ class const PerfumePage({super.key}) extends StatelessWidget {
           !state.refreshFailed &&
           state.notRefreshed.isEmpty)
         PageMessage(text: strings.noOffers),
+      if (!nothing) _History(state),
       if (lowest.isNotEmpty) _LowestSeen(lowest),
       if (notes != null && !notes.isEmpty) _Notes(notes),
     ];
@@ -402,6 +416,39 @@ class const _OfferRow(final Offer offer, {required final bool cheapest})
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Of one size: several would be several prices a day.
+class const _History(final PerfumeState state) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final strings = context.strings;
+    final history = state.history;
+    final Widget child;
+    if (state.shownSize == null) {
+      // Only gift sets that do not state a size.
+      if (state.sizes.isEmpty) return const SizedBox.shrink();
+      child = Text(strings.historyChoose);
+    } else if (history == null) {
+      return const SizedBox.shrink();
+    } else {
+      child = history.isEnough
+          ? PriceHistoryChart(history)
+          : Text(
+              history.points.isEmpty
+                  ? strings.historyNone
+                  : strings.historyShort,
+            );
+    }
+    return Column(
+      children: [
+        _SectionTitle(strings.history),
+        PageWidth(
+          child: SizedBox(width: double.infinity, child: child),
+        ),
+      ],
     );
   }
 }
