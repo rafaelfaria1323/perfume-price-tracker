@@ -9,6 +9,7 @@ How each fact is known:
 - **read**: on the shop's own page, on 2026-12-25.
 - **search**: only in a search engine's summary, which can be old or wrong.
   Check it on the shop's page before relying on it.
+- **Rafael**: checked by Rafael at the shop's checkout, on 2026-12-25.
 - **?**: not known. It never means "no".
 
 Delivery is to mainland Portugal: the cost, then the order it is free from.
@@ -16,32 +17,32 @@ Delivery is to mainland Portugal: the cost, then the order it is free from.
 
 ## The short answer
 
-1. **No shop was confirmed that has many testers, delivers to Portugal and
-   leaves its prices free to read.** Makeup, MyPerfumeShop and
-   El Roble forbid copying; Worten and JD want permission; most of the others'
-   terms are not read yet.
-2. **The likely ways to many testers** are a shop's written yes, or an
-   official product list (a feed). Notino and Worten both have testers and an
-   affiliate programme, but a feed is known only after joining.
-3. **One small shop is a candidate for direct reading**: Liberty Niche
-   Boutique, Portuguese, niche brands, 7 unboxed bottles. The one opened was
-   sold out.
+1. **Che Profumo is the one to add first**: an Italian shop with 775 testers,
+   it delivers to Portugal, its terms do not forbid reading its prices, and
+   its robots.txt says its product pages may be read. Still to know: what
+   delivery to Portugal costs.
+2. **Liberty Niche Boutique** is a second, small candidate: Portuguese, niche
+   brands, 7 unboxed bottles. The one opened was sold out.
+3. The other big sellers need more: Makeup, MyPerfumeShop and El Roble forbid
+   copying; Worten and JD want permission; most of the others' terms are not
+   read yet. Notino and Worten have affiliate programmes, but whether those
+   give a price list is known only after joining.
 
 ## Shops with testers
 
 | Shop | Country | Testers | Delivery to Portugal | Copying | Way in |
 |---|---|---|---|---|---|
+| **Che Profumo**, `www.cheprofumo.com` | Italy | 775, designer and niche, such as Amor Amor 100 ml at 44.50 € (read) | Delivers (Rafael); cost ?: its page gives 5 €, free from 79.99 €, without naming a country (read) | Its terms say nothing about it; robots.txt says product pages may be read (read) | **Could be read directly** |
 | Makeup, `makeupstore.pt` | Poland, Portuguese site | Many, designer and niche; several seen were sold out (search) | Home 4.90 €, free from 25 €; pickup 2.50 €, free from 19 € (read) | Forbidden, rules 12.7 and 13.3 (read); a product page came back empty, as robot checks do | Written yes |
 | Notino, `notino.pt` | Czechia, Portuguese site | Some, on its Spanish site; those seen were sold out (search) | ? | Not read; the site refuses programs (403) | Affiliate programme on CJ (search); one directory lists a feed (search) |
 | Worten marketplace, `worten.pt` | Portugal | At least one, from a partner shop; how many is unknown (read) | Depends on the seller | Texts and images need its permission (read) | Affiliate programme on Awin (read); feed ? |
-| Liberty Niche Boutique | Portugal | Few: 7 of 105 products are "unboxed", new and full; the one opened was sold out (read) | 1 to 2 working days in stock, about 15 for its many pre-orders (read); cost ? | Its terms say nothing about it (read) | **Candidate for direct reading** |
+| Liberty Niche Boutique | Portugal | Few: 7 of 105 products are "unboxed", new and full; the one opened was sold out (read) | 1 to 2 working days in stock, about 15 for its many pre-orders (read); cost ? | Its terms say nothing about it; robots.txt says product pages may be read (read) | Could be read directly |
 | MyPerfumeShop | Australia; ships from Sydney, Auckland or Dubai (read) | Many, 75 pages (read) | Delivers (read), but Portugal's cost is not listed (Cyprus: 35 €, free from 175 €); duty and VAT on arrival (read) | Forbidden without written permission (read) | Not worth it: from outside the EU |
-| Perfumerías JD | Spain | About 5 pages, "sin caja", many also without a cap; mostly cheap brands on the first (read) | ? Its delivery page names only mainland Spain and the Balearics (read) | "Access does not authorise use" of the site's elements (read) | Ask: delivery and permission |
+| Perfumerías JD | Spain | About 5 pages, "sin caja", many also without a cap (read) | Does not deliver (Rafael) | "Access does not authorise use" of the site's elements (read) | None |
 | El Roble Perfumado | Spain | Almost only testers (read) | 11 €, free from 160 €; smallest order 110 € (read) | Forbidden without authorisation (read) | Not worth it: the smallest order |
 | Perfumerías Chic | Spain | Yes, designer and niche (search) | ? | Not read; it says our address is on its blocked list (403) | Ask by email; do not try again |
 | Tabaccheria della Porta | San Marino | Yes, the classics: One Million, Boss Bottled, Le Male, Light Blue (read) | 16 €; free from 3 products, not said if abroad too (read) | Terms not read. robots.txt blocks a list of named programs, Claude's among them; its general rule is switched off (read) | **Rafael reads its terms first**, then ask |
-| Outlet del Profumo | San Marino (read) | Yes, a section of its own (read) | ? Its delivery page gives prices for Italy only (read) | Terms not read: mentioned, but no link found; robots.txt allows everything (read) | Ask: delivery and permission |
-| Che Profumo | Italy | Many (search) | ? Italy only in what was seen (search) | ? | Ask: delivery |
+| Outlet del Profumo | San Marino (read) | Yes, a section of its own (read) | Does not deliver (Rafael) | Not read | None |
 | OnlyTester | Italy | Yes (search) | ? | Not read; refused (403) | Ask: delivery |
 | Profumi Tester Online | San Marino | Yes (search) | ? | ? | Ask: delivery |
 | Tester Parfum, `testerparfum.it` | Italy | Yes (search) | ? | ? | Ask: delivery |
@@ -112,20 +113,19 @@ Commission's own pages). A cheap tester from the USA or the United Kingdom is ra
 the end, so shops inside the EU come first.
 
 San Marino shares the EU's customs but not its VAT (search). Ask its shops
-(Tabaccheria della Porta, Outlet del Profumo, Profumi Tester Online) whether
+(Tabaccheria della Porta, Profumi Tester Online) whether
 the price includes Portuguese VAT.
 
 ## What to do next, in order
 
-1. **Write to Makeup** for permission: the most testers, cheap delivery.
-2. **Ask three shops by email** whether they deliver to Portugal, at what
-   price, and whether we may read their prices: Outlet del Profumo, Che Profumo
-   and Perfumerías JD. Tabaccheria della Porta too, once its terms are read.
-3. **Liberty Niche Boutique**: ask it by email too. Its `agents.md` lets AI
-   shopping programs read public product pages if they identify themselves with
-   signed requests (read); it does not say whether that covers a plain price
-   reader like ours. With a yes, record it in `sources.md` and add the shop,
-   telling pre-orders and sold-out bottles apart.
+1. **Add Che Profumo**, once Rafael says yes: a new shop to read is a change of
+   the fetching rules. Its pages have the price, the size and the word TESTER in
+   the name, and the barcode inside a longer code. First record the check in
+   `sources.md`, with what delivery to Portugal costs.
+2. **Add Liberty Niche Boutique** the same way, if its few bottles are worth it.
+   Tell its pre-orders and sold-out bottles apart.
+3. **Write to Makeup** for permission: many testers, cheap delivery. The
+   Tabaccheria della Porta too, once Rafael has read its terms.
 4. **Affiliate networks, only if Rafael decides so**: `sources.md` leaves feeds
    for later and allows free sources only. They need an identity and a bank
    account. Awin has Worten, Parfumdreams and Primor, and takes a small deposit
@@ -140,6 +140,10 @@ the price includes Portuguese VAT.
 - What decides is `sources.md`: the shop's terms, then its robots.txt. A shop
   that forbids copying, shows a robot check or answers 403 is not read, and
   its check is not worked around.
+- Che Profumo and Liberty both run on Shopify and publish rules for AI shopping
+  programs that act for a buyer (`agents.md`): signed requests, no automatic
+  checkout. Our reader is a plain program that only reads public pages under
+  its own name, never buys, and follows robots.txt.
 - A tester needs its own type in the reader. "Tester", "testeur", "sin caja",
   "senza scatola" and "unboxed" are the words shops use. An unboxed bottle is
   not always a tester: Liberty's have their cap, some testers have none.
@@ -149,7 +153,7 @@ the price includes Portuguese VAT.
 
 ## How this was checked
 
-About 70 web searches in several languages, then up to 9 pages of 17 shops, one at
+About 70 web searches in several languages, then up to 9 pages of 18 shops, one at
 a time per shop, robots.txt first, and a review by a second agent. The first round went out under a wrong
 program name by mistake. Perfumário, OnlyTester, KuantoKusta and Perfumerías
 Chic refused in that round, and Makeup's product page came back empty, so the
