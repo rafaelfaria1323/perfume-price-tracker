@@ -477,6 +477,7 @@ Deno.test("Acque Profumeria: what is no new, full perfume is left out", () => {
       "Hermès Terre d'Hermès Gel Doccia 200 ml – Shower Gel Uomo",
       "Victoria's Secret Amour Body Mist Donna 250ml – Eau de Parfum",
       "X Eau de Parfum Deodorante 150 ml",
+      `X ${"a ".repeat(200)} Eau de Parfum 50 ml`,
       "Serge Lutens Dans le Bleu qui Pétille 100 ml – Profumo Unisex",
       "Christian Dior Dior Homme Cologne 125ml – Profumo Uomo",
     ]

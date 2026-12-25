@@ -206,10 +206,10 @@ the price includes Portuguese VAT.
 - Che Profumo and Liberty run on Shopify, and their robots.txt and `agents.md`
   are its standard text (read). So is Acque Profumeria's robots.txt; its
   `agents.md` says that only reading needs no authentication (read). The others'
-  `agents.md` asks AI agents acting for a buyer to sign their requests, even for reading only. We
-  take that not to cover our reader, a plain program that reads public pages
-  under its own name and never buys. That is our reading, not the shops' word:
-  Rafael decides.
+  `agents.md` asks AI agents acting for a buyer to sign their requests, even
+  for reading only. We take that not to cover our reader, a plain program that
+  reads public pages under its own name and never buys. That is our reading,
+  not the shops' word: Rafael decides.
 - A tester needs its own type in the reader. "Tester", "testeur", "sin caja",
   "senza scatola" and "unboxed" are the words shops use. An unboxed bottle is
   not always a tester: Liberty's have their cap, some testers have none.
