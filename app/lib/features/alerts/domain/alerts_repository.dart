@@ -68,5 +68,8 @@ abstract interface class AlertsRepository {
   /// [language]: of this device's notifications, 'pt' or 'en'.
   Future<void> saveDevice(PushDevice device, String language);
 
+  /// Sends it a notification. False when the device gets none any more.
+  Future<bool> testDevice(String endpoint);
+
   Future<void> removeDevice(String endpoint);
 }

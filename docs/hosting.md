@@ -74,7 +74,8 @@ including the key pair for notifications, which it makes once.
 | Wednesdays, 03:00 | Perfumes & Companhia's list |
 
 **Integrations > Cron** in Supabase shows whether each one ran. On an iPhone,
-notifications work only in the app added to the home screen.
+notifications work only in the app added to the home screen. **Alertas > Enviar
+teste** in the app sends one to the phone it is pressed on.
 
 ## Replacing a secret
 

@@ -161,6 +161,12 @@ Deno.test({ name: "the store, on a real database", ignore: !url }, async () => {
     });
     await push.markPushed(alert.alert);
     assertEquals(await push.pending(), []);
+    const me = "00000000-0000-0000-0000-00000000000a";
+    assertEquals(await push.deviceOf(me, device.endpoint), device);
+    assertEquals(
+      await push.deviceOf(me.replace(/a$/, "b"), device.endpoint),
+      null,
+    );
     await push.removeDevice(device.endpoint);
     assertEquals((await sql`select from push_devices`).length, 0);
 

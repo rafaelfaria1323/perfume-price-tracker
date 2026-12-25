@@ -7,6 +7,7 @@ import {
   type PushStore,
   request,
   sendAlerts,
+  sendTest,
 } from "./push.ts";
 
 const phone: Device = {
@@ -128,6 +129,55 @@ Deno.test("a device that is gone is forgotten, another error is tried again", as
     assertEquals(await sendAlerts(s.it, answer), { sent: 0, removed: 0 });
     assertEquals([s.removed, s.pushed], [[], []]);
   }
+});
+
+Deno.test("a test goes to one device of who asks, and leads to the alerts", async () => {
+  const removed: string[] = [];
+  const devices = {
+    deviceOf: (user: string, endpoint: string) =>
+      Promise.resolve(
+        user === "me" && endpoint === phone.endpoint ? phone : null,
+      ),
+    removeDevice: (
+      endpoint: string,
+    ) => (removed.push(endpoint), Promise.resolve()),
+  };
+  const sent: unknown[] = [];
+  const test = (user: string, status = 201) =>
+    sendTest(
+      devices,
+      (device, payload) => {
+        sent.push([device.endpoint, JSON.parse(payload)]);
+        return Promise.resolve(status);
+      },
+      user,
+      phone.endpoint,
+    );
+  assertEquals(await test("me"), "sent");
+  assertEquals(sent, [[phone.endpoint, {
+    web_push: 8030,
+    notification: {
+      title: "Notificação de teste",
+      body: "Funciona! Os alertas de preço chegam assim.",
+      navigate: "https://app.example/#/alerts",
+      lang: "pt-PT",
+    },
+  }]]);
+  assertEquals(await test("someone else"), "unknown");
+  assertEquals([sent.length, removed], [1, []]);
+  assertEquals(await test("me", 500), "failed");
+  assertEquals(
+    await sendTest(
+      devices,
+      () => Promise.reject(new Error("offline")),
+      "me",
+      phone.endpoint,
+    ),
+    "failed",
+  );
+  assertEquals(removed, []);
+  assertEquals(await test("me", 410), "gone");
+  assertEquals(removed, [phone.endpoint]);
 });
 
 Deno.test("reaching one device is enough: the others are not told twice", async () => {

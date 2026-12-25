@@ -8,7 +8,7 @@ import type {
   ShopStatus,
   Store,
 } from "./refresh.ts";
-import type { PendingPush, PushStore, VapidKeys } from "./push.ts";
+import type { Device, PendingPush, PushStore, VapidKeys } from "./push.ts";
 import type { PerfumeInfo } from "./scento.ts";
 import type { ParsedOffer } from "./shops/adapter.ts";
 import type { ShopId } from "./types.ts";
@@ -137,6 +137,13 @@ export class PostgresPushStore implements PushStore {
   async markPushed(alert: number): Promise<void> {
     await this
       .#sql`update public.alerts set pushed_at = now() where id = ${alert}`;
+  }
+
+  async deviceOf(user: string, endpoint: string): Promise<Device | null> {
+    const [device] = await this.#sql<Device[]>`
+      select endpoint, p256dh, auth, language, app from public.push_devices
+      where endpoint = ${endpoint} and user_id = ${user}`;
+    return device ? { ...device } : null;
   }
 
   async removeDevice(endpoint: string): Promise<void> {

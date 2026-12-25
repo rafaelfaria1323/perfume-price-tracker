@@ -1,4 +1,5 @@
 import { Fetcher } from "../_shared/fetcher.ts";
+import { authUser } from "../_shared/http.ts";
 import {
   connect,
   PostgresFetchState,
@@ -30,22 +31,9 @@ const deps: Deps = {
   now: Date.now,
 };
 
-/** Auth itself says whether the session is good. */
-async function isUser(token: string, apikey: string): Promise<boolean> {
-  const response = await fetch(`${env("SUPABASE_URL")}/auth/v1/user`, {
-    headers: {
-      authorization: `Bearer ${token}`,
-      apikey,
-    },
-    signal: AbortSignal.timeout(10_000),
-  });
-  await response.body?.cancel();
-  return response.ok;
-}
-
 Deno.serve(handler({
   secret: Deno.env.get("REFRESH_SECRET") ?? "",
-  isUser,
+  user: authUser(env("SUPABASE_URL")),
   perfume: (id) => refreshPerfume(id, deps),
   catalogue: (shop, from) => refreshCatalogue(shop, from, deps),
   followed: () => refreshFollowed(deps),

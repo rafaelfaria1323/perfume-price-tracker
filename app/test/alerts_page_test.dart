@@ -83,6 +83,42 @@ void main() {
     expect(find.textContaining('Não foi possível mudar'), findsOneWidget);
   });
 
+  testWidgets('a test notification', (tester) async {
+    final alerts = FakeAlerts();
+    await tester.pumpApp(
+      alerts: alerts,
+      push: FakePush()..current = .on,
+      at: '/alerts',
+    );
+    await tester.settle();
+    await tester.tap(find.text('Enviar teste'));
+    await tester.settle();
+    expect(alerts.tested, hasLength(1));
+    expect(find.textContaining('Teste enviado'), findsOneWidget);
+
+    alerts.testError = StateError('gone');
+    await tester.tap(find.text('Enviar teste'));
+    await tester.settle();
+    expect(find.textContaining('Teste enviado'), findsNothing);
+    expect(find.textContaining('mais tarde'), findsOneWidget);
+
+    alerts
+      ..testError = null
+      ..knowsDevice = false;
+    await tester.tap(find.text('Enviar teste'));
+    await tester.settle();
+    expect(find.textContaining('volte a ativá-las'), findsOneWidget);
+    expect(find.textContaining('estão ativas'), findsNothing);
+
+    // Told once.
+    await tester.tap(find.byTooltip('Voltar à pesquisa'));
+    await tester.settle();
+    await tester.tap(find.text('Alertas'));
+    await tester.settle();
+    expect(find.text('Enviar teste'), findsOneWidget);
+    expect(find.textContaining('volte a ativá-las'), findsNothing);
+  });
+
   testWidgets('what to do where notifications cannot work', (tester) async {
     for (final (status, words) in [
       (PushStatus.needsHomeScreen, 'Adicionar ao ecrã principal'),
@@ -140,9 +176,13 @@ void main() {
 
   for (final language in ['pt', 'en']) {
     testWidgets('fits 320 px with text at 200 % ($language)', (tester) async {
-      for (final status in PushStatus.values) {
+      for (final (status, knowsDevice) in [
+        for (final status in PushStatus.values) (status, true),
+        (PushStatus.on, false),
+      ]) {
         await tester.pumpApp(
           alerts: FakeAlerts()
+            ..knowsDevice = knowsDevice
             ..alerts = [
               alert(1),
               alert(2, type: .giftSet, sizeMl: null, deliveryKnown: false),
@@ -154,6 +194,12 @@ void main() {
           language: language,
         );
         await tester.settle();
+        if (status == .on) {
+          await tester.tap(
+            find.text(language == 'pt' ? 'Enviar teste' : 'Send a test'),
+          );
+          await tester.settle();
+        }
       }
     });
   }
