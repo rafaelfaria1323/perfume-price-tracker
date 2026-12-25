@@ -11,7 +11,7 @@ void main() {
       ..alerts = [
         alert(3),
         alert(2, type: .giftSet, sizeMl: null, deliveryKnown: false),
-        alert(1, type: .bottle, read: true),
+        alert(1, type: .bottle, read: true, concentration: 'parfum'),
       ];
     await tester.pumpApp(
       alerts: alerts,
@@ -28,7 +28,10 @@ void main() {
     expect(find.text('portes desconhecidos'), findsOneWidget);
     expect(find.text('Tester'), findsOneWidget);
     expect(find.text('Conjunto'), findsOneWidget);
-    expect(find.text('Avisado a 25/12/2026'), findsNWidgets(3));
+    expect(find.text('Alerta de 25/12/2026'), findsNWidgets(3));
+    // One name, two perfumes.
+    expect(find.text('Eau de Parfum para mulher'), findsNWidgets(2));
+    expect(find.text('Parfum para mulher'), findsOneWidget);
     expect(alerts.markedRead, [3, 2]);
     // Still told apart until the page is left.
     expect(find.text('Novo'), findsNWidgets(2));
@@ -42,6 +45,21 @@ void main() {
     await tester.tap(find.byTooltip('Voltar à pesquisa'));
     await tester.settle();
     expect(find.text('nenhum novo'), findsOneWidget);
+  });
+
+  testWidgets('one that arrives while the page is open is read too', (
+    tester,
+  ) async {
+    final alerts = FakeAlerts();
+    await tester.pumpApp(alerts: alerts, at: '/alerts');
+    await tester.settle();
+    alerts.alerts = [alert(5)];
+    tester.binding
+      ..handleAppLifecycleStateChanged(AppLifecycleState.inactive)
+      ..handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.settle();
+    expect(find.text('Novo'), findsOneWidget);
+    expect(alerts.markedRead, [5]);
   });
 
   testWidgets('notifications are turned on and off here', (tester) async {

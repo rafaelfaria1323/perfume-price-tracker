@@ -1,8 +1,9 @@
 // Notifications on this device (Web Push), for
 // lib/features/alerts/data/browser_push_web.dart. Each returns a promise.
 //   pricePush.status()          a PushStatus by its name
-//   pricePush.turnOn(publicKey) asks for permission (must follow a tap) and
-//                               subscribes; the subscription, as JSON
+//   pricePush.allow()           asks for permission; must follow a tap at once
+//   pricePush.turnOn(publicKey) subscribes; the subscription, as JSON
+//   pricePush.endpoint()        where it leads, or null
 //   pricePush.turnOff()
 (function () {
   // Its own scope, apart from Flutter's worker at the root, which removes
@@ -47,10 +48,17 @@
     return (await subscription()) ? 'on' : 'off';
   }
 
-  async function turnOn(publicKey) {
-    // At once, while the tap still counts for the browser.
+  async function allow() {
     const permission = await Notification.requestPermission();
     if (permission !== 'granted') throw new Error('permission ' + permission);
+  }
+
+  async function endpoint() {
+    const current = supported ? await subscription() : null;
+    return current ? current.endpoint : null;
+  }
+
+  async function turnOn(publicKey) {
     const registration = await navigator.serviceWorker.register('push-worker.js', { scope: SCOPE });
     await activated(registration);
     const key = bytes(publicKey);
@@ -113,5 +121,5 @@
       .catch(() => {});
   }
 
-  window.pricePush = { status, turnOn, turnOff };
+  window.pricePush = { status, allow, turnOn, endpoint, turnOff };
 })();

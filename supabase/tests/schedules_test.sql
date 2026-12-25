@@ -47,6 +47,12 @@ do $$ begin
   update shops set list_read_at = now() - interval '7 days';
   perform ask_list('primor');
   assert (select body ->> 'from' from net.calls) = '0', 'a week later, from the start';
+  -- Broken off, and nobody went on that day.
+  perform save_list_progress('primor', 480);
+  update shops set list_from_at = now() - interval '7 days';
+  delete from net.calls;
+  perform ask_list('primor');
+  assert (select body ->> 'from' from net.calls) = '0', 'broken off last week, from the start';
 end $$;
 
 do $$ begin

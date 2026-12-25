@@ -71,7 +71,8 @@ class const BackArrow(final String name, {super.key, required final String to})
   );
 }
 
-/// Calls [onShow] when its page is shown, also on the way back to it.
+/// Calls [onShow] when its page is shown, also on the way back to it and when
+/// the app comes back to the front.
 class const OnShow({
   super.key,
   required final VoidCallback onShow,
@@ -83,6 +84,23 @@ class const OnShow({
 
 class _OnShowState extends State<OnShow> {
   bool _shown = false;
+  late final AppLifecycleListener _lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(
+      onResume: () {
+        if (_shown) widget.onShow();
+      },
+    );
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
 
   @override
   void didChangeDependencies() {

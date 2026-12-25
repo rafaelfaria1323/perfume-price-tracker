@@ -234,6 +234,8 @@ void main() {
           'perfume_id': 1,
           'brand': null,
           'name': 'Sauvage',
+          'gender': 'm',
+          'concentration': 'eau de toilette',
           'shop_name': 'Primor',
           'offer_type': 'refill',
           'size_ml': null,
@@ -251,6 +253,7 @@ void main() {
     final repository = SupabaseAlertsRepository(client);
     final alert = (await repository.load()).single;
     expect(alert.type, OfferType.refill);
+    expect(alert.concentration, 'eau de toilette');
     expect(alert.read, isFalse);
     expect(alert.createdAt, DateTime.utc(2026, 12, 25, 8, 5));
     await repository.markRead([4]);

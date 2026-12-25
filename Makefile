@@ -8,6 +8,7 @@ check: db-test functions-test tool-test ## Everything but the app
 
 db-test: ## Migrations and SQL tests on a local Postgres
 	tool/db_test.sh
+	tool/test_save_vault.sh
 
 # TEST_DATABASE_URL: the database db-test leaves behind; without it the
 # store test is skipped.

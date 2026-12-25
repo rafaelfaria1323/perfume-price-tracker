@@ -72,7 +72,7 @@
   "target": "Target price (€)",
   "targetHelp": "Delivery included, when the shop states it. Leave it empty to follow without alerts.",
   "targetWrong": "Write a price, for example 74.99.",
-  "followNote": "Prices are checked every morning. Alerts appear in Alerts, where you can turn on notifications.",
+  "followNote": "Prices are checked every morning. When a shop reaches the target price, the alert appears in Alerts, where you can turn on notifications.",
   "save": "Save",
   "unfollow": "Stop following",
   "notSaved": "Could not save. Check the connection and try again.",
@@ -103,8 +103,9 @@
   "pushFailed": "Could not change the notifications. Try again.",
   "history": "Price over time",
   "historyChoose": "Choose a size to see how the price changed.",
-  "historyShort": "There are prices from only one day for this size.",
-  "historyNote": "The lowest of each day, without delivery. Tap the chart to see another day.",
+  "historyShort": "There are prices from only one day so far.",
+  "historyNone": "No prices to show.",
+  "historyNote": "The lowest of each day, without delivery. Between two checks, the price of the first holds. Tap the chart to see another day.",
   "historyNoPrice": "no price",
   "startFailed": "Could not open the app. Check your connection and reload the page."
 }

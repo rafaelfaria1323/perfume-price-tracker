@@ -66,8 +66,13 @@ as $$
         where a.user_id = n.user_id and a.offer_id = n.offer_id and a.total_cents <= n.cents
           and not exists (
             select from public.price_points h
+            join public.offers o on o.id = h.offer_id
+            join public.shop_products p on p.id = o.shop_product_id
+            join public.shops s on s.id = p.shop_id
             where h.offer_id = a.offer_id and h.observed_at > a.created_at
-              and (not h.in_stock or h.price_cents > n.target_cents)))
+              and (not h.in_stock or n.target_cents < h.price_cents
+                + case when h.price_cents >= s.free_delivery_from_cents then 0
+                  else coalesce(s.delivery_cents, 0) end)))
       returning 1
   )
   select count(*)::int from made
@@ -92,7 +97,7 @@ left join lateral (
 ) l on true;
 
 create view public.my_alerts with (security_invoker = true) as
-select a.id, o.perfume_id, p.brand, p.name, o.shop_name, o.offer_type, o.size_ml,
+select a.id, o.perfume_id, p.brand, p.name, p.gender, p.concentration, o.shop_name, o.offer_type, o.size_ml,
   a.total_cents, a.delivery_known, a.created_at, a.read_at
 from public.alerts a
 join public.perfume_offers o on o.offer_id = a.offer_id
@@ -100,10 +105,12 @@ join public.perfumes p on p.id = o.perfume_id;
 grant select on public.my_follows, public.my_alerts to authenticated;
 
 -- The lowest price in stock at the end of each day of the last year, per type,
--- without delivery (its cost is not in the history). A price holds until it
--- changes, but no longer than its page was checked.
+-- without delivery (its cost is not in the history). A price holds until the
+-- next reading, and the last one until the day its page was last checked. One
+-- value, [{day, offer_type, lowest_cents}]: the API gives a thousand rows at
+-- most, and a year of three types has more.
 create function public.price_history(perfume bigint, size int)
-returns table (day date, offer_type public.offer_type, lowest_cents int)
+returns jsonb
 language sql stable
 set search_path = ''
 as $$
@@ -113,20 +120,21 @@ as $$
         from public.price_points h where h.offer_id = o.offer_id) as first_day
     from public.perfume_offers o
     where o.perfume_id = perfume and o.size_ml = size
+  ), days as (
+    select d.day::date as day, m.offer_type, min(h.price_cents) as lowest_cents
+    from mine m
+    cross join lateral generate_series(
+      greatest(m.first_day, current_date - 365)::timestamp, m.last_day, interval '1 day') as d(day)
+    cross join lateral (
+      select p.price_cents, p.in_stock from public.price_points p
+      where p.offer_id = m.offer_id and (p.observed_at at time zone 'Europe/Lisbon')::date <= d.day
+      order by p.observed_at desc, p.id desc
+      limit 1
+    ) h
+    where h.in_stock
+    group by 1, 2
   )
-  select d.day::date, m.offer_type, min(h.price_cents)
-  from mine m
-  cross join lateral generate_series(
-    greatest(m.first_day, current_date - 365)::timestamp, m.last_day, interval '1 day') as d(day)
-  cross join lateral (
-    select p.price_cents, p.in_stock from public.price_points p
-    where p.offer_id = m.offer_id and (p.observed_at at time zone 'Europe/Lisbon')::date <= d.day
-    order by p.observed_at desc, p.id desc
-    limit 1
-  ) h
-  where h.in_stock
-  group by 1, 2
-  order by 1, 2
+  select coalesce(jsonb_agg(to_jsonb(days) order by day, offer_type), '[]') from days
 $$;
 
 revoke all on function public.make_alerts(), public.price_history(bigint, int)
@@ -134,7 +142,8 @@ revoke all on function public.make_alerts(), public.price_history(bigint, int)
 grant execute on function public.make_alerts() to service_role;
 grant execute on function public.price_history(bigint, int) to authenticated, service_role;
 
--- Two perfumes are one: whoever followed the second follows the first.
+-- Two perfumes are one: whoever followed the second follows the first. Of two
+-- follows the one with a target stays, or alerts would stop without a word.
 create function public.merge_perfumes(kept bigint, gone bigint) returns void
 language sql security definer
 set search_path = ''
@@ -143,6 +152,10 @@ as $$
   update public.follows f set perfume_id = kept
     where f.perfume_id = gone and not exists (
       select from public.follows other where other.user_id = f.user_id and other.perfume_id = kept);
+  update public.follows f set target_cents = o.target_cents, size_ml = o.size_ml, types = o.types
+    from public.follows o
+    where f.perfume_id = kept and o.perfume_id = gone and o.user_id = f.user_id
+      and f.target_cents is null and o.target_cents is not null;
   delete from public.follows where perfume_id = gone;
   delete from public.perfumes where id = gone;
 $$;

@@ -43,13 +43,14 @@ as $$ select decrypted_secret from vault.decrypted_secrets where name = 'vapid_p
 
 -- Of the last day, not sent yet and still true, once per device.
 create function public.pending_pushes()
-returns table (alert bigint, perfume bigint, brand text, name text, offer_type public.offer_type,
+returns table (alert bigint, perfume bigint, brand text, name text, gender text, concentration text,
+  offer_type public.offer_type,
   size_ml int, shop text, total_cents int, delivery_known boolean,
   endpoint text, p256dh text, auth text, language text, app text)
 language sql stable security definer
 set search_path = ''
 as $$
-  select a.id, o.perfume_id, p.brand, p.name, o.offer_type, o.size_ml, o.shop_name,
+  select a.id, o.perfume_id, p.brand, p.name, p.gender, p.concentration, o.offer_type, o.size_ml, o.shop_name,
     a.total_cents, a.delivery_known, d.endpoint, d.p256dh, d.auth, d.language, d.app
   from public.alerts a
   join public.perfume_offers o on o.offer_id = a.offer_id

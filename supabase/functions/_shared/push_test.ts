@@ -28,6 +28,8 @@ const alert = {
   perfume: 7,
   brand: "Givenchy",
   name: "L'Interdit",
+  concentration: "eau de parfum" as const,
+  gender: "w" as const,
   offerType: "tester" as const,
   sizeMl: 100,
   shop: "Primor",
@@ -53,24 +55,25 @@ Deno.test("the text: perfume, type, size, shop and total", () => {
   };
   assertEquals(
     text({}),
-    "Givenchy L'Interdit|Tester 100\u00a0ml na Primor: 74,99\u00a0€",
+    "Givenchy L'Interdit Eau de Parfum para mulher|Tester 100\u00a0ml na Primor: 74,99\u00a0€",
   );
   assertEquals(
     text({ deliveryKnown: false, offerType: "bottle" }),
-    "Givenchy L'Interdit|Frasco 100\u00a0ml na Primor: 74,99\u00a0€ + portes",
+    "Givenchy L'Interdit Eau de Parfum para mulher|Frasco 100\u00a0ml na Primor: 74,99\u00a0€ + portes",
   );
   assertEquals(
     text({
       brand: null,
+      gender: "",
       sizeMl: null,
       offerType: "gift_set",
       totalCents: 123400,
     }),
-    "L'Interdit|Conjunto na Primor: 1\u00a0234,00\u00a0€",
+    "L'Interdit Eau de Parfum|Conjunto na Primor: 1\u00a0234,00\u00a0€",
   );
   assertEquals(
     text({ language: "en", deliveryKnown: false, offerType: "refill" }),
-    "Givenchy L'Interdit|Refill 100\u00a0ml at Primor: €74.99 + delivery",
+    "Givenchy L'Interdit Eau de Parfum for women|Refill 100\u00a0ml at Primor: €74.99 + delivery",
   );
 });
 
@@ -79,7 +82,7 @@ Deno.test("a tap opens the perfume; the phone can show it by itself", () => {
   assertEquals(JSON.parse(payload), {
     web_push: 8030,
     notification: {
-      title: "Givenchy L'Interdit",
+      title: "Givenchy L'Interdit Eau de Parfum para mulher",
       body: "Tester 100\u00a0ml na Primor: 74,99\u00a0€",
       navigate: "https://app.example/#/perfume/7",
       lang: "pt-PT",

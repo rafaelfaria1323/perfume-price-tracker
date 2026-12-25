@@ -93,6 +93,21 @@ do $$ begin
   assert make_alerts() = 0, 'still there';
 end $$;
 
+-- Above the target counts delivery too: 35.50 with none, then 34.50 + 3.
+do $$ begin
+  update offers set in_stock = false where id = 1;
+  update offers set in_stock = true, price_cents = 3550 where id = 3;
+  update follows set target_cents = 3600;
+  assert make_alerts() = 1, 'free delivery';
+  perform pg_temp.next_day();
+  update offers set price_cents = 3450 where id = 3;
+  assert make_alerts() = 0, 'with delivery it is above';
+  perform pg_temp.next_day();
+  update offers set price_cents = 3550 where id = 3;
+  assert make_alerts() = 1, 'back at the target';
+  delete from alerts where offer_id = 3;
+end $$;
+
 -- Unknown delivery: the price alone is compared, and the alert says so.
 do $$ begin
   update follows set size_ml = 30, target_cents = 2000;
@@ -112,6 +127,7 @@ do $$ declare mine my_follows; told my_alerts; begin
   assert mine.name = 'Un' and mine.lowest_cents = 2000 and mine.lowest_size_ml = 30
     and not mine.lowest_delivery_known and mine.lowest_type = 'bottle', mine::text;
   select * into strict told from my_alerts;
+  assert told.concentration = 'parfum' and told.gender = '', 'which of its kinds';
   assert told.perfume_id = 1 and told.shop_name = 'Primor' and told.offer_type = 'tester'
     and told.size_ml = 80 and told.total_cents = 5500 and told.read_at is null, told::text;
   update alerts set read_at = now();
@@ -123,7 +139,11 @@ end $$;
 reset role;
 do $$ begin assert (select count(*) from alerts where read_at is null) = 1, 'the other''s stays unread'; end $$;
 
--- A price holds until it changes, and no longer than it was checked.
+-- A price holds until it changes, and no longer than it was last checked. One
+-- value: Supabase gives a thousand rows at most, and a year has more.
+create function pg_temp.history(size int) returns table (day date, offer_type offer_type, lowest_cents int)
+  language sql as $$ select * from jsonb_to_recordset(price_history(1, size))
+    as r(day date, offer_type offer_type, lowest_cents int) $$;
 do $$ declare told text; begin
   delete from price_points where offer_id in (1, 3);
   update offers set in_stock = true, checked_at = now() - interval '1 day' where id = 1;
@@ -136,20 +156,26 @@ do $$ declare told text; begin
     (3, 7000, false, now() - interval '2 days'),
     (3, 9500, true, now() - interval '1 day');
   select string_agg(((now() at time zone 'Europe/Lisbon')::date - day) || ':' || lowest_cents, ' ' order by day)
-    into told from price_history(1, 80) where offer_type = 'bottle';
+    into told from pg_temp.history(80) where offer_type = 'bottle';
   assert told = '5:9000 4:8500 3:8000 2:8000 1:8000 0:9500', told;
-  assert not exists (select from price_history(1, 100));
+  assert price_history(1, 100) = '[]';
 end $$;
 
--- Two perfumes that turn out to be one: whoever followed either still does.
+-- Two perfumes that turn out to be one: whoever followed either still does,
+-- with the target there was.
+insert into auth.users (id) values ('00000000-0000-0000-0000-00000000000c');
 do $$ begin
   delete from follows;
+  insert into follows (user_id, perfume_id, size_ml, target_cents, types) values
+    ('00000000-0000-0000-0000-00000000000c', 1, null, null, default),
+    ('00000000-0000-0000-0000-00000000000c', 2, 80, 5000, '{tester}');
   insert into follows (user_id, perfume_id, target_cents) values
     ('00000000-0000-0000-0000-00000000000a', 2, 5000),
     ('00000000-0000-0000-0000-00000000000b', 1, 6000), ('00000000-0000-0000-0000-00000000000b', 2, 7000);
   update offers set gtin = '0000000000017' where id = 1;
   assert save_page(3, '[{"sku": "x", "gtin": "0000000000017", "size_ml": 80, "offer_type": "bottle",
     "price_cents": 8800, "in_stock": true}]', true, 'Dior', 'Deux') = 1;
-  assert (select array_agg(perfume_id || ':' || target_cents order by user_id) from follows) = '{1:5000,1:6000}';
+  assert (select array_agg(perfume_id || ':' || target_cents order by user_id) from follows) = '{1:5000,1:6000,1:5000}';
+  assert (select size_ml = 80 and types = '{tester}' from follows where user_id::text like '%c'), 'and what it is for';
   assert not exists (select from perfumes where id = 2);
 end $$;

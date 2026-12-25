@@ -1,6 +1,6 @@
 // Alerts on the phone: what they say, and to whom they were sent.
 import webpush from "web-push";
-import type { OfferType } from "./types.ts";
+import type { Concentration, Gender, OfferType } from "./types.ts";
 
 export interface Device {
   endpoint: string;
@@ -17,6 +17,8 @@ export interface PendingPush extends Device {
   perfume: number;
   brand: string | null;
   name: string;
+  concentration: Concentration;
+  gender: Gender;
   offerType: OfferType;
   sizeMl: number | null;
   shop: string;
@@ -55,6 +57,10 @@ const TYPES: Record<Device["language"], Record<OfferType, string>> = {
     refill: "Refill",
   },
 };
+const FOR = {
+  pt: { m: "para homem", w: "para mulher" },
+  en: { m: "for men", w: "for women" },
+};
 const SPACE = "\u00a0";
 
 function price(cents: number, language: Device["language"]): string {
@@ -71,7 +77,13 @@ export function message(
 ): { title: string; body: string; payload: string } {
   const { language } = push;
   const pt = language === "pt";
-  const title = [push.brand, push.name].filter(Boolean).join(" ");
+  // The end is what a phone cuts off.
+  const title = [
+    push.brand,
+    push.name,
+    push.concentration.replace(/\b(?!de\b)[a-z]/g, (c) => c.toUpperCase()),
+    push.gender && FOR[language][push.gender],
+  ].filter(Boolean).join(" ");
   const what = [
     TYPES[language][push.offerType],
     ...(push.sizeMl === null ? [] : [`${push.sizeMl}${SPACE}ml`]),

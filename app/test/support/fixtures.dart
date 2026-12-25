@@ -128,6 +128,9 @@ class FakeFollows implements FollowsRepository {
   List<Follow> follows = const [];
   Object? error;
 
+  /// Saving ends when the test says so.
+  Completer<void>? saving;
+
   @override
   Future<List<Follow>> load() async {
     if (error case final error?) return await Future.error(error);
@@ -136,6 +139,7 @@ class FakeFollows implements FollowsRepository {
 
   @override
   Future<void> save(int perfumeId, FollowChoice choice) async {
+    await saving?.future;
     if (error case final error?) return await Future.error(error);
     follows = [
       for (final other in follows)
@@ -161,6 +165,7 @@ class FakeFollows implements FollowsRepository {
 
 PriceAlert alert(
   int id, {
+  String concentration = 'eau de parfum',
   OfferType type = .tester,
   int? sizeMl = 80,
   bool deliveryKnown = true,
@@ -170,6 +175,8 @@ PriceAlert alert(
   perfumeId: 1,
   brand: 'Givenchy',
   name: "L'Interdit",
+  concentration: concentration,
+  gender: 'w',
   shopName: 'Primor',
   type: type,
   sizeMl: sizeMl,
@@ -183,6 +190,10 @@ class FakeAlerts implements AlertsRepository {
   List<PriceAlert> alerts = const [];
   Object? error;
   final markedRead = <int>[];
+  Object? keyError;
+
+  /// Saving a device ends when the test says so.
+  Completer<void>? saving;
 
   /// The language of each device's notifications.
   final devices = <String, String>{};
@@ -201,12 +212,13 @@ class FakeAlerts implements AlertsRepository {
 
   @override
   Future<String> pushKey() async {
-    if (error case final error?) return await Future.error(error);
+    if (error ?? keyError case final error?) return await Future.error(error);
     return 'key';
   }
 
   @override
   Future<void> saveDevice(PushDevice device, String language) async {
+    await saving?.future;
     if (error case final error?) return await Future.error(error);
     devices[device.endpoint] = language;
   }
@@ -221,17 +233,26 @@ class FakeAlerts implements AlertsRepository {
 class FakePush implements DevicePush {
   PushStatus current = .off;
   bool refuses = false;
+  bool asked = false;
   String? key;
 
   @override
   Future<PushStatus> status() async => current;
 
   @override
+  Future<String?> endpoint() async =>
+      current == .on ? 'https://push.example/1' : null;
+
+  @override
+  Future<void> allow() async {
+    asked = true;
+    if (!refuses) return;
+    current = .denied;
+    return await Future.error(StateError('permission denied'));
+  }
+
+  @override
   Future<PushDevice> turnOn(String publicKey) async {
-    if (refuses) {
-      current = .denied;
-      return await Future.error(StateError('permission denied'));
-    }
     key = publicKey;
     current = .on;
     return (

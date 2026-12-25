@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ui' show SemanticsAction;
 
 import 'package:flutter_test/flutter_test.dart';
@@ -174,7 +175,31 @@ void main() {
 
     await tester.tap(find.widgetWithText(ChoiceChip, '50\u00a0ml'));
     await tester.settle();
-    expect(find.textContaining('preços de um dia'), findsOneWidget);
+    expect(find.text('Sem preços para mostrar.'), findsOneWidget);
+  });
+
+  testWidgets('a sheet closed while it saves takes nothing with it', (
+    tester,
+  ) async {
+    final follows = FakeFollows();
+    await tester.pumpApp(
+      perfumes: perfumes(),
+      follows: follows,
+      at: '/perfume/1',
+      size: const Size(320, 1600),
+    );
+    await tester.tap(find.byTooltip('Seguir'));
+    await tester.settle();
+    final saving = follows.saving = Completer();
+    await tester.tap(find.widgetWithText(FilledButton, 'Seguir'));
+    await tester.pump();
+    await tester.tapAt(const Offset(10, 10));
+    await tester.pump(const Duration(milliseconds: 50));
+    saving.complete();
+    await tester.settle();
+    expect(find.text('Seguir este perfume'), findsNothing);
+    expect(find.text('Onde comprar'), findsOneWidget);
+    expect(find.byTooltip('A seguir. Alterar'), findsOneWidget);
   });
 
   testWidgets('the chart can be read out, day by day', (tester) async {

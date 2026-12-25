@@ -242,11 +242,12 @@ export async function refreshCatalogue(
   }
   if (read.next === null) {
     // Nothing is ever removed, but a list this short means its page changed.
+    // Read it was, either way: asking again now would read the same pages.
+    await store.saveListProgress(shop, null);
     const { today, lately } = await store.listCounts(shop);
     if (today === 0 || today < lately / 2) {
       throw new Error(`${shop}'s list has only ${today} of ${lately} perfumes`);
     }
-    await store.saveListProgress(shop, null);
   }
   return read;
 }

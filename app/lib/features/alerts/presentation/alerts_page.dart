@@ -8,6 +8,7 @@ import '../../../core/formatters.dart';
 import '../../../core/strings.dart';
 import '../../../core/theme.dart';
 import '../../../core/widgets.dart';
+import '../../perfume/domain/perfume.dart';
 import '../../perfume/presentation/offer_text.dart';
 import '../domain/alerts_repository.dart';
 import 'alerts_cubit.dart';
@@ -161,6 +162,14 @@ class const _AlertRow(final PriceAlert alert, {required final bool isNew})
               Text(
                 [?alert.brand, alert.name].join(' '),
                 style: text.titleSmall,
+              ),
+              Text(
+                perfumeKind(
+                  strings,
+                  concentrationName(alert.concentration),
+                  alert.gender,
+                ),
+                style: text.bodySmall,
               ),
               const SizedBox(height: 2),
               Wrap(

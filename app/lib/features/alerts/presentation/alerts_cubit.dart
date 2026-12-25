@@ -55,6 +55,12 @@ class AlertsCubit extends Cubit<AlertsState> {
   /// Where this device's notifications go to, once it is saved.
   String? _endpoint;
 
+  /// Goes up when who is signed in leaves.
+  int _account = 0;
+
+  /// The last saving of this device, however it ended.
+  Future<void>? _saving;
+
   /// Earlier alerts stay until there are new ones.
   Future<void> load() async {
     final reading = ++_reading;
@@ -104,6 +110,7 @@ class AlertsCubit extends Cubit<AlertsState> {
 
   /// Straight from a tap: the browser asks for permission.
   Future<void> turnOn() => _change(() async {
+    await _push.allow();
     try {
       await _save();
     } on Object {
@@ -114,12 +121,11 @@ class AlertsCubit extends Cubit<AlertsState> {
   });
 
   Future<void> turnOff() => _change(() async {
+    final endpoint = _endpoint ?? await _push.endpoint();
     await _push.turnOff();
+    _endpoint = null;
     // Were this to fail, the push service says it is gone at the next alert.
-    if (_endpoint case final endpoint?) {
-      _endpoint = null;
-      await _repository.removeDevice(endpoint);
-    }
+    if (endpoint != null) await _repository.removeDevice(endpoint);
   });
 
   /// The notifications speak the app's language.
@@ -130,29 +136,41 @@ class AlertsCubit extends Cubit<AlertsState> {
   /// Before signing out: who left gets no more notifications here. The
   /// browser keeps them on, for whoever signs in next.
   Future<void> leaving() async {
-    final endpoint = _endpoint;
-    if (endpoint == null) return;
-    _endpoint = null;
     try {
-      await _repository
-          .removeDevice(endpoint)
-          .timeout(const Duration(seconds: 5));
+      await _forget().timeout(const Duration(seconds: 5));
     } on Object {
       // Signing out comes first.
     }
   }
 
+  Future<void> _forget() async {
+    await _saving;
+    // An earlier start may have saved it, and this one not.
+    final endpoint = _endpoint ?? await _push.endpoint();
+    _endpoint = null;
+    if (endpoint != null) await _repository.removeDevice(endpoint);
+  }
+
   /// Signed out.
   void clear() {
     _reading++;
+    _account++;
     _endpoint = null;
     emit(const AlertsState());
   }
 
-  Future<void> _save() async {
+  Future<void> _save() {
+    final done = _saveDevice();
+    _saving = done.then((_) {}, onError: (Object _) {});
+    return done;
+  }
+
+  Future<void> _saveDevice() async {
+    final account = _account;
     final device = await _push.turnOn(await _repository.pushKey());
     await _repository.saveDevice(device, _language().code);
-    _endpoint = device.endpoint;
+    // For who has left: whoever is next saves it as theirs.
+    if (account == _account) _endpoint = device.endpoint;
   }
 
   Future<void> _saveAgain() async {

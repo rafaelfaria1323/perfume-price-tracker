@@ -125,10 +125,10 @@ export class PostgresPushStore implements PushStore {
 
   async pending(): Promise<PendingPush[]> {
     const rows = await this.#sql<PendingPush[]>`
-      select alert::int, perfume::int, brand, name, offer_type as "offerType", size_ml as "sizeMl",
+      select alert::int, perfume::int, brand, name, gender, concentration, offer_type as "offerType", size_ml as "sizeMl",
         shop, total_cents as "totalCents", delivery_known as "deliveryKnown",
         endpoint, p256dh, auth, language, app
-      from public.pending_pushes() with ordinality as p(alert, perfume, brand, name, offer_type,
+      from public.pending_pushes() with ordinality as p(alert, perfume, brand, name, gender, concentration, offer_type,
         size_ml, shop, total_cents, delivery_known, endpoint, p256dh, auth, language, app, place)
       order by place`;
     return rows.map((row) => ({ ...row }));

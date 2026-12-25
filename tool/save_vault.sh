@@ -14,10 +14,15 @@ VAPID=$(node -e '
   const secret = Buffer.from(pair.getPrivateKey("hex").padStart(64, "0"), "hex");
   console.log(open + " " + secret.toString("base64url"));
 ')
+# The log of a public repository is public. (REFRESH_SECRET is a GitHub secret,
+# hidden already.)
+[ -z "${GITHUB_ACTIONS:-}" ] || echo "::add-mask::${VAPID#* }"
 export PROJECT_URL REFRESH_SECRET VAPID_PUBLIC=${VAPID% *} VAPID_PRIVATE=${VAPID#* }
 
 # \getenv: on the command line they could be read by others on the machine.
 psql "$url" -X -q -v ON_ERROR_STOP=1 -o /dev/null --single-transaction <<'SQL'
+-- An error in full shows the row it was about.
+\set VERBOSITY terse
 \getenv project_url PROJECT_URL
 \getenv refresh_secret REFRESH_SECRET
 \getenv vapid_public VAPID_PUBLIC

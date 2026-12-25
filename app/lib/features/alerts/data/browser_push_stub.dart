@@ -5,6 +5,12 @@ class const BrowserPush() implements DevicePush {
   Future<PushStatus> status() async => .unsupported;
 
   @override
+  Future<String?> endpoint() async => null;
+
+  @override
+  Future<void> allow() => throw UnsupportedError('no browser');
+
+  @override
   Future<PushDevice> turnOn(String publicKey) =>
       throw UnsupportedError('no browser');
 

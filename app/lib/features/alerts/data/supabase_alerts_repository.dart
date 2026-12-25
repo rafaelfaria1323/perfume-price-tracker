@@ -8,8 +8,8 @@ import '../domain/device_push.dart';
 class const SupabaseAlertsRepository(final SupabaseClient _client)
     implements AlertsRepository {
   static const _columns =
-      'id, perfume_id, brand, name, shop_name, offer_type, size_ml, '
-      'total_cents, delivery_known, created_at, read_at';
+      'id, perfume_id, brand, name, gender, concentration, shop_name, '
+      'offer_type, size_ml, total_cents, delivery_known, created_at, read_at';
 
   @override
   Future<List<PriceAlert>> load() async {
@@ -26,6 +26,8 @@ class const SupabaseAlertsRepository(final SupabaseClient _client)
           perfumeId: row['perfume_id'] as int,
           brand: row['brand'] as String?,
           name: row['name'] as String,
+          concentration: row['concentration'] as String,
+          gender: row['gender'] as String,
           shopName: row['shop_name'] as String,
           type: OfferType.fromCode(row['offer_type'] as String),
           sizeMl: row['size_ml'] as int?,

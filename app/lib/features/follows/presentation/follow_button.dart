@@ -116,7 +116,8 @@ class _FollowSheetState extends State<_FollowSheet> {
     final done = await change;
     if (!mounted) return;
     if (done) {
-      Navigator.pop(context);
+      // Closed by hand meanwhile, it would take the page with it.
+      if (ModalRoute.of(context)?.isCurrent ?? false) Navigator.pop(context);
     } else {
       setState(() {
         _busy = false;

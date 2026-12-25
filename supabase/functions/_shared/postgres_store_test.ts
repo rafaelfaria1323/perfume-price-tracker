@@ -151,6 +151,8 @@ Deno.test({ name: "the store, on a real database", ignore: !url }, async () => {
       perfume: id,
       brand: "Dior",
       name: "Un",
+      concentration: "eau de parfum",
+      gender: "",
       offerType: "bottle",
       sizeMl: 80,
       shop: "Primor",

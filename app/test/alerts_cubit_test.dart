@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:perfume_price_tracker/core/app_language.dart';
 import 'package:perfume_price_tracker/features/alerts/domain/device_push.dart';
@@ -80,6 +82,52 @@ void main() {
     cubit.clear();
     await cubit.load();
     expect(repository.devices, {'https://push.example/1': 'en'});
+  });
+
+  test(
+    'leaving while this device is still being saved, or it was not',
+    () async {
+      push.current = .on;
+      final loading = cubit.load();
+      repository.saving = Completer();
+      await Future<void>.delayed(Duration.zero);
+      final leaving = cubit.leaving();
+      repository.saving!.complete();
+      await leaving;
+      await loading;
+      expect(repository.devices, isEmpty);
+
+      // Saved at an earlier start; this time there was no answer.
+      repository
+        ..saving = null
+        ..devices['https://push.example/1'] = 'pt'
+        ..keyError = StateError('offline');
+      cubit.clear();
+      await cubit.load();
+      await cubit.leaving();
+      expect(repository.devices, isEmpty);
+    },
+  );
+
+  test('a device saved for who has left is saved again for the next', () async {
+    push.current = .on;
+    repository.saving = Completer();
+    final late = cubit.load();
+    await Future<void>.delayed(Duration.zero);
+    cubit.clear();
+    repository.saving!.complete();
+    await late;
+    repository
+      ..saving = null
+      ..devices.clear();
+    await cubit.load();
+    expect(repository.devices, hasLength(1));
+  });
+
+  test('the browser is asked before anything else, straight from the tap', () {
+    repository.error = StateError('offline');
+    unawaited(cubit.turnOn());
+    expect(push.asked, isTrue);
   });
 
   test('leaving is never stopped by the connection', () async {

@@ -436,7 +436,11 @@ class const _History(final PerfumeState state) extends StatelessWidget {
     } else {
       child = history.isEnough
           ? PriceHistoryChart(history)
-          : Text(strings.historyShort);
+          : Text(
+              history.points.isEmpty
+                  ? strings.historyNone
+                  : strings.historyShort,
+            );
     }
     return Column(
       children: [

@@ -23,9 +23,16 @@ typedef PushDevice = ({
 abstract interface class DevicePush {
   Future<PushStatus> status();
 
-  /// Asks for permission the first time, so only straight from a tap. On a
-  /// device that is on already: its address, renewed for another key.
+  /// Asks for permission the first time, so only straight from a tap: a
+  /// browser may refuse after waiting for anything else. Fails without it.
+  Future<void> allow();
+
+  /// Once allowed. On a device that is on already: its address, renewed for
+  /// another key.
   Future<PushDevice> turnOn(String publicKey);
+
+  /// Null when it is off.
+  Future<String?> endpoint();
 
   Future<void> turnOff();
 }

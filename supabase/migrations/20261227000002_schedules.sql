@@ -47,16 +47,18 @@ as $$
     where exists (select from public.followed_due())
 $$;
 
--- One call reads only part of a long list; the next goes on from there.
+-- One call reads only part of a long list; the next goes on from there. What
+-- was left unfinished on another day starts again.
 alter table public.shops
   add column list_from int not null default 0,
+  add column list_from_at timestamptz,
   add column list_read_at timestamptz;
 
 create function public.save_list_progress(shop text, next int) returns void
 language sql security definer
 set search_path = ''
 as $$
-  update public.shops set list_from = coalesce(next, 0),
+  update public.shops set list_from = coalesce(next, 0), list_from_at = now(),
       list_read_at = case when next is null then now() else list_read_at end
     where id = shop
 $$;
@@ -65,7 +67,8 @@ create function public.ask_list(shop text) returns void
 language sql security definer
 set search_path = ''
 as $$
-  select public.ask_function('refresh', jsonb_build_object('catalogue', s.id, 'from', s.list_from))
+  select public.ask_function('refresh', jsonb_build_object('catalogue', s.id, 'from',
+      case when s.list_from_at > now() - interval '1 day' then s.list_from else 0 end))
     from public.shops s
     where s.id = shop and (s.list_read_at is null or s.list_read_at < now() - interval '1 day')
 $$;

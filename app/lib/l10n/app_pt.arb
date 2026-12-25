@@ -167,9 +167,9 @@
   "followTypes": "Tipos",
   "typeMissing": "Escolha pelo menos um tipo.",
   "target": "Preço-alvo (€)",
-  "targetHelp": "Portes incluídos, quando a loja os indica. Deixe vazio para seguir sem avisos.",
+  "targetHelp": "Portes incluídos, quando a loja os indica. Deixe vazio para seguir sem alertas.",
   "targetWrong": "Escreva um preço, por exemplo 74,99.",
-  "followNote": "Os preços são verificados todas as manhãs. Os avisos aparecem em Alertas, onde pode ativar as notificações.",
+  "followNote": "Os preços são verificados todas as manhãs. Quando uma loja chega ao preço-alvo, o alerta aparece em Alertas, onde pode ativar as notificações.",
   "save": "Guardar",
   "unfollow": "Deixar de seguir",
   "notSaved": "Não foi possível guardar. Verifique a ligação e tente de novo.",
@@ -227,7 +227,7 @@
       }
     }
   },
-  "alertOn": "Avisado a {date}",
+  "alertOn": "Alerta de {date}",
   "@alertOn": {
     "placeholders": {
       "date": {
@@ -245,8 +245,9 @@
   "pushFailed": "Não foi possível mudar as notificações. Tente de novo.",
   "history": "Evolução do preço",
   "historyChoose": "Escolha um tamanho para ver como o preço evoluiu.",
-  "historyShort": "Só há preços de um dia para este tamanho.",
-  "historyNote": "O mais baixo de cada dia, sem portes. Toque no gráfico para ver outro dia.",
+  "historyShort": "Ainda só há preços de um dia.",
+  "historyNone": "Sem preços para mostrar.",
+  "historyNote": "O mais baixo de cada dia, sem portes. Entre duas verificações vale o preço da primeira. Toque no gráfico para ver outro dia.",
   "historyNoPrice": "sem preço",
   "startFailed": "Não foi possível abrir a aplicação. Verifique a ligação e recarregue a página."
 }

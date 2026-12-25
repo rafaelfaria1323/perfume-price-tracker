@@ -53,7 +53,7 @@ reset role;
 do $$ begin
   assert (select array_agg(alert || ' ' || language order by language) from pending_pushes()) = '{"1 en","1 pt"}',
     (select string_agg(p::text, ' ') from pending_pushes() p);
-  assert (select brand = 'Dior' and name = 'Un' and perfume = 1 and offer_type = 'bottle' and size_ml = 80
+  assert (select brand = 'Dior' and name = 'Un' and concentration = 'parfum' and gender = '' and perfume = 1 and offer_type = 'bottle' and size_ml = 80
     and shop = 'Primor' and total_cents = 9000 and delivery_known from pending_pushes() limit 1);
 end $$;
 set local role authenticated;

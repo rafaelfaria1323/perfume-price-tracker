@@ -278,7 +278,7 @@ Deno.test("a long list is read in parts, each going on from the last", async () 
   assertEquals(t.store.progress, [240, 360, null]);
 });
 
-Deno.test("a list with nothing, or half of what it had, is reported", async () => {
+Deno.test("a list with nothing, or half of what it had, is reported once", async () => {
   const none = setUp({ "product_product.xml": xml(scissors) });
   none.store.counts = { today: 0, lately: 0 };
   await assertRejects(
@@ -286,6 +286,8 @@ Deno.test("a list with nothing, or half of what it had, is reported", async () =
     Error,
     "0 of 0",
   );
+  // It was read: asking again five minutes later would read the same.
+  assertEquals(none.store.progress, [null]);
   const half = setUp({ "product_product.xml": xml(primorUrl) });
   half.store.counts = { today: 1, lately: 3 };
   await assertRejects(
@@ -293,7 +295,7 @@ Deno.test("a list with nothing, or half of what it had, is reported", async () =
     Error,
     "1 of 3",
   );
-  assertEquals(half.store.progress, [], "not read");
+  assertEquals(half.store.progress, [null]);
 });
 
 Deno.test("what happened to the last reading is told to who comes next", async () => {
