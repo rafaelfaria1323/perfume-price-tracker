@@ -31,7 +31,7 @@ const SET =
   /^(?:conjunto|coffret|estojo|caixa|cracker)(?:\s+de\s+(?:presente|oferta))?\s+/i;
 /** Where what else is in the box begins: "100 ml + Gel de banho", "30 ml e
  * Refil 200 ml". */
-const AND_MORE = /\+|(?<=\dml|\d ml)\s+e\s/i;
+const AND_MORE = /\+|(?<=\dml|\d ml)\s+[e&]\s/i;
 const isSet = (line: string) => SET.test(line) || AND_MORE.test(line);
 // Many small ones, to try.
 const SAMPLES = /descoberta|d[eé]couverte|miniaturas\b|\d\s*x\s*\d/i;
@@ -65,7 +65,8 @@ export function listedName(
   const before = line.slice(0, concentration.index).replace(SET, "")
     .replace(/^l['’]\s*$/i, "");
   const after = line.slice(concentration.index! + concentration[0].length);
-  const words = after.replace(FORMAT, " ").replace(FOR_HER, " ")
+  const unbottled = after.replace(FORMAT, " ");
+  const words = unbottled.replace(FOR_HER, " ")
     .replace(FOR_HIM, " ").split(/[\s,-]+/).filter(Boolean);
   // Alone, a scent is another version: "Gentleman Boisée". "Poudrée", "Nerolia
   // Vetiver": a word or two that are no scent go on with the name too. Of a
@@ -75,7 +76,7 @@ export function listedName(
     ? [version]
     : words.length <= 2 && !SCENT.test(words.join(" "))
     ? words
-    : after.match(/^\W*(intens[aeo]|absolue?)\b/i)?.slice(1) ?? [];
+    : unbottled.match(/^\W*(intens[aeo]|absolue?)\b/i)?.slice(1) ?? [];
   const said = name.toLowerCase().split(/\s+/);
   return [
     brand.replace(ST_LAURENT, "Yves Saint Laurent"),

@@ -297,6 +297,8 @@ Deno.test("My Origines: names", () => {
       key("Bright Crystal", "Eau de Toilette Absolu"),
       key("Olympéa Elixir", "Eau de Parfum Intenso"),
       key("Sì Passione", "Eau de parfum intensa floral ambarina"),
+      key("Libre", "Eau de Parfum Recarregável Intense Floral Amadeirado"),
+      key("Libre", "Eau de Parfum 50 ml Intense floral ambarado"),
       key("Irrésistible", "Eau de parfum Very Floral"),
       // "Boisée" and "Ambrée" elsewhere.
       key("Gentleman", "Eau de parfum Amadeirada"),
@@ -313,6 +315,8 @@ Deno.test("My Origines: names", () => {
       "absolu bright crystal x",
       "elixir intense olympea x",
       "intense passione si x",
+      "intense libre x",
+      "intense libre x",
       "floral irresistible very x",
       "boisee gentleman x",
       "boisee gentleman x",
@@ -358,6 +362,10 @@ Deno.test("My Origines: names", () => {
     type("Sì", "Caixa Sì Passione Eau de Parfum 50 ml + Formato de viagem"),
     ["passione si x", "gift_set"],
   );
+  assertEquals(type("Alien", "Eau de Parfum 100 ml & Leite corporal 75 ml"), [
+    "alien x",
+    "gift_set",
+  ]);
   assertEquals(type("Luna", "Cracker Eau de Toilette 10 ml + Creme"), [
     "luna x",
     "gift_set",
