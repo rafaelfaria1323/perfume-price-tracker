@@ -29,11 +29,23 @@ A few pages per shop, read once with an honest user agent. Not legal advice.
   in the address, 478 with "coffret" (not only perfume sets).
 - **No address in either list contains a tester word.** Testers may still
   exist under another name; not checked.
-- Primor's Portuguese site is `pt.primor.eu`. Its terms, prices and delivery
-  costs were not read (not allowed by the build session's network); the
-  Spanish site was read instead. To check before using it.
+- Primor's Portuguese site, `pt.primor.eu`, is the one to use. No ban found
+  in its general conditions. 37,704 products, about 3,680 with a fragrance
+  word in the address; none names a tester. Sizes and barcodes are in its GS1
+  structured data. Its robots.txt refuses search parameters, not products.
+- Perfumes & Companhia shows one size per page; the others have their own
+  address in the size buttons.
+- Delivery costs to Portugal: not found yet for either shop. Until they are
+  read, the app shows them as unknown.
 
-## Not checked yet
+## Scento (perfume information), read on 2026-12-25
 
-- Scento, Fragella (perfume information): blocked by the session's network.
-- Price lookup services (paid) and affiliate feeds: terms, cost and coverage.
+Free, no key, 1,600+ perfumes, notes included. The terms allow looking things
+up and building tools that read from it; not overloading it, nor copying it
+wholesale to rebuild a competing catalogue. Its documentation asks to cache
+answers. So: one lookup per perfume when it is opened, cached, never a bulk copy.
+
+## Later, not in the first version (Rafael, 2026-12-25: free sources only)
+
+- Price lookup services (paid), affiliate feeds, and shops that need an
+  agreement. Testers depend mostly on these.

@@ -42,6 +42,10 @@ price and spot fake discounts.
   so a one-off tester does not make every normal bottle look expensive.
 - Unknown delivery cost is shown as unknown, never as free.
 
+- **(call)** Exception: a gift set whose size is not stated is still shown,
+  labelled "size not stated", because leaving sets out would hide good prices.
+- **(call)** A refill is a fourth type, labelled like the others.
+
 ## Approaches
 
 1. **Look up any perfume when it is opened.** Widest choice; slower, probably
@@ -59,8 +63,8 @@ price and spot fake discounts.
   supports and labels them from the start, but may show few or none.
 - A shop is added only after its robots.txt and terms have been read and
   recorded in `docs/sources.md`.
-- Perfume information: Scento's free API is the first candidate. Its terms,
-  coverage and limits have not been read yet.
+- Perfume information: Scento's free API, looked up per perfume, cached and
+  credited with a link. Perfumes it does not know show no notes.
 
 ### Checked on 2026-12-25 (details in `docs/sources.md`)
 
@@ -69,14 +73,17 @@ price and spot fake discounts.
 - **(call)** Search runs on our own catalogue, built from the shops' public
   product lists; opening a perfume then reads its product pages.
 - Neither candidate names any tester in its product list, so testers need a
-  further source, left for later. Scento's terms are still to be read.
+  further source, left for later. Scento's terms are read and
+  suit this use.
 
 ## How it is built (call)
 
-The same tools as the motorcycle tracker, which are known to work: Flutter
-web app, Supabase (database, login, schedules), a Dart collector run by
-GitHub Actions. Each source sits behind one adapter interface, so a shop can
-be added or dropped without touching the rest. Rules, no AI.
+Flutter web app and Supabase (database, login, schedules), as in the
+motorcycle tracker. One difference: shop pages are read by a Supabase Edge
+Function (TypeScript) instead of a Dart collector on GitHub Actions, because
+opening a perfume must show prices in seconds, not after a workflow starts.
+The daily check uses the same function, so each shop has one parser. Each
+source sits behind one adapter interface. Rules, no AI.
 
 ## Left to the builder
 
