@@ -57,7 +57,7 @@ class FakePerfumes implements PerfumeRepository {
 
   @override
   Future<PerfumeDetails?> load(int id) async {
-    if (loadError case final error?) return Future.error(error);
+    if (loadError case final error?) return await Future.error(error);
     return saved;
   }
 

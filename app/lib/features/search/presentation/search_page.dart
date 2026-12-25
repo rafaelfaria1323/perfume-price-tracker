@@ -4,11 +4,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/app_language.dart';
 import '../../../core/formatters.dart';
 import '../../../core/language_cubit.dart';
 import '../../../core/strings.dart';
-import '../../../core/theme.dart';
 import '../../../core/widgets.dart';
 import '../../auth/domain/auth_repository.dart';
 import '../../perfume/domain/perfume.dart';

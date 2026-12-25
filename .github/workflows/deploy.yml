@@ -58,3 +58,47 @@ jobs:
           ref=$(tool/project_ref.sh "$SUPABASE_DB_URL")
           supabase secrets set "REFRESH_SECRET=$REFRESH_SECRET" --remote="$ref" --yes
           supabase functions deploy refresh --use-api --remote="$ref" --yes
+
+  # The app needs the tables and the function above it.
+  web:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Are the secrets there?
+        id: ready
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          missing=()
+          for name in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID; do
+            [ -n "${!name}" ] || missing+=("$name")
+          done
+          if [ ${#missing[@]} -eq 0 ]; then
+            echo "yes=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::The app was not published. Missing secrets: ${missing[*]} (docs/hosting.md)"
+          fi
+      - uses: actions/checkout@v7
+        if: steps.ready.outputs.yes
+      - uses: subosito/flutter-action@v2
+        if: steps.ready.outputs.yes
+        with:
+          channel: stable
+          flutter-version-file: app/.fvmrc
+          cache: true
+      - run: make app-build
+        if: steps.ready.outputs.yes
+      # The first run creates the site.
+      - name: Publish to Cloudflare Pages
+        if: steps.ready.outputs.yes
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SITE: perfume-price-tracker
+        run: |
+          npm install --global --no-fund --no-audit wrangler@4
+          wrangler pages project list | grep -qw "$SITE" ||
+            wrangler pages project create "$SITE" --production-branch=main
+          wrangler pages deploy app/build/web --project-name="$SITE" --branch=main --commit-dirty=true

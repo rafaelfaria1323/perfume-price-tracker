@@ -3,7 +3,8 @@
 Personal web app (owner: Rafael): search a perfume, see its information and
 which shops sell it at what price, follow it, be alerted when it gets cheap.
 Design: `docs/superpowers/specs/`; plan: `docs/superpowers/plans/`; what may
-be read, and why: `docs/sources.md`; accounts and secrets: `docs/hosting.md`.
+be read, and why: `docs/sources.md`; accounts and secrets: `docs/hosting.md`;
+how the app looks, and why: `docs/look.md`.
 
 ## Working on it
 
@@ -18,13 +19,17 @@ be read, and why: `docs/sources.md`; accounts and secrets: `docs/hosting.md`.
 
 ## Commands
 
-`make check` runs everything CI runs: `make db-test` (migrations and SQL tests
+`make check` runs what CI runs for everything but the app: `make db-test` (migrations and SQL tests
 on a local Postgres), `make functions-test` (Deno format, lint and tests;
 `DENO="npx deno"` where Deno is not installed) and `make tool-test` (the scripts
 in `tool/`; needs shellcheck).
 
-Merging to `main` applies the new migrations and deploys the function
-(`deploy.yml`); the shops' lists are read by `catalogue.yml`, started by hand.
+The app needs Flutter (`app/.fvmrc`): `make app-check` (format, analyze, test),
+`make app-build`, `make app-run`, `make app-screenshots` (pictures of the
+screens; CI keeps them with each pull request).
+
+Merging to `main` applies the new migrations, deploys the function and publishes
+the app (`deploy.yml`); the shops' lists are read by `catalogue.yml`, started by hand.
 
 ## Fetching rules (do not loosen without asking Rafael)
 
@@ -45,3 +50,13 @@ Merging to `main` applies the new migrations and deploys the function
   by whom they are granted to.
 - Money is integer cents (EUR), sizes integer ml. Unknown delivery is null and
   shown as unknown, never as free.
+
+## App rules
+
+- Per feature: `domain/` and the cubits are plain Dart (`package:bloc`, no
+  Flutter), `data/` talks to Supabase, `presentation/` draws.
+- Texts only from the ARB files (`context.strings`), prices through
+  `Formatters`; colours and text styles only from `core/theme.dart`.
+- A price is never shown without what it is for: type, size, whether delivery is
+  known, and on the perfume's page when it was checked.
+- Everything fits 320 px with text at 200 % (the page tests check it).

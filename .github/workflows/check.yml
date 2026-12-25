@@ -51,16 +51,40 @@ jobs:
           flutter-version-file: app/.fvmrc
           cache: true
       - run: make app-check
-      - run: make app-build
       # To look at in the pull request; nothing is compared with them.
       - run: make app-screenshots
         if: always()
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: app
-          path: |
-            app/build/screenshots
-            app/build/web
-            app/pubspec.lock
+          name: screenshots
+          path: app/build/screenshots
+          retention-days: 7
+      # A run started by hand also writes them in its log, for a session that
+      # reaches GitHub but not its file storage: `tool/from_log.py`.
+      - name: The pictures and the lock file, as text
+        if: always() && github.event_name == 'workflow_dispatch'
+        run: |
+          for file in app/pubspec.lock app/build/screenshots/*.png; do
+            [ -f "$file" ] || continue
+            echo "BEGIN-FILE $(basename "$file")"
+            base64 -w 1000 "$file"
+            echo "END-FILE"
+          done
+
+  app-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version-file: app/.fvmrc
+          cache: true
+      - run: make app-build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: web
+          path: app/build/web
           retention-days: 7

@@ -19,7 +19,7 @@ class FakeAuth({@override var bool signedIn = true}) implements AuthRepository {
 
   @override
   Future<void> signIn(String email, String password) async {
-    if (error case final error?) return Future.error(error);
+    if (error case final error?) return await Future.error(error);
     _changes.add(signedIn = true);
   }
 
@@ -33,7 +33,7 @@ class FakeSearch implements SearchRepository {
 
   @override
   Future<List<PerfumeSummary>> search(String query) async {
-    if (error case final error?) return Future.error(error);
+    if (error case final error?) return await Future.error(error);
     return results;
   }
 }

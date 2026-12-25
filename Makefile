@@ -25,7 +25,7 @@ app-get: ## Install the app's packages and make its texts
 app-check: app-get ## Format, analyze and test the app
 	cd app && dart format --output=none --set-exit-if-changed lib test
 	cd app && flutter analyze
-	cd app && flutter test --exclude-tags=screenshots
+	cd app && flutter test --exclude-tags=screenshots --reporter=compact
 
 app-build: app-get ## The app for the web, in app/build/web
 	cd app && flutter build web --release --dart-define-from-file=env/web.json
