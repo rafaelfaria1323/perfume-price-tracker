@@ -1,13 +1,15 @@
 // The only way out to the shops and to Scento. The rules are in CLAUDE.md
 // ("Fetching rules"); do not loosen them without asking Rafael.
+import type { ShopId } from "./types.ts";
 import { robotsAllows } from "./robots.ts";
 
-export type Source = "primor" | "pc" | "cheprofumo" | "scento";
+export type Source = ShopId | "scento";
 
 const ORIGINS: Record<Source, string> = {
   primor: "https://pt.primor.eu",
   pc: "https://www.perfumesecompanhia.pt",
   cheprofumo: "https://www.cheprofumo.com",
+  myorigines: "https://www.my-origines.com",
   scento: "https://www.scento.com",
 };
 const USER_AGENT = "perfume-price-tracker/0.1";

@@ -75,6 +75,34 @@ Portugal, and agreed to the app reading it (2026-12-25).
   checkout (Rafael, 2026-12-25). Whether a large order goes free is not known,
   so the 21 € are always counted. The 5 €, free from 79.99 €, is for Italy.
 
+## My Origines (normal bottles, refills and sets), read on 2026-12-25
+
+`www.my-origines.com/pt`, the Portuguese site of a French shop.
+
+- **Terms**: Rafael read its general conditions, which robots.txt keeps
+  programs out of: nothing about copying or programs. That is silence, not a
+  permission.
+- **robots.txt** opens the products and the lists by page number. It refuses
+  search, filters and sorting, so those are never used. A page after the last
+  leads to a refused address: the reader stops at the last one the page names.
+- **List**: by concentration, for women and for men, then the gift sets: 118
+  pages of 28 products, once a week. A list shows 1,000 products at most, and
+  that of women's eau de parfum has 1,149, so some 150 are not seen there.
+  2,720 products on that day: 2,212 bottles, 505 sets and 3 refills on pages of
+  their own. No testers.
+- **Product page**: every size on one page, with its price, barcode and stock,
+  refills too.
+- **Left out**: what the app cannot name with certainty. Sample boxes, body
+  care and mists; lines without a concentration we know, such as "Cologne"
+  (Jo Malone), "Perfume" (Fame) or "Elixir" (Y L'Elixir).
+- **For women or for men** is often not in the text. Two digits of the
+  shop's own reference say it: where another shop says it too, all 193 agreed.
+  Some 6 % of what these digits call women's or men's is on both lists, and
+  the app shows it as the digits say.
+- **By brand and name**, 905 are in Primor's or Perfumes & Companhia's list;
+  barcodes join more once pages are opened.
+- **Delivery** to Portugal by CTT: 4.95 €, free from 59 € (its delivery page).
+
 ## Scento (perfume information), read on 2026-12-25
 
 Free, no key, 1,600+ perfumes, notes included. The terms allow looking things

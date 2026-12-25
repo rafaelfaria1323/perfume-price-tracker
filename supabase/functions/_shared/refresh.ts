@@ -1,6 +1,6 @@
 // What happens when a perfume is opened, every morning for the followed ones,
 // and once a week for each shop's list.
-import { PageGone, type Source, SourcePaused } from "./fetcher.ts";
+import { NotAllowed, PageGone, type Source, SourcePaused } from "./fetcher.ts";
 import { brandAndName, parseAddress, parseName } from "./naming.ts";
 import { lookUpInfo, type PerfumeInfo } from "./scento.ts";
 import {
@@ -10,6 +10,7 @@ import {
   type ShopAdapter,
 } from "./shops/adapter.ts";
 import { cheProfumo } from "./shops/che_profumo.ts";
+import { myOrigines } from "./shops/my_origines.ts";
 import { perfumesCompanhia } from "./shops/perfumes_companhia.ts";
 import { primor } from "./shops/primor.ts";
 import type { Concentration, Gender, OfferType, ShopId } from "./types.ts";
@@ -96,6 +97,7 @@ const ADAPTERS: Record<ShopId, ShopAdapter> = {
   primor,
   pc: perfumesCompanhia,
   cheprofumo: cheProfumo,
+  myorigines: myOrigines,
 };
 // An Edge Function may run 150 s; a page with all its sizes takes up to 40 s.
 const BUDGET_MS = 90_000;
@@ -237,7 +239,10 @@ export async function refreshCatalogue(
       return await ADAPTERS[shop].readList((url) => get(shop, url), from);
     } catch (error) {
       // Not a list any more: asked for again next week, not in five minutes.
-      if (error instanceof PageNotUnderstood) {
+      if (
+        error instanceof PageNotUnderstood || error instanceof PageGone ||
+        error instanceof NotAllowed
+      ) {
         await store.saveListProgress(shop, null);
       }
       throw error;

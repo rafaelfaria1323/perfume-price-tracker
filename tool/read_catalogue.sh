@@ -4,7 +4,8 @@
 set -euo pipefail
 
 from=0
-# A list has some 3 parts; 20 is there so that a mistake cannot go on for ever.
+# The longest list has some 12 parts; 20 is there so that a mistake cannot go on
+# for ever.
 for _ in $(seq 20); do
   answer=$(curl --fail-with-body -sS --max-time 170 \
     -H "x-refresh-secret: $REFRESH_SECRET" -H "content-type: application/json" \

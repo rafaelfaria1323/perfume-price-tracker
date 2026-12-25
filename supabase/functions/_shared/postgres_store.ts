@@ -15,10 +15,10 @@ import type { ShopId } from "./types.ts";
 
 export type Sql = postgres.Sql;
 
-/** Three connections: the three shops of a perfume are read side by side. */
+/** Four connections: the four shops of a perfume are read side by side. */
 export const connect = (url: string): Sql =>
   postgres(url, {
-    max: 3,
+    max: 4,
     prepare: false,
     idle_timeout: 20,
     connect_timeout: 10,

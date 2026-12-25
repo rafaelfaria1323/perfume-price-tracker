@@ -41,7 +41,7 @@ by pg_cron (`docs/hosting.md`, 5); `catalogue.yml` reads the lists by hand.
 ## Fetching rules (do not loosen without asking Rafael)
 
 - Only `pt.primor.eu`, `www.perfumesecompanhia.pt`, `www.cheprofumo.com`
-  (Rafael, 2026-12-25) and `www.scento.com`.
+  and `www.my-origines.com` (Rafael, 2026-12-25), and `www.scento.com`.
 - Per shop: never parallel, at least 6 s apart, robots.txt obeyed (read again
   after 24 h). On 403, 429, 503 or a page that is not what was asked for: stop
   and pause the shop 24 h, no retry. Honest user agent.
