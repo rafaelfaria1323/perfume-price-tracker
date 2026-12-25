@@ -109,6 +109,20 @@ void main() {
     },
   );
 
+  test('leaving that took too long leaves the next account alone', () async {
+    push.current = .on;
+    final hung = repository.saving = Completer();
+    unawaited(cubit.load());
+    await Future<void>.delayed(Duration.zero);
+    final leaving = cubit.leaving();
+    cubit.clear();
+    repository.saving = null;
+    await cubit.load();
+    hung.complete();
+    await leaving;
+    expect(repository.devices, hasLength(1));
+  });
+
   test('a device saved for who has left is saved again for the next', () async {
     push.current = .on;
     repository.saving = Completer();

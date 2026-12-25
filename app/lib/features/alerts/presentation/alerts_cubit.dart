@@ -144,7 +144,10 @@ class AlertsCubit extends Cubit<AlertsState> {
   }
 
   Future<void> _forget() async {
+    final account = _account;
     await _saving;
+    // It took too long, and someone else is signed in by now.
+    if (account != _account) return;
     // An earlier start may have saved it, and this one not.
     final endpoint = _endpoint ?? await _push.endpoint();
     _endpoint = null;
