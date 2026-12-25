@@ -1,39 +1,54 @@
 -- What the Edge Functions write, each call all or nothing.
 
 -- The shop's list. An address already known keeps its perfume, which may
--- since have been merged into another one.
+-- since have been merged into another one. "Para ele" and "para ela" are never
+-- one perfume; an address that says neither joins either, but not when there
+-- are both.
 create function public.save_catalogue(shop text, products jsonb) returns int
 language plpgsql security definer
 set search_path = ''
 as $$
-declare added int;
+declare
+  item record;
+  target public.perfumes;
+  added int := 0;
 begin
   perform pg_advisory_xact_lock(1);
-  create temporary table listed on commit drop as
-    select distinct on (p.url) p.*
-    from jsonb_to_recordset(products) as p(
-      url text, title text, match_key text, concentration text, offer_type public.offer_type)
-    order by p.url;
-  update public.shop_products s set last_listed_at = now()
-    from pg_temp.listed l where s.url = l.url;
-  delete from pg_temp.listed l
-    where exists (select from public.shop_products s where s.url = l.url);
-  insert into public.perfumes (name, match_key, concentration)
-    select distinct on (l.match_key, l.concentration) l.title, l.match_key, l.concentration
-    from pg_temp.listed l
-    order by l.match_key, l.concentration, length(l.title), l.title
-    on conflict (match_key, concentration) do nothing;
-  insert into public.shop_products (shop_id, url, title, offer_type, perfume_id)
-    select shop, l.url, l.title, l.offer_type, p.id
-    from pg_temp.listed l
-    join public.perfumes p on p.match_key = l.match_key and p.concentration = l.concentration;
-  get diagnostics added = row_count;
-  drop table pg_temp.listed;
+  for item in
+    select distinct on (p.url) p.*, s.id as known
+    from jsonb_to_recordset(products) as p(url text, title text, match_key text,
+      gender text, concentration text, offer_type public.offer_type)
+    left join public.shop_products s on s.url = p.url
+    order by p.url
+  loop
+    if item.known is not null then
+      update public.shop_products set last_listed_at = now() where id = item.known;
+      continue;
+    end if;
+    select p.* into target from public.perfumes p
+      where p.match_key = item.match_key and p.concentration = item.concentration
+        and (p.gender in ('', item.gender) or item.gender = '' and not exists (
+          select from public.perfumes other
+          where other.match_key = p.match_key and other.concentration = p.concentration
+            and other.gender <> p.gender))
+      order by p.gender = item.gender desc limit 1;
+    if target.id is null then
+      insert into public.perfumes (name, match_key, gender, concentration)
+        values (item.title, item.match_key, item.gender, item.concentration)
+        returning * into target;
+    elsif target.gender = '' and item.gender <> '' then
+      update public.perfumes set gender = item.gender where id = target.id;
+    end if;
+    insert into public.shop_products (shop_id, url, title, offer_type, perfume_id)
+      values (shop, item.url, item.title, item.offer_type, target.id);
+    added := added + 1;
+  end loop;
   return added;
 end $$;
 
 -- The offers of one page; returns its perfume, which changes when a barcode
--- shows that two perfumes are one. `complete`: every size was read, so an
+-- shows that two perfumes are one: of one house, one concentration and not for
+-- opposite genders, because a shop's wrong barcode could not be undone. `complete`: every size was read, so an
 -- offer not among them is no longer sold.
 create function public.save_page(
   product bigint, page_offers jsonb, complete boolean, page_brand text, page_name text
@@ -64,6 +79,9 @@ begin
       in_stock = excluded.in_stock,
       checked_at = excluded.checked_at;
 
+  -- Read in part, it has the same 6 hours: most of it was read just now.
+  update public.shop_products set retry_at = read_at + interval '6 hours', failed = not complete
+    where id = product;
   if complete then
     update public.offers set in_stock = false, checked_at = read_at
       where shop_product_id = product and checked_at < read_at;
@@ -87,6 +105,9 @@ begin
     join public.perfumes ours on ours.id = mine
     where o.shop_product_id = product and s.perfume_id <> mine
       and theirs.concentration = ours.concentration
+      and (theirs.gender = ours.gender or '' in (theirs.gender, ours.gender))
+      and (public.squash(theirs.brand) like '%' || public.squash(ours.brand)
+        or public.squash(ours.brand) like '%' || public.squash(theirs.brand))
   loop
     update public.shop_products set perfume_id = least(mine, twin)
       where perfume_id = greatest(mine, twin);
@@ -96,19 +117,22 @@ begin
   return mine;
 end $$;
 
--- The page answered but made no sense: keep the last known offers, with their
--- own check times, and wait the usual 6 hours before trying again.
-create function public.mark_unreadable(product bigint) returns void
+-- Nothing could be read: the last known offers stay, with their own check
+-- times. A page that made no sense gets the usual 6 hours and a look; one that
+-- did not answer is tried again sooner.
+create function public.mark_failed(product bigint, unreadable boolean) returns void
 language sql security definer
 set search_path = ''
 as $$
-  update public.shop_products set needs_review = true, checked_at = clock_timestamp()
+  update public.shop_products set failed = true, needs_review = needs_review or unreadable,
+      retry_at = clock_timestamp() +
+        case when unreadable then interval '6 hours' else interval '15 minutes' end
     where id = product
 $$;
 
 revoke all on function public.save_catalogue(text, jsonb),
   public.save_page(bigint, jsonb, boolean, text, text),
-  public.mark_unreadable(bigint) from public, anon, authenticated;
+  public.mark_failed(bigint, boolean) from public, anon, authenticated;
 grant execute on function public.save_catalogue(text, jsonb),
   public.save_page(bigint, jsonb, boolean, text, text),
-  public.mark_unreadable(bigint) to service_role;
+  public.mark_failed(bigint, boolean) to service_role;

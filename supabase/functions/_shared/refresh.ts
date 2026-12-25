@@ -9,7 +9,7 @@ import {
 } from "./shops/adapter.ts";
 import { perfumesCompanhia } from "./shops/perfumes_companhia.ts";
 import { primor } from "./shops/primor.ts";
-import type { Concentration, OfferType, ShopId } from "./types.ts";
+import type { Concentration, Gender, OfferType, ShopId } from "./types.ts";
 
 export interface Product {
   id: number;
@@ -23,6 +23,7 @@ export interface Listed {
   url: string;
   title: string;
   match_key: string;
+  gender: Gender;
   concentration: Concentration;
   offer_type: OfferType;
 }
@@ -38,8 +39,8 @@ export interface PerfumeRow {
 export interface Store {
   /** Null when there is no such perfume. */
   productsOf(perfume: number): Promise<Product[] | null>;
-  /** True when this caller is the one to read the page now. */
-  claimProduct(product: number): Promise<boolean>;
+  /** "read" for the one caller to read the page now, else how it stands. */
+  claimProduct(product: number): Promise<"read" | ShopStatus>;
   /** Returns the perfume, which changes when two turn out to be one. */
   savePage(
     product: number,
@@ -48,7 +49,7 @@ export interface Store {
     brand: string,
     name: string,
   ): Promise<number>;
-  markUnreadable(product: number): Promise<void>;
+  markFailed(product: number, unreadable: boolean): Promise<void>;
   perfumeOf(perfume: number): Promise<PerfumeRow>;
   saveInfo(perfume: number, info: PerfumeInfo | null): Promise<void>;
   /** How many of the shop's addresses were listed today, and in three weeks. */
@@ -71,7 +72,8 @@ export interface ListRead {
   next: number | null;
 }
 
-export type ShopStatus = "fresh" | "updated" | "failed" | "paused";
+/** "reading": someone else is, just now. */
+export type ShopStatus = "fresh" | "updated" | "reading" | "failed" | "paused";
 export interface Refreshed {
   perfume: number;
   shops: { shop: ShopId; status: ShopStatus }[];
@@ -103,9 +105,9 @@ export async function refreshPerfume(
         );
         if (statuses.includes("paused")) break;
       }
-      const worst = (["paused", "failed", "updated"] as const).find((s) =>
-        statuses.includes(s)
-      );
+      const worst = (["paused", "failed", "reading", "updated"] as const).find((
+        s,
+      ) => statuses.includes(s));
       return { shop, status: worst ?? "fresh" };
     }),
   );
@@ -119,7 +121,8 @@ async function refreshProduct(
   { store, get }: Deps,
   savedAs: (perfume: number) => void,
 ): Promise<ShopStatus> {
-  if (!await store.claimProduct(product.id)) return "fresh";
+  const claim = await store.claimProduct(product.id);
+  if (claim !== "read") return claim;
   const adapter = ADAPTERS[product.shop];
   try {
     const page = adapter.parsePage(
@@ -134,25 +137,35 @@ async function refreshProduct(
           ...adapter.parsePage(await get(product.shop, url), url).offers,
         );
       } catch (error) {
+        // One size no longer sold says nothing about the others.
+        if (error instanceof PageGone) continue;
         problem = error;
         break;
       }
     }
+    if (offers.length === 0) {
+      throw problem ?? new PageNotUnderstood("no size could be read");
+    }
     const { brand, name } = brandAndName(product.title, page.brand);
     savedAs(
-      await store.savePage(product.id, offers, problem === null, brand, name),
+      await store.savePage(
+        product.id,
+        [...new Map(offers.map((offer) => [offer.sku, offer])).values()],
+        problem === null,
+        brand,
+        name,
+      ),
     );
-    if (problem !== null) throw problem;
-    return "updated";
+    if (problem === null) return "updated";
+    console.error(`${product.url}, in part: ${problem}`);
+    return problem instanceof SourcePaused ? "paused" : "failed";
   } catch (error) {
     if (error instanceof SourcePaused) return "paused";
     if (error instanceof PageGone) {
       savedAs(await store.savePage(product.id, [], true, "", ""));
       return "updated";
     }
-    if (error instanceof PageNotUnderstood) {
-      await store.markUnreadable(product.id);
-    }
+    await store.markFailed(product.id, error instanceof PageNotUnderstood);
     console.error(`${product.url}: ${error}`);
     return "failed";
   }
@@ -214,6 +227,7 @@ function listedAs(shop: ShopId, url: string): Listed[] {
     url,
     title: perfume.title,
     match_key: perfume.matchKey,
+    gender: perfume.gender,
     concentration: perfume.concentration,
     offer_type: perfume.offerType,
   }];

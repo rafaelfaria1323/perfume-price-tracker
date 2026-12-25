@@ -1,7 +1,13 @@
 // Reads a product's address ("carolina-herrera-coffret-good-girl-blush-eau-de-
 // parfum-152472") into the perfume it is about. The shops' lists give nothing
 // else, and reading every page to find out would be thousands of requests.
-import type { Concentration, OfferType, ParsedName, ShopId } from "./types.ts";
+import type {
+  Concentration,
+  Gender,
+  OfferType,
+  ParsedName,
+  ShopId,
+} from "./types.ts";
 
 /** Lower case, no accents, words joined by single hyphens. */
 function slugOf(text: string): string {
@@ -17,7 +23,7 @@ const TESTER = word("testers?|sem-caixa|sin-caja");
 const GIFT_SET = word(
   "coffrets?|estojos?(-de-(presente|oferta))?|cofres?|conjuntos?|estuches?|gift-sets?",
 );
-const REFILL = word("recargas?|refills?|reffils?");
+const REFILL = word("recargas?|refil|refills?|reffils?");
 
 export function offerTypeOf(text: string): OfferType {
   const slug = slugOf(text);
@@ -54,6 +60,8 @@ const NOT_PERFUME = word(
     "body|cabelo|hair|oleo|l?huile|bucal|boca|batom|barba|cheveux|solide|banho|duche|balm|serum|maquilhagem",
 );
 
+const FOR_HIM = word("para-ele|homem|homens|hombre|masculino");
+const FOR_HER = word("para-ela|mulher|mulheres|mujer|feminino");
 const GENDER_AND_FORMAT = word(
   "para-(ele|ela)|para|homem|homens|mulher|mulheres|hombre|mujer|masculino|feminino|perfume|" +
     "unisex|unisexo|unissexo|\\d+-?ml|vap|spray|vaporizador|recarregave(l|is)|refillable",
@@ -120,6 +128,8 @@ export function parseAddress(shop: ShopId, url: string): ParsedName | null {
     return null;
   }
 
+  const [him, her] = [has(slug, FOR_HIM), has(slug, FOR_HER)];
+  const gender: Gender = him === her ? "" : him ? "m" : "w";
   for (const pattern of [TESTER, GIFT_SET, REFILL, GENDER_AND_FORMAT]) {
     slug = slug.replace(pattern, "-");
   }
@@ -135,7 +145,7 @@ export function parseAddress(shop: ShopId, url: string): ParsedName | null {
       i > 0 && LOWER_IN_TITLES.has(w) ? w : w[0].toUpperCase() + w.slice(1)
     )
     .join(" ");
-  return { title, matchKey: key.join(" "), concentration, offerType };
+  return { title, matchKey: key.join(" "), gender, concentration, offerType };
 }
 
 /** Text without accents, capitals, spaces or punctuation, to compare names. */

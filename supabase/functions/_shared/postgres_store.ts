@@ -1,7 +1,13 @@
 // The Edge Functions' own connection to the database (SUPABASE_DB_URL).
 import postgres from "postgres";
 import type { FetchState, Source } from "./fetcher.ts";
-import type { Listed, PerfumeRow, Product, Store } from "./refresh.ts";
+import type {
+  Listed,
+  PerfumeRow,
+  Product,
+  ShopStatus,
+  Store,
+} from "./refresh.ts";
 import type { PerfumeInfo } from "./scento.ts";
 import type { ParsedOffer } from "./shops/adapter.ts";
 import type { ShopId } from "./types.ts";
@@ -31,10 +37,10 @@ export class PostgresStore implements Store {
     return rows.length ? rows.map((row) => ({ ...row })) : null;
   }
 
-  async claimProduct(product: number): Promise<boolean> {
+  async claimProduct(product: number): Promise<"read" | ShopStatus> {
     const [row] = await this
-      .#sql`select public.claim_product(${product}) as mine`;
-    return row.mine;
+      .#sql`select public.claim_product(${product}) as answer`;
+    return row.answer;
   }
 
   async savePage(
@@ -60,8 +66,8 @@ export class PostgresStore implements Store {
     return row.id;
   }
 
-  async markUnreadable(product: number): Promise<void> {
-    await this.#sql`select public.mark_unreadable(${product})`;
+  async markFailed(product: number, unreadable: boolean): Promise<void> {
+    await this.#sql`select public.mark_failed(${product}, ${unreadable})`;
   }
 
   async perfumeOf(perfume: number): Promise<PerfumeRow> {

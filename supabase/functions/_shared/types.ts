@@ -2,6 +2,8 @@ export type ShopId = "primor" | "pc";
 
 export type OfferType = "bottle" | "tester" | "gift_set" | "refill";
 
+export type Gender = "" | "m" | "w";
+
 export type Concentration =
   | "eau de parfum"
   | "eau de toilette"
@@ -15,6 +17,8 @@ export interface ParsedName {
   title: string;
   /** The same for one perfume whatever the shop, type or word order. */
   matchKey: string;
+  /** For him, for her, or not said. */
+  gender: Gender;
   concentration: Concentration;
   offerType: OfferType;
 }

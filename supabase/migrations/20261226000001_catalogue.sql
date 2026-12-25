@@ -36,11 +36,13 @@ create table public.perfumes (
   name text not null,
   concentration text not null,
   match_key text not null,
+  -- 'm' or 'w' where a shop says so: two perfumes may differ in nothing else.
+  gender text not null default '' check (gender in ('', 'm', 'w')),
   info jsonb,
   info_checked_at timestamptz,
   search_key text not null generated always as
     (public.squash(coalesce(brand, '') || name || concentration)) stored,
-  unique (match_key, concentration)
+  unique (match_key, concentration, gender)
 );
 create index perfumes_search_key on public.perfumes
   using gin (search_key extensions.gin_trgm_ops);
@@ -115,17 +117,25 @@ cross join lateral (
 ) d
 where o.size_ml is not null or o.offer_type = 'gift_set';
 
+-- Every word must be there. Shops shorten brands ("Rabanne", "Armani") and
+-- people shorten concentrations.
 create function public.search_perfumes(q text, max int default 30)
-returns table (id bigint, brand text, name text, concentration text, lowest_cents int)
+returns table (id bigint, brand text, name text, gender text, concentration text, lowest_cents int)
 language sql stable
 set search_path = ''
 as $$
-  with words as (
+  with written as (
     select public.squash(w) as word
     from regexp_split_to_table(coalesce(q, ''), '\s+') w
-    where public.squash(w) <> ''
+  ), words as (
+    select case word when 'edp' then 'eaudeparfum' when 'edt' then 'eaudetoilette'
+      when 'edc' then 'eaudecologne' else word end as word
+    from written
+    where word not in ('', 'and')
+      and not (word = 'paco' and exists (select from written where word = 'rabanne'))
+      and not (word in ('giorgio', 'emporio') and exists (select from written where word = 'armani'))
   )
-  select p.id, p.brand, p.name, p.concentration,
+  select p.id, p.brand, p.name, p.gender, p.concentration,
     (select min(coalesce(o.total_cents, o.price_cents))
      from public.perfume_offers o where o.perfume_id = p.id and o.in_stock)
   from public.perfumes p

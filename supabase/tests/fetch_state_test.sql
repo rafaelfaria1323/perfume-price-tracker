@@ -35,15 +35,25 @@ end $$;
 
 -- Each page is read once, however many people open it.
 do $$ begin
-  assert claim_product(1), 'never read';
-  assert not claim_product(1), 'someone is reading it';
+  assert claim_product(1) = 'read', 'never read';
+  assert claim_product(1) = 'reading', 'someone is reading it';
   update shop_products set claimed_at = now() - interval '3 minutes';
-  assert claim_product(1), 'that reader died';
-  update shop_products set claimed_at = now() - interval '3 minutes', checked_at = now() - interval '5 hours';
-  assert not claim_product(1), 'read less than 6 hours ago';
-  update shop_products set checked_at = now() - interval '7 hours';
-  assert claim_product(1), 'old enough';
-  assert not claim_product(99), 'no such page';
+  assert claim_product(1) = 'read', 'that reader died';
+  update shop_products set claimed_at = now() - interval '3 minutes', retry_at = now() + interval '1 hour';
+  assert claim_product(1) = 'fresh', 'read less than 6 hours ago';
+  update shop_products set failed = true;
+  assert claim_product(1) = 'failed', 'and it had failed';
+  -- A pause is told every time, not only to the first who asks.
+  perform pause_source('primor', 'HTTP 403');
+  assert claim_product(1) = 'paused';
+  update shop_products set retry_at = now() - interval '1 minute';
+  assert claim_product(1) = 'paused' and claim_product(1) = 'paused';
+  update shop_products set failed = false, retry_at = now() + interval '1 hour';
+  assert claim_product(1) = 'fresh', 'read just before the pause';
+  update fetch_state set paused_until = null;
+  update shop_products set retry_at = now() - interval '1 minute';
+  assert claim_product(1) = 'read', 'old enough';
+  assert claim_product(99) is null, 'no such page';
 end $$;
 
 -- Only the Edge Functions.

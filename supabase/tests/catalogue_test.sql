@@ -106,3 +106,18 @@ begin
   end loop;
 end $$;
 reset role;
+
+-- The names people use, whatever the shops write.
+do $$ begin
+  update perfumes set brand = null, name = 'Rabanne 1 Million', concentration = 'eau de toilette' where id = 1;
+  update perfumes set brand = null, name = 'Armani Si', concentration = 'eau de parfum' where id = 2;
+  update perfumes set brand = null, name = 'Dolce Gabbana Light Blue', concentration = 'eau de toilette' where id = 3;
+  assert (select id from search_perfumes('paco rabanne 1 million')) = 1;
+  assert (select id from search_perfumes('giorgio armani sì edp')) = 2;
+  assert (select id from search_perfumes('emporio armani si')) = 2;
+  assert (select id from search_perfumes('dolce and gabbana light blue')) = 3;
+  assert (select id from search_perfumes('Dolce & Gabbana light blue EDT')) = 3;
+  assert (select count(*) from search_perfumes('armani si edt')) = 0;
+  assert (select count(*) from search_perfumes('and')) = 0, 'nothing but a filler';
+  assert (select count(*) from search_perfumes('paco')) = 0, 'alone it is a word like any other';
+end $$;

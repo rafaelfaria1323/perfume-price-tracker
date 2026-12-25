@@ -15,7 +15,12 @@ create table public.fetch_state (
 insert into public.fetch_state (source) values ('primor'), ('pc'), ('scento');
 alter table public.fetch_state enable row level security;
 
-alter table public.shop_products add column claimed_at timestamptz;
+alter table public.shop_products
+  add column claimed_at timestamptz,
+  -- Not to be read before.
+  add column retry_at timestamptz,
+  -- The last reading did not get everything; the offers say how old they are.
+  add column failed boolean not null default false;
 
 -- 0: go ahead. More: wait that many milliseconds and ask again. -1: paused.
 create function public.claim_fetch(source text) returns int
@@ -61,20 +66,29 @@ as $$
     where s.source = pause_source.source
 $$;
 
--- True for the one caller that should read this page now.
-create function public.claim_product(product bigint) returns boolean
-language sql security definer
+-- 'read' for the one caller that should read this page now. The others learn
+-- what they are looking at: 'fresh', 'failed', 'paused' or 'reading'.
+create function public.claim_product(product bigint) returns text
+language plpgsql security definer
 set search_path = ''
 as $$
-  with claimed as (
-    update public.shop_products set claimed_at = clock_timestamp()
-    where id = product
-      and (checked_at is null or checked_at < clock_timestamp() - interval '6 hours')
-      and (claimed_at is null or claimed_at < clock_timestamp() - interval '2 minutes')
-    returning 1
-  )
-  select exists (select from claimed)
-$$;
+declare
+  page public.shop_products;
+  right_now timestamptz;
+begin
+  select * into page from public.shop_products where id = product for update;
+  if not found then return null; end if;
+  right_now := clock_timestamp();
+  if page.retry_at > right_now and not page.failed then return 'fresh'; end if;
+  if exists (select from public.fetch_state s
+      where s.source = page.shop_id and s.paused_until > right_now) then
+    return 'paused';
+  end if;
+  if page.retry_at > right_now then return 'failed'; end if;
+  if page.claimed_at > right_now - interval '2 minutes' then return 'reading'; end if;
+  update public.shop_products set claimed_at = right_now where id = product;
+  return 'read';
+end $$;
 
 revoke all on public.fetch_state from anon, authenticated;
 revoke all on function public.claim_fetch(text), public.release_fetch(text),

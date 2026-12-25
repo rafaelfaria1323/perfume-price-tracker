@@ -196,3 +196,18 @@ Deno.test("brand and name, once a page has told us the brand", () => {
   assertEquals(brandAndName("Chanel", "Chanel"), { brand: "", name: "Chanel" });
   assertEquals(brandAndName("Chanel N5", ""), { brand: "", name: "Chanel N5" });
 });
+
+Deno.test("for him or for her, where the shop says it", () => {
+  const of = (slug: string) => primor(slug)?.gender;
+  assertEquals(of("calvin-klein-ck-in2u-para-ela-edt-51062"), "w");
+  assertEquals(of("calvin-klein-ck-in2u-para-ele-edt-51064"), "m");
+  assertEquals(of("pacha-ibiza-24-7-hombre-edt-51560"), "m");
+  assertEquals(of("x-y-eau-de-parfum-feminino-1"), "w");
+  assertEquals(of("dior-j-adore-eau-de-parfum-111694"), "");
+  assertEquals(of("x-y-eau-de-parfum-para-homem-e-mulher-1"), "");
+});
+
+Deno.test("a refill in Primor's words", () => {
+  assertEquals(offerTypeOf("Refil EDP 100ml"), "refill");
+  assertEquals(offerTypeOf("150 ml Não recarregável"), "bottle");
+});

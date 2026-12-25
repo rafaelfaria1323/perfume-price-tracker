@@ -125,3 +125,30 @@ Deno.test("Perfumes & Companhia: the list ends with a page without products", as
     },
   );
 });
+
+Deno.test("Perfumes & Companhia: no size chosen, so every size is elsewhere", async () => {
+  const at =
+    "https://www.perfumesecompanhia.pt/pt/yves-saint-laurent-libre-eau-de-parfum/23678M.html";
+  const html = await fixture("pc_no_size.html");
+  const page = perfumesCompanhia.parsePage(html, at);
+  assertEquals([page.brand, page.offers], ["Yves Saint Laurent", []]);
+  assertEquals(
+    page.moreUrls.map((u) =>
+      new URL(u).searchParams.get("dwvar_23678M_capacidade")
+    ),
+    ["30ml", "50ml", "90ml", "150ml"],
+  );
+  const noButtons = html.replaceAll("<button", "<span");
+  assertThrows(
+    () => perfumesCompanhia.parsePage(noButtons, at),
+    PageNotUnderstood,
+  );
+});
+
+Deno.test("Perfumes & Companhia: another product's page is refused", () => {
+  const other = url.replace("20536M", "7M");
+  assertThrows(
+    () => perfumesCompanhia.parsePage(bottle, other),
+    PageNotUnderstood,
+  );
+});

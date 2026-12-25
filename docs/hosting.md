@@ -35,8 +35,9 @@ Never paste these in a chat, an issue or a file: the repository may be public.
 1. **Actions > Deploy > Run workflow**: creates the tables and the function.
    It also runs by itself on every merge. Without the secrets it deploys
    nothing and says so.
-2. **Actions > Catalogue > Run workflow**: reads the shops' lists (under a
-   minute). Each shop answers with how many perfumes it listed.
+2. **Actions > Catalogue > Run workflow**: reads the shops' lists. Primor
+   takes seconds, Perfumes & Companhia about 5 minutes: 21 pages, politely.
+   It is done when each answers `"next":null`.
 
 ## 4. Cloudflare Pages (stage 2)
 

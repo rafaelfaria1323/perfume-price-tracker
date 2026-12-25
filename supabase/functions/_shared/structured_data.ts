@@ -30,6 +30,22 @@ export function structuredData(html: string): Json[] {
   return found;
 }
 
+/** The JSON object that starts at `start`, inside a script. */
+export function jsonAt(text: string, start: number): unknown {
+  let depth = 0;
+  // Strings whole, so that a brace inside one does not count.
+  for (const token of text.slice(start).matchAll(/"(?:[^"\\]|\\.)*"|[{}]/g)) {
+    if (token[0] === "{") depth++;
+    if (token[0] === "}" && --depth === 0) {
+      try {
+        return JSON.parse(text.slice(start, start + token.index + 1));
+      } catch {
+        return undefined;
+      }
+    }
+  }
+}
+
 /** Cents of a price in euros; anything else means the page changed. */
 export function centsOf(price: unknown, currency: unknown): number {
   const amount = typeof price === "string" && price.trim() !== ""
@@ -45,9 +61,15 @@ export function centsOf(price: unknown, currency: unknown): number {
 export const inStock = (availability: unknown): boolean =>
   /\/(InStock|LimitedAvailability|OnlineOnly)$/.test(textOf(availability));
 
-/** A barcode as 13 digits (14 stay 14): shops drop the leading zero. */
-export const gtinOf = (value: unknown): string | null =>
-  /^\d{8,14}$/.test(textOf(value)) ? textOf(value).padStart(13, "0") : null;
+/** A barcode as 13 digits (14 stay 14): shops drop the leading zero. Null when
+ * its check digit is wrong: perfumes are told apart by it. */
+export function gtinOf(value: unknown): string | null {
+  const text = textOf(value);
+  if (!/^\d{8,14}$/.test(text) || Number(text) === 0) return null;
+  const sum = [...text.padStart(14, "0")]
+    .reduce((total, digit, i) => total + Number(digit) * (i % 2 ? 1 : 3), 0);
+  return sum % 10 === 0 ? text.padStart(13, "0") : null;
+}
 
 /** The list of a set's items: "EDT 50 ml + Shower gel 200 ml". */
 export function contentsOf(description: unknown): string | null {
@@ -67,6 +89,9 @@ export function withContents(
   offers: ParsedOffer[],
   description: unknown,
 ): ParsedOffer[] {
-  if (offers.length !== 1 || offers[0].offerType !== "gift_set") return offers;
-  return [{ ...offers[0], contents: contentsOf(description) }];
+  const [only] = offers;
+  if (offers.length !== 1 || only.offerType !== "gift_set" || only.contents) {
+    return offers;
+  }
+  return [{ ...only, contents: contentsOf(description) }];
 }

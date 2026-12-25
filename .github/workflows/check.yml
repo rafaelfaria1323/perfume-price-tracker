@@ -35,5 +35,7 @@ jobs:
       - run: npm install --global --no-fund --no-audit deno@2.9.10
       - name: Migrations on main are untouched, new ones sort after them
         if: github.event_name == 'pull_request'
-        run: tool/check_migrations.sh "origin/${{ github.base_ref }}" HEAD
+        env:
+          BASE: ${{ github.base_ref }}
+        run: tool/check_migrations.sh "origin/$BASE" HEAD
       - run: make check

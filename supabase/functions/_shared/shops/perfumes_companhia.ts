@@ -29,6 +29,10 @@ function parseHtml(html: string, url: string): ParsedPage {
   const product = structuredData(html).find((d) => d["@type"] === "Product");
   const offer = listOf(product?.offers)[0];
   if (!product || !offer) throw new PageNotUnderstood("no product");
+  const asked = url.match(/\/(\d+M)\.html/)?.[1];
+  if (asked && !textOf(product.url).includes(`/${asked}.html`)) {
+    throw new PageNotUnderstood(`the page of ${textOf(product.url)}`);
+  }
   const sku = textOf(product.sku);
   if (!sku) throw new PageNotUnderstood("a product without a reference");
 
@@ -55,10 +59,15 @@ function parseHtml(html: string, url: string): ParsedPage {
     }
   }
   const named = offerTypeOf(`${textOf(product.name)} ${new URL(url).pathname}`);
+  const brand = isObject(product.brand)
+    ? textOf(product.brand.name)
+    : textOf(product.brand);
+  // No size chosen: only a price range, and every size has its own address.
+  if (offer["@type"] === "AggregateOffer" && moreUrls.size > 0) {
+    return { brand, offers: [], moreUrls: [...moreUrls] };
+  }
   return {
-    brand: isObject(product.brand)
-      ? textOf(product.brand.name)
-      : textOf(product.brand),
+    brand,
     offers: withContents([{
       sku,
       gtin: gtinOf(product.gtin13),

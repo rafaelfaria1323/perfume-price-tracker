@@ -18,6 +18,7 @@ Deno.test({ name: "the store, on a real database", ignore: !url }, async () => {
     title,
     match_key: title.toLowerCase(),
     concentration: "eau de parfum" as const,
+    gender: "" as const,
     offer_type: "bottle" as const,
   });
   const offer: ParsedOffer = {
@@ -59,7 +60,7 @@ Deno.test({ name: "the store, on a real database", ignore: !url }, async () => {
     assertEquals([
       await store.claimProduct(page),
       await store.claimProduct(page),
-    ], [true, false]);
+    ], ["read", "reading"]);
     assertEquals(await store.savePage(page, [offer], true, "Dior", "Un"), id);
     const [saved] =
       await sql`select price_cents, size_ml, offer_type, gtin from offers`;
@@ -97,7 +98,7 @@ Deno.test({ name: "the store, on a real database", ignore: !url }, async () => {
       info,
     );
 
-    await store.markUnreadable(page);
+    await store.markFailed(page, true);
     assertEquals(
       (await sql`select needs_review from shop_products where id = ${page}`)[0]
         .needs_review,
