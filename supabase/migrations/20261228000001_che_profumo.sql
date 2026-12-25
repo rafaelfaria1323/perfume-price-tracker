@@ -1,6 +1,8 @@
--- A third shop, mostly testers (docs/sources.md). Its 5 €, free from 79.99 €,
--- is for Italy: what delivery to Portugal costs is not known, and shown so.
-insert into public.shops (id, name) values ('cheprofumo', 'Che Profumo');
+-- A third shop, mostly testers (docs/sources.md). Its delivery to Portugal is
+-- what Rafael saw at its checkout; none is known to be free. The 5 €, free from
+-- 79.99 €, on its pages is for Italy.
+insert into public.shops (id, name, delivery_cents, delivery_checked_on)
+  values ('cheprofumo', 'Che Profumo', 2100, '2026-12-25');
 insert into public.fetch_state (source) values ('cheprofumo');
 
 comment on column public.offers.contents is

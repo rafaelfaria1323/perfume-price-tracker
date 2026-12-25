@@ -71,8 +71,9 @@ Portugal, and agreed to the app reading it (2026-12-25).
   ("no scatola"). "no cap" is shown as "Sem tampa".
 - **Barcodes** are on some pages only (1 of 4 testers looked at), so most
   products meet the other shops' by brand and name: 315 did on that day.
-- **Delivery** to Portugal: not known, and shown so. The 5 €, free from
-  79.99 €, is for Italy.
+- **Delivery** to Portugal: 21 €, "standard international shipping" at its
+  checkout (Rafael, 2026-12-25). Whether a large order goes free is not known,
+  so the 21 € are always counted. The 5 €, free from 79.99 €, is for Italy.
 
 ## Scento (perfume information), read on 2026-12-25
 

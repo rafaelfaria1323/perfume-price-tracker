@@ -1,4 +1,4 @@
--- The third shop: its delivery is unknown, never free, and its spellings are found.
+-- The third shop: its 21 € of delivery are counted, and its spellings are found.
 do $$
 declare
   page bigint;
@@ -16,9 +16,9 @@ begin
 
   select * into strict found from perfume_offers;
   assert found.shop_name = 'Che Profumo' and found.contents = 'no cap'
-    and found.delivery_cents is null and found.total_cents is null, found::text;
+    and found.delivery_cents = 2100 and found.total_cents = 10100, found::text;
   select * into strict found from search_perfumes('Bulgari omnia');
-  assert found.lowest_cents = 8000 and not found.lowest_delivery_known, found::text;
+  assert found.lowest_cents = 10100 and found.lowest_delivery_known, found::text;
   -- The page is another bottle now, with its cap: a remark read once does not stay.
   perform save_page(page, '[{"sku": "1", "gtin": null, "size_ml": 65, "offer_type": "tester",
     "contents": null, "price_cents": 8200, "in_stock": true}]', true, 'Bvlgari', 'Omnia');

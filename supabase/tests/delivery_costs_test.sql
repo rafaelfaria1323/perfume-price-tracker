@@ -11,5 +11,5 @@ begin
   select string_agg(coalesce(total_cents::text, 'unknown'), ' ' order by shop_id desc, price_cents)
     into totals from perfume_offers;
   assert totals = 'unknown 2500 2300 3500', totals;
-  assert (select array_agg(id) from shops where delivery_checked_on is null) = '{cheprofumo}', 'known by hand';
+  assert (select count(*) from shops where delivery_checked_on is null) = 0;
 end $$;

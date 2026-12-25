@@ -18,8 +18,8 @@ Delivery is to mainland Portugal: the cost, then the order it is free from.
 ## The short answer
 
 1. **Che Profumo was the one to add first**, and is in use (`sources.md`): an
-   Italian shop with 771 testers in stock, which delivers to Portugal. Still to
-   know: what that delivery costs.
+   Italian shop with 771 testers in stock, which delivers to Portugal for
+   21 €: the cheapest only when the discount is large.
 2. **Liberty Niche Boutique** is a second, small candidate: Portuguese, niche
    brands, 7 unboxed bottles. The one opened was sold out.
 3. The other big sellers need more: Makeup, MyPerfumeShop and El Roble forbid
@@ -31,7 +31,7 @@ Delivery is to mainland Portugal: the cost, then the order it is free from.
 
 | Shop | Country | Testers | Delivery to Portugal | Copying | Way in |
 |---|---|---|---|---|---|
-| **Che Profumo**, `www.cheprofumo.com` | Italy | 771 in stock, designer and niche, such as Amor Amor 100 ml at 44.50 € (read) | Delivers (Rafael); cost to Portugal ?. The 5 €, free from 79.99 €, is for Italy (read) | Its terms say nothing about it, and its legal notice is empty; robots.txt says product pages may be read (read) | **In use** (`sources.md`) |
+| **Che Profumo**, `www.cheprofumo.com` | Italy | 771 in stock, designer and niche, such as Amor Amor 100 ml at 44.50 € (read) | 21 € (Rafael); no free delivery known. The 5 €, free from 79.99 €, is for Italy (read) | Its terms say nothing about it, and its legal notice is empty; robots.txt says product pages may be read (read) | **In use** (`sources.md`) |
 | Makeup, `makeupstore.pt` | Poland, Portuguese site | Many, designer and niche; several seen were sold out (search) | Home 4.90 €, free from 25 €; pickup 2.50 €, free from 19 € (read) | Forbidden, rules 12.7 and 13.3 (read); a product page came back empty, as robot checks do | Written yes |
 | Notino, `notino.pt` | Czechia, Portuguese site | Some, on its Spanish site; those seen were sold out (search) | ? | Not read; the site refuses programs (403) | Affiliate programme on CJ (search); one directory lists a feed (search) |
 | Worten marketplace, `worten.pt` | Portugal | At least one, from a partner shop; how many is unknown (read) | Depends on the seller | Texts and images need its permission (read) | Affiliate programme on Awin (read); feed ? |
@@ -119,7 +119,7 @@ the price includes Portuguese VAT.
 
 ## What to do next, in order
 
-1. **Che Profumo**: done. Find out what delivery to Portugal costs.
+1. **Che Profumo**: done.
 2. **My Origines**, for normal bottles and gift sets, once Rafael has read its
    terms.
 3. **Add Liberty Niche Boutique** the same way, if its few bottles are worth it.
