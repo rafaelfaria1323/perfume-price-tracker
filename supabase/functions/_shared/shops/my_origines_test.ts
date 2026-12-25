@@ -1,6 +1,7 @@
 import { assertEquals, assertRejects, assertThrows } from "@std/assert";
 import { parseName } from "../naming.ts";
 import { fixture } from "./fixtures/read.ts";
+import { NotAllowed, PageGone, SourcePaused } from "../fetcher.ts";
 import { PageNotUnderstood } from "./adapter.ts";
 import { listedName, myOrigines } from "./my_origines.ts";
 
@@ -9,6 +10,8 @@ const sizesUrl = `${shop}/terre-d-hermes-47118X01.html`;
 const setUrl = `${shop}/la-petite-robe-noire-4371112Q.html`;
 const sizes = await fixture("mo_sizes.html");
 const set = await fixture("mo_set.html");
+const refill = await fixture("mo_refill.html");
+const refillUrl = `${shop}/tokyo-bloom-Q592800B.html`;
 const list = await fixture("mo_list.html");
 
 Deno.test("My Origines: every size on one page, each with its barcode", () => {
@@ -166,25 +169,96 @@ Deno.test("My Origines: for women or for men, from its own reference", async () 
   assertEquals(await genders("53313X2D", "53317X2D"), ["m", "", "w"]);
 });
 
-Deno.test("My Origines: only what the shop files under perfumes", async () => {
+Deno.test("My Origines: a page we can name nothing of is still a list", async () => {
+  // Make-up among the sets: left out, and the next page is read.
   const html = list.replaceAll("PARFUMS&quot;", "MAQUILLAGE&quot;");
+  assertEquals(
+    await myOrigines.readList(() => Promise.resolve(html), 0),
+    { products: [], next: 2 },
+  );
+  // Products that no longer say what they are: not a list we know.
   await assertRejects(
-    () => myOrigines.readList(() => Promise.resolve(html), 0),
+    () =>
+      myOrigines.readList(
+        () => Promise.resolve(list.replaceAll("data-trk=", "data-other=")),
+        0,
+      ),
     PageNotUnderstood,
   );
 });
 
-Deno.test("My Origines: a refill on a page of its own", () => {
-  const html = set.replaceAll(
-    /Conjunto Eau de Toilette 50 ml[^<]*/g,
-    "Recarga Eau de Parfum 150 ml ",
+Deno.test("My Origines: a list that is gone does not keep the others from being read", async () => {
+  for (const error of [new PageGone("/pt/x"), new NotAllowed("/pt/x")]) {
+    const get = () => Promise.reject(error);
+    assertEquals(await myOrigines.readList(get, 3), {
+      products: [],
+      next: 101,
+    });
+    // The last one says so.
+    await assertRejects(
+      () => myOrigines.readList(get, 701),
+      error.constructor as typeof PageGone,
+    );
+  }
+  // A pause is of the whole shop.
+  await assertRejects(
+    () => myOrigines.readList(() => Promise.reject(new SourcePaused("x")), 3),
+    SourcePaused,
   );
-  const [offer] = myOrigines.parsePage(html, setUrl).offers;
-  assertEquals([offer.offerType, offer.sizeMl, offer.contents], [
-    "refill",
-    150,
-    null,
+});
+
+Deno.test("My Origines: one size on the page, refill, bottle or set", () => {
+  const read = (html: string) => {
+    const [o, ...more] = myOrigines.parsePage(html, refillUrl).offers;
+    assertEquals(more, []);
+    return [o.offerType, o.sizeMl, o.priceCents, o.gtin, o.inStock, o.contents];
+  };
+  const gtin = "3760033635644";
+  assertEquals(read(refill), ["refill", 100, 10250, gtin, true, null]);
+  assertEquals(
+    read(refill.replace("Recarga", "Refil")),
+    ["refill", 100, 10250, gtin, true, null],
+  );
+  // The line need not say the size.
+  const bottle = refill.replace("Recarga", "Vaporizador")
+    .replace(/Refil Eau de toilette 100 ml/g, "Eau de toilette");
+  assertEquals(read(bottle), ["bottle", 100, 10250, gtin, true, null]);
+  assertEquals(
+    read(bottle.replace("InStock", "OutOfStock")),
+    ["bottle", 100, 10250, gtin, false, null],
+  );
+  const asSet = (line: string, format = "Coffret") =>
+    read(
+      refill.replace("Recarga", format).replace(
+        /100\s+ml\s+<\/p>/,
+        "1 Pi&egrave;ce</p>",
+      )
+        .replace("Refil Eau de toilette 100 ml", line),
+    );
+  const duo =
+    "Eau de parfum Intense Vaporizador de viagem 30 ml e Refil 200 ml";
+  assertEquals(asSet(duo), ["gift_set", 30, 10250, gtin, true, duo]);
+  const more = "Eau de Toilette 100 ml + Gel de banho 250 ml";
+  assertEquals(asSet(more, "Vaporizador"), [
+    "gift_set",
+    100,
+    10250,
+    gtin,
+    true,
+    more,
   ]);
+  assertEquals(
+    asSet("Conjunto Eau de Parfum + 2 Produtos"),
+    ["gift_set", null, 10250, gtin, true, "Eau de Parfum + 2 Produtos"],
+  );
+  assertThrows(
+    () => read(refill.replace("102,50", "92,50")),
+    PageNotUnderstood,
+  );
+  assertThrows(
+    () => read(bottle.replace(/100\s+ml\s+<\/p>/, "5 g</p>")),
+    PageNotUnderstood,
+  );
 });
 
 Deno.test("My Origines: names", () => {
@@ -228,6 +302,8 @@ Deno.test("My Origines: names", () => {
       key("Gentleman", "Eau de parfum Amadeirada"),
       key("Gentleman", "Eau de parfum Boisée"),
       key("Gentleman Society", "Eau de parfum ambarina"),
+      key("Vénus", "Eau de Parfum Florais"),
+      key("Mon Guerlain", "Eau de Parfum Florale"),
     ],
     [
       "narciso poudree x",
@@ -241,6 +317,8 @@ Deno.test("My Origines: names", () => {
       "boisee gentleman x",
       "boisee gentleman x",
       "ambree gentleman society x",
+      "florale venus x",
+      "florale guerlain mon x",
     ],
   );
   // Sets: of the first bottle, whatever small ones come with it.
@@ -260,6 +338,38 @@ Deno.test("My Origines: names", () => {
     ],
     ["intense patchouli x", "angel x", "angel x", "angel x", "angel x"],
   );
+  // A set need not call itself one, nor a refill by one word.
+  const type = (name: string, line: string) => {
+    const p = parseName(listedName("X", name, line)!);
+    return [p?.matchKey, p?.offerType];
+  };
+  assertEquals(
+    type("Dylan Blue", "Eau de Parfum 100 ml + Gel de banho 100 ml + Bolsa"),
+    ["blue dylan x", "gift_set"],
+  );
+  assertEquals(
+    type(
+      "Terre d'Hermès Duo",
+      "Eau de parfum Intense Vaporizador de viagem 30 ml e Refil 200 ml",
+    ),
+    ["dhermes intense terre x", "gift_set"],
+  );
+  assertEquals(
+    type("Sì", "Caixa Sì Passione Eau de Parfum 50 ml + Formato de viagem"),
+    ["passione si x", "gift_set"],
+  );
+  assertEquals(type("Luna", "Cracker Eau de Toilette 10 ml + Creme"), [
+    "luna x",
+    "gift_set",
+  ]);
+  assertEquals(type("Tokyo Bloom", "Refil Eau de toilette 100 ml"), [
+    "bloom tokyo x",
+    "refill",
+  ]);
+  assertEquals(
+    type("Angel", "Eau de Parfum recarregável 50 ml + Recarga 100 ml"),
+    ["angel x", "gift_set"],
+  );
   // What it smells of, for whom, in what bottle: not the name.
   for (
     const line of [
@@ -268,7 +378,8 @@ Deno.test("My Origines: names", () => {
       "Eau de Parfum Recarregável Para Mulher Floral, Frutado e Almiscarado",
       "Eau de Parfum floral frutado para mulher",
       "Eau de Parfum - Notas florais, frescas e especiadas",
-      "Eau de Parfum Florais",
+      "Eau de Parfum Feminino, Âmbar, Especiado, Sillage Intenso",
+      "Eau de Parfum Homem Intenso Amadeirado",
       "Eau de Parfum Édition Limitée 100 ml",
       "Eau de Parfum Collector Recarregável 80 ml",
       "Eau de Parfum Homme Boisée Ambrée Recarregável",

@@ -88,8 +88,9 @@ Portugal, and agreed to the app reading it (2026-12-25).
 - **List**: by concentration, for women and for men, then the gift sets: 118
   pages of 28 products, once a week. A list shows 1,000 products at most, and
   that of women's eau de parfum has 1,149, so some 150 are not seen there.
-  2,718 products on that day: 2,210 bottles, 505 sets and 3 refills on pages of
-  their own. No testers.
+  2,718 products on that day: 2,197 bottles, 518 sets and 3 refills on pages of
+  their own. No testers. If one of these lists is gone, the others are still
+  read, and the function's log says which.
 - **Product page**: every size on one page, with its price, barcode and stock,
   refills too.
 - **Left out**: what the app cannot name with certainty. Sample boxes, body
@@ -99,7 +100,10 @@ Portugal, and agreed to the app reading it (2026-12-25).
   shop's own reference say it: where another shop says it too, all 193 agreed.
   Some 6 % of what these digits call women's or men's is on both lists, and
   the app shows it as the digits say.
-- **By brand and name**, 905 are in Primor's or Perfumes & Companhia's list;
+- **Not told apart**: a few pairs with the very same text and different
+  barcodes, such as Jil Sander's two "Sun Men Eau de parfum" and Dolce &
+  Gabbana's two "Devotion Male". They count as one perfume.
+- **By brand and name**, 912 are in Primor's or Perfumes & Companhia's list;
   barcodes join more once pages are opened.
 - **Delivery** to Portugal by CTT: 4.95 €, free from 59 € (its delivery page).
 

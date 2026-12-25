@@ -293,8 +293,8 @@ Deno.test("a list that is no list is not asked for again and again", async () =>
   }
   // Its address is gone, or leads where robots.txt says no.
   for (const error of [new PageGone("/pt/x"), new NotAllowed("/pt/x?prefn1")]) {
-    const t = setUp({ "perfume-feminino/eau-de-parfum": error });
-    await assertRejects(() => refreshCatalogue("myorigines", 0, t.deps));
+    const t = setUp({ "products.json?limit=250&page=1": error });
+    await assertRejects(() => refreshCatalogue("cheprofumo", 0, t.deps));
     assertEquals(t.store.progress, [null]);
   }
   // Refused for a day: it goes on from here after it.

@@ -78,6 +78,9 @@ const SPELLINGS: [RegExp, string][] = [
   [word("bang-bang"), "bangbang"],
   [word("noir-de-noir"), "noirdenoir"],
   [word("couture-couture-couture"), "couture-couturecouture"],
+  // Two perfumes of the house Margot & Tita.
+  [word("secrets-de-margot"), "secretsdemargot"],
+  [word("secrets-de-tita"), "secretsdetita"],
   [word("bulgari"), "bvlgari"],
   [word("thierry-mugler"), "mugler"],
   [word("yves-saint-laurent-ysl|yves-st-laurent(-ysl)?"), "yves-saint-laurent"],

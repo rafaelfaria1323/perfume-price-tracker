@@ -1,3 +1,4 @@
+import { NotAllowed, PageGone } from "../fetcher.ts";
 import { decodeEntities } from "../html.ts";
 import {
   centsOf,
@@ -26,7 +27,12 @@ const CONCENTRATION =
 const FOR_HER =
   /(?<!\p{L})(?:mulher(?:es)?|feminin[oa]|femme|woman)(?!\p{L})/iu;
 const FOR_HIM = /(?<!\p{L})(?:homem|homens|masculino|homme|man)(?!\p{L})/iu;
-const SET = /^(?:conjunto|coffret|estojo)(?:\s+de\s+(?:presente|oferta))?\s+/i;
+const SET =
+  /^(?:conjunto|coffret|estojo|caixa|cracker)(?:\s+de\s+(?:presente|oferta))?\s+/i;
+/** Where what else is in the box begins: "100 ml + Gel de banho", "30 ml e
+ * Refil 200 ml". */
+const AND_MORE = /\+|(?<=\dml|\d ml)\s+e\s/i;
+const isSet = (line: string) => SET.test(line) || AND_MORE.test(line);
 // Many small ones, to try.
 const SAMPLES = /descoberta|d[eé]couverte|miniaturas\b|\d\s*x\s*\d/i;
 /** The bottle, not the perfume. */
@@ -36,6 +42,9 @@ const VERSIONS: Record<string, string> = {
   amadeirada: "Boisee",
   boisée: "Boisee",
   ambarina: "Ambree",
+  floral: "Florale",
+  florais: "Florale",
+  florale: "Florale",
 };
 /** What it smells of. */
 const SCENT =
@@ -48,9 +57,9 @@ export function listedName(
   name: string,
   line: string,
 ): string | null {
-  const set = SET.test(line);
-  // A set goes on with what else it holds.
-  line = line.split("+")[0];
+  const set = isSet(line);
+  if (set) name = name.replace(/\s+duo$/i, "");
+  line = line.split(AND_MORE)[0];
   const concentration = line.match(CONCENTRATION);
   if (!concentration || SAMPLES.test(`${name} ${line}`)) return null;
   const before = line.slice(0, concentration.index).replace(SET, "")
@@ -58,15 +67,15 @@ export function listedName(
   const after = line.slice(concentration.index! + concentration[0].length);
   const words = after.replace(FORMAT, " ").replace(FOR_HER, " ")
     .replace(FOR_HIM, " ").split(/[\s,-]+/).filter(Boolean);
-  // Alone it is not the scent but another version: "Gentleman Boisée".
-  if (words.length === 1) {
-    words[0] = VERSIONS[words[0].toLowerCase()] ?? words[0];
-  }
-  // "Poudrée", "Nerolia Vetiver": a word or two that are not a scent go on
-  // with the name. Of a longer text only its strength does.
-  const named = words.length <= 2 && !SCENT.test(words.join(" "))
+  // Alone, a scent is another version: "Gentleman Boisée". "Poudrée", "Nerolia
+  // Vetiver": a word or two that are no scent go on with the name too. Of a
+  // longer text only the strength it begins with does.
+  const version = words.length === 1 && VERSIONS[words[0].toLowerCase()];
+  const named = version
+    ? [version]
+    : words.length <= 2 && !SCENT.test(words.join(" "))
     ? words
-    : words.filter((word) => /^(?:intens[aeo]|absolue?)$/i.test(word));
+    : after.match(/^\W*(intens[aeo]|absolue?)\b/i)?.slice(1) ?? [];
   const said = name.toLowerCase().split(/\s+/);
   return [
     brand.replace(ST_LAURENT, "Yves Saint Laurent"),
@@ -107,44 +116,36 @@ function parsePage(html: string, url: string): ParsedPage {
   const brand = isObject(product.brand)
     ? decodeEntities(textOf(product.brand.name))
     : "";
-  const page = (offers: ParsedOffer[]) => ({
-    brand: brand.replace(ST_LAURENT, "Yves Saint Laurent"),
-    offers,
-    moreUrls: [],
-  });
-
+  // One label for each size, or a single one that has no address.
   const labels = [
-    ...html.matchAll(/<label\s[^>]*variation-option[\s\S]*?<\/label>/g),
-  ].map(([label]) => label);
-  if (labels.length === 0) {
-    const line = oneLine(
-      html.match(/<h2\s+class="mo-heading-text"\s*>([^<]*)<\/h2>/)?.[1] ?? "",
+    ...html.matchAll(/<label\s[^>]*mo-custom-label[\s\S]*?<\/label>/g),
+  ]
+    .map(([label]) => label).filter((label) =>
+      label.includes("mo-text-pricer")
     );
-    const size = line.split("+")[0].match(/(?<![\d.,])(\d+)\s?ml\b/i);
-    const set = SET.test(line);
-    if (!shown || !size) throw new PageNotUnderstood("no size");
-    return page([{
-      sku: shown,
-      gtin: gtinOf(event?.ean),
-      sizeMl: Number(size[1]),
-      offerType: set
-        ? "gift_set"
-        : /\brecarga\b/i.test(line)
-        ? "refill"
-        : "bottle",
-      priceCents: price,
-      inStock: inStock(offer.availability),
-      contents: set ? line.replace(SET, "") : null,
-    }]);
-  }
-
-  // The barcodes come in the order of the sizes; the size on show has its own,
-  // which proves it.
-  const sizes = labels.map(sizeOf);
+  const sizes = labels.map((label) =>
+    sizeOf(label, labels.length === 1 ? shown : "")
+  );
   const at = sizes.findIndex((size) => size.sku === shown);
   if (at < 0 || sizes[at].priceCents !== price) {
     throw new PageNotUnderstood("two prices for one size");
   }
+  if (sizes.length === 1) {
+    const [size] = sizes;
+    const line = oneLine(
+      html.match(/<h2\s+class="mo-heading-text"\s*>([^<]*)<\/h2>/)?.[1] ?? "",
+    );
+    size.inStock = inStock(offer.availability);
+    if (size.offerType === "gift_set" || isSet(line)) {
+      const bottle = line.split(AND_MORE)[0].match(/(?<![\d.,])(\d+)\s?ml\b/i);
+      size.offerType = "gift_set";
+      size.sizeMl = bottle ? Number(bottle[1]) : null;
+      size.contents = line.replace(SET, "") || null;
+    }
+  }
+
+  // The barcodes come in the order of the sizes; the size on show has its own,
+  // which proves it.
   const barcodes = listOf(event?.eans).map((e) => gtinOf(e.ean));
   const own = gtinOf(event?.ean);
   const inOrder = own !== null && barcodes.length === sizes.length &&
@@ -152,9 +153,13 @@ function parsePage(html: string, url: string): ParsedPage {
   const offers = sizes.map((size, i) => ({
     ...size,
     gtin: inOrder ? barcodes[i] : i === at ? own : null,
-  })).filter((size) => size.sizeMl !== null);
+  })).filter((size) => size.sizeMl !== null || size.offerType === "gift_set");
   if (offers.length === 0) throw new PageNotUnderstood("no size");
-  return page(offers);
+  return {
+    brand: brand.replace(ST_LAURENT, "Yves Saint Laurent"),
+    offers,
+    moreUrls: [],
+  };
 }
 
 /** The shop breaks its texts over lines. */
@@ -162,8 +167,8 @@ function oneLine(html: string): string {
   return decodeEntities(html).replace(/\s+/g, " ").trim();
 }
 
-function sizeOf(label: string): ParsedOffer {
-  const sku = label.match(/[?&]pid=([0-9A-Z]+)"/)?.[1];
+function sizeOf(label: string, only: string): ParsedOffer {
+  const sku = label.match(/[?&]pid=([0-9A-Z]+)"/)?.[1] ?? only;
   const [size, format] = [
     ...label.matchAll(/<p\s+class="mo-text-pricer"\s*>([^<]*)<\/p>/g),
   ].map(([, text]) => oneLine(text));
@@ -177,7 +182,11 @@ function sizeOf(label: string): ParsedOffer {
     sku,
     gtin: null,
     sizeMl: millilitres ? Number(millilitres) : null,
-    offerType: /^recarga/i.test(format ?? "") ? "refill" : "bottle",
+    offerType: /^(?:recarga|refil)\b/i.test(format ?? "")
+      ? "refill"
+      : /^(?:coffret|conjunto|estojo)\b/i.test(format ?? "")
+      ? "gift_set"
+      : "bottle",
     priceCents: centsOf(price, "EUR"),
     inStock: !/^<label[^>]*outofstock/.test(label),
     contents: null,
@@ -200,20 +209,28 @@ const LISTS = [
 
 async function readList(get: Get, start: number) {
   const [at, page] = [Math.floor(start / 100), start % 100 || 1];
-  const html = await get(
-    `${origin}/pt/perfumes/${LISTS[at]}${page > 1 ? `?page=${page}` : ""}`,
-  );
+  const nextList = at + 1 < LISTS.length ? (at + 1) * 100 + 1 : null;
+  let html: string;
+  try {
+    html = await get(
+      `${origin}/pt/perfumes/${LISTS[at]}${page > 1 ? `?page=${page}` : ""}`,
+    );
+  } catch (error) {
+    // This list is gone or moved; the others may still be there.
+    const gone = error instanceof PageGone || error instanceof NotAllowed;
+    if (!gone || nextList === null) throw error;
+    console.error(`${LISTS[at]}, page ${page}: ${error}`);
+    return { products: [], next: nextList };
+  }
   const products = html.split(/(?=<article\s[^>]*\bmo-producttile\b)/).slice(1)
-    .flatMap(listed);
+    .map(listed).filter((product) => product !== null);
   if (products.length === 0) throw new PageNotUnderstood("no products");
   const more = [...html.matchAll(/[?&;]page=(\d+)/g)]
     .some(([, other]) => Number(other) > page);
-  const next = more
-    ? at * 100 + page + 1
-    : at + 1 < LISTS.length
-    ? (at + 1) * 100 + 1
-    : null;
-  return { products, next };
+  return {
+    products: products.flat(),
+    next: more ? at * 100 + page + 1 : nextList,
+  };
 }
 
 // The two digits after the brand's three say what it is: 13 and 14 for women, 17
@@ -225,7 +242,8 @@ function forWhom(path: string, name: string): string {
   return !kind ? "" : kind < "15" ? " para mulher" : " para homem";
 }
 
-function listed(tile: string): ListedProduct[] {
+/** Null: no product. Empty: one that is left out. */
+function listed(tile: string): ListedProduct[] | null {
   // The product's own address: the link is to the size on show, which changes.
   const path = tile.match(/data-bv-redirect-url="(\/pt\/[^"?]+\.html)"/)?.[1];
   const event = eventOf(tile, "data-trk");
@@ -233,7 +251,8 @@ function listed(tile: string): ListedProduct[] {
     tile.match(/<img[^>]*\salt="([^"]*)"/)?.[1] ?? "",
   );
   const kind = isObject(event?.category) ? event.category.level1 : null;
-  if (!path || !event || kind !== "PARFUMS") return [];
+  if (!path || !event) return null;
+  if (kind !== "PARFUMS") return [];
   // The picture's text has both lines whole; the event has the first alone.
   const first = textOf(event.name);
   if (!both.toLowerCase().startsWith(first.toLowerCase())) return [];
