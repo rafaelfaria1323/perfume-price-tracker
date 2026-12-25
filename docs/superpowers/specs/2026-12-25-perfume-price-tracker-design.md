@@ -60,11 +60,14 @@ price and spot fake discounts.
 - Perfume information: Scento's free API is the first candidate. Its terms,
   coverage and limits have not been read yet.
 
-### Not verified yet (2026-12-25)
+### Checked on 2026-12-25 (details in `docs/sources.md`)
 
-The build session's network blocked every shop and data service, so no
-robots.txt, terms, feed or price has been checked. The choice of sources is
-open, and the on-demand lookup depends on it.
+- Usable candidates: Primor and Perfumes & Companhia. Perfume's Club, Douglas
+  and Notino only through an agreement or an official feed.
+- **(call)** Search runs on our own catalogue, built from the shops' public
+  product lists; opening a perfume then reads its product pages.
+- Neither candidate names any tester in its product list, so testers need a
+  further source. Still open, as are Scento's terms.
 
 ## How it is built (call)
 
