@@ -107,4 +107,26 @@ void main() {
       expect(cubit.state.status, SearchStatus.loaded);
     });
   });
+
+  test('searched again quietly: the old results stay until then', () {
+    fakeAsync((time) {
+      unawaited(cubit.searchAgain());
+      expect(repository.asked, isEmpty, reason: 'nothing was searched');
+      cubit.queryChanged('dior');
+      time.elapse(const Duration(seconds: 1));
+      repository.answers.last.complete([_perfume('Sauvage')]);
+      time.flushMicrotasks();
+
+      unawaited(cubit.searchAgain());
+      expect(cubit.state.status, SearchStatus.loaded);
+      repository.answers.last.complete([_perfume('Homme')]);
+      time.flushMicrotasks();
+      expect(cubit.state.results.single.name, 'Homme');
+
+      unawaited(cubit.searchAgain());
+      repository.answers.last.completeError(StateError('offline'));
+      time.flushMicrotasks();
+      expect(cubit.state.results.single.name, 'Homme');
+    });
+  });
 }

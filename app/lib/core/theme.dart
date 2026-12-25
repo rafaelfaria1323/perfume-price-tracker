@@ -95,8 +95,10 @@ abstract final class AppTheme {
         ),
       ),
       textButtonTheme: TextButtonThemeData(
+        // Reads as a link, so it starts where the text does.
         style: TextButton.styleFrom(
           shape: labelShape,
+          padding: EdgeInsets.zero,
           textStyle: text.labelLarge!.copyWith(
             decoration: TextDecoration.underline,
           ),

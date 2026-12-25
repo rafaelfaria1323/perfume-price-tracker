@@ -44,6 +44,20 @@ class SearchCubit extends Cubit<SearchState> {
     return _search(state.query);
   }
 
+  /// Back from a perfume, whose prices may be known now. Shows nothing until
+  /// it has the answer; without one, the results stay.
+  Future<void> searchAgain() async {
+    if (state.status != .loaded) return;
+    final query = state.query;
+    try {
+      final results = await _repository.search(query);
+      if (isClosed || state.query != query) return;
+      emit(SearchState(status: .loaded, query: query, results: results));
+    } on Object {
+      // They were good enough a moment ago.
+    }
+  }
+
   Future<void> _search(String query) async {
     SearchState answer;
     try {

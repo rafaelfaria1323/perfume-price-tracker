@@ -173,7 +173,9 @@ class const _Choices(final PerfumeState state) extends StatelessWidget {
     final cubit = context.read<PerfumeCubit>();
     final sizes = state.sizes;
     final types = state.types;
-    if (sizes.length < 2 && types.length < 2) return const SizedBox.shrink();
+    // A type left alone after a refresh may still be a hidden one.
+    final chooseTypes = types.length > 1 || types.any(state.hidden.contains);
+    if (sizes.length < 2 && !chooseTypes) return const SizedBox.shrink();
     return PageWidth(
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
       child: Column(
@@ -193,7 +195,7 @@ class const _Choices(final PerfumeState state) extends StatelessWidget {
                   onSelected: (_) => cubit.selectSize(size),
                 ),
             ]),
-          if (types.length > 1)
+          if (chooseTypes)
             _ChoiceRow(strings.types, [
               for (final type in types)
                 // Ticked, unlike the sizes: several can be on at once.
@@ -454,7 +456,6 @@ class const _Notes(final PerfumeNotes notes) extends StatelessWidget {
                 Align(
                   alignment: Alignment.centerLeft,
                   child: TextButton(
-                    style: TextButton.styleFrom(padding: EdgeInsets.zero),
                     onPressed: () => unawaited(_open(notes.page)),
                     child: Text(strings.notesSource),
                   ),

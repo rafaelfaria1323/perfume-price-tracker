@@ -77,6 +77,28 @@ void main() {
     expect(find.text('87,50\u00a0€'), findsOneWidget);
   });
 
+  testWidgets('a hidden type can always be shown again', (tester) async {
+    final perfumes = await open(
+      tester,
+      saved: details(
+        offers: [
+          offer(1),
+          offer(2, type: .tester),
+        ],
+      ),
+    );
+    await tester.tap(find.text('Frasco'));
+    await tester.settle();
+    perfumes
+      ..saved = details(offers: [offer(1, price: 4000)])
+      ..finish();
+    await tester.settle();
+    expect(find.text('Nenhuma oferta com estes filtros.'), findsOneWidget);
+    await tester.tap(find.text('Frasco'));
+    await tester.settle();
+    expect(find.text('40,00\u00a0€'), findsOneWidget);
+  });
+
   testWidgets('a shop that could not be refreshed is named', (tester) async {
     final perfumes = await open(tester);
     expect(find.textContaining('A ler os preços'), findsOneWidget);

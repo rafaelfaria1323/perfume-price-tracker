@@ -22,8 +22,13 @@ chrome() {
 }
 page=$(chrome --dump-dom)
 chrome --screenshot="$picture"
-if grep -q 'id="opening"' <<<"$page" || ! grep -q '<flutter-view' <<<"$page"; then
-  echo "The app did not start." >&2
-  exit 1
+if ! grep -q '<flutter-view' <<<"$page"; then
+  echo "The app did not start:" >&2
+elif grep -q 'id="opening"' <<<"$page"; then
+  echo "The app started, but its opening text stays:" >&2
+else
+  echo "The app starts."
+  exit 0
 fi
-echo "The app starts."
+sed 's/<style.*<\/style>//' <<<"$page" | cut -c1-300 | tail -40 >&2
+exit 1

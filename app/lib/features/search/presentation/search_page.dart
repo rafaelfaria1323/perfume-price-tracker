@@ -16,7 +16,24 @@ import 'search_cubit.dart';
 
 /// Expects a [SearchCubit] above it.
 class const SearchPage({super.key, required final AuthRepository auth})
-    extends StatelessWidget {
+    extends StatefulWidget {
+  @override
+  State<SearchPage> createState() => _SearchPageState();
+}
+
+class _SearchPageState extends State<SearchPage> {
+  bool _onTop = true;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final onTop = ModalRoute.isCurrentOf(context) ?? true;
+    if (onTop && !_onTop) {
+      unawaited(context.read<SearchCubit>().searchAgain());
+    }
+    _onTop = onTop;
+  }
+
   @override
   Widget build(BuildContext context) => Scaffold(
     body: Column(
@@ -33,7 +50,7 @@ class const SearchPage({super.key, required final AuthRepository auth})
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
                   ),
-                  _Menu(auth),
+                  _Menu(widget.auth),
                 ],
               ),
               const SizedBox(height: 8),

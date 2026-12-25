@@ -83,18 +83,33 @@ void main() {
   testWidgets('a result opens its page and back keeps the search', (
     tester,
   ) async {
+    final search = FakeSearch()..results = _results;
     await tester.pumpApp(
-      search: FakeSearch()..results = _results,
+      search: search,
       perfumes: FakePerfumes()..saved = details(offers: [offer(1)]),
     );
     await tester.searchFor('interdit');
     await tester.tap(find.text("L'Interdit"));
     await tester.settle();
     expect(find.text('Onde comprar'), findsOneWidget);
+    // Opening it read its price.
+    search.results = const [
+      PerfumeSummary(
+        id: 1,
+        name: "L'Interdit",
+        concentration: 'eau de parfum',
+        lowest: LowestOffer(
+          cents: 6500,
+          type: .bottle,
+          sizeMl: 80,
+          deliveryKnown: true,
+        ),
+      ),
+    ];
     await tester.tap(find.byTooltip('Voltar à pesquisa'));
     await tester.settle();
     expect(find.text('Onde comprar'), findsNothing);
-    expect(find.text('desde 70,00\u00a0€'), findsOneWidget);
+    expect(find.text('desde 65,00\u00a0€'), findsOneWidget);
   });
 
   testWidgets('nothing found, and a failure tried again', (tester) async {
