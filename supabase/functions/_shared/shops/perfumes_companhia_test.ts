@@ -93,3 +93,35 @@ Deno.test("Perfumes & Companhia: a page we cannot trust is refused", () => {
     );
   }
 });
+
+const list = await fixture("pc_list.html");
+const grid = (start: number) =>
+  "https://www.perfumesecompanhia.pt/on/demandware.store/Sites-PC-Site/pt_PT/Search-UpdateGrid" +
+  `?cgid=perfumes&start=${start}&sz=120`;
+
+Deno.test("Perfumes & Companhia: the list, by each product's permanent number", async () => {
+  const asked: string[] = [];
+  const get = (url: string) => (asked.push(url), Promise.resolve(list));
+  const page = await perfumesCompanhia.readList(get, 240);
+  assertEquals(asked, [grid(240)]);
+  // The address shown (414265) is that of the size on show, and may change.
+  assertEquals(
+    page.urls[0],
+    "https://www.perfumesecompanhia.pt/pt/chanel-chance-eau-fraiche-eau-de-parfum/45300M.html",
+  );
+  assertEquals(page.urls.length, 3);
+  assertEquals(page.next, 360);
+});
+
+Deno.test("Perfumes & Companhia: the list ends with a page without products", async () => {
+  assertEquals(
+    await perfumesCompanhia.readList(
+      () => Promise.resolve("<div></div>"),
+      2520,
+    ),
+    {
+      urls: [],
+      next: null,
+    },
+  );
+});

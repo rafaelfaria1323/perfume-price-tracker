@@ -75,3 +75,15 @@ Deno.test("Primor: a page we cannot trust is refused, never guessed", () => {
     assertThrows(() => primor.parsePage(html, url), PageNotUnderstood);
   }
 });
+
+Deno.test("Primor: the list is one file", async () => {
+  const xml = "<urlset><url><loc>https://pt.primor.eu/a-1.html</loc></url>" +
+    "<url><loc> https://pt.primor.eu/b-2.html?x=1&amp;y=2 </loc></url></urlset>";
+  assertEquals(await primor.readList(() => Promise.resolve(xml), 0), {
+    urls: [
+      "https://pt.primor.eu/a-1.html",
+      "https://pt.primor.eu/b-2.html?x=1&y=2",
+    ],
+    next: null,
+  });
+});

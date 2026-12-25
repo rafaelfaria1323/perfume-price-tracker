@@ -34,7 +34,15 @@ function millilitres(variant: Json | undefined): number | null {
 export const primor: ShopAdapter = {
   id: "primor",
   origin: "https://pt.primor.eu",
-  sitemap: "https://pt.primor.eu/media/sitemap_pt_product_product.xml",
+
+  async readList(get) {
+    const xml = await get(
+      "https://pt.primor.eu/media/sitemap_pt_product_product.xml",
+    );
+    const urls = [...xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)]
+      .map(([, url]) => url.replaceAll("&amp;", "&"));
+    return { urls, next: null };
+  },
 
   parsePage(body, url) {
     const data = structuredData(body);

@@ -82,11 +82,13 @@ export class PostgresStore implements Store {
       where id = ${perfume}`;
   }
 
-  async listedLately(shop: ShopId): Promise<number> {
-    const [row] = await this.#sql`
-      select count(*)::int as n from public.shop_products
+  async listCounts(shop: ShopId): Promise<{ today: number; lately: number }> {
+    const [row] = await this.#sql<{ today: number; lately: number }[]>`
+      select count(*) filter (where last_listed_at > now() - interval '1 day')::int as today,
+        count(*)::int as lately
+      from public.shop_products
       where shop_id = ${shop} and last_listed_at > now() - interval '21 days'`;
-    return row.n;
+    return { ...row };
   }
 
   async saveCatalogue(shop: ShopId, listed: Listed[]): Promise<number> {

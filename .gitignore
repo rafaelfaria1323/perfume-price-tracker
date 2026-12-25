@@ -6,3 +6,4 @@ node_modules/
 build/
 # Saved shop pages and lists are never committed.
 saved/
+__pycache__/

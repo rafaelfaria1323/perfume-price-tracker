@@ -19,8 +19,12 @@ be read, and why: `docs/sources.md`; accounts and secrets: `docs/hosting.md`.
 ## Commands
 
 `make check` runs everything CI runs: `make db-test` (migrations and SQL tests
-on a local Postgres) and `make functions-test` (Deno format, lint and tests;
-`DENO="npx deno"` where Deno is not installed).
+on a local Postgres), `make functions-test` (Deno format, lint and tests;
+`DENO="npx deno"` where Deno is not installed) and `make tool-test` (the scripts
+in `tool/`; needs shellcheck).
+
+Merging to `main` applies the new migrations and deploys the function
+(`deploy.yml`); the shops' lists are read by `catalogue.yml`, started by hand.
 
 ## Fetching rules (do not loosen without asking Rafael)
 

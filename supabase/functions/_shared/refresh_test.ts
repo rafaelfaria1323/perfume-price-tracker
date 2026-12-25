@@ -52,7 +52,7 @@ class MemoryStore implements Store {
   };
   info: unknown[] = [];
   catalogue: Listed[][] = [];
-  known = 0;
+  counts = { today: 1, lately: 1 };
   productsOf = (id: number) => Promise.resolve(id === 7 ? this.products : null);
   claimProduct(id: number) {
     const mine = !this.read.has(id);
@@ -80,7 +80,7 @@ class MemoryStore implements Store {
     _: number,
     info: unknown,
   ) => (this.info.push(info), Promise.resolve());
-  listedLately = () => Promise.resolve(this.known);
+  listCounts = () => Promise.resolve(this.counts);
   saveCatalogue = (_: ShopId, listed: Listed[]) => (
     this.catalogue.push(listed), Promise.resolve(listed.length)
   );
@@ -223,19 +223,16 @@ Deno.test("an unknown perfume", async () => {
   assertEquals(await refreshPerfume(8, setUp({}).deps), null);
 });
 
-const list = (...urls: string[]) =>
+const xml = (...urls: string[]) =>
   `<urlset>${urls.map((u) => `<url><loc>${u}</loc></url>`).join("")}</urlset>`;
+const scissors = "https://pt.primor.eu/pt_pt/lola-tesoura-2.html";
 
-Deno.test("the weekly list keeps the perfumes only", async () => {
-  const t = setUp({
-    "product_product.xml": list(
-      primorUrl,
-      "https://pt.primor.eu/pt_pt/lola-tesoura-2.html",
-    ),
-  });
-  assertEquals(await refreshCatalogue("primor", t.deps), {
+Deno.test("the shop's list: the perfumes only", async () => {
+  const t = setUp({ "product_product.xml": xml(primorUrl, scissors) });
+  assertEquals(await refreshCatalogue("primor", 0, t.deps), {
     listed: 1,
     added: 1,
+    next: null,
   });
   assertEquals(t.store.catalogue, [[{
     url: primorUrl,
@@ -246,24 +243,34 @@ Deno.test("the weekly list keeps the perfumes only", async () => {
   }]]);
 });
 
-Deno.test("an index of lists: the product ones are read", async () => {
-  const site = "https://www.perfumesecompanhia.pt";
+Deno.test("a long list is read in parts, each going on from the last", async () => {
+  const page = await fixture("pc_list.html");
   const t = setUp({
-    "sitemap_index.xml":
-      `<sitemapindex><sitemap><loc>${site}/sitemap_0-product.xml</loc></sitemap><sitemap><loc>${site}/sitemap_1-image.xml</loc></sitemap></sitemapindex>`,
-    "0-product.xml": list(pcUrl),
+    "start=120&sz=120": page,
+    "start=240&sz=120": page,
+    "start=360&sz=120": "<div></div>",
   });
-  assertEquals(await refreshCatalogue("pc", t.deps), { listed: 1, added: 1 });
-  assertEquals(t.asked.length, 2);
+  let clock = 0;
+  const now = () => (clock += 60_000);
+  const part = await refreshCatalogue("pc", 120, { ...t.deps, now });
+  assertEquals([part.listed, part.next], [6, 360]);
+  assertEquals((await refreshCatalogue("pc", 360, t.deps)).next, null);
+  assertEquals(t.asked.length, 3);
 });
 
-Deno.test("a list that lost half its perfumes is not believed", async () => {
-  const t = setUp({ "product_product.xml": list(primorUrl) });
-  t.store.known = 3;
+Deno.test("a list with nothing, or half of what it had, is reported", async () => {
+  const none = setUp({ "product_product.xml": xml(scissors) });
+  none.store.counts = { today: 0, lately: 0 };
   await assertRejects(
-    () => refreshCatalogue("primor", t.deps),
+    () => refreshCatalogue("primor", 0, none.deps),
+    Error,
+    "0 of 0",
+  );
+  const half = setUp({ "product_product.xml": xml(primorUrl) });
+  half.store.counts = { today: 1, lately: 3 };
+  await assertRejects(
+    () => refreshCatalogue("primor", 0, half.deps),
     Error,
     "1 of 3",
   );
-  assertEquals(t.store.catalogue, []);
 });

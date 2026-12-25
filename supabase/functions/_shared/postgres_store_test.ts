@@ -31,7 +31,7 @@ Deno.test({ name: "the store, on a real database", ignore: !url }, async () => {
   };
   try {
     // The catalogue.
-    assertEquals(await store.listedLately("primor"), 0);
+    assertEquals(await store.listCounts("primor"), { today: 0, lately: 0 });
     assertEquals(
       await store.saveCatalogue("primor", [
         listed("a", "Dior Un"),
@@ -39,8 +39,10 @@ Deno.test({ name: "the store, on a real database", ignore: !url }, async () => {
       ]),
       2,
     );
-    assertEquals(await store.listedLately("primor"), 2);
-    assertEquals(await store.listedLately("pc"), 0);
+    assertEquals(await store.listCounts("primor"), { today: 2, lately: 2 });
+    await sql`update shop_products set last_listed_at = now() - interval '7 days' where title = 'Dior Deux'`;
+    assertEquals(await store.listCounts("primor"), { today: 1, lately: 2 });
+    assertEquals(await store.listCounts("pc"), { today: 0, lately: 0 });
 
     // A perfume, its page and its offers.
     const [{ id }] =

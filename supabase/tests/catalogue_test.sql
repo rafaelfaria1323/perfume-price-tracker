@@ -1,3 +1,4 @@
+update shops set delivery_cents = null, free_delivery_from_cents = null;
 insert into perfumes (id, brand, name, concentration, match_key) overriding system value values
   (1, 'Givenchy', 'L''Interdit', 'eau de parfum', 'givenchy linterdit'),
   (2, 'Lancôme', 'La Vie Est Belle', 'eau de parfum', 'belle est la lancome vie'),

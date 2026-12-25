@@ -1,15 +1,16 @@
-// POST {"perfume": 12} by a signed-in user, {"catalogue": "primor"} by the
-// schedule, which knows the secret.
-import type { Refreshed } from "../_shared/refresh.ts";
+// POST {"perfume": 12} by a signed-in user; {"catalogue": "pc", "from": 0} by
+// the schedule, which knows the secret and asks again from "next" until null.
+import type { ListRead, Refreshed } from "../_shared/refresh.ts";
 import type { ShopId } from "../_shared/types.ts";
 
 export interface HandlerDeps {
   /** What the schedule sends in x-refresh-secret; "" lets nobody in. */
   secret: string;
-  isUser(token: string): Promise<boolean>;
+  /** The app sends the project's public key along, whatever its format. */
+  isUser(token: string, apikey: string): Promise<boolean>;
   /** Null when there is no such perfume. */
   perfume(id: number): Promise<Refreshed | null>;
-  catalogue(shop: ShopId): Promise<{ listed: number; added: number }>;
+  catalogue(shop: ShopId, start: number): Promise<ListRead>;
 }
 
 const CORS = {
@@ -51,7 +52,8 @@ export const handler =
         const token = request.headers.get("authorization")?.match(
           /^Bearer (.+)$/,
         )?.[1];
-        if (!token || !await deps.isUser(token)) {
+        const apikey = request.headers.get("apikey");
+        if (!token || !apikey || !await deps.isUser(token, apikey)) {
           return answer(401, { error: "sign in" });
         }
       }
@@ -61,7 +63,11 @@ export const handler =
         if (asked.catalogue !== "primor" && asked.catalogue !== "pc") {
           return answer(400, { error: "unknown shop" });
         }
-        return answer(200, await deps.catalogue(asked.catalogue));
+        const from = asked.from ?? 0;
+        if (!Number.isSafeInteger(from) || from < 0) {
+          return answer(400, { error: "from where?" });
+        }
+        return answer(200, await deps.catalogue(asked.catalogue, from));
       }
       if (!Number.isSafeInteger(asked?.perfume) || asked.perfume < 1) {
         return answer(400, { error: "which perfume?" });

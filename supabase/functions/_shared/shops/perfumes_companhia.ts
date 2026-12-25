@@ -11,6 +11,7 @@ import {
 } from "../structured_data.ts";
 import type { OfferType } from "../types.ts";
 import {
+  type Get,
   PageNotUnderstood,
   type ParsedPage,
   type ShopAdapter,
@@ -107,10 +108,35 @@ function parseSize(body: string): ParsedPage {
   };
 }
 
+// The shop's perfume section, as its "Carregar mais Produtos" button loads it.
+// Its sitemap leaves out most best-sellers (docs/sources.md).
+const PER_PAGE = 120;
+const TILE = /(?=<div class="product pc-product-tile-content")/;
+
+async function readList(get: Get, start: number) {
+  const html = await get(
+    `${origin}/on/demandware.store/Sites-PC-Site/pt_PT/Search-UpdateGrid` +
+      `?cgid=perfumes&start=${start}&sz=${PER_PAGE}`,
+  );
+  const tiles = html.split(TILE).filter((part) =>
+    part.startsWith('<div class="product pc-')
+  );
+  const urls = tiles.flatMap((tile) => {
+    // The link is to the size on show, which changes; the event has the
+    // product's own number, which its page answers to as well.
+    const link = tile.match(
+      /<a href="(?:https:\/\/[^/"]+)?(\/pt\/[^/"]+\/)(\d+M?)\.html/,
+    );
+    const number = tile.match(/&quot;id&quot;:&quot;(\d+M)&quot;/);
+    return link ? [`${origin}${link[1]}${number?.[1] ?? link[2]}.html`] : [];
+  });
+  return { urls, next: urls.length ? start + PER_PAGE : null };
+}
+
 export const perfumesCompanhia: ShopAdapter = {
   id: "pc",
   origin,
-  sitemap: `${origin}/sitemap_index.xml`,
+  readList,
   parsePage: (body, url) =>
     body.trimStart().startsWith("{") ? parseSize(body) : parseHtml(body, url),
 };

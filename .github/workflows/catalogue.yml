@@ -1,0 +1,32 @@
+# Reads the shops' product lists into the database. Started by hand until the
+# weekly schedule of stage 3.
+name: Catalogue
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: catalogue
+  cancel-in-progress: false
+
+jobs:
+  catalogue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shop: [primor, pc]
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      REFRESH_SECRET: ${{ secrets.REFRESH_SECRET }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Read the list
+        env:
+          SHOP: ${{ matrix.shop }}
+        run: |
+          ref=$(tool/project_ref.sh "$SUPABASE_DB_URL")
+          tool/read_catalogue.sh "https://$ref.supabase.co/functions/v1/refresh" "$SHOP"

@@ -51,8 +51,8 @@ export interface Store {
   markUnreadable(product: number): Promise<void>;
   perfumeOf(perfume: number): Promise<PerfumeRow>;
   saveInfo(perfume: number, info: PerfumeInfo | null): Promise<void>;
-  /** How many of the shop's addresses its recent lists had. */
-  listedLately(shop: ShopId): Promise<number>;
+  /** How many of the shop's addresses were listed today, and in three weeks. */
+  listCounts(shop: ShopId): Promise<{ today: number; lately: number }>;
   /** Returns how many were new. */
   saveCatalogue(shop: ShopId, listed: Listed[]): Promise<number>;
 }
@@ -62,6 +62,13 @@ export interface Deps {
   /** Fetcher.get. */
   get(source: Source, url: string): Promise<string>;
   now(): number;
+}
+
+export interface ListRead {
+  listed: number;
+  added: number;
+  /** Where the next call goes on; null when the list was read to its end. */
+  next: number | null;
 }
 
 export type ShopStatus = "fresh" | "updated" | "failed" | "paused";
@@ -169,43 +176,45 @@ async function refreshInfo(id: number, { store, get }: Deps): Promise<void> {
   }
 }
 
-const locations = (xml: string): string[] =>
-  [...xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)].map(([, url]) =>
-    url.replaceAll("&amp;", "&")
-  );
-
+/** Reads the shop's list from `start` until it ends (next: null) or the time does. */
 export async function refreshCatalogue(
   shop: ShopId,
-  { store, get }: Deps,
-): Promise<{ listed: number; added: number }> {
-  const first = await get(shop, ADAPTERS[shop].sitemap);
-  let urls = locations(first);
-  if (first.includes("<sitemapindex")) {
-    const lists = urls.filter((url) => url.endsWith("-product.xml"));
-    urls = [];
-    for (const list of lists) urls.push(...locations(await get(shop, list)));
-  }
-  const listed = urls.flatMap((url): Listed[] => {
-    const perfume = parseAddress(shop, url);
-    return perfume
-      ? [{
-        url,
-        title: perfume.title,
-        match_key: perfume.matchKey,
-        concentration: perfume.concentration,
-        offer_type: perfume.offerType,
-      }]
-      : [];
-  });
-  const before = await store.listedLately(shop);
-  if (listed.length === 0 || listed.length < before / 2) {
-    throw new Error(
-      `${shop}'s list has only ${listed.length} of ${before} perfumes`,
+  start: number,
+  { store, get, now }: Deps,
+): Promise<ListRead> {
+  const until = now() + BUDGET_MS;
+  const read: ListRead = { listed: 0, added: 0, next: start };
+  while (read.next !== null) {
+    const { urls, next } = await ADAPTERS[shop].readList(
+      (url) => get(shop, url),
+      read.next,
     );
+    const listed = urls.flatMap((url) => listedAs(shop, url));
+    for (let i = 0; i < listed.length; i += BATCH) {
+      read.added += await store.saveCatalogue(shop, listed.slice(i, i + BATCH));
+    }
+    read.listed += listed.length;
+    read.next = next;
+    if (now() > until) break;
   }
-  let added = 0;
-  for (let i = 0; i < listed.length; i += BATCH) {
-    added += await store.saveCatalogue(shop, listed.slice(i, i + BATCH));
+  if (read.next === null) {
+    // Nothing is ever removed, but a list this short means its page changed.
+    const { today, lately } = await store.listCounts(shop);
+    if (today === 0 || today < lately / 2) {
+      throw new Error(`${shop}'s list has only ${today} of ${lately} perfumes`);
+    }
   }
-  return { listed: listed.length, added };
+  return read;
+}
+
+function listedAs(shop: ShopId, url: string): Listed[] {
+  const perfume = parseAddress(shop, url);
+  if (!perfume) return [];
+  return [{
+    url,
+    title: perfume.title,
+    match_key: perfume.matchKey,
+    concentration: perfume.concentration,
+    offer_type: perfume.offerType,
+  }];
 }

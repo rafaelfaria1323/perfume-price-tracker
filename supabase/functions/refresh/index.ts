@@ -30,11 +30,11 @@ const deps: Deps = {
 };
 
 /** Auth itself says whether the session is good. */
-async function isUser(token: string): Promise<boolean> {
+async function isUser(token: string, apikey: string): Promise<boolean> {
   const response = await fetch(`${env("SUPABASE_URL")}/auth/v1/user`, {
     headers: {
       authorization: `Bearer ${token}`,
-      apikey: env("SUPABASE_ANON_KEY"),
+      apikey,
     },
     signal: AbortSignal.timeout(10_000),
   });
@@ -46,5 +46,5 @@ Deno.serve(handler({
   secret: Deno.env.get("REFRESH_SECRET") ?? "",
   isUser,
   perfume: (id) => refreshPerfume(id, deps),
-  catalogue: (shop) => refreshCatalogue(shop, deps),
+  catalogue: (shop, from) => refreshCatalogue(shop, from, deps),
 }));

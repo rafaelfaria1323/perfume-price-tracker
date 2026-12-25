@@ -8,14 +8,16 @@ function call(
   const method = init.method ?? "POST";
   return handler({
     secret: "s3cret",
-    isUser: (token) => Promise.resolve(token === "good"),
+    isUser: (token, apikey) =>
+      Promise.resolve(token === "good" && apikey === "public"),
     perfume: (id) =>
       Promise.resolve(
         id === 7
           ? { perfume: 7, shops: [{ shop: "pc", status: "fresh" }] }
           : null,
       ),
-    catalogue: () => Promise.resolve({ listed: 2, added: 1 }),
+    catalogue: (_, from) =>
+      Promise.resolve({ listed: 2, added: 1, next: from + 120 }),
     ...deps,
   })(
     new Request("https://x.test/refresh", {
@@ -29,7 +31,7 @@ function call(
     }),
   );
 }
-const user = { authorization: "Bearer good" };
+const user = { authorization: "Bearer good", apikey: "public" };
 const service = { "x-refresh-secret": "s3cret" };
 
 Deno.test("a signed-in user refreshes a perfume", async () => {
@@ -44,7 +46,9 @@ Deno.test("a signed-in user refreshes a perfume", async () => {
 
 Deno.test("nobody else", async () => {
   for (
-    const headers of [{}, { authorization: "Bearer bad" }, {
+    const headers of [{}, { authorization: "Bearer bad", apikey: "public" }, {
+      authorization: "Bearer good",
+    }, {
       authorization: "good",
     }, { "x-refresh-secret": "wrong" }]
   ) {
@@ -64,7 +68,14 @@ Deno.test("only the service refreshes a catalogue", async () => {
   assertEquals([answer.status, await answer.json()], [200, {
     listed: 2,
     added: 1,
+    next: 120,
   }]);
+  const later = await call({ headers: service, body: { ...body, from: 240 } });
+  assertEquals((await later.json()).next, 360);
+  assertEquals(
+    (await call({ headers: service, body: { ...body, from: -1 } })).status,
+    400,
+  );
   // Without a configured secret, no header opens the door.
   assertEquals(
     (await call({ headers: { "x-refresh-secret": "" }, body }, { secret: "" }))
