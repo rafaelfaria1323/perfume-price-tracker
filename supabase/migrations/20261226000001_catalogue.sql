@@ -66,6 +66,8 @@ create table public.offers (
   gtin text,
   size_ml int check (size_ml > 0),
   offer_type public.offer_type not null,
+  -- What a gift set holds, when the page says it.
+  contents text,
   price_cents int not null check (price_cents > 0),
   in_stock boolean not null,
   checked_at timestamptz not null,
@@ -103,7 +105,7 @@ create view public.perfume_offers with (security_invoker = true) as
 select o.id as offer_id, p.perfume_id, p.shop_id, s.name as shop_name, p.url, p.title,
   o.gtin, o.size_ml, o.offer_type, o.price_cents, d.delivery_cents,
   o.price_cents + d.delivery_cents as total_cents,
-  o.in_stock, o.checked_at
+  o.contents, o.in_stock, o.checked_at
 from public.offers o
 join public.shop_products p on p.id = o.shop_product_id
 join public.shops s on s.id = p.shop_id

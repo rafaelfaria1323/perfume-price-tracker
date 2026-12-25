@@ -10,4 +10,4 @@ db-test: ## Migrations and SQL tests on a local Postgres
 	tool/db_test.sh
 
 functions-test: ## Format, lint and test the Edge Functions
-	cd supabase/functions && $(DENO) fmt --check && $(DENO) lint && $(DENO) test
+	cd supabase/functions && $(DENO) fmt --check && $(DENO) lint && $(DENO) test --allow-read=.
