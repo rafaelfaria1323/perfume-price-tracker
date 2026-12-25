@@ -1,0 +1,131 @@
+// The Edge Functions' own connection to the database (SUPABASE_DB_URL).
+import postgres from "postgres";
+import type { FetchState, Source } from "./fetcher.ts";
+import type { Listed, PerfumeRow, Product, Store } from "./refresh.ts";
+import type { PerfumeInfo } from "./scento.ts";
+import type { ParsedOffer } from "./shops/adapter.ts";
+import type { ShopId } from "./types.ts";
+
+export type Sql = postgres.Sql;
+
+/** Two connections: the two shops of a perfume are read side by side. */
+export const connect = (url: string): Sql =>
+  postgres(url, {
+    max: 2,
+    prepare: false,
+    idle_timeout: 20,
+    connect_timeout: 10,
+  });
+
+export class PostgresStore implements Store {
+  #sql: Sql;
+
+  constructor(sql: Sql) {
+    this.#sql = sql;
+  }
+
+  async productsOf(perfume: number): Promise<Product[] | null> {
+    const rows = await this.#sql<Product[]>`
+      select id::int, shop_id as shop, url, title from public.shop_products
+      where perfume_id = ${perfume} order by shop_id, id`;
+    return rows.length ? rows.map((row) => ({ ...row })) : null;
+  }
+
+  async claimProduct(product: number): Promise<boolean> {
+    const [row] = await this
+      .#sql`select public.claim_product(${product}) as mine`;
+    return row.mine;
+  }
+
+  async savePage(
+    product: number,
+    offers: ParsedOffer[],
+    complete: boolean,
+    brand: string,
+    name: string,
+  ): Promise<number> {
+    const rows = offers.map((o) => ({
+      sku: o.sku,
+      gtin: o.gtin,
+      size_ml: o.sizeMl,
+      offer_type: o.offerType,
+      contents: o.contents,
+      price_cents: o.priceCents,
+      in_stock: o.inStock,
+    }));
+    const [row] = await this.#sql`
+      select public.save_page(${product}, ${
+      this.#sql.json(rows)
+    }, ${complete}, ${brand}, ${name})::int as id`;
+    return row.id;
+  }
+
+  async markUnreadable(product: number): Promise<void> {
+    await this.#sql`select public.mark_unreadable(${product})`;
+  }
+
+  async perfumeOf(perfume: number): Promise<PerfumeRow> {
+    // Notes hardly change; a perfume Scento lacked may have been added since.
+    const [row] = await this.#sql<PerfumeRow[]>`
+      select coalesce(brand, '') as brand, name, concentration,
+        info_checked_at is null or info_checked_at <
+          now() - case when info is null then interval '30 days' else interval '90 days' end
+          as "infoDue"
+      from public.perfumes where id = ${perfume}`;
+    return { ...row };
+  }
+
+  async saveInfo(perfume: number, info: PerfumeInfo | null): Promise<void> {
+    await this.#sql`
+      update public.perfumes set info_checked_at = now(),
+        info = ${info && this.#sql.json({ ...info })}
+      where id = ${perfume}`;
+  }
+
+  async listedLately(shop: ShopId): Promise<number> {
+    const [row] = await this.#sql`
+      select count(*)::int as n from public.shop_products
+      where shop_id = ${shop} and last_listed_at > now() - interval '21 days'`;
+    return row.n;
+  }
+
+  async saveCatalogue(shop: ShopId, listed: Listed[]): Promise<number> {
+    const rows = listed.map((l) => ({ ...l }));
+    const [row] = await this.#sql`
+      select public.save_catalogue(${shop}, ${this.#sql.json(rows)}) as added`;
+    return row.added;
+  }
+}
+
+export class PostgresFetchState implements FetchState {
+  #sql: Sql;
+
+  constructor(sql: Sql) {
+    this.#sql = sql;
+  }
+
+  async claim(source: Source): Promise<number> {
+    const [row] = await this.#sql`select public.claim_fetch(${source}) as wait`;
+    return row.wait;
+  }
+
+  async release(source: Source): Promise<void> {
+    await this.#sql`select public.release_fetch(${source})`;
+  }
+
+  async pause(source: Source, reason: string): Promise<void> {
+    await this.#sql`select public.pause_source(${source}, ${reason})`;
+  }
+
+  async robots(source: Source): Promise<{ text: string; at: Date } | null> {
+    const [row] = await this.#sql<{ text: string; at: Date }[]>`
+      select robots as text, robots_at as at from public.fetch_state
+      where source = ${source} and robots is not null`;
+    return row ? { ...row } : null;
+  }
+
+  async saveRobots(source: Source, text: string): Promise<void> {
+    await this.#sql`
+      update public.fetch_state set robots = ${text}, robots_at = now() where source = ${source}`;
+  }
+}

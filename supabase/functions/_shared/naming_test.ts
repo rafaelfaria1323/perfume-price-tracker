@@ -1,5 +1,5 @@
 import { assert, assertEquals, assertNotEquals } from "@std/assert";
-import { offerTypeOf, parseAddress } from "./naming.ts";
+import { brandAndName, offerTypeOf, parseAddress } from "./naming.ts";
 
 const primor = (slug: string) =>
   parseAddress("primor", `https://pt.primor.eu/pt_pt/${slug}.html`);
@@ -168,4 +168,31 @@ Deno.test("spellings seen in the shops' lists", () => {
     pc("gucci-gucci-guilty-pour-homme-edt-vap-150-ml/32417M"),
     primor("gucci-guilty-pour-homme-eau-de-toilette-1"),
   );
+});
+
+Deno.test("brand and name, once a page has told us the brand", () => {
+  assertEquals(
+    brandAndName("Carolina Herrera Good Girl Blush", "Carolina Herrera"),
+    {
+      brand: "Carolina Herrera",
+      name: "Good Girl Blush",
+    },
+  );
+  assertEquals(brandAndName("Lancome la Vie Est Belle", "LANCÔME"), {
+    brand: "Lancôme",
+    name: "La Vie Est Belle",
+  });
+  assertEquals(
+    brandAndName("Dolce Gabbana The One", "Dolce & Gabbana").name,
+    "The One",
+  );
+  assertEquals(brandAndName("Armani Si", "Giorgio Armani"), {
+    brand: "Giorgio Armani",
+    name: "Si",
+  });
+  assertEquals(brandAndName("Dior Homme", "Dior").name, "Homme");
+  // Not the brand of the title, or nothing but the brand: left alone.
+  assertEquals(brandAndName("Sauvage", "Dior"), { brand: "", name: "Sauvage" });
+  assertEquals(brandAndName("Chanel", "Chanel"), { brand: "", name: "Chanel" });
+  assertEquals(brandAndName("Chanel N5", ""), { brand: "", name: "Chanel N5" });
 });

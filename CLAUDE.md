@@ -34,7 +34,8 @@ on a local Postgres) and `make functions-test` (Deno format, lint and tests;
 
 ## Database rules
 
-- Only the Edge Functions write, with the service role; signed-in users read.
+- Only the Edge Functions write, over their own database connection; signed-in
+  users read.
   A new table needs its own `grant` and row-level security.
 - Functions `set search_path = ''` with fully qualified names; executable only
   by whom they are granted to.

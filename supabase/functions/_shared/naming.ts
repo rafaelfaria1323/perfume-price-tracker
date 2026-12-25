@@ -138,6 +138,37 @@ export function parseAddress(shop: ShopId, url: string): ParsedName | null {
   return { title, matchKey: key.join(" "), concentration, offerType };
 }
 
+/** Text without accents, capitals, spaces or punctuation, to compare names. */
+export const squash = (text: string): string =>
+  slugOf(text).replaceAll("-", "");
+
+/** "Giorgio Armani" and "Armani" are one house. */
+export function sameHouse(a: string, b: string): boolean {
+  const [x, y] = [squash(a), squash(b)];
+  return x !== "" && y !== "" && (x.endsWith(y) || y.endsWith(x));
+}
+
+/** Splits a title once a page has told the brand; brand "" when it does not fit. */
+export function brandAndName(
+  title: string,
+  brand: string,
+): { brand: string; name: string } {
+  const words = title.split(" ");
+  for (let n = words.length - 1; n > 0; n--) {
+    if (!sameHouse(brand, words.slice(0, n).join(" "))) continue;
+    const name = words.slice(n).join(" ");
+    // One shop shouts its brands.
+    const written = brand === brand.toUpperCase()
+      ? brand.toLowerCase().replace(
+        /(?<!\p{L})\p{L}/gu,
+        (letter) => letter.toUpperCase(),
+      )
+      : brand;
+    return { brand: written, name: name[0].toUpperCase() + name.slice(1) };
+  }
+  return { brand: "", name: title };
+}
+
 function decodeURIComponentSafely(text: string): string {
   try {
     return decodeURIComponent(text);
