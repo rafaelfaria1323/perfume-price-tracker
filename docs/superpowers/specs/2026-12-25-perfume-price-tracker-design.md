@@ -1,0 +1,79 @@
+# Perfume price tracker: design
+
+Approved by Rafael on 2026-12-25, with one change: testers and gift sets are
+part of the comparison, because they often have the best prices.
+Items marked **(call)** are the builder's decisions, open to correction.
+
+## Intent
+
+Search for a perfume, read its information, and see which shops sell it and
+at what price, delivery included. Our reading of the why: buy at the best
+price and spot fake discounts.
+
+## Goals
+
+- Search any perfume; its page shows brand, concentration, notes and sizes.
+- Offers per shop, cheapest first, with price, delivery, total, a link and
+  the time of the last check.
+- Follow a perfume: daily check, price history, lowest price seen, and an
+  alert when the total drops below the user's target.
+- Phone-friendly web app, Portuguese (default) and English, private login.
+
+## Non-goals
+
+- Selling perfume, or shops that buy it from people.
+- Shops that do not deliver to Portugal.
+
+## Anti-goals
+
+- An EDT shown as an EDP, or one size's price shown for another.
+- A tester or gift set that looks like a normal bottle.
+- An old price shown as if it were current.
+
+## Offers
+
+- Every offer has a type: normal bottle, tester or gift set. All three are in
+  one ranking by total price, each clearly labelled; a filter can hide a type.
+- Concentration and size always separate offers. **(call)** A gift set is
+  listed under the size of its main bottle and shows what else it contains.
+- **(call)** An offer whose type, size or concentration cannot be read
+  reliably is left out of the ranking and marked for review, never guessed.
+- **(call)** History and "lowest seen" are kept per type as well as overall,
+  so a one-off tester does not make every normal bottle look expensive.
+- Unknown delivery cost is shown as unknown, never as free.
+
+## Approaches
+
+1. **Look up any perfume when it is opened.** Widest choice; slower, probably
+   paid, no history at first.
+2. **Only followed perfumes, checked daily.** Cheap, with history and alerts;
+   a new perfume has no prices until its first check.
+3. **Both (chosen).** Look up on opening, then check daily once followed.
+
+## Sources
+
+- 3 to 5 shops that sell to Portugal to start with. Each is added only after
+  its robots.txt and terms have been read and recorded in `docs/sources.md`.
+- Order of preference **(call)**: official feed or API, then a price lookup
+  service, then shop pages where the terms allow it.
+- Anything paid needs Rafael's approval first.
+- Perfume information: Scento's free API is the first candidate. Its terms,
+  coverage and limits have not been read yet.
+
+### Not verified yet (2026-12-25)
+
+The build session's network blocked every shop and data service, so no
+robots.txt, terms, feed or price has been checked. The choice of sources is
+open, and the on-demand lookup depends on it.
+
+## How it is built (call)
+
+The same tools as the motorcycle tracker, which are known to work: Flutter
+web app, Supabase (database, login, schedules), a Dart collector run by
+GitHub Actions. Each source sits behind one adapter interface, so a shop can
+be added or dropped without touching the rest. Rules, no AI.
+
+## Left to the builder
+
+Screen details, table layout, matching rules (EAN first where a source gives
+it, then brand + name + concentration + size), and the order of the steps.
