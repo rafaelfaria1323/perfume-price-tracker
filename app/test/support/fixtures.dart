@@ -198,6 +198,9 @@ class FakeAlerts implements AlertsRepository {
   Completer<void>? testing;
   Object? keyError;
 
+  /// The key comes when the test says so.
+  Completer<void>? keyComing;
+
   /// Saving a device ends when the test says so.
   Completer<void>? saving;
 
@@ -218,6 +221,7 @@ class FakeAlerts implements AlertsRepository {
 
   @override
   Future<String> pushKey() async {
+    await keyComing?.future;
     if (error ?? keyError case final error?) return await Future.error(error);
     return 'key';
   }

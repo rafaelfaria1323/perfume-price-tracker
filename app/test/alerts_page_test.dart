@@ -108,6 +108,7 @@ void main() {
     await tester.tap(find.text('Enviar teste'));
     await tester.settle();
     expect(find.textContaining('volte a ativá-las'), findsOneWidget);
+    expect(find.textContaining('estão ativas'), findsNothing);
 
     // Told once.
     await tester.tap(find.byTooltip('Voltar à pesquisa'));

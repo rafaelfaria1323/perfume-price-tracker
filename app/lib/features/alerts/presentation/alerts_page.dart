@@ -120,13 +120,15 @@ class const _Notifications(final AlertsState state) extends StatelessWidget {
           child: Column(
             crossAxisAlignment: .stretch,
             children: [
-              Text(switch (push) {
-                .on => strings.pushOn,
-                .off => strings.pushOff,
-                .denied => strings.pushDenied,
-                .needsHomeScreen => strings.pushNeedsHomeScreen,
-                .unsupported => strings.pushUnsupported,
-              }, style: text.bodyMedium),
+              // Not beside the news that they no longer arrive.
+              if (push != .on || state.test != .lost)
+                Text(switch (push) {
+                  .on => strings.pushOn,
+                  .off => strings.pushOff,
+                  .denied => strings.pushDenied,
+                  .needsHomeScreen => strings.pushNeedsHomeScreen,
+                  .unsupported => strings.pushUnsupported,
+                }, style: text.bodyMedium),
               if (state.pushFailed)
                 Semantics(
                   liveRegion: true,

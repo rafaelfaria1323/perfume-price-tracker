@@ -113,6 +113,35 @@ void main() {
     expect(repository.tested, isEmpty);
   });
 
+  test('turned off while the saving a test waits for fails', () async {
+    push.current = .on;
+    final coming = repository.keyComing = Completer();
+    final loading = cubit.load();
+    await Future<void>.delayed(Duration.zero);
+    final testing = cubit.test();
+    final off = cubit.turnOff();
+    repository.keyComing = null;
+    coming.completeError(StateError('offline'));
+    await Future.wait([loading, testing, off]);
+    expect(push.current, PushStatus.off);
+    expect(repository.devices, isEmpty);
+  });
+
+  test('a saving that ends long after does not turn them on again', () {
+    fakeAsync((async) {
+      push.current = .on;
+      final coming = repository.keyComing = Completer();
+      unawaited(cubit.load());
+      async.flushMicrotasks();
+      unawaited(cubit.turnOff());
+      async.elapse(const Duration(seconds: 6));
+      coming.complete();
+      async.flushMicrotasks();
+      expect(push.current, PushStatus.off);
+      expect(repository.devices, isEmpty);
+    });
+  });
+
   test('a saving that never ends does not keep them on', () {
     fakeAsync((async) {
       push.current = .on;

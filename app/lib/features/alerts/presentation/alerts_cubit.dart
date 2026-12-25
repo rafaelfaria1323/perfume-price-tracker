@@ -76,6 +76,9 @@ class AlertsCubit extends Cubit<AlertsState> {
   /// Goes up when the result of a test is no longer wanted.
   int _test = 0;
 
+  /// Goes up when notifications are turned off.
+  int _off = 0;
+
   /// The last saving of this device, however it ended.
   Future<void>? _saving;
 
@@ -139,6 +142,7 @@ class AlertsCubit extends Cubit<AlertsState> {
   });
 
   Future<void> turnOff() => _change(() async {
+    _off++;
     // Ending after this, it would turn them on again.
     await _saving?.timeout(const Duration(seconds: 5), onTimeout: () {});
     final endpoint = _endpoint ?? await _push.endpoint();
@@ -156,6 +160,7 @@ class AlertsCubit extends Cubit<AlertsState> {
     PushTest result;
     try {
       await _saving;
+      if (mine != _test) return;
       // Saving it at the start may have failed.
       if (_endpoint == null) await _save();
       if (mine != _test) return;
@@ -216,8 +221,10 @@ class AlertsCubit extends Cubit<AlertsState> {
   }
 
   Future<void> _saveDevice() async {
-    final account = _account;
-    final device = await _push.turnOn(await _repository.pushKey());
+    final (account, off) = (_account, _off);
+    final key = await _repository.pushKey();
+    if (off != _off) return;
+    final device = await _push.turnOn(key);
     await _repository.saveDevice(device, _language().code);
     // For who has left: whoever is next saves it as theirs.
     if (account == _account) _endpoint = device.endpoint;
