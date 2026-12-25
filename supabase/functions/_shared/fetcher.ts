@@ -10,6 +10,7 @@ const ORIGINS: Record<Source, string> = {
   pc: "https://www.perfumesecompanhia.pt",
   cheprofumo: "https://www.cheprofumo.com",
   myorigines: "https://www.my-origines.com",
+  acque: "https://acqueprofumeria.it",
   scento: "https://www.scento.com",
 };
 const USER_AGENT = "perfume-price-tracker/0.1";

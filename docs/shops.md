@@ -22,10 +22,9 @@ Delivery is to mainland Portugal: the cost, then the order it is free from.
 1. **Che Profumo was the one to add first**, and is in use (`sources.md`): an
    Italian shop with 771 testers in stock, which delivers to Portugal for
    21 €: the cheapest only when the discount is large.
-2. **Acque Profumeria** is the best next one (second search): an Italian shop
-   with 184 testers and unboxed bottles, barcodes on the page, and delivery "in
-   all of Europe" at 5.50 €, free from 60 € (70 € in its terms). **Rafael
-   checks Portugal at its checkout first.**
+2. **Acque Profumeria** came next and is in use too (`sources.md`): an Italian
+   shop with some 290 testers and unboxed bottles, barcodes on the page, and
+   delivery to Portugal for 20 € (Rafael).
 3. **Franyu** and **Almacén de Perfumes Outlet**, both Spanish, come after it,
    if they deliver at all: Franyu's contact page speaks only of Spain.
 4. **Liberty Niche Boutique** is a small candidate: Portuguese, niche
@@ -56,7 +55,7 @@ Delivery is to mainland Portugal: the cost, then the order it is free from.
 | profumitester.it, venditatesterprofumi.com | Italy | Named as tester shops (search; the second is linked by Outlet del Profumo, read) | ? | ? | Not checked |
 | Elnino Parfum | Czechia | Many; sold "not for personal use" (search) | ? | ? | No Portuguese site found |
 | Parfimo | Czechia | Yes (search) | ? Portugal not in the countries seen (search) | ? | No Portuguese site found |
-| **Acque Profumeria**, `acqueprofumeria.it` | Italy (Catania) | 184 in its list, nearly all in stock: "senza scatola", new and never used, such as Boss Bottled Night 100 ml at 59.90 €, 53.91 € with a Christmas discount taken off in the basket (read). 4.4 of 5 on Trustpilot; complaints of damaged bottles, and of testers not announced as such (users) | "All Italy and Europe", 5.50 €, free from 60 €; but its terms say free from 70 €, and its tester list speaks only of Italy (read). **Portugal: Rafael confirms** | Its sale terms say nothing about it; robots.txt says product pages may be read (read) | **Best candidate for direct reading**: Shopify, price and barcode on the page (read) |
+| **Acque Profumeria**, `acqueprofumeria.it` | Italy (Catania) | 184 in its list, nearly all in stock: "senza scatola", new and never used, such as Boss Bottled Night 100 ml at 59.90 €, 53.91 € with a Christmas discount taken off in the basket (read). 4.4 of 5 on Trustpilot; complaints of damaged bottles, and of testers not announced as such (users) | **20 € (Rafael)**. Its pages say 5.50 €, free from 60 € (70 € in its terms): that is for Italy (read) | Its sale terms say nothing about it; robots.txt says product pages may be read (read) | **In use** (`sources.md`) |
 | **Franyu**, `franyu.es` | Spain (Plasencia) | Mostly testers and unboxed bottles, among 450+ products; some boxed ones and cosmetics too. Manifesto 90 ml at 109.90 €, with the batch codes and dates of its bottles (read). 4 of 5, only 3 reviews (users, Trustpilot) | "To all of Spain", says its contact page; other places and the cost only at the checkout; free from 200 € (read). **Doubtful: Rafael confirms** | Reproduction and commercial use need permission "when legally necessary"; robots.txt says product pages may be read (read) | Candidate: price and stock on the page (read) |
 | **Almacén de Perfumes Outlet** | Spain | An asterisk marks them, among 1,053 products: Bvlgari Pour Homme 100 ml at 71.28 € (read). A user complains that PayPal is refused (users, Trustpilot) | Mainland Spain 6 €; "rest of Europe: ask" (read). **Rafael asks** | Its terms open in a window we did not read; robots.txt allows all (read) | Candidate, after its answer and once its terms are read. Its "Zona Outlet" prices are for two bottles (read) |
 | Coloniastock, `coloniastock.com` | Spain | 70, mostly older and cheaper names: Cabotine 100 ml at 16 € (read). 4.7 of 5, some 35 reviews (users, Trustpilot) | "We ship to Europe"; free from 25 € in mainland Spain only (read) | Forbidden without authorisation (read) | Written yes |
@@ -182,12 +181,10 @@ the price includes Portuguese VAT.
 
 1. **Che Profumo**: done.
 2. **My Origines**: done.
-3. **Rafael checks delivery to Portugal**, with one tester in the basket: Acque
-   Profumeria, Franyu, 1perfumery. Almacén de Perfumes Outlet has to be asked
+3. **Rafael checks delivery to Portugal**, with one tester in the basket:
+   Franyu, 1perfumery. Almacén de Perfumes Outlet has to be asked
    (its page gives an email and a telephone).
-4. **Add Acque Profumeria** if it delivers: the same kind of shop as Che
-   Profumo. Its tester list is called `offerte-profumi-smart`, and "senza
-   scatola" is in the size, not in the name.
+4. **Acque Profumeria**: done.
 5. **Add Liberty Niche Boutique** the same way, if its few bottles are worth
    it. Tell its pre-orders and sold-out bottles apart.
 6. **Write to Makeup** for permission: many testers, cheap delivery. The
@@ -207,8 +204,7 @@ the price includes Portuguese VAT.
   that forbids copying, shows a robot check or answers 403 is not read, and its
   check is not worked around.
 - Che Profumo and Liberty run on Shopify, and their robots.txt and `agents.md`
-  are its standard text (read). Acque Profumeria's robots.txt is that text too;
-  its `agents.md` was not read. `agents.md` asks AI agents acting for a buyer
+  are its standard text, as are Acque Profumeria's (read). `agents.md` asks AI agents acting for a buyer
   to sign their requests, even for reading only. We take that not to cover our
   reader, a plain program that reads public pages under its own name and never
   buys. That is our reading, not the shops' word: Rafael decides.

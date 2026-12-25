@@ -1,0 +1,148 @@
+{
+  "products": [
+    {
+      "title": "Hugo Boss Bottled Night Eau de Toilette 100ml – Profumo Uomo Legnoso Aromatico",
+      "handle": "hugo-boss-bottled-night-edt-100ml",
+      "body_html": "<p><strong>Prodotto nuovo e originale, senza scatola.</strong> Il flacone è nuovo e mai utilizzato, ma privo della confezione di vendita: proviene da rimanenze, stoccaggi o campionatura.</p>\n<li>\n<strong>Marca:</strong> Hugo Boss</li>\n<li>\n<strong>Concentrazione:</strong> Eau de Toilette</li>\n<li>\n<strong>Formato:</strong> 100 ml</li>\n<li>\n<strong>Genere:</strong> Uomo</li>\n<li>\n<strong>Confezione:</strong> Senza scatola</li>",
+      "vendor": "Hugo Boss",
+      "product_type": "Eau de Toilette",
+      "variants": [
+        {
+          "id": 55553243906431,
+          "title": "100 ML (PROMO/SENZA SCATOLA)",
+          "available": true,
+          "price": "59.90"
+        }
+      ]
+    },
+    {
+      "title": "Coach Dreams Moonlight Eau de Parfum 90 ml – Profumo Donna Floreale Legnoso",
+      "handle": "coach-dreams-moonlight-eau-de-parfum-90ml",
+      "body_html": "<p>Questo articolo è un <strong>tester</strong>: la fragranza è la stessa identica della versione da vendita, ma viene fornita <strong>senza l'astuccio esterno di cartone</strong>. Paghi il profumo, non la confezione. Il flacone e il contenuto sono originali.</p>\n<li>Concentrazione: Eau de Parfum</li>\n<li>Formato: 90 ml vaporizzatore</li>\n<li>Genere: donna</li>\n<li>Fragranza originale, tester senza astuccio</li>",
+      "vendor": "Coach",
+      "product_type": "Eau de Parfum",
+      "variants": [
+        {
+          "id": 56875238097279,
+          "title": "90ml (PROMO/SCARTATO)",
+          "available": true,
+          "price": "60.00"
+        }
+      ]
+    },
+    {
+      "title": "Versace Eros Eau de Toilette 100 ml – Profumo Uomo Fougère Orientale Seducente Intenso",
+      "handle": "versace-eros-edt-100ml",
+      "body_html": "<p><strong>Prodotto nuovo e originale, senza scatola.</strong> Il flacone è nuovo e mai utilizzato, ma privo della confezione di vendita: proviene da rimanenze, stoccaggi o campionatura. Manca inoltre il tappo.</p>\n<li>\n<strong>Marca:</strong> Versace</li>\n<li>\n<strong>Concentrazione:</strong> Eau de Toilette</li>\n<li>\n<strong>Formato:</strong> 100 ml</li>\n<li>\n<strong>Genere:</strong> Uomo</li>\n<li>\n<strong>Confezione:</strong> Senza scatola e senza tappo</li>",
+      "vendor": "Versace",
+      "product_type": "Eau de Toilette",
+      "variants": [
+        {
+          "id": 40952765022295,
+          "title": "100 ML (PROMO/SENZA SCATOLA)",
+          "available": false,
+          "price": "59.90"
+        }
+      ]
+    },
+    {
+      "title": "Thierry Mugler Angel Eau de Parfum – Profumo Donna Orientale Gourmand Iconico",
+      "handle": "thierry-mugler-angel-eau-de-parfum",
+      "body_html": "<p><strong>Tipo:</strong> Eau de Parfum<br>\n<strong>Formati disponibili:</strong> 25 ml | 50 ml | 100 ml (Ricaricabile)<br>\n<strong>Genere:</strong> Donna<br>\n<strong>Famiglia olfattiva:</strong> Orientale-Gourmand</p>",
+      "vendor": "Thierry Mugler",
+      "product_type": "Eau de Parfum",
+      "variants": [
+        {
+          "id": 41169686659159,
+          "title": "50ml",
+          "available": true,
+          "price": "89.00"
+        },
+        {
+          "id": 41169686691927,
+          "title": "25ml",
+          "available": true,
+          "price": "54.90"
+        },
+        {
+          "id": 56542404510079,
+          "title": "100ml (RIFILLABLE)",
+          "available": true,
+          "price": "135.00"
+        }
+      ]
+    },
+    {
+      "title": "Givenchy L'Interdit Eau de Parfum Cofanetto 50 ml – Set Regalo Donna con Crema Corpo e Gel Doccia",
+      "handle": "givenchy-l-interdit-cofanetto-edp-50ml",
+      "body_html": "<p><strong>Tipo:</strong> Eau de Parfum<br><strong>Formato Cofanetto:</strong> 3 pezzi</p>",
+      "vendor": "Givenchy",
+      "product_type": "",
+      "variants": [
+        {
+          "id": 40954546880599,
+          "title": "Default Title",
+          "available": true,
+          "price": "90.00"
+        }
+      ]
+    },
+    {
+      "title": "Hermès Terre d'Hermès Eau de Toilette – Profumo Uomo Legnoso Minerale Agrumato",
+      "handle": "hermes-terre-d-hermes-eau-de-toilette",
+      "body_html": "",
+      "vendor": "Hermes",
+      "product_type": "Eau de Toilette",
+      "variants": [
+        {
+          "id": 40952830951511,
+          "title": "100 ml",
+          "available": false,
+          "price": "85.00"
+        },
+        {
+          "id": 40952830984279,
+          "title": "200 ml",
+          "available": false,
+          "price": "134.90"
+        },
+        {
+          "id": 41180077621335,
+          "title": "100ml+ Gel Doccia 80ml",
+          "available": true,
+          "price": "118.50"
+        }
+      ]
+    },
+    {
+      "title": "Lattafa Yara Tous Eau de Parfum 100 ml – Profumo Donna Orientale Dolce",
+      "handle": "lattafa-yara-tous-eau-de-parfum-100ml",
+      "body_html": "<p><strong>Formato:</strong> 100ML</p>",
+      "vendor": "Lattafa",
+      "product_type": "Eau de Parfum",
+      "variants": [
+        {
+          "id": 51627429233023,
+          "title": "Default Title",
+          "available": true,
+          "price": "39.90"
+        }
+      ]
+    },
+    {
+      "title": "Davidoff Cool Water Parfum Edition for Him 100 ml – Profumo Uomo Legnoso Acquatico Fresco",
+      "handle": "davidoff-cool-water-oceanic-edition-for-him-edt-125ml",
+      "body_html": "<p><strong>Prodotto nuovo e originale, senza scatola.</strong> Il flacone è nuovo e mai utilizzato, ma privo della confezione di vendita: proviene da rimanenze, stoccaggi o campionatura. Manca inoltre il tappo.</p>\n<li>\n<strong>Marca:</strong> Davidoff</li>\n<li>\n<strong>Concentrazione:</strong> Parfum</li>\n<li>\n<strong>Formato:</strong> 100 ml</li>\n<li>\n<strong>Genere:</strong> Uomo</li>\n<li>\n<strong>Confezione:</strong> Senza scatola e senza tappo</li>",
+      "vendor": "Davidoff",
+      "product_type": "Eau de Toilette",
+      "variants": [
+        {
+          "id": 56489442115967,
+          "title": "125 ML (PROMO/SENZA SCATOLA)",
+          "available": true,
+          "price": "35.90"
+        }
+      ]
+    }
+  ]
+}
