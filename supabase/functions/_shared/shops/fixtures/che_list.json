@@ -1,0 +1,112 @@
+{
+  "products": [
+    {
+      "title": "212 Vip - TESTER Eau de Parfum Donna 80 ml",
+      "handle": "212-vip-tester-eau-de-parfum-donna-80-ml",
+      "vendor": "CAROLINA HERRERA",
+      "product_type": "Profumo",
+      "variants": [
+        {
+          "id": 47514046890330,
+          "title": "Default Title",
+          "available": true,
+          "price": "64.99"
+        }
+      ]
+    },
+    {
+      "title": "Eros Flame - TESTER (no cap) Eau de Parfum Uomo 100 ml",
+      "handle": "eros-flame-tester-eau-de-parfum-uomo-100-ml-copia",
+      "vendor": "VERSACE",
+      "product_type": "Profumo",
+      "variants": [
+        {
+          "id": 54517013053786,
+          "title": "Default Title",
+          "available": true,
+          "price": "69.90"
+        }
+      ]
+    },
+    {
+      "title": "Cofanetto Yellow Diamond Eau De Toilette 90 ml + Gel Doccia 100 ml + Crema Corpo 100 ml + Trousse Cosmetica Donna",
+      "handle": "cofanetto-yellow-diamond-eau-de-toilette-90ml-gel-doccia-100ml-crema-corpo-100ml-trousse-cosmetica-donna",
+      "vendor": "VERSACE",
+      "product_type": "Set Regalo",
+      "variants": [
+        {
+          "id": 52093275767130,
+          "title": "Default Title",
+          "available": true,
+          "price": "89.90"
+        }
+      ]
+    },
+    {
+      "title": "Colonia Futura - TESTER  Eau de Cologne Uomo 100 ml",
+      "handle": "colonia-futura-tester-profumo-acqua-di-parma",
+      "vendor": "ACQUA DI PARMA",
+      "product_type": "Profumo",
+      "variants": [
+        {
+          "id": 46761043165530,
+          "title": "Default Title",
+          "available": false,
+          "price": "65.00"
+        }
+      ]
+    },
+    {
+      "title": "Dsquared2 He Wood Eau de Toilette Pour Homme Campioncino da 1,5 ml Fuori Produzione Raro",
+      "handle": "dsquared2-he-wood-eau-de-toilette-pour-homme-campioncini-da-1-5-ml-fuori-produzione",
+      "vendor": "DSQUARED2",
+      "product_type": "Profumo",
+      "variants": [
+        {
+          "id": 51857959485786,
+          "title": "15 pezzi Tot 22.5 ml",
+          "available": true,
+          "price": "24.90"
+        },
+        {
+          "id": 51857959518554,
+          "title": "10 pezzi Tot 15 ml",
+          "available": true,
+          "price": "17.90"
+        },
+        {
+          "id": 51857959551322,
+          "title": "5 pezzi Tot 7.5 ml",
+          "available": true,
+          "price": "9.90"
+        }
+      ]
+    },
+    {
+      "title": "Y Pour Homme Eau de Parfum Uomo 100 ml",
+      "handle": "y-pour-homme-eau-de-parfum-uomo-100-ml",
+      "vendor": "YVES SAINT LAURENT",
+      "product_type": "Profumo",
+      "variants": [
+        {
+          "id": 46816968868186,
+          "title": "Eau de Parfum / 60 ml",
+          "available": false,
+          "price": "59.90"
+        },
+        {
+          "id": 46816968900954,
+          "title": "Eau de Toilette / 60 ml",
+          "available": false,
+          "price": "59.90"
+        },
+        {
+          "id": 46816968933722,
+          "title": "Eau de Parfum / 100 ml",
+          "available": false,
+          "price": "79.00"
+        }
+      ]
+    }
+  ]
+}

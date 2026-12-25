@@ -162,6 +162,20 @@ void main() {
     expect(find.text('69,00\u00a0€ a 20/12/2026'), findsOneWidget);
   });
 
+  testWidgets('a tester without its cap says so', (tester) async {
+    await open(
+      tester,
+      saved: details(
+        offers: [
+          offer(1, type: .tester, shop: 'cheprofumo', contents: 'no cap'),
+        ],
+      ),
+    );
+    expect(find.text('Che Profumo, 80\u00a0ml'), findsOneWidget);
+    expect(find.text('Sem tampa'), findsOneWidget);
+    expect(find.text('no cap'), findsNothing);
+  });
+
   testWidgets('a perfume that is gone, or did not open', (tester) async {
     final perfumes = FakePerfumes()..saved = null;
     await tester.pumpApp(perfumes: perfumes, at: '/perfume/9');

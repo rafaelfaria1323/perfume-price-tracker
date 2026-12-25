@@ -10,7 +10,7 @@ import {
   type Store,
 } from "./refresh.ts";
 import { fixture } from "./shops/fixtures/read.ts";
-import type { ParsedOffer } from "./shops/adapter.ts";
+import { PageNotUnderstood, type ParsedOffer } from "./shops/adapter.ts";
 import type { ShopId } from "./types.ts";
 
 const primorUrl =
@@ -259,6 +259,38 @@ Deno.test("the shop's list: the perfumes only", async () => {
     gender: "",
     offer_type: "gift_set",
   }]]);
+});
+
+Deno.test("a list that names its products itself", async () => {
+  const t = setUp({
+    "products.json?limit=250&page=1": await fixture("che_list.json"),
+    "products.json?limit=250&page=2": '{"products":[]}',
+  });
+  assertEquals(await refreshCatalogue("cheprofumo", 0, t.deps), {
+    listed: 3,
+    added: 3,
+    next: null,
+  });
+  assertEquals(t.store.catalogue[0][0], {
+    url:
+      "https://www.cheprofumo.com/products/212-vip-tester-eau-de-parfum-donna-80-ml",
+    title: "Carolina Herrera 212 Vip",
+    match_key: "212 carolina herrera vip",
+    concentration: "eau de parfum",
+    gender: "w",
+    offer_type: "tester",
+  });
+});
+
+Deno.test("a list that is no list is not asked for again and again", async () => {
+  for (const body of ["<html></html>", '{"errors":"no"}']) {
+    const t = setUp({ "products.json": body });
+    await assertRejects(
+      () => refreshCatalogue("cheprofumo", 0, t.deps),
+      PageNotUnderstood,
+    );
+    assertEquals(t.store.progress, [null]);
+  }
 });
 
 Deno.test("a long list is read in parts, each going on from the last", async () => {

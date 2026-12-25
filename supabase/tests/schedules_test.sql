@@ -57,7 +57,10 @@ end $$;
 
 do $$ begin
   assert (select array_agg(jobname order by jobname) from cron.job where jobname <> 'push')
-    = '{alerts,followed,list-pc,list-primor}';
+    = '{alerts,followed,list-cheprofumo,list-pc,list-primor}';
+  assert (select count(distinct schedule) = 3 and count(*) = 3
+      and bool_and(command = format('select public.ask_list(''%s'')', substr(jobname, 6)))
+    from cron.job where jobname like 'list-%'), 'one shop a day, each its own';
   assert not has_function_privilege('authenticated', 'ask_function(text, jsonb)', 'execute')
     and not has_function_privilege('authenticated', 'ask_followed()', 'execute')
     and not has_function_privilege('anon', 'ask_list(text)', 'execute')

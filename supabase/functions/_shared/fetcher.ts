@@ -2,11 +2,12 @@
 // ("Fetching rules"); do not loosen them without asking Rafael.
 import { robotsAllows } from "./robots.ts";
 
-export type Source = "primor" | "pc" | "scento";
+export type Source = "primor" | "pc" | "cheprofumo" | "scento";
 
 const ORIGINS: Record<Source, string> = {
   primor: "https://pt.primor.eu",
   pc: "https://www.perfumesecompanhia.pt",
+  cheprofumo: "https://www.cheprofumo.com",
   scento: "https://www.scento.com",
 };
 const USER_AGENT = "perfume-price-tracker/0.1";

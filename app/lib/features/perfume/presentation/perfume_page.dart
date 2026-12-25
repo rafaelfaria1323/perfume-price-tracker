@@ -392,7 +392,7 @@ class const _OfferRow(final Offer offer, {required final bool cheapest})
                         '${offer.shopName}, ${sizeName(strings, offer.sizeMl)}',
                         style: text.bodyMedium!.copyWith(color: ink),
                       ),
-                      if (offer.contents case final contents?)
+                      if (contentsText(strings, offer) case final contents?)
                         Text(contents, style: text.bodyMedium),
                       Text(
                         deliveryText(strings, context.language, offer),

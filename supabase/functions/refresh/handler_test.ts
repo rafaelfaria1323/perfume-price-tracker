@@ -115,6 +115,12 @@ Deno.test("what is asked must make sense", async () => {
     (await call({ headers: user, body: { perfume: 8 } })).status,
     404,
   );
+  for (const catalogue of ["pc", "cheprofumo"]) {
+    assertEquals(
+      (await call({ headers: service, body: { catalogue } })).status,
+      200,
+    );
+  }
   assertEquals((await call({ method: "GET", headers: user })).status, 405);
 });
 

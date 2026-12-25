@@ -3,8 +3,9 @@
 Personal web app (owner: Rafael): search a perfume, see its information and
 which shops sell it at what price, follow it, be alerted when it gets cheap.
 Design: `docs/superpowers/specs/`; plan: `docs/superpowers/plans/`; what may
-be read, and why: `docs/sources.md`; accounts and secrets: `docs/hosting.md`;
-how the app looks, and why: `docs/look.md`.
+be read, and why: `docs/sources.md`; other shops found, for later:
+`docs/shops.md`; accounts and secrets: `docs/hosting.md`; how the app looks,
+and why: `docs/look.md`.
 
 ## Working on it
 
@@ -39,7 +40,8 @@ by pg_cron (`docs/hosting.md`, 5); `catalogue.yml` reads the lists by hand.
 
 ## Fetching rules (do not loosen without asking Rafael)
 
-- Only `pt.primor.eu`, `www.perfumesecompanhia.pt` and `www.scento.com`.
+- Only `pt.primor.eu`, `www.perfumesecompanhia.pt`, `www.cheprofumo.com`
+  (Rafael, 2026-12-25) and `www.scento.com`.
 - Per shop: never parallel, at least 6 s apart, robots.txt obeyed (read again
   after 24 h). On 403, 429, 503 or a page that is not what was asked for: stop
   and pause the shop 24 h, no retry. Honest user agent.

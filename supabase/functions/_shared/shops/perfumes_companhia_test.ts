@@ -106,10 +106,10 @@ Deno.test("Perfumes & Companhia: the list, by each product's permanent number", 
   assertEquals(asked, [grid(240)]);
   // The address shown (414265) is that of the size on show, and may change.
   assertEquals(
-    page.urls[0],
+    page.products[0].url,
     "https://www.perfumesecompanhia.pt/pt/chanel-chance-eau-fraiche-eau-de-parfum/45300M.html",
   );
-  assertEquals(page.urls.length, 3);
+  assertEquals(page.products.length, 3);
   assertEquals(page.next, 360);
 });
 
@@ -120,7 +120,7 @@ Deno.test("Perfumes & Companhia: the list ends with a page without products", as
       2520,
     ),
     {
-      urls: [],
+      products: [],
       next: null,
     },
   );

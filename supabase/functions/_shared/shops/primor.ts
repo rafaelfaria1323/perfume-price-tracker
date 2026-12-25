@@ -79,9 +79,9 @@ export const primor: ShopAdapter = {
     const xml = await get(
       "https://pt.primor.eu/media/sitemap_pt_product_product.xml",
     );
-    const urls = [...xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)]
-      .map(([, url]) => url.replaceAll("&amp;", "&"));
-    return { urls, next: null };
+    const products = [...xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)]
+      .map(([, url]) => ({ url: url.replaceAll("&amp;", "&") }));
+    return { products, next: null };
   },
 
   parsePage(body, url) {

@@ -1,6 +1,7 @@
-// Reads a product's address ("carolina-herrera-coffret-good-girl-blush-eau-de-
-// parfum-152472") into the perfume it is about. The shops' lists give nothing
-// else, and reading every page to find out would be thousands of requests.
+// Reads a product's name, mostly its address ("carolina-herrera-coffret-good-
+// girl-blush-eau-de-parfum-152472"), into the perfume it is about. The shops'
+// lists give little else, and reading every page to find out would be
+// thousands of requests.
 import type {
   Concentration,
   Gender,
@@ -23,7 +24,7 @@ const TESTER = word("testers?|sem-caixa|sin-caja");
 const GIFT_SET = word(
   "coffrets?|estojos?(-de-(presente|oferta))?|cofres?|conjuntos?|estuches?|gift-sets?",
 );
-const REFILL = word("recargas?|refil|refills?|reffils?");
+const REFILL = word("recargas?|ricariche|ricarica|refil|refills?|reffils?");
 
 export function offerTypeOf(text: string): OfferType {
   const slug = slugOf(text);
@@ -72,6 +73,11 @@ const SPELLINGS: [RegExp, string][] = [
   [word("(giorgio|emporio)-armani"), "armani"],
   [word("paco-rabanne"), "rabanne"],
   [word("one-million"), "1-million"],
+  // Another perfume than Marc Jacobs' "Bang": words said twice count once.
+  [word("bang-bang"), "bangbang"],
+  [word("bulgari"), "bvlgari"],
+  [word("thierry-mugler"), "mugler"],
+  [word("yves-saint-laurent-ysl"), "yves-saint-laurent"],
 ];
 const FILLER = new Set(["de", "da", "do", "di", "and", "e"]);
 const LOWER_IN_TITLES = new Set([
@@ -97,7 +103,8 @@ function withoutRepeatedBrand(words: string[]): string[] {
   return words;
 }
 
-const LISTED_AS: Record<ShopId, RegExp> = {
+/** The shops whose addresses name the product. */
+const LISTED_AS: Partial<Record<ShopId, RegExp>> = {
   primor: /\/([^/]+)-\d+\.html$/,
   pc: /\/([^/]+)\/\d+M?\.html$/,
 };
@@ -107,9 +114,13 @@ export function parseAddress(shop: ShopId, url: string): ParsedName | null {
   const address = URL.canParse(url)
     ? decodeURIComponentSafely(new URL(url).pathname)
     : "";
-  const listed = address.match(LISTED_AS[shop]);
-  if (!listed) return null;
-  let slug = slugOf(listed[1]);
+  const listed = LISTED_AS[shop] && address.match(LISTED_AS[shop]);
+  return listed ? parseName(listed[1]) : null;
+}
+
+/** The perfume a product's name is about, or null when it is not a perfume. */
+export function parseName(written: string): ParsedName | null {
+  let slug = slugOf(written);
   const offerType = offerTypeOf(slug);
 
   let concentration: Concentration | null = null;

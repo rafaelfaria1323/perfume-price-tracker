@@ -1,4 +1,4 @@
-export type ShopId = "primor" | "pc";
+export type ShopId = "primor" | "pc" | "cheprofumo";
 
 export type OfferType = "bottle" | "tester" | "gift_set" | "refill";
 
