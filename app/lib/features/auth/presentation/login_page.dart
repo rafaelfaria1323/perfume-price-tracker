@@ -42,6 +42,8 @@ class _LoginPageState extends State<LoginPage> {
       await widget.auth.signIn(email, _password.text);
     } on SignInRefused {
       problem = strings.signInRefused;
+    } on SignInBlocked {
+      problem = strings.signInBlocked;
     } on Object {
       problem = strings.signInFailed;
     }

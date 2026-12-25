@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart';
 import 'package:http/testing.dart';
+import 'package:perfume_price_tracker/features/auth/data/supabase_auth_repository.dart';
+import 'package:perfume_price_tracker/features/auth/domain/auth_repository.dart';
 import 'package:perfume_price_tracker/features/perfume/data/supabase_perfume_repository.dart';
 import 'package:perfume_price_tracker/features/perfume/domain/offer.dart';
 import 'package:perfume_price_tracker/features/perfume/domain/perfume_repository.dart';
@@ -42,6 +44,7 @@ void main() {
           'lowest_type': 'gift_set',
           'lowest_size_ml': null,
           'lowest_delivery_known': false,
+          'lowest_checked_at': '2026-06-01T10:00:00+00:00',
         },
         {
           'id': 2,
@@ -53,6 +56,7 @@ void main() {
           'lowest_type': null,
           'lowest_size_ml': null,
           'lowest_delivery_known': null,
+          'lowest_checked_at': null,
         },
       ],
     }, asked);
@@ -60,11 +64,12 @@ void main() {
     expect(jsonDecode(asked.single.body), {'q': 'idôle'});
     expect(
       found.first.lowest,
-      const LowestOffer(
+      LowestOffer(
         cents: 4990,
         type: .giftSet,
         sizeMl: null,
         deliveryKnown: false,
+        checkedAt: DateTime.utc(2026, 6, 1, 10),
       ),
     );
     expect(found.last.lowest, isNull);
@@ -153,5 +158,40 @@ void main() {
       'primor': ShopStatus.paused,
       'pc': ShopStatus.failed,
     });
+  });
+
+  test('signing in: a wrong password, a refusal, no connection', () async {
+    Future<Object?> problem(Future<Response> Function(Request) answer) async {
+      final client = SupabaseClient(
+        'https://project.example',
+        'publishable',
+        authOptions: const AuthClientOptions(autoRefreshToken: false),
+        httpClient: MockClient(answer),
+      );
+      try {
+        await SupabaseAuthRepository(client).signIn('a@example.com', 'x');
+        return null;
+      } on Object catch (error) {
+        return error;
+      }
+    }
+
+    Future<Response> refuse(int status, String code) async => Response(
+      jsonEncode({'code': status, 'error_code': code, 'msg': code}),
+      status,
+      headers: {'content-type': 'application/json'},
+    );
+    expect(
+      await problem((_) => refuse(400, 'invalid_credentials')),
+      isA<SignInRefused>(),
+    );
+    expect(
+      await problem((_) => refuse(429, 'over_request_rate_limit')),
+      isA<SignInBlocked>(),
+    );
+    expect(
+      await problem((_) => throw ClientException('offline')),
+      allOf(isNotNull, isNot(isA<SignInBlocked>())),
+    );
   });
 }

@@ -25,6 +25,7 @@ class const SupabaseSearchRepository(final SupabaseClient _client)
               type: OfferType.fromCode(row['lowest_type'] as String),
               sizeMl: row['lowest_size_ml'] as int?,
               deliveryKnown: row['lowest_delivery_known'] as bool,
+              checkedAt: DateTime.parse(row['lowest_checked_at'] as String),
             ),
             _ => null,
           },

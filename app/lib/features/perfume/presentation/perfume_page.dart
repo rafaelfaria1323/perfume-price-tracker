@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:clock/clock.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -30,7 +31,11 @@ class const PerfumePage({super.key}) extends StatelessWidget {
     return Scaffold(
       body: BlocConsumer<PerfumeCubit, PerfumeState>(
         listenWhen: (before, now) => before.movedTo != now.movedTo,
-        listener: (context, state) => context.go('/perfume/${state.movedTo}'),
+        // In place of this address, which leads nowhere from now on.
+        listener: (context, state) => Router.neglect(
+          context,
+          () => context.go('/perfume/${state.movedTo}'),
+        ),
         builder: (context, state) => ListView(
           padding: EdgeInsets.only(
             bottom: 32 + MediaQuery.paddingOf(context).bottom,
@@ -72,7 +77,16 @@ class const PerfumePage({super.key}) extends StatelessWidget {
                       unawaited(context.read<PerfumeCubit>().load()),
                 ),
               ],
-              .ready => _ready(context, state),
+              .ready => [
+                EveryMinute(
+                  onResume: () =>
+                      unawaited(context.read<PerfumeCubit>().refreshIfOld()),
+                  builder: (context) => Column(
+                    crossAxisAlignment: .stretch,
+                    children: _ready(context, state),
+                  ),
+                ),
+              ],
             },
           ],
         ),
@@ -93,11 +107,18 @@ class const PerfumePage({super.key}) extends StatelessWidget {
         _SectionTitle(strings.offers),
         for (final (index, offer) in offers.indexed) ...[
           if (index > 0) const Divider(),
-          _OfferRow(offer, cheapest: index == 0 && offer.inStock),
+          _OfferRow(
+            offer,
+            // Unknown delivery may make it the dearest.
+            cheapest:
+                index == 0 && offer.inStock && offer.deliveryCents != null,
+          ),
         ],
       ] else if (!nothing)
         PageMessage(text: strings.noOffersShown)
-      else if (!state.refreshing && !state.refreshFailed)
+      else if (!state.refreshing &&
+          !state.refreshFailed &&
+          state.notRefreshed.isEmpty)
         PageMessage(text: strings.noOffers),
       if (lowest.isNotEmpty) _LowestSeen(lowest),
       if (notes != null && !notes.isEmpty) _Notes(notes),
@@ -253,13 +274,19 @@ class const _Notices(final PerfumeState state) extends StatelessWidget {
         ),
       );
     }
+    final offers = state.details?.offers ?? const [];
     final problems = [
-      if (state.refreshFailed) strings.refreshFailed,
-      for (final MapEntry(key: shop, value: status)
+      if (state.refreshFailed)
+        offers.isEmpty ? strings.shopsNotRead : strings.refreshFailed,
+      for (final MapEntry(key: code, value: status)
           in state.notRefreshed.entries)
-        status == ShopStatus.reading
-            ? strings.shopBeingRead(shopNames[shop] ?? shop)
-            : strings.shopNotRefreshed(shopNames[shop] ?? shop),
+        if (shopNames[code] ?? code case final shop)
+          if (status == .reading)
+            strings.shopBeingRead(shop)
+          else if (offers.any((offer) => offer.shopName == shop))
+            strings.shopNotRefreshed(shop)
+          else
+            strings.shopNotRead(shop),
     ];
     if (problems.isEmpty) return const SizedBox.shrink();
     return PageWidth(
@@ -338,7 +365,7 @@ class const _OfferRow(final Offer offer, {required final bool cheapest})
                             style: text.titleMedium!.copyWith(color: ink),
                           ),
                           if (offer.type != .bottle)
-                            _Tag(typeName(strings, offer.type)),
+                            TypeTag(typeName(strings, offer.type)),
                           if (!offer.inStock)
                             Text(
                               strings.outOfStock,
@@ -359,7 +386,7 @@ class const _OfferRow(final Offer offer, {required final bool cheapest})
                         style: text.bodySmall,
                       ),
                       Text(
-                        checkedText(strings, offer.checkedAt, DateTime.now()),
+                        checkedText(strings, offer.checkedAt, clock.now()),
                         style: text.bodySmall,
                       ),
                     ],
@@ -378,21 +405,6 @@ class const _OfferRow(final Offer offer, {required final bool cheapest})
       ),
     );
   }
-}
-
-/// A small label: this is not a normal bottle.
-class const _Tag(final String name) extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(
-      color: AppColors.label,
-      border: Border.all(color: AppColors.ink),
-    ),
-    child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 1),
-      child: Text(name, style: Theme.of(context).textTheme.labelLarge),
-    ),
-  );
 }
 
 class const _LowestSeen(final List<LowestPrice> prices)

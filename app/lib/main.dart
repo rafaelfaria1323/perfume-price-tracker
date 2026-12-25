@@ -40,6 +40,8 @@ Future<void> main() async {
 class const _StartFailed() extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MaterialApp(
+    // Not the app's own: tool/app_smoke.sh tells them apart by it.
+    title: 'Perfumes',
     locale: appLocales.first,
     supportedLocales: appLocales,
     localizationsDelegates: appLocalizationsDelegates,

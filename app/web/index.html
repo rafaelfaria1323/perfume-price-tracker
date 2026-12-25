@@ -14,7 +14,8 @@
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="manifest" href="manifest.json">
-  <title>Preços de perfumes</title>
+  <!-- The app gives its own title once it draws. -->
+  <title>Perfumes</title>
   <style>
     html, body { margin: 0; background-color: #DDCB62; }
     /* Until the app draws over it. */
@@ -27,13 +28,13 @@
 <body>
   <div id="opening" role="status">A abrir…</div>
   <script>
-    // Goes when Flutter's view comes: its flutter-first-frame event cannot be
-    // relied on, and what stays is read out by screen readers.
+    // Goes when the app names the page, which it does as it first draws:
+    // Flutter's flutter-first-frame event cannot be relied on, and what stays
+    // is read out by screen readers.
     new MutationObserver(function (_, watch) {
-      if (!document.querySelector('flutter-view')) return;
       watch.disconnect();
       document.getElementById('opening').remove();
-    }).observe(document.body, { childList: true, subtree: true });
+    }).observe(document.querySelector('title'), { childList: true });
   </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>

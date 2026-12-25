@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Opens the built app in a real Chrome and checks that it starts: its first
-# picture takes the "A abrir…" of index.html away.
+# Opens the built app in a real Chrome and checks that it starts: the app, not
+# its "could not open" page, gives the page its title and takes the "A abrir…"
+# of index.html away.
 #   tool/app_smoke.sh app/build/web picture.png
 # CHROME names the browser (default google-chrome).
 set -euo pipefail
@@ -22,7 +23,8 @@ chrome() {
 }
 page=$(chrome --dump-dom)
 chrome --screenshot="$picture"
-if ! grep -q '<flutter-view' <<<"$page"; then
+if ! grep -q '<flutter-view' <<<"$page" ||
+  ! grep -q '<title>Preços de perfumes</title>' <<<"$page"; then
   echo "The app did not start:" >&2
 elif grep -q 'id="opening"' <<<"$page"; then
   echo "The app started, but its opening text stays:" >&2

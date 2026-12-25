@@ -28,7 +28,7 @@ app-check: app-get ## Format, analyze and test the app
 	cd app && flutter test --exclude-tags=screenshots --reporter=compact
 
 app-build: app-get ## The app for the web, in app/build/web
-	cd app && flutter build web --release --dart-define-from-file=env/web.json
+	cd app && flutter build web --release --no-web-resources-cdn --dart-define-from-file=env/web.json
 
 app-smoke: ## Whether the built app starts in a real Chrome
 	tool/app_smoke.sh app/build/web app/build/smoke.png

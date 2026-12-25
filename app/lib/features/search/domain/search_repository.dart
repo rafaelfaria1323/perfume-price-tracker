@@ -21,10 +21,14 @@ class const LowestOffer({
   required final OfferType type,
   required final int? sizeMl,
   required final bool deliveryKnown,
+  required final DateTime checkedAt,
 }) extends Equatable {
   @override
-  List<Object?> get props => [cents, type, sizeMl, deliveryKnown];
+  List<Object?> get props => [cents, type, sizeMl, deliveryKnown, checkedAt];
 }
+
+/// The most a search answers with: the `max` of `search_perfumes`.
+const searchLimit = 30;
 
 abstract interface class SearchRepository {
   Future<List<PerfumeSummary>> search(String query);

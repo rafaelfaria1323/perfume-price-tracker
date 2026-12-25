@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:clock/clock.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -163,11 +164,16 @@ class const _Results() extends StatelessWidget {
                   : null,
             ),
             Expanded(
-              child: ListView.separated(
-                padding: const EdgeInsets.only(bottom: 24),
-                itemCount: results.length,
-                separatorBuilder: (_, _) => const Divider(),
-                itemBuilder: (_, index) => _Result(results[index]),
+              child: EveryMinute(
+                builder: (context) => ListView.separated(
+                  padding: const EdgeInsets.only(bottom: 24),
+                  itemCount:
+                      results.length + (results.length < searchLimit ? 0 : 1),
+                  separatorBuilder: (_, _) => const Divider(),
+                  itemBuilder: (_, index) => index < results.length
+                      ? _Result(results[index])
+                      : PageMessage(text: strings.moreResults(searchLimit)),
+                ),
               ),
             ),
           ],
@@ -230,11 +236,26 @@ class const _Result(final PerfumeSummary perfume) extends StatelessWidget {
               ?price,
             ],
             const SizedBox(height: 2),
-            Text(
-              lowest == null ? strings.noPriceYet : _what(strings, lowest),
-              style: text.bodySmall,
-              textAlign: beside && price != null ? .end : .start,
-            ),
+            if (lowest == null)
+              Text(strings.noPriceYet, style: text.bodySmall)
+            else ...[
+              Wrap(
+                alignment: beside ? .end : .start,
+                crossAxisAlignment: .center,
+                spacing: 8,
+                runSpacing: 4,
+                children: [
+                  if (lowest.type != .bottle)
+                    TypeTag(typeName(strings, lowest.type)),
+                  Text(_what(strings, lowest), style: text.bodySmall),
+                ],
+              ),
+              Text(
+                checkedText(strings, lowest.checkedAt, clock.now()),
+                style: text.bodySmall,
+                textAlign: beside ? .end : .start,
+              ),
+            ],
           ],
         ),
       ),
@@ -242,7 +263,7 @@ class const _Result(final PerfumeSummary perfume) extends StatelessWidget {
   }
 
   static String _what(AppLocalizations strings, LowestOffer lowest) => [
-    typeName(strings, lowest.type),
+    if (lowest.type == .bottle) typeName(strings, lowest.type),
     sizeName(strings, lowest.sizeMl),
     if (!lowest.deliveryKnown) strings.deliveryUnknown,
   ].join(', ');

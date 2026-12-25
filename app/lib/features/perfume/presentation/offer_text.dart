@@ -29,6 +29,8 @@ String deliveryText(
 
 String checkedText(AppLocalizations strings, DateTime checkedAt, DateTime now) {
   final age = now.difference(checkedAt);
+  // A clock that is behind says nothing about the age: the date does.
+  if (age.inMinutes < 0) return strings.checkedOn(Formatters.date(checkedAt));
   if (age.inMinutes < 1) return strings.checkedNow;
   if (age.inHours < 1) return strings.checkedMinutes(age.inMinutes);
   if (age.inDays < 1) return strings.checkedHours(age.inHours);

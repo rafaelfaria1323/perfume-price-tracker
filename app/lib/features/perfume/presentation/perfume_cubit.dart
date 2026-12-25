@@ -1,4 +1,5 @@
 import 'package:bloc/bloc.dart';
+import 'package:clock/clock.dart';
 import 'package:equatable/equatable.dart';
 
 import '../domain/offer.dart';
@@ -78,6 +79,9 @@ class PerfumeCubit extends Cubit<PerfumeState> {
   /// Null when the address does not hold a number.
   final int? _id;
 
+  /// When the shops were last asked for.
+  DateTime? _askedAt;
+
   Future<void> load() async {
     final id = _id;
     if (id == null) {
@@ -104,22 +108,36 @@ class PerfumeCubit extends Cubit<PerfumeState> {
   Future<void> refresh() async {
     final id = _id;
     if (id == null || state.refreshing) return;
+    _askedAt = clock.now();
     emit(
       state.copyWith(refreshing: true, refreshFailed: false, notRefreshed: {}),
     );
+    Refresh? answer;
+    try {
+      answer = await _repository.refresh(id);
+    } on Object {
+      // Only the answer may be lost: what was saved is read all the same.
+    }
+    if (isClosed) return;
+    if (answer != null && answer.perfume != id) {
+      emit(state.copyWith(refreshing: false, movedTo: answer.perfume));
+      return;
+    }
     PerfumeState refreshed;
     try {
-      final answer = await _repository.refresh(id);
+      final details = await _repository.load(id);
       if (isClosed) return;
-      if (answer.perfume != id) {
-        emit(state.copyWith(refreshing: false, movedTo: answer.perfume));
+      if (details == null) {
+        emit(const PerfumeState(status: .missing));
         return;
       }
-      final details = await _repository.load(id);
       refreshed = state.copyWith(
         details: details,
+        refreshFailed: answer == null,
         notRefreshed: {
-          for (final MapEntry(key: shop, value: status) in answer.shops.entries)
+          for (final MapEntry(key: shop, value: status)
+              in answer?.shops.entries ??
+                  const <MapEntry<String, ShopStatus>>[])
             if (status != .fresh && status != .updated) shop: status,
         },
       );
@@ -127,7 +145,6 @@ class PerfumeCubit extends Cubit<PerfumeState> {
       if (isClosed) return;
       refreshed = state.copyWith(refreshFailed: true);
     }
-    if (isClosed) return;
     emit(
       refreshed.copyWith(
         refreshing: false,
@@ -135,6 +152,16 @@ class PerfumeCubit extends Cubit<PerfumeState> {
         sizeMl: refreshed.sizes.contains(refreshed.sizeMl) ? null : () => null,
       ),
     );
+  }
+
+  /// Back on a page left open: a price checked in the last six hours is not
+  /// read again, so asking sooner changes nothing.
+  Future<void> refreshIfOld() async {
+    final asked = _askedAt;
+    if (state.status != .ready || asked == null) return;
+    if (clock.now().difference(asked) >= const Duration(hours: 6)) {
+      await refresh();
+    }
   }
 
   void selectSize(int? sizeMl) => emit(state.copyWith(sizeMl: () => sizeMl));

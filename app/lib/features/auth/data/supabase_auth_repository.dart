@@ -17,7 +17,7 @@ class const SupabaseAuthRepository(final SupabaseClient _client)
       await _client.auth.signInWithPassword(email: email, password: password);
     } on AuthApiException catch (error) {
       if (error.code == 'invalid_credentials') throw const SignInRefused();
-      rethrow;
+      throw const SignInBlocked();
     }
   }
 

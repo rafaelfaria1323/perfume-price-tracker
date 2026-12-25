@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:clock/clock.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:perfume_price_tracker/features/perfume/domain/perfume_repository.dart';
 import 'package:perfume_price_tracker/features/perfume/presentation/perfume_cubit.dart';
@@ -144,5 +145,56 @@ void main() {
     await cubit.close();
     repository.finish();
     await settle();
+  });
+
+  test('a refresh whose answer is lost shows what was saved', () async {
+    repository.saved = details(offers: [offer(1, price: 9000)]);
+    unawaited(cubit.load());
+    await settle();
+    repository.saved = details(offers: [offer(1, price: 5000)]);
+    repository.refreshing.completeError(StateError('connection lost'));
+    await settle();
+    expect(cubit.state.refreshFailed, isTrue);
+    expect(cubit.state.visible.single.priceCents, 5000);
+  });
+
+  test('a perfume gone during the refresh is missing', () async {
+    for (final lost in [true, false]) {
+      repository = FakePerfumes();
+      cubit = PerfumeCubit(repository, 1);
+      unawaited(cubit.load());
+      await settle();
+      repository.saved = null;
+      if (lost) {
+        repository.refreshing.completeError(StateError('404'));
+      } else {
+        repository.finish();
+      }
+      await settle();
+      expect(cubit.state.status, PerfumeStatus.missing);
+    }
+  });
+
+  test('back after six hours the shops are asked again, not before', () async {
+    var now = DateTime(2026, 12, 25, 10);
+    await withClock(Clock(() => now), () async {
+      unawaited(cubit.load());
+      await settle();
+      repository.finish();
+      await settle();
+      now = DateTime(2026, 12, 25, 15, 59);
+      unawaited(cubit.refreshIfOld());
+      expect(repository.refreshed, [1]);
+      now = DateTime(2026, 12, 25, 16);
+      unawaited(cubit.refreshIfOld());
+      expect(repository.refreshed, [1, 1]);
+    });
+  });
+
+  test('back on a page that never opened does nothing', () async {
+    repository.saved = null;
+    await cubit.load();
+    await cubit.refreshIfOld();
+    expect(repository.refreshed, isEmpty);
   });
 }

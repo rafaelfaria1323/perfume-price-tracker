@@ -1,7 +1,13 @@
+import 'dart:async';
+
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:perfume_price_tracker/core/strings.dart';
+import 'package:perfume_price_tracker/core/theme.dart';
 import 'package:perfume_price_tracker/features/perfume/domain/perfume.dart';
 import 'package:perfume_price_tracker/features/perfume/domain/perfume_repository.dart';
+import 'package:perfume_price_tracker/features/perfume/presentation/offer_text.dart';
 
 import 'support/app.dart';
 import 'support/fixtures.dart';
@@ -197,5 +203,91 @@ void main() {
     perfumes.finish({'primor': .failed, 'pc': .reading});
     await tester.settle();
     expect(find.text('74,99\u00a0€'), findsOneWidget);
+  });
+
+  testWidgets('nothing saved and a shop not read: no false claims', (
+    tester,
+  ) async {
+    final perfumes = await open(tester, saved: details());
+    perfumes.finish({'primor': .paused, 'pc': .reading});
+    await tester.settle();
+    expect(
+      find.text('Não foi possível ler os preços da Primor.'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('já está a ser lida'), findsOneWidget);
+    expect(find.textContaining('última verificação'), findsNothing);
+    expect(find.textContaining('Nenhuma loja'), findsNothing);
+  });
+
+  testWidgets('nothing saved and no answer: no false claims', (tester) async {
+    final perfumes = await open(tester, saved: details());
+    perfumes.refreshing.completeError(StateError('offline'));
+    await tester.settle();
+    expect(
+      find.text('Não foi possível ler os preços das lojas.'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('última verificação'), findsNothing);
+    expect(find.textContaining('Nenhuma loja'), findsNothing);
+  });
+
+  testWidgets('a page left open tells the age of its prices', (tester) async {
+    final perfumes = await open(tester, saved: details(offers: [offer(1)]));
+    perfumes.finish();
+    await tester.settle();
+    expect(find.text('Verificado há 3 min'), findsOneWidget);
+    await tester.pump(const Duration(minutes: 10));
+    expect(find.text('Verificado há 13 min'), findsOneWidget);
+
+    // Put away for the night: the shops are read again on the way back.
+    perfumes.refreshing = Completer();
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    await tester.pump(const Duration(hours: 8));
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.settle();
+    expect(find.text('Verificado há 8 h'), findsOneWidget);
+    expect(perfumes.refreshed, [1, 1]);
+  });
+
+  testWidgets('the cheapest is marked only when its delivery is known', (
+    tester,
+  ) async {
+    Finder marked() => find.byWidgetPredicate(
+      (widget) => widget is Material && widget.color == AppColors.paleJuice,
+      description: 'the pale mark',
+    );
+    await open(tester, saved: details(offers: [offer(1)]));
+    expect(marked(), findsOneWidget);
+    await open(tester, saved: details(offers: [offer(1, delivery: null)]));
+    expect(marked(), findsNothing);
+  });
+
+  test('a phone clock that is behind does not make a price fresh', () {
+    final strings = lookupAppLocalizations(const Locale('pt'));
+    final now = DateTime(2026, 12, 25, 10);
+    String after(Duration later) => checkedText(strings, now.add(later), now);
+    expect(after(const Duration(seconds: 30)), 'Verificado agora mesmo');
+    expect(after(const Duration(days: 1)), 'Verificado a 26/12/2026');
+  });
+
+  testWidgets('a merged perfume takes the place of its old address', (
+    tester,
+  ) async {
+    final reported = <Object?>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.navigation,
+      (call) async {
+        if (call.method == 'routeInformationUpdated') {
+          final said = call.arguments as Map;
+          reported.add((said['uri'], said['replace']));
+        }
+        return null;
+      },
+    );
+    final perfumes = await open(tester);
+    perfumes.finish({'primor': .updated}, 2);
+    await tester.settle();
+    expect(reported.last, ('/perfume/2', true));
   });
 }

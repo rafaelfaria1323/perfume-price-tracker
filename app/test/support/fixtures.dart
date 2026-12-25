@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:clock/clock.dart';
 import 'package:perfume_price_tracker/features/perfume/domain/offer.dart';
 import 'package:perfume_price_tracker/features/perfume/domain/perfume.dart';
 import 'package:perfume_price_tracker/features/perfume/domain/perfume_repository.dart';
@@ -24,7 +25,7 @@ Offer offer(
   deliveryCents: delivery,
   contents: contents,
   inStock: inStock,
-  checkedAt: DateTime.now().subtract(age),
+  checkedAt: clock.now().subtract(age),
 );
 
 LowestPrice lowest(OfferType? type, int? size, int cents) => LowestPrice(

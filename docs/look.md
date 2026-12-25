@@ -6,7 +6,8 @@ label with one thin line inside its edge, as on a box. Choosing a size changes
 the size on the label. Everything else is quiet.
 
 - **Colours** (`app/lib/core/theme.dart`): ink `#1C2A35`, juice `#DDCB62`, pale
-  juice `#F4EFCB` (only behind the cheapest offer), glass `#EFF3F4` (the page),
+  juice `#F4EFCB` (only behind the
+  cheapest offer, when its delivery is known), glass `#EFF3F4` (the page),
   label `#FFFFFF`, warning `#8A2342`.
 - **Type:** Jost, one family, bundled: the geometric letters of perfume boxes.
 - **Layout:** the label is centred, everything else is left-aligned, at most

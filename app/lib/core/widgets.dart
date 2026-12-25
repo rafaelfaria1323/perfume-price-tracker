@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'strings.dart';
@@ -87,6 +89,59 @@ class const PageMessage({
       ),
     );
   }
+}
+
+/// A small label: this is not a normal bottle.
+class const TypeTag(final String name, {super.key}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: AppColors.label,
+      border: Border.all(color: AppColors.ink),
+    ),
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 1),
+      child: Text(name, style: Theme.of(context).textTheme.labelLarge),
+    ),
+  );
+}
+
+/// Builds again every minute and when the app comes back to the front, for
+/// texts that say how long ago something was.
+class const EveryMinute({
+  super.key,
+  required final WidgetBuilder builder,
+  final VoidCallback? onResume,
+}) extends StatefulWidget {
+  @override
+  State<EveryMinute> createState() => _EveryMinuteState();
+}
+
+class _EveryMinuteState extends State<EveryMinute> {
+  late final Timer _timer;
+  late final AppLifecycleListener _lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer.periodic(const Duration(minutes: 1), (_) => setState(() {}));
+    _lifecycle = AppLifecycleListener(
+      onResume: () {
+        setState(() {});
+        widget.onResume?.call();
+      },
+    );
+  }
+
+  @override
+  void dispose() {
+    _timer.cancel();
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.builder(context);
 }
 
 /// "Eau de Parfum para mulher".

@@ -1,11 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:perfume_price_tracker/core/widgets.dart';
 import 'package:perfume_price_tracker/features/auth/domain/auth_repository.dart';
 import 'package:perfume_price_tracker/features/search/domain/search_repository.dart';
 
 import 'support/app.dart';
 import 'support/fixtures.dart';
 
-const _results = [
+final _results = [
   PerfumeSummary(
     id: 1,
     brand: 'Givenchy',
@@ -17,9 +19,10 @@ const _results = [
       type: .tester,
       sizeMl: 80,
       deliveryKnown: false,
+      checkedAt: DateTime(2026, 6, 1, 12),
     ),
   ),
-  PerfumeSummary(
+  const PerfumeSummary(
     id: 2,
     name:
         'Victorio Lucchino Aguas Masculinas Elixir Negro Azabache '
@@ -48,6 +51,11 @@ void main() {
     await tester.pump();
     expect(find.text('Email ou palavra-passe errados.'), findsOneWidget);
 
+    auth.error = const SignInBlocked();
+    await tester.tap(find.text('Entrar'));
+    await tester.pump();
+    expect(find.textContaining('Espere um pouco'), findsOneWidget);
+
     auth.error = StateError('offline');
     await tester.tap(find.text('Entrar'));
     await tester.pump();
@@ -73,10 +81,11 @@ void main() {
     expect(find.text('Givenchy'), findsOneWidget);
     expect(find.text('Eau de Parfum para mulher'), findsOneWidget);
     expect(find.text('desde 70,00\u00a0€'), findsOneWidget);
-    expect(
-      find.text('Tester, 80\u00a0ml, portes desconhecidos'),
-      findsOneWidget,
-    );
+    expect(find.byType(TypeTag), findsOneWidget);
+    expect(find.text('Tester'), findsOneWidget);
+    expect(find.text('80\u00a0ml, portes desconhecidos'), findsOneWidget);
+    expect(find.text('Verificado a 01/06/2026'), findsOneWidget);
+    expect(find.textContaining('até 30 resultados'), findsNothing);
     expect(find.text('Abra para ver os preços'), findsOneWidget);
   });
 
@@ -93,7 +102,7 @@ void main() {
     await tester.settle();
     expect(find.text('Onde comprar'), findsOneWidget);
     // Opening it read its price.
-    search.results = const [
+    search.results = [
       PerfumeSummary(
         id: 1,
         name: "L'Interdit",
@@ -103,6 +112,7 @@ void main() {
           type: .bottle,
           sizeMl: 80,
           deliveryKnown: true,
+          checkedAt: DateTime.now(),
         ),
       ),
     ];
@@ -165,5 +175,18 @@ void main() {
     );
     await tester.searchFor('interdit');
     expect(find.text("L'Interdit"), findsOneWidget);
+  });
+
+  testWidgets('a full list says there may be more', (tester) async {
+    await tester.pumpApp(
+      search: FakeSearch()
+        ..results = [
+          for (var id = 1; id <= 30; id++)
+            PerfumeSummary(id: id, name: 'P$id', concentration: 'parfum'),
+        ],
+      size: const Size(320, 4000),
+    );
+    await tester.searchFor('dior');
+    expect(find.textContaining('até 30 resultados'), findsOneWidget);
   });
 }

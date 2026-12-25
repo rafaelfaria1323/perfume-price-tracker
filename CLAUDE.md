@@ -14,6 +14,10 @@ how the app looks, and why: `docs/look.md`.
 - UI text in pt-PT (default, "você") and en-GB; code, comments and commits in
   English.
 - Push to a `claude/...` branch and open a pull request; Rafael merges.
+- Every piece of work is reviewed by a second agent before it is called ready
+  (Rafael, 2026-12-25): one that starts fresh, reads the diff against this file,
+  the spec and the plan, and changes nothing. Fix what is real, with a test that
+  failed first; tell Rafael what was found and what was left.
 - Never change a migration that is on `main`: add a new one. Every migration
   comes with a test in `supabase/tests/`.
 

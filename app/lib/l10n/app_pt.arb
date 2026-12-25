@@ -7,6 +7,7 @@
   "signInMissing": "Escreva o email e a palavra-passe.",
   "signInRefused": "Email ou palavra-passe errados.",
   "signInFailed": "Não foi possível entrar. Verifique a ligação e tente de novo.",
+  "signInBlocked": "O servidor recusou a entrada. Espere um pouco e tente de novo.",
   "signOut": "Terminar sessão",
   "menu": "Opções",
   "back": "Voltar à pesquisa",
@@ -22,6 +23,14 @@
     }
   },
   "nothingFoundHelp": "Experimente só parte do nome, ou só a marca.",
+  "moreResults": "A pesquisa mostra até {count} resultados. Escreva mais do nome para ver outros.",
+  "@moreResults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "searchFailed": "Não foi possível pesquisar. Verifique a ligação.",
   "retry": "Tentar de novo",
   "fromPrice": "desde {price}",
@@ -63,6 +72,14 @@
       }
     }
   },
+  "shopNotRead": "Não foi possível ler os preços da {shop}.",
+  "@shopNotRead": {
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      }
+    }
+  },
   "shopBeingRead": "A {shop} já está a ser lida. Atualize daqui a um minuto.",
   "@shopBeingRead": {
     "placeholders": {
@@ -72,6 +89,7 @@
     }
   },
   "refreshFailed": "Não foi possível atualizar os preços. Estes são os da última verificação.",
+  "shopsNotRead": "Não foi possível ler os preços das lojas.",
   "refresh": "Atualizar",
   "freeDelivery": "portes grátis",
   "withDelivery": "{price} + {delivery} de portes",

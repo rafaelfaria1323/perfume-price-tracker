@@ -13,7 +13,7 @@ import 'support/fixtures.dart';
 void main() {
   const phone = Size(390, 844);
   final search = FakeSearch()
-    ..results = const [
+    ..results = [
       PerfumeSummary(
         id: 1,
         brand: 'Givenchy',
@@ -25,6 +25,7 @@ void main() {
           type: .tester,
           sizeMl: 80,
           deliveryKnown: true,
+          checkedAt: DateTime.now(),
         ),
       ),
       PerfumeSummary(
@@ -38,9 +39,10 @@ void main() {
           type: .giftSet,
           sizeMl: null,
           deliveryKnown: false,
+          checkedAt: DateTime(2026, 11, 3),
         ),
       ),
-      PerfumeSummary(
+      const PerfumeSummary(
         id: 3,
         name: 'Givenchy Linterdit',
         concentration: 'eau de toilette',
