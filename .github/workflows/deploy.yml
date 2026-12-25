@@ -96,6 +96,14 @@ jobs:
           fi
       - uses: actions/checkout@v7
         if: steps.ready.outputs.yes
+      # Before the build, and clearer than the publishing tool's own errors.
+      - name: Do they work?
+        if: steps.ready.outputs.yes
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        # 2: Cloudflare could not say; publishing will.
+        run: tool/check_cloudflare.py || [ $? = 2 ]
       - uses: subosito/flutter-action@v2
         if: steps.ready.outputs.yes
         with:

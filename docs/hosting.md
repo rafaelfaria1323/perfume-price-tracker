@@ -49,8 +49,10 @@ The same Cloudflare account as another project will do.
    permission *Account, Cloudflare Pages, Edit*, limited to that account.
 3. Two more GitHub secrets, as in step 2 above: `CLOUDFLARE_ACCOUNT_ID` and
    `CLOUDFLARE_API_TOKEN`.
-4. **Actions > Deploy > Run workflow**. The log of its last step gives the
-   address, normally <https://perfume-price-tracker.pages.dev>. Every merge
+4. **Actions > Cloudflare check > Run workflow** says in a few seconds whether
+   the two secrets work, and if not, what is wrong with them.
+5. **Actions > Deploy > Run workflow**. The log of its last step gives the
+   address: <https://perfume-price-tracker-bnf.pages.dev>. Every merge
    publishes the app again.
 
 On the phone, "Add to home screen" in the browser's menu makes it an app.
