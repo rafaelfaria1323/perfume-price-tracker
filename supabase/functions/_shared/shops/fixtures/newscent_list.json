@@ -1,0 +1,121 @@
+{
+ "products": [
+  {
+   "title": "DIOR POISON ET",
+   "handle": "dior-poison-et",
+   "vendor": "Dior",
+   "product_type": "Perfume e colónia",
+   "tags": [
+    "Senhoras"
+   ],
+   "body_html": "<p></p>",
+   "variants": [
+    {
+     "title": "30ml",
+     "available": false,
+     "price": "48.75"
+    },
+    {
+     "title": "50ml",
+     "available": false,
+     "price": "66.40"
+    },
+    {
+     "title": "100ml",
+     "available": true,
+     "price": "129.95"
+    }
+   ]
+  },
+  {
+   "title": "Victoria's Secret Velvet Petals Spray Corporal 250ml (Original)",
+   "handle": "victorias-secret-velvet-petals-spray-corporal-250ml-original",
+   "vendor": "VICTORIAS SECRET",
+   "product_type": "Perfume e colónia",
+   "tags": [
+    "Senhoras"
+   ],
+   "body_html": "<p></p>",
+   "variants": [
+    {
+     "title": "Default Title",
+     "available": false,
+     "price": "18.75"
+    }
+   ]
+  },
+  {
+   "title": "Givenchy Eau Torride Woman Eau de Toilette",
+   "handle": "givenchy-eau-torride-woman-eau-de-toilette",
+   "vendor": "Givenchy",
+   "product_type": "Perfume e colónia",
+   "tags": [
+    "Senhoras"
+   ],
+   "body_html": "<p></p>",
+   "variants": [
+    {
+     "title": "50ML",
+     "available": true,
+     "price": "49.95"
+    }
+   ]
+  },
+  {
+   "title": "DAVIDOFF COOL WATER NIGHT DIVE H  ET",
+   "handle": "davidoff-cool-water-night-dive-h-et",
+   "vendor": "Davidoff",
+   "product_type": "Perfume e colónia",
+   "tags": [
+    "Homens"
+   ],
+   "body_html": "<p></p>",
+   "variants": [
+    {
+     "title": "125ml",
+     "available": false,
+     "price": "53.30"
+    },
+    {
+     "title": "75ml",
+     "available": true,
+     "price": "69.95"
+    }
+   ]
+  },
+  {
+   "title": "Paco Rabanne Paco Man Eau de Toilette 100ml + Desodorizante Spray 150ml Coffret",
+   "handle": "paco-rabanne-paco-man-eau-de-toilette-100ml-desodorizante-spray-150ml-coffret",
+   "vendor": "Paco Rabanne",
+   "product_type": "Perfume e colónia",
+   "tags": [
+    "Homens"
+   ],
+   "body_html": "<p></p>",
+   "variants": [
+    {
+     "title": "Default Title",
+     "available": true,
+     "price": "85.95"
+    }
+   ]
+  },
+  {
+   "title": "Calvin Klein Eternity Man Stick Desodorizante 75ml",
+   "handle": "calvin-klein-eternity-man-stick-desodorizante-75ml",
+   "vendor": "Calvin Klein",
+   "product_type": "Desodorizante",
+   "tags": [
+    "Homens"
+   ],
+   "body_html": "<p></p>",
+   "variants": [
+    {
+     "title": "Default Title",
+     "available": true,
+     "price": "13.00"
+    }
+   ]
+  }
+ ]
+}

@@ -40,10 +40,16 @@ by pg_cron (`docs/hosting.md`, 5); `catalogue.yml` reads the lists by hand.
 
 ## Fetching rules (do not loosen without asking Rafael)
 
+- While the app is personal, terms that forbid copying no longer keep a shop out
+  (Rafael, 2026-12-26). A refusal does: no robot check, 403 or robots.txt is
+  ever worked around. Before the app earns money or is opened to others, the
+  shops are asked, and those that say no are switched off.
 - Only `pt.primor.eu`, `www.perfumesecompanhia.pt`, `www.cheprofumo.com`,
   `www.my-origines.com` and `acqueprofumeria.it` (Rafael, 2026-12-25),
   `libertynicheboutique.com`, `www.scentamor.de`, `parfumgroup.de` and
-  `www.parfumdreams.pt` (Rafael, 2026-12-26), and `www.scento.com`. Not `www.almacendeperfumesoutlet.com`: its reader is there,
+  `www.parfumdreams.pt` (Rafael, 2026-12-26), `www.newscent.pt` and
+  `arabicparfums.com` (Rafael, 2026-12-26, although their terms forbid copying:
+  `docs/sources.md`), and `www.scento.com`. Not `www.almacendeperfumesoutlet.com`: its reader is there,
   but switched off (Rafael, 2026-12-26; `docs/sources.md`).
 - Per shop: never parallel, at least 6 s apart, robots.txt obeyed (read again
   after 24 h). On 403, 429, 503 or a page that is not what was asked for: stop

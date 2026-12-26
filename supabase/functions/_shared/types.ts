@@ -8,6 +8,8 @@ export type ShopId =
   | "scentamor"
   | "parfumgroup"
   | "parfumdreams"
+  | "newscent"
+  | "arabicparfums"
   | "almacen";
 
 export type OfferType = "bottle" | "tester" | "gift_set" | "refill";

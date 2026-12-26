@@ -41,12 +41,18 @@ Delivery is to mainland Portugal: the cost, then the order it is free from.
    decision, for a personal project; the shop was not asked.
 8. **Casa del Profumo** has 750 testers but delivers only in Italy (Rafael,
    2026-12-26).
-9. **Arabic Parfums** has niche testers and delivers to Portugal, but its terms
-   forbid scraping, and Rafael chose not to ask for permission (2026-12-26).
+9. **Arabic Parfums** and **Newscent** are in use since 2026-12-26
+   (`sources.md`): their terms forbid copying, and Rafael decided that a personal
+   app may read them all the same.
 10. **Mister Tester**, Italian, sends testers to Portugal for 20 € (Rafael,
    2026-12-26), but its site shows programs a robot check (403): only with its
    permission ("The fourth search").
-11. The other big sellers need more: Makeup, MyPerfumeShop and El Roble forbid
+11. **The next to build**, by the same decision: Perfume's Club, Douglas, Druni,
+   easyCosmetic, Tendance Parfums, Profumi Tester Online (testers) and
+   Coloniastock. On 2026-12-26 each opened its robots.txt, sitemap and the pages
+   looked at to our reader, except the one page asked of Coloniastock (404).
+   Worten's sitemap opens too, but its products are of every kind.
+12. The others need more. Before that decision: Makeup, MyPerfumeShop and El Roble forbid
    copying; Worten and JD want permission; most of the others' terms are not
    read yet. Notino and Worten have affiliate programmes, but whether those
    give a price list is known only after joining.
@@ -74,7 +80,7 @@ Delivery is to mainland Portugal: the cost, then the order it is free from.
 | Parfimo | Czechia | Yes (search) | ? Portugal not in the countries seen (search) | ? | No Portuguese site found |
 | **Acque Profumeria**, `acqueprofumeria.it` | Italy (Catania) | 184 in its list, nearly all in stock: "senza scatola", new and never used, such as Boss Bottled Night 100 ml at 59.90 €, 53.91 € with a Christmas discount taken off in the basket (read). 4.4 of 5 on Trustpilot, for its `.com` address; complaints of damaged bottles, and of testers not announced as such (users) | **20 € (Rafael)**. Its pages say 5.50 € for Italy and Europe, free from 60 € (70 € in its terms) (read); its checkout says otherwise | Its sale terms say nothing about it; robots.txt says product pages may be read (read) | **In use** (`sources.md`) |
 | **Casa del Profumo**, `www.casadelprofumo.it` | Luxembourg company, Italian site; returns go to a GLS depot in northern Italy (read, 2026-12-26) | 750 testers: Rabanne 1 Million 100 ml at 52.90 €, D&G Pour Homme 125 ml at 29.63 €, Acqua di Giò 100 ml at 56.21 €; its filters count 39 of Xerjoff, 10 of Creed, 3 of Initio, 2 of Nishane, 1 of Tom Ford and 1 of Mind Games (read, 2026-12-26). 4.5 of 5 from 1,455 reviews in a year, 4.1 in the last month (users, Trovaprezzi, search, 2026-12-26) | Its delivery page has only Italy's: 5.90 €, free from 99 €. Its terms foresee delivery abroad, with extra costs, and name no country (read, 2026-12-26). **Does not deliver to Portugal (Rafael, 2026-12-26)** | Its sale terms, read whole, say nothing about copying or programs: silence, not a permission; robots.txt leaves products and lists open (read, 2026-12-26) | None |
-| **Arabic Parfums**, `arabicparfums.com` | Spain | 77, of which 75 in stock: Xerjoff Erba Pura 100 ml at 179.99 €, Nishane Hacivat 100 ml at 179.99 €, Acqua di Parma, Penhaligon's, Orto Parisi, and many Al Haramain and Swiss Arabian (read, 2026-12-26). Mostly good reviews, on its `.es` address (users, Trustpilot, search, 2026-12-26) | 8.99 €, free from 99 €, 2 to 5 days (read, 2026-12-26) | **Forbidden**: its terms name scraping, and copying needs written permission (read, 2026-12-26), though robots.txt opens the pages | None: Rafael chose not to ask (2026-12-26) |
+| **Arabic Parfums**, `arabicparfums.com` | Spain | 77, of which 75 in stock: Xerjoff Erba Pura 100 ml at 179.99 €, Nishane Hacivat 100 ml at 179.99 €, Acqua di Parma, Penhaligon's, Orto Parisi, and many Al Haramain and Swiss Arabian (read, 2026-12-26). Mostly good reviews, on its `.es` address (users, Trustpilot, search, 2026-12-26) | 8.99 €, free from 99 €, 2 to 5 days (read, 2026-12-26) | **Forbidden**: its terms name scraping, and copying needs written permission (read, 2026-12-26), though robots.txt opens the pages | **In use** (`sources.md`) |
 | Near Store, `nearstore.com` | USA, by its terms (read, 2026-12-26) | 70, of which 43 in stock, older and cheaper names (read, 2026-12-26) | "Free on every product"; no country named (read, 2026-12-26) | "Unauthorized use is prohibited" (read, 2026-12-26) | Not worth it |
 | Sobelia, `www.sobelia.com` | ? The company is an LLC, sent by USPS, TNT or DHL (read, 2026-12-26) | Yes (read, 2026-12-26) | ? | Forbidden without written consent (read, 2026-12-26) | Not worth it |
 | **Franyu**, `franyu.es` | Spain (Plasencia) | Mostly testers and unboxed bottles, among 450+ products; some boxed ones and cosmetics too. Manifesto 90 ml at 109.90 €, with the batch codes and dates of its bottles (read). 4 of 5, only 3 reviews (users, Trustpilot) | **Does not deliver to Portugal (Rafael, 2026-12-26)** | Reproduction and commercial use need permission "when legally necessary"; robots.txt says product pages may be read (read) | None |
@@ -184,7 +190,7 @@ were seen, unless it says so.
 | La Tua Profumeria | Italy | 20 € (search) | ? | To check |
 | Brasty | Czechia | ? Sells in 14 EU countries (search) | ? | Avoid, unless checked again ("Who sells") |
 | Incenza | France | ? | ? | To check |
-| Newscent, `newscent.pt` | Portugal (Jayesh Champklal Popat Unipessoal Lda, Amadora) | Free to the mainland, 5.90 € to the islands (read, 2026-12-26) | Its terms forbid reproducing or copying its material (read, 2026-12-26) | Ask. Shopify, with a readable product list; no testers among the first 250 products (read) |
+| Newscent, `newscent.pt` | Portugal (Jayesh Champklal Popat Unipessoal Lda, Amadora) | Free to the mainland, 5.90 € to the islands (read, 2026-12-26) | Its terms forbid reproducing or copying its material (read, 2026-12-26) | **In use** (`sources.md`). No testers |
 | Soperfumes, Perfumes Árabes, CNobre, Loja Glamourosa, Dolce Care | Portugal | ? | ? | Named on Trustpilot (search) |
 | Mazzolari, `mazzolari.com` | Italy | ? Its site is in five languages, prices in dollars for us (read); a Parfumo user trusts it (users, 2021) | ? | Niche. To check |
 | Niche Story, `nichestory.eu` | Germany | "Selected EU countries", cost at the checkout, free from 150 € (read) | robots.txt names Claude's own program among those it blocks (read) | Niche, 75 to 295 € a bottle, no testers seen (read) |
@@ -270,7 +276,8 @@ the price includes Portuguese VAT.
    built before a written yes. It has many testers, cheap delivery, but mixed
    reviews ("Who sells"). Write to the Tabaccheria della Porta too, once Rafael
    has read its terms and something is known of its buyers.
-8. **Write to Newscent and easyCosmetic** for permission.
+8. **Newscent** and **Arabic Parfums**: done. Then the shops of "The short
+   answer", 11.
 9. **Scentamor's Impressum**: done. Rafael read it (2026-12-26): nothing about
    copying, so the shop stays.
 10. **Affiliate networks, only if Rafael decides so**: `sources.md` leaves feeds
@@ -284,9 +291,9 @@ the price includes Portuguese VAT.
 
 ## Reading pages directly ("scraping"), for later
 
-- What decides is `sources.md`: the shop's terms, then its robots.txt. A shop
-  that forbids copying, shows a robot check or answers 403 is not read, and its
-  check is not worked around.
+- What decides is `sources.md`: since 2026-12-26 its robots.txt and whether it
+  refuses us, no longer its terms while the app is personal. A shop that shows a
+  robot check or answers 403 is not read, and its check is not worked around.
 - Che Profumo and Liberty run on Shopify, and their robots.txt and `agents.md`
   are its standard text (read). So is Acque Profumeria's robots.txt; its
   `agents.md` says that only reading needs no authentication (read). The others'

@@ -85,7 +85,8 @@ price and spot fake discounts.
   more testers and switched off before it was read (`docs/sources.md`).
   ParfumGroup, also on that day, for many more normal bottles and sets; the app
   says beside its prices that it does not deliver to islands. Parfumdreams, for
-  the same reason and a cheaper delivery.
+  the same reason and a cheaper delivery. Then Newscent, Portuguese, and Arabic
+  Parfums, for Arab and niche houses, by Rafael's decision (`docs/sources.md`).
   Scento's terms are read and suit this use.
 
 ## How it is built (call)

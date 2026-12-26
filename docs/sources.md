@@ -1,7 +1,8 @@
 # Data sources
 
 Rule: before anything reads a source regularly, its access is checked and
-recorded here. robots.txt is not permission; the terms of use decide.
+recorded here. robots.txt is not permission. The terms of use decided until 2026-12-26; what
+decides since is below.
 Read the legal notice too (Impressum, "aviso legal", "ficha técnica"): Parfumdreams
 and easyCosmetic limit copying there, not in their terms. Looked for again at the
 shops in use on 2026-12-26: those of ParfumGroup and Liberty forbid nothing, Che
@@ -9,6 +10,15 @@ Profumo's is empty, and Primor, Perfumes & Companhia, My Origines and Acque
 Profumeria link to none on the pages looked at. Scentamor's is closed to programs:
 Rafael read it that day, and it says nothing about copying. All this is silence,
 not a permission.
+
+**Since 2026-12-26, while the app is personal** (Rafael's decision, not a
+permission from any shop): terms that forbid copying no longer keep a shop out.
+We go from the least intrusive way to the most: a ready list the shop publishes,
+then its sitemap and list pages, then a page per perfume only when somebody opens
+or follows it. What stays: one request at a time, 6 s apart, our own name,
+robots.txt obeyed, and a shop that refuses (a robot check, 403) is left alone.
+Before the app earns money or is opened to others, each of these shops is asked,
+and one that says no is switched off.
 
 ## Who sells: checked before a shop is built
 
@@ -28,6 +38,8 @@ shops on 2026-12-26; the pages themselves were not read:
 | My Origines | Some 186,000 reviews (Trustpilot); mostly praised elsewhere, one complaint of a scam (Test-Achats) | Good, with complaints |
 | Acque Profumeria | 4.4 of 5, 352 reviews (Trustpilot), for its `.com` address: not confirmed that it is the same shop as the `.it` we read. Complaints of damaged bottles, and of testers not announced as such | Probably fine, with complaints |
 | Liberty Niche Boutique | No independent review found; Rafael has bought from it before (said on 2026-12-26) | Kept (Rafael) |
+| Newscent | 4.5 of 5, 350 reviews (Trustpilot); does not answer bad ones. Jayesh Champklal Popat Unipessoal Lda, Amadora (its own page) | Good |
+| Arabic Parfums | Mostly good reviews (Trustpilot), for its `.es` address; number not noted | Probably fine |
 | Almacén de Perfumes Outlet | 3.9 of 5, 6 reviews (Trustpilot); claims of fraud on ScamDoc, some perhaps about another shop | **Doubtful: switched off** |
 
 ## 2026-12-25: first check of five shops
@@ -375,3 +387,38 @@ most of its shops say, each counted once.
   agreement. More testers than Che Profumo's and Acque
   Profumeria's depend mostly on these.
 - Every other shop found, with testers, delivery and terms: `shops.md`.
+
+## Newscent (normal bottles), read on 2026-12-26
+
+`www.newscent.pt`, Portugal.
+
+- **Terms** forbid reproducing or copying its material. Read by Rafael's decision
+  above, not with the shop's permission.
+- **robots.txt** opens the products and the list.
+- **List**: `/products.json`, 250 products a page, 5 requests once a week.
+  980 products, 595 in stock; the app takes 510: 504 bottles, 5 sets, 1 refill.
+- **Names**: it writes "ET", "EP" and "H", and "Woman" or "Man" before the
+  concentration; the reader puts them as the other shops do.
+- **Left out**: what names no concentration (some 70, many of them not perfume),
+  damaged boxes, old packaging, packs, products whose size nothing tells.
+- **Barcodes** are on the pages, sometimes as the shop's own reference.
+- **Delivery**: free to the mainland, 5.90 € to the islands (its own page).
+
+## Arabic Parfums (Arab and niche houses, a few testers), read on 2026-12-26
+
+`arabicparfums.com`, Spain.
+
+- **Terms** name scraping and forbid it without written permission. Read by
+  Rafael's decision above, not with the shop's permission: the first to switch
+  off if it objects.
+- **robots.txt** opens the products and the lists.
+- **List**: its own collection of full bottles, 250 a page, once a week; the end
+  is before page 20. Not `/products.json`, where most are samples of 3 to 10 ml.
+  Of five pages, 692 products were in stock and 539 are taken, 2 of them testers.
+- **Concentration**: from the name, else the shop's label, else the description
+  when it tells only one. Where label and description both told one, they agreed
+  in 333 of 341. What tells none is left out: most of what is not taken.
+- **Left out** too: samples, sets, products without a size in their name, and
+  those whose name tells another house than the shop's label does.
+- **Barcodes** are on some pages only.
+- **Delivery** to Portugal: 8.99 €, free from 99 € (its own page).
