@@ -112,8 +112,7 @@ The reasons are what we read or what buyers wrote. None of it is proven.
 
 ### The fourth search, 2026-12-26
 
-All from a search engine's summaries, except that Fragrance.com has closed,
-which was read. What buyers wrote is not proven.
+All from a search engine's summaries, except where it says read, Rafael or 403. What buyers wrote is not proven.
 
 | Shop | Country | Testers | Delivery to Portugal | So |
 |---|---|---|---|---|
@@ -260,7 +259,8 @@ the price includes Portuguese VAT.
 3. **Almacén de Perfumes Outlet**: built, then switched off.
 4. **Acque Profumeria**: done.
 5. **Liberty Niche Boutique**, **Scentamor** and **ParfumGroup**: done.
-6. **Write to Mister Tester** for permission: testers, 20 € to Portugal.
+6. **Write to Mister Tester** for permission: testers, 20 € to Portugal. Two
+   buyers doubt its testers.
 7. **Write to Makeup** for permission: many testers, cheap delivery, but mixed
    reviews ("Who sells"). The Tabaccheria della Porta too, once Rafael has read
    its terms and something is known of its buyers.
