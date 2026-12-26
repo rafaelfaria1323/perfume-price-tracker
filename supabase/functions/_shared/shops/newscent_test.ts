@@ -19,8 +19,7 @@ const named = (title: string, tags: string[] = []) => {
 
 Deno.test("Newscent: every size with its price, stock and barcode", () => {
   const { brand, offers } = newscent.parsePage(sizes, `${at}dior-poison-et`);
-  // Saved as "Dior": brandAndName() lowers capitals.
-  assertEquals(brand, "DIOR");
+  assertEquals(brand, "Dior");
   assertEquals(
     offers.map((o) => [o.sku, o.gtin, o.sizeMl, o.priceCents, o.inStock]),
     [
@@ -160,6 +159,17 @@ Deno.test("Newscent: the house as its name writes it, not in one word", () => {
     house("PepeJeansLondon", "Pepe Jeans For Her  Ep"),
     "Pepe Jeans",
   );
+  assertEquals(house("NinaRicci", "Nina Ricci, Ricci Ricci Ep"), "Nina Ricci");
+  assertEquals(
+    house("karl Lagerfeld", "Karl Lagerfeld Classic ET"),
+    "Karl Lagerfeld",
+  );
+  // The label has the accent that the name leaves out.
+  assertEquals(house("HERMÈS", "Hermes Terre D'Hermès ET"), "HERMÈS");
+  assertEquals(
+    house("Women Secret", "Women Secret Intimate Ep"),
+    "Women's Secret",
+  );
   // The shop's own name, or another house: the name does not fit either.
   assertEquals(house("NewScent", "CUBA OURO ET"), "NewScent");
 });
@@ -182,6 +192,13 @@ Deno.test("Newscent: Man before the concentration, and the name after it", () =>
   assertEquals(
     title("Bvlgari", "BVLGARI MAN ET 100ml (Original)"),
     "Bvlgari Man",
+  );
+  // The house twice is no name: the same perfume as "Mercedes-Benz Man".
+  assertEquals(
+    parseName(
+      readTitle("MERCEDES-BENZ", "Mercedes Benz Man EDT Mercedes-Benz", [])!,
+    )?.matchKey,
+    "benz man mercedes",
   );
   // Its name in every shop.
   assertEquals(

@@ -160,4 +160,5 @@ Deno.test("Arabic Parfums: all of the house leaves the name", async () => {
 Deno.test("Arabic Parfums: unisex and for him at once is not for him", async () => {
   const tags = ["Unisex Parfums", "Homme Parfums"];
   assertEquals((await named({ tags }))?.[2], "");
+  assertEquals((await named({ tags: ["Unisex", "Femme Parfums"] }))?.[2], "");
 });

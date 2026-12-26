@@ -69,10 +69,11 @@ export function readTitle(
   const isTheName = told !== null && !/^h$/i.test(word) &&
     (/club de nuit intense$/i.test(name.slice(0, told.index)) ||
       squash(name.slice(0, told.index)) === squash(houseOf(house, title)) &&
-        !/[a-z]/i.test(
+        // The house said again is no name.
+        [squash(house), ""].includes(squash(
           name.slice(told.index! + told[0].length)
             .replace(ANY_CONCENTRATION, " ").replace(SIZE, " "),
-        ));
+        )));
   if (told && !isTheName) name = name.replace(FOR_WHOM, "");
   // The shop's label is wrong once in a while; its own word is not.
   const her = told ? /^wom/i.test(word) : tags.some((t) => /^senhora/i.test(t));
@@ -93,7 +94,12 @@ function houseOf(vendor: string, title: string): string {
   const n = words.findIndex((_, i) =>
     squash(words.slice(0, i + 1).join("")) === label
   );
-  return n < 0 ? vendor : words.slice(0, n + 1).join(" ");
+  if (n < 0) return vendor;
+  if (label === "womenssecret") return "Women's Secret";
+  // A label in proper words keeps its accents: "HERMÈS", "Façonnable".
+  const proper = vendor.split(/\s+/).length === n + 1 &&
+    !/(?:^|\s)\p{Ll}/u.test(vendor);
+  return proper ? vendor : words.slice(0, n + 1).join(" ").replace(/[,.]$/, "");
 }
 
 const tagsOf = (value: unknown): string[] =>

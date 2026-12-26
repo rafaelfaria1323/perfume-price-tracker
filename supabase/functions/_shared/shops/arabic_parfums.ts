@@ -134,7 +134,7 @@ async function readList(get: Get, start: number) {
     const [her, him] = [
       tags.includes("Femme Parfums"),
       tags.includes("Homme Parfums"),
-    ].map((said) => said && !tags.includes("Unisex Parfums"));
+    ].map((said) => said && !tags.some((tag) => /^unisex/i.test(textOf(tag))));
     const [house, rest] = split;
     const name = [
       house,
