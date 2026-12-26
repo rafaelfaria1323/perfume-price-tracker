@@ -78,8 +78,8 @@ price and spot fake discounts.
   Profumeria, for more testers. Liberty Niche Boutique was added on
   2026-12-26, for niche houses; most of what it sells it orders only once it
   is bought, and the app says so beside the price. Scentamor came on the same
-  day, for Mind Games and other niche houses, and Almacén de Perfumes for more
-  testers.
+  day, for Mind Games and other niche houses. Almacén de Perfumes was built for
+  more testers and switched off before it was read (`docs/sources.md`).
   Scento's terms are read and suit this use.
 
 ## How it is built (call)

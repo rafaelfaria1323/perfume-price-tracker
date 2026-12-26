@@ -27,6 +27,13 @@ create function cron.schedule(n text, s text, c text) returns bigint language sq
     on conflict (jobname) do update set schedule = excluded.schedule, command = excluded.command;
   select 1::bigint
 $$;
+-- As the real one: a job that is not there is an error.
+create function cron.unschedule(n text) returns boolean language plpgsql as $$
+begin
+  delete from cron.job where jobname = n;
+  if not found then raise exception 'could not find valid entry for job ''%''', n; end if;
+  return true;
+end $$;
 create schema net;
 create table net.calls (url text, body jsonb, headers jsonb);
 create function net.http_post(url text, body jsonb default '{}', params jsonb default '{}',

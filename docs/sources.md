@@ -3,6 +3,24 @@
 Rule: before anything reads a source regularly, its access is checked and
 recorded here. robots.txt is not permission; the terms of use decide.
 
+## Who sells: checked before a shop is built
+
+Since 2026-12-26 (Rafael asked). Look for buyers' reviews, their number as well
+as their mark, complaints of fraud or fakes, and who runs the shop. None of it
+proves that a perfume is genuine. This is what a search engine showed of the
+shops on 2026-12-26; the pages themselves were not read:
+
+| Shop | Buyers say | So |
+|---|---|---|
+| Che Profumo | 4.9 of 5, over 500 reviews (Trustpilot); several say its testers are original | Good |
+| Scentamor | About 4.95 of 5, 284 reviews (Trusted Shops, which checked its identity) | Good |
+| Perfumes & Companhia | A known Portuguese chain; Portal da Queixa has complaints of late orders, and one doubt about authenticity | Good |
+| Primor | A large chain with shops; complaints of orders and refunds that never came (Trustpilot, Portal da Queixa) | Good, but deliveries can fail |
+| My Origines | Some 186,000 reviews (Trustpilot); mostly praised elsewhere, one complaint of a scam (Test-Achats) | Good, with complaints |
+| Acque Profumeria | 4.4 of 5, 352 reviews (Trustpilot), for its `.com` address: not confirmed that it is the same shop as the `.it` we read. Complaints of damaged bottles, and of testers not announced as such | Probably fine, with complaints |
+| Liberty Niche Boutique | No independent review found | Unproven |
+| Almacén de Perfumes Outlet | 3.9 of 5, 6 reviews (Trustpilot); claims of fraud on ScamDoc, some perhaps about another shop | **Doubtful: switched off** |
+
 ## 2026-12-25: first check of five shops
 
 A few pages per shop, read once with an honest user agent. Not legal advice.
@@ -199,10 +217,17 @@ houses.
 - **Testers**: none seen.
 - **Delivery** to Portugal: 12.90 €, free from 250 €, as its delivery page says.
 
-## Almacén de Perfumes Outlet (testers), read on 2026-12-26
+## Almacén de Perfumes Outlet (testers), read on 2026-12-26: switched off
 
-`www.almacendeperfumesoutlet.com`, Spain. Added for its testers. The app calls it
-"Almacén de Perfumes".
+**Switched off on 2026-12-26 (Rafael), before its lists were ever read by the
+app**: few reviews, claims of fraud, and pages that name a person, an industrial
+estate and a Gmail address but no tax number (our program could not open its
+terms, which Rafael read). A buyer on Fragrantica's forum got a perfume that seemed authentic. The reader
+(`almacen.ts`) stays, unused: it has no schedule, `catalogue.yml` leaves it out
+and `refresh` refuses it. To switch it on, with Rafael's word: a new migration
+for the schedule, and the shop back in the other two.
+
+`www.almacendeperfumesoutlet.com`, Spain. Built for its testers.
 
 - **Terms**: Rafael read them (2026-12-26): nothing about reading, copying or
   programs. That is silence, not a permission. The window they open in refuses
@@ -240,6 +265,6 @@ answers. So: one lookup per perfume when it is opened, cached, never a bulk copy
 ## Later, not in the first version (Rafael, 2026-12-25: free sources only)
 
 - Price lookup services (paid), affiliate feeds, and shops that need an
-  agreement. More testers than Che Profumo's, Acque
-  Profumeria's and Almacén de Perfumes' depend mostly on these.
+  agreement. More testers than Che Profumo's and Acque
+  Profumeria's depend mostly on these.
 - Every other shop found, with testers, delivery and terms: `shops.md`.
