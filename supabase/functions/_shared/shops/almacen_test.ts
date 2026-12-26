@@ -138,6 +138,10 @@ Deno.test("Almacén: perfumes that share a name are told apart", () => {
   // Its women's section has them; the men's have the same name.
   assertEquals(whose("Jimmy Choo edt 100 ml *"), ["choo jimmy", "w"]);
   assertEquals(whose("D&G The One edp 75 ml"), ["dolce gabbana one the", "w"]);
+  assertEquals(whose("D G Devotion edp 100 ml *"), [
+    "devotion dolce gabbana",
+    "w",
+  ]);
   assertEquals(whose("D G Light blue edt 100 ml"), [
     "blue dolce gabbana light",
     "w",

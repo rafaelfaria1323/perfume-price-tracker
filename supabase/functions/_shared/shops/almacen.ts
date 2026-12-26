@@ -135,7 +135,7 @@ const WORDS: [RegExp, string][] = [
   [/^Juicy Couture couture\b/i, "Juicy Couture Couturecouture"],
   // In its women's section. The men's have the same name elsewhere.
   [/^(Jimmy Choo) (?=edt\b)/i, "$1 para mulher "],
-  [/^(Dolce Gabbana the one) (?=edp\b)/i, "$1 para mulher "],
+  [/^(Dolce Gabbana (?:the one|devotion)) (?=edp\b)/i, "$1 para mulher "],
   [/^(Dolce Gabbana light blue) (?=edt\b)/i, "$1 para mulher "],
   [/^Dolce Gabbana light blue men\b/i, "Dolce Gabbana Light Blue pour Homme"],
   [/^Adolfo Dominguez bambu men\b/i, "Adolfo Dominguez Agua de Bambu Man"],
