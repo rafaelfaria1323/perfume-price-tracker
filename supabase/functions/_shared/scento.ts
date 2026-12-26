@@ -45,7 +45,10 @@ export async function lookUpInfo(
     sameHouse(textOf(m.house), brand) && textOf(m.page).includes("/perfumes/")
   );
   // "Sauvage Eau de Parfum" is its own entry; "Sauvage" is the original.
-  const match = [`${name} ${concentration}`, name]
+  // Ours is "Bottled" where they say "Boss Bottled".
+  const longer = `${brand.split(" ").pop()} ${name}`;
+  const match = [name, longer]
+    .flatMap((said) => [`${said} ${concentration}`, said])
     .map((wanted) =>
       ofHouse.find((m) => squash(textOf(m.name)) === squash(wanted))
     )

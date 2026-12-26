@@ -102,12 +102,22 @@ const LOWER_IN_TITLES = new Set([
 /** "carolina-herrera-carolina-herrera-ch" -> "carolina-herrera-ch". */
 function withoutRepeatedBrand(words: string[]): string[] {
   for (let n = Math.min(4, Math.floor(words.length / 2)); n > 0; n--) {
+    // The house is called Miu Miu.
+    if (n === 1 && words[0] === "miu") continue;
     if (words.slice(0, n).join() === words.slice(n, 2 * n).join()) {
-      return words.slice(n);
+      return withoutRepeatedBrand(words.slice(n));
     }
   }
   return words;
 }
+
+// "Hugo Boss" and its "Boss Bottled"; the migration of the same day cleaned
+// the names saved before. The match key counts a word once anyway.
+const HOUSE_THEN_ITS_LAST_WORD =
+  /^((?:hugo|jean-paul|laura|roberto|elizabeth|cerruti|lolita|karl|ted|emanuel|salvatore|philipp|pepe|carolina|women-s)-([a-z0-9]+))-\2(?![a-z0-9])/;
+// Unlike "Amor Amor", never a name said twice.
+const SAID_TWICE =
+  /(?<![a-z0-9])(intense|elixir|extreme|homme|uomo|absolute)-\1(?![a-z0-9])/g;
 
 /** The shops whose addresses name the product. */
 const LISTED_AS: Partial<Record<ShopId, RegExp>> = {
@@ -155,7 +165,9 @@ export function parseName(written: string): ParsedName | null {
   // "l-interdit" and "j-adore" are written "linterdit" and "jadore" elsewhere.
   slug = slugOf(slug).replace(/(?<![a-z0-9])([ldj])-(?=[a-z])/g, "$1");
 
-  const words = withoutRepeatedBrand(slug.split("-").filter(Boolean));
+  const words = withoutRepeatedBrand(slug.split("-").filter(Boolean)).join("-")
+    .replace(HOUSE_THEN_ITS_LAST_WORD, "$1").replace(SAID_TWICE, "$1")
+    .split("-").filter(Boolean);
   const key = [...new Set(words)].filter((w) => !FILLER.has(w)).sort();
   if (key.length === 0) return null;
   const title = words
@@ -185,7 +197,7 @@ export function brandAndName(
   const begins = (n: number) => words.slice(0, n).join(" ");
   const lengths = words.slice(1).map((_, i) => i + 1);
   // The whole house first: "Rocco" alone already ends "Rocco Barocco".
-  const n = squash(brand) === ""
+  const n = ["", squash(title)].includes(squash(brand))
     ? undefined
     : lengths.find((n) => squash(begins(n)).endsWith(squash(brand))) ??
       lengths.find((n) => sameHouse(brand, begins(n)));

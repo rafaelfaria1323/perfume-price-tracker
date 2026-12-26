@@ -116,3 +116,17 @@ Deno.test("Scento: names compared without accents, apostrophes or the long brand
   const info = await lookUpInfo("Giorgio Armani", "Si", "eau de parfum", t.get);
   assertEquals([info?.notes, info?.family], [["Rose"], null]);
 });
+
+Deno.test("Scento: a name that says its house's last word", async () => {
+  const boss = [
+    match("Boss Bottled", "Hugo Boss", "perfumes/sauvage-eau-de-parfum-dior"),
+    match("Boss Bottled Night", "Hugo Boss", "perfumes/sauvage-dior"),
+  ];
+  const info = await lookUpInfo(
+    "Hugo Boss",
+    "Bottled Night",
+    "eau de toilette",
+    scento(boss).get,
+  );
+  assertEquals(info?.family, "Sunlit Citrus");
+});
