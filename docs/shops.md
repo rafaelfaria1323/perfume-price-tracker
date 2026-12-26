@@ -40,7 +40,10 @@ Delivery is to mainland Portugal: the cost, then the order it is free from.
    2026-12-26).
 8. **Arabic Parfums** has niche testers and delivers to Portugal, but its terms
    forbid scraping, and Rafael chose not to ask for permission (2026-12-26).
-9. The other big sellers need more: Makeup, MyPerfumeShop and El Roble forbid
+9. **Mister Tester** is the only new name worth a look from the fourth search:
+   Italian, testers, says it sends to Europe. Rafael looks at its checkout for
+   Portugal first; some buyers call its testers diluted ("The fourth search").
+10. The other big sellers need more: Makeup, MyPerfumeShop and El Roble forbid
    copying; Worten and JD want permission; most of the others' terms are not
    read yet. Notino and Worten have affiliate programmes, but whether those
    give a price list is known only after joining.
@@ -62,7 +65,7 @@ Delivery is to mainland Portugal: the cost, then the order it is free from.
 | Outlet del Profumo | San Marino (read) | Yes, a section of its own (read) | Does not deliver (Rafael) | Not read | None |
 | OnlyTester | Italy | Yes (search) | ? | Not read; refused (403) | Ask: delivery |
 | Profumi Tester Online | San Marino | Yes, for women and men: D&G The One Gold at 59.90 € (read). Mostly good reviews (users, Trustpilot) | 5.90 €, free from 100 €, but its times name only Italian places (read) | Forbids copying, and systematic or automatic data collection (read) | Written yes |
-| Tester Parfum, `testerparfum.it` | Italy | Yes (search) | ? | ? | Ask: delivery |
+| Tester Parfum, `testerparfum.it` | Italy | Yes (search) | ? | ? | Leave out ("The fourth search") |
 | profumitester.it, venditatesterprofumi.com | Italy | Named as tester shops (search; the second is linked by Outlet del Profumo, read) | ? | ? | Not checked |
 | Elnino Parfum | Czechia | Many; sold "not for personal use" (search) | ? | ? | No Portuguese site found |
 | Parfimo | Czechia | Yes (search) | ? Portugal not in the countries seen (search) | ? | No Portuguese site found |
@@ -80,7 +83,7 @@ Delivery is to mainland Portugal: the cost, then the order it is free from.
 | ElitParfum | Hungary | Yes; buyers complain of getting one without knowing (users, árukereső.hu) | ? | ? | Not checked |
 | Parfum Tester, Parfumuri Testere, Parfumuri-tester.ro | Romania | Yes, the first says 300+ (search) | Romania only for the last (search); the others only name Romania | ? | None |
 | Luxury Fragrances, `luxuryfragrances.nl` | Netherlands | Yes (search) | Netherlands and Belgium only (search) | ? | None |
-| E-Glamour, Perfumeria.pl, PerfumyiTestery | Poland | Yes (search) | ? Only Polish prices seen (search) | ? | Ask: delivery |
+| E-Glamour, Perfumeria.pl | Poland | Yes (search) | ? Only Polish prices seen (search) | ? | Ask: delivery |
 | MF Parfums | Spain | Only testers (search) | ? Spain only in what was seen (search) | ? | Paid on delivery or by WhatsApp: be careful |
 | Le Parfum Secret | Spain | Writes about testers (search) | ? | ? | Not checked |
 | Petit Parfums | Netherlands | None among the first 500 products: small decants, and some full bottles (read, 2026-12-26) | EU, free from 75 €; for full bottles, the cost is at the checkout (read, 2026-12-26) | Not studied | None: no testers for sale |
@@ -106,6 +109,28 @@ The reasons are what we read or what buyers wrote. None of it is proven.
 | Nichetesters.com | Complaints of orders never confirmed (users, Shopify's forum) |
 | profumitesteritalia.com | Now sells only by collection in its shop in Capua (read) |
 | parfumtester-online.de | Its address answers "not found" (read) |
+
+### The fourth search, 2026-12-26
+
+All from a search engine's summaries, except Fragrance.com, whose pages were read.
+
+| Shop | Country | Testers | Delivery to Portugal | So |
+|---|---|---|---|---|
+| **Mister Tester**, `profumigrandimarchi.it` | Italy | Its trade. 4.1 of 5, some 1,070 reviews, most of them 4 to 6 years old (Trustpilot); most say genuine, one calls four testers diluted, another suspects copies | "In Italy and in Europe"; the cost to Portugal not found; buyers call the 7 € in Italy dear | **Rafael looks at its checkout**, then its terms |
+| Fragrance.com Europe, `eu.fragrance.com` | Netherlands, of FragranceNet | A section of its own | Was 7.95 €, free from 75 € | **Closed**: every page says that it no longer sells in Europe (read) |
+| Parfumerie.nl | Netherlands | Some; 4.8 of 5 (Trustpilot) | Sends only within the Netherlands | None |
+| Profi-Parfemy, `profi-parfemy.cz` | Czechia | Many; 97 % (Zboží.cz), 4.6 of 5 from 10,591 reviews on its own page | Only Czech delivery seen | None, unless it turns out to send abroad |
+| Coolpriser | Denmark, with sites for the Netherlands and the Nordic countries | A section | No Portuguese site or delivery found; 3.5 to 4 of 5, by country (Trustpilot) | None |
+| Parfumdeo, `parfumdeo.nl` | Netherlands | None found | 14.95 € | Leave out: most of 47 reviews are unhappy, some doubt its perfumes (Trustpilot) |
+| Misterparfum | ? French site, sends by DHL | Yes | ? | Leave out: some orders never came, some call it a scam (Trustpilot) |
+| 1Parfum.fr | Poland | A section, lesser-known houses | All the EU | Leave out: its front page calls itself "dupe parfum" |
+| Golden Fox, `goldenfox.nl` | Netherlands | "Testers" up to 3 free with an order, so samples | Europe 5.95 € | Leave out: has an "inspired" collection, not the brands' perfume |
+| Tester Parfum, `testerparfum.it` | Italy | Yes | ? | Leave out: a buyer says copies, paid only on delivery (Trustpilot) |
+| PerfumyiTestery, Testerowo, Testery-perfum.pl | Poland | Yes | ? | Leave out: orders not sent, or said to be copies (Opineo, Ceneo) |
+| Fragrance Testers, Perfume Testers, Tester Perfumes | United Kingdom | Yes | The last sends only within the country | None: 1.6 and 2.5 of 5 for the first two (Trustpilot) |
+
+Seen by name only: 1banpresents, Las Fragancias, Quasar Product, AlHimyan,
+Pachniesz, Parfumela, Parfumix, Cosmetis.
 
 ### What buyers say about testers
 
@@ -208,7 +233,7 @@ were not searched this time; the tables above have buyers' opinions of some.
 | Makeup | Late orders and slow refunds (Portal da Queixa); 6 reviews of its Portuguese site (Trustpilot) | Mixed |
 | Deloox | 3 of 5, some 6,000 reviews of its Dutch site, 4 to 4.5 on others (Trustpilot); some buyers say fake, others genuine | **Doubtful** |
 | Brasty | 2 of 5 on its German (636 reviews), Spanish (344) and Austrian (184) sites, 4 on its British one (29) (Trustpilot); some buyers on three of its sites say fake, others genuine | **Avoid, unless checked again** |
-| Tabaccheria della Porta, Tester Parfum, profumitester.it, venditatesterprofumi.com, Perfumerías Chic, E-Glamour, Perfumeria.pl | Nothing found. They sell testers, where copies are most feared | **Unproven** |
+| Tabaccheria della Porta, profumitester.it, venditatesterprofumi.com, Perfumerías Chic, E-Glamour, Perfumeria.pl | Nothing found. They sell testers, where copies are most feared | **Unproven** |
 | Profumi Tester Online | Mostly good reviews (Trustpilot, seen before; number not noted). Sells testers | Probably fine |
 | Coloniastock | 4.7 of 5, some 35 reviews (Trustpilot, seen before). Sells testers | Good, but few reviews |
 | Soperfumes | Named on Trustpilot, no mark found | Unproven |
@@ -288,3 +313,8 @@ came up for Greece, Poland or the Baltic countries.
 On the same day, 22 searches for what buyers say of the shops that could still be
 added ("Who sells"). No page was opened. Then some 40 pages
 of ParfumGroup, one at a time and after its robots.txt.
+
+A fourth search on that day, for testers again: 41 searches in twelve
+languages, then robots.txt and four pages of Fragrance.com Europe, which has
+closed. It found one new name worth a look: this way of searching is
+nearly used up.
