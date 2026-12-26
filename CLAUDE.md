@@ -69,8 +69,9 @@ by pg_cron (`docs/hosting.md`, 5); `catalogue.yml` reads the lists by hand.
 - Per feature: `domain/` and the cubits are plain Dart (`package:bloc`, no
   Flutter), `data/` talks to Supabase, `presentation/` draws.
 - Delivery is "portes não incluídos", never "sem portes": that can mean free.
-- Texts only from the ARB files (`context.strings`), prices through
-  `Formatters`; colours and text styles only from `core/theme.dart`.
+- Texts only from the ARB files (`context.strings`; the scent notes' names from
+  `note_names.dart`), prices through `Formatters`; colours and text styles
+  only from `core/theme.dart`.
 - A price is never shown without what it is for: type, size, that delivery is
   not included, whether the shop still has to order it, and on the perfume's
   page when it was checked.

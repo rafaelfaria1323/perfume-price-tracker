@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'strings.dart';
 import 'theme.dart';
 
 /// Keeps the page readable on a wide screen.
@@ -22,39 +21,75 @@ class const PageWidth({
   );
 }
 
-/// The liquid: the coloured top of every page.
-class const JuiceBand({super.key, required final Widget child})
-    extends StatelessWidget {
+/// Large words grow less than the text: at 200 % they would fill the screen.
+class const LargeWords(
+  final String text, {
+  super.key,
+  required final TextStyle? style,
+
+  /// How much they may grow.
+  final double most = 1.6,
+}) extends StatelessWidget {
   @override
-  Widget build(BuildContext context) => ColoredBox(
-    color: AppColors.juice,
-    child: SafeArea(
-      bottom: false,
-      child: PageWidth(
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
-        child: child,
-      ),
-    ),
+  Widget build(BuildContext context) => Text(
+    text,
+    style: style,
+    textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: most),
   );
 }
 
-/// The top of a page under the search: the way back and its name.
-class const PageHeader(final String title, {super.key})
+/// The top of a page: its name, and what holds for everything on it.
+class const PageTitle(
+  final String title, {
+  super.key,
+  final String? note,
+  final Widget? menu,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return PageWidth(
+      padding: EdgeInsets.fromLTRB(20, 14, menu == null ? 20 : 8, 10),
+      child: Row(
+        crossAxisAlignment: .start,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: .start,
+              children: [
+                Semantics(
+                  header: true,
+                  child: LargeWords(title, style: text.headlineMedium),
+                ),
+                if (note case final note?) ...[
+                  const SizedBox(height: 4),
+                  Text(note, style: text.bodySmall),
+                ],
+              ],
+            ),
+          ),
+          ?menu,
+        ],
+      ),
+    );
+  }
+}
+
+/// Something apart from the rest of the page.
+class const PageCard({super.key, required final Widget child})
     extends StatelessWidget {
   @override
-  Widget build(BuildContext context) => JuiceBand(
-    child: Column(
-      crossAxisAlignment: .stretch,
-      children: [
-        Align(
-          alignment: Alignment.centerLeft,
-          child: BackArrow(context.strings.back, to: '/'),
-        ),
-        Semantics(
-          header: true,
-          child: Text(title, style: Theme.of(context).textTheme.titleLarge),
-        ),
-      ],
+  Widget build(BuildContext context) => PageWidth(
+    padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
+    child: DecoratedBox(
+      decoration: const BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.all(Radius.circular(12)),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        child: SizedBox(width: double.infinity, child: child),
+      ),
     ),
   );
 }
@@ -119,26 +154,6 @@ class _OnShowState extends State<OnShow> {
   Widget build(BuildContext context) => widget.child;
 }
 
-/// White paper with one thin line inside its edge.
-class const PaperLabel({super.key, required final Widget child})
-    extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) => Material(
-    color: AppColors.label,
-    shape: labelShape,
-    child: Padding(
-      padding: const EdgeInsets.all(6),
-      child: DecoratedBox(
-        decoration: BoxDecoration(border: Border.all(color: AppColors.ink)),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
-          child: child,
-        ),
-      ),
-    ),
-  );
-}
-
 /// What happened, and what can be done about it.
 class const PageMessage({
   super.key,
@@ -146,28 +161,38 @@ class const PageMessage({
   final String? help,
   final String? action,
   final VoidCallback? onAction,
+
+  /// Over it: an empty bottle, where there is nothing yet.
+  final Widget? drawing,
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context).textTheme;
     return PageWidth(
-      padding: const EdgeInsets.fromLTRB(20, 28, 20, 28),
-      child: Column(
-        crossAxisAlignment: .stretch,
-        children: [
-          Text(text, style: theme.bodyLarge),
-          if (help case final help?) ...[
-            const SizedBox(height: 4),
-            Text(help, style: theme.bodySmall),
+      padding: const EdgeInsets.fromLTRB(28, 28, 28, 28),
+      child: SizedBox(
+        width: double.infinity,
+        child: Column(
+          children: [
+            if (drawing case final drawing?) ...[
+              drawing,
+              const SizedBox(height: 22),
+            ],
+            Text(text, style: theme.titleLarge, textAlign: .center),
+            if (help case final help?) ...[
+              const SizedBox(height: 8),
+              Text(
+                help,
+                style: theme.bodyMedium!.copyWith(color: AppColors.quietInk),
+                textAlign: .center,
+              ),
+            ],
+            if (action case final action?) ...[
+              const SizedBox(height: 20),
+              FilledButton(onPressed: onAction, child: Text(action)),
+            ],
           ],
-          if (action case final action?) ...[
-            const SizedBox(height: 16),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: FilledButton(onPressed: onAction, child: Text(action)),
-            ),
-          ],
-        ],
+        ),
       ),
     );
   }
@@ -178,12 +203,61 @@ class const TypeTag(final String name, {super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
-      color: AppColors.label,
-      border: Border.all(color: AppColors.ink),
+      color: AppColors.page,
+      border: Border.all(color: AppColors.ink, width: 1.5),
+      borderRadius: const BorderRadius.all(Radius.circular(4)),
     ),
     child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 1),
-      child: Text(name, style: Theme.of(context).textTheme.labelLarge),
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+      child: Text(name, style: Theme.of(context).textTheme.labelMedium),
+    ),
+  );
+}
+
+/// A small label for news: a target that was reached, a new alert.
+class const NewsTag(
+  final String name, {
+  super.key,
+  final Color color = AppColors.ink,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: color,
+      borderRadius: const BorderRadius.all(Radius.circular(4)),
+    ),
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      child: Text(
+        name,
+        style: Theme.of(context).textTheme.labelMedium!
+            .copyWith(color: AppColors.page),
+      ),
+    ),
+  );
+}
+
+/// Tags, and beside them the words they belong to.
+class const TaggedText({
+  super.key,
+  final List<Widget> tags = const [],
+  final String text = '',
+  final TextStyle? style,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: tags.isEmpty
+        ? EdgeInsets.zero
+        : const EdgeInsets.symmetric(vertical: 2),
+    child: Wrap(
+      spacing: 6,
+      runSpacing: 3,
+      crossAxisAlignment: .center,
+      children: [
+        ...tags,
+        if (text.isNotEmpty)
+          Text(text, style: style ?? Theme.of(context).textTheme.bodySmall),
+      ],
     ),
   );
 }
@@ -225,14 +299,3 @@ class _EveryMinuteState extends State<EveryMinute> {
   @override
   Widget build(BuildContext context) => widget.builder(context);
 }
-
-/// "Eau de Parfum para mulher".
-String perfumeKind(
-  AppLocalizations strings,
-  String concentration,
-  String gender,
-) => switch (gender) {
-  'm' => '$concentration ${strings.forMen}',
-  'w' => '$concentration ${strings.forWomen}',
-  _ => concentration,
-};

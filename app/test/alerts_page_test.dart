@@ -18,14 +18,15 @@ void main() {
       perfumes: FakePerfumes()..saved = details(offers: [offer(1)]),
       size: const Size(320, 1600),
     );
-    expect(find.text('2 novos'), findsOneWidget);
-    await tester.tap(find.text('Alertas'));
+    expect(tester.inNav('2'), findsOneWidget);
+    await tester.tap(tester.inNav('Alertas'));
     await tester.settle();
-    expect(find.text("Givenchy L'Interdit"), findsNWidgets(3));
+    expect(find.text("L'Interdit"), findsNWidgets(3));
     expect(find.text('74,99\u00a0€'), findsNWidgets(3));
-    expect(find.text('80\u00a0ml na Primor'), findsNWidgets(2));
+    expect(find.text('80\u00a0ml na Primor'), findsOneWidget);
+    expect(find.text('Frasco, 80\u00a0ml na Primor'), findsOneWidget);
     expect(find.text('tamanho não indicado na Primor'), findsOneWidget);
-    expect(find.text('portes não incluídos'), findsNWidgets(3));
+    expect(find.text('Portes não incluídos nos preços.'), findsOneWidget);
     expect(find.text('Tester'), findsOneWidget);
     expect(find.text('Conjunto'), findsOneWidget);
     expect(find.text('Alerta de 25/12/2026'), findsNWidgets(3));
@@ -37,14 +38,13 @@ void main() {
     expect(find.text('Novo'), findsNWidgets(2));
 
     alerts.alerts = [for (final one in alerts.alerts) one.asRead];
-    await tester.tap(find.text("Givenchy L'Interdit").first);
+    await tester.tap(find.text("L'Interdit").first);
     await tester.settle();
     expect(find.text('Onde comprar'), findsOneWidget);
     await tester.tap(find.byTooltip('Voltar'));
     await tester.settle();
-    await tester.tap(find.byTooltip('Voltar à pesquisa'));
-    await tester.settle();
-    expect(find.text('nenhum novo'), findsOneWidget);
+    expect(find.text('Novo'), findsNothing);
+    expect(tester.inNav('2'), findsNothing);
   });
 
   testWidgets('an alert says when the shop still has to order it', (
@@ -120,9 +120,9 @@ void main() {
     expect(find.textContaining('estão ativas'), findsNothing);
 
     // Told once.
-    await tester.tap(find.byTooltip('Voltar à pesquisa'));
+    await tester.tap(tester.inNav('Início'));
     await tester.settle();
-    await tester.tap(find.text('Alertas'));
+    await tester.tap(tester.inNav('Alertas'));
     await tester.settle();
     expect(find.text('Enviar teste'), findsOneWidget);
     expect(find.textContaining('volte a ativá-las'), findsNothing);

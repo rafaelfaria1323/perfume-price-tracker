@@ -85,6 +85,12 @@ extension PumpApp on WidgetTester {
     await pump();
   }
 
+  /// The bar at the bottom.
+  Finder inNav(String place) => find.descendant(
+    of: find.byType(NavigationBar),
+    matching: find.text(place),
+  );
+
   /// A tap, what it changes, and the page that change opens.
   Future<void> settle() async {
     await pump();

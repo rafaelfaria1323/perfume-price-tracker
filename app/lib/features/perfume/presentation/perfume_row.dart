@@ -1,108 +1,111 @@
-import 'package:clock/clock.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/bottle.dart';
 import '../../../core/formatters.dart';
 import '../../../core/strings.dart';
 import '../../../core/widgets.dart';
-import '../../search/domain/search_repository.dart';
-import '../domain/perfume.dart';
-import 'offer_text.dart';
+import '../domain/offer.dart';
+import '../domain/scent_family.dart';
+import 'scent_text.dart';
 
-/// A perfume in a list, with what its lowest price is for.
+/// A perfume in a list: drawn in the colour of its scent, with a price and
+/// what that price is for in [lines].
 class const PerfumeRow({
   super.key,
-  required final PerfumeSummary perfume,
+  final String? brand,
+  required final String name,
+  required final String concentration,
+  required final String gender,
+  final ScentFamily? family,
 
-  /// Shown when there is no price.
-  required final String noPrice,
+  /// Of the price.
+  final OfferType type = .bottle,
+  final int? cents,
+  required final List<Widget> lines,
   required final VoidCallback onTap,
-  final Widget? note,
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final strings = context.strings;
     final text = Theme.of(context).textTheme;
-    final lowest = perfume.lowest;
-    final name = Column(
-      crossAxisAlignment: .start,
-      children: [
-        if (perfume.brand case final brand?)
-          Text(brand, style: text.bodyMedium),
-        Text(perfume.name, style: text.titleSmall),
-        Text(
-          perfumeKind(
-            strings,
-            concentrationName(perfume.concentration),
-            perfume.gender,
-          ),
-          style: text.bodySmall,
-        ),
-      ],
-    );
-    final price = lowest == null
-        ? null
-        : Text(
-            strings.fromPrice(Formatters.price(lowest.cents, context.language)),
-            style: text.titleSmall!.copyWith(fontWeight: FontWeight.w600),
-          );
-    // Beside the name while the text leaves room for both.
-    final beside = MediaQuery.textScalerOf(context).scale(16) < 21;
-    return InkWell(
-      onTap: onTap,
-      child: PageWidth(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-        child: Column(
-          crossAxisAlignment: .stretch,
-          children: [
-            if (beside && price != null)
-              Row(
-                crossAxisAlignment: .end,
-                children: [
-                  Expanded(child: name),
-                  const SizedBox(width: 16),
-                  price,
-                ],
-              )
-            else ...[
-              name,
-              ?price,
-            ],
-            const SizedBox(height: 2),
-            if (lowest == null)
-              Text(noPrice, style: text.bodySmall)
-            else ...[
-              Wrap(
-                alignment: beside ? .end : .start,
-                crossAxisAlignment: .center,
-                spacing: 8,
-                runSpacing: 4,
-                children: [
-                  if (lowest.type != .bottle)
-                    TypeTag(typeName(strings, lowest.type)),
-                  if (lowest.preOrder) TypeTag(strings.preOrder),
-                  Text(
-                    _what(strings, lowest),
-                    style: text.bodySmall,
-                    textAlign: beside ? .end : .start,
-                  ),
-                ],
-              ),
-              Text(
-                checkedText(strings, lowest.checkedAt, clock.now()),
-                style: text.bodySmall,
-                textAlign: beside ? .end : .start,
-              ),
-            ],
-            if (note case final note?) ...[const SizedBox(height: 4), note],
-          ],
+    final liquid = liquidOf(family);
+    final tile = DecoratedBox(
+      decoration: BoxDecoration(
+        color: liquid.tile,
+        borderRadius: const BorderRadius.all(Radius.circular(12)),
+      ),
+      child: SizedBox(
+        width: 62,
+        height: 76,
+        child: Center(
+          child: BottleDrawing(type: type, liquid: liquid, width: 44),
         ),
       ),
     );
+    final house = brand == null ? null : Text(brand!, style: text.bodySmall);
+    final title = Text(name, style: text.titleSmall);
+    final price = cents == null
+        ? null
+        : Text(
+            Formatters.price(cents!, context.language),
+            style: text.titleMedium,
+          );
+    final about = [
+      Text(
+        perfumeKind(context.strings, concentration, gender, family),
+        style: text.bodySmall,
+      ),
+      ...lines,
+    ];
+    final Widget content;
+    if (largeText(context)) {
+      content = Column(
+        crossAxisAlignment: .stretch,
+        children: [
+          Row(
+            children: [
+              tile,
+              const SizedBox(width: 14),
+              Expanded(child: house ?? const SizedBox.shrink()),
+            ],
+          ),
+          const SizedBox(height: 4),
+          title,
+          ?price,
+          ...about,
+        ],
+      );
+    } else {
+      content = Row(
+        crossAxisAlignment: .start,
+        children: [
+          tile,
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: .stretch,
+              children: [
+                ?house,
+                Row(
+                  crossAxisAlignment: .baseline,
+                  textBaseline: TextBaseline.alphabetic,
+                  children: [
+                    Expanded(child: title),
+                    if (price != null) ...[const SizedBox(width: 12), price],
+                  ],
+                ),
+                ...about,
+              ],
+            ),
+          ),
+        ],
+      );
+    }
+    return InkWell(
+      onTap: onTap,
+      child: PageWidth(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+        child: content,
+      ),
+    );
   }
-
-  static String _what(AppLocalizations strings, LowestOffer lowest) => [
-    if (lowest.type == .bottle) typeName(strings, lowest.type),
-    sizeName(strings, lowest.sizeMl),
-    strings.withoutDelivery,
-  ].join(', ');
 }

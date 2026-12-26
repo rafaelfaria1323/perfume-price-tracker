@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/bottle.dart';
 import '../../../core/strings.dart';
 import '../../../core/theme.dart';
 import '../../../core/widgets.dart';
@@ -59,63 +60,73 @@ class _LoginPageState extends State<LoginPage> {
     final strings = context.strings;
     final text = Theme.of(context).textTheme;
     return Scaffold(
-      backgroundColor: AppColors.juice,
+      backgroundColor: AppColors.lilac.tile,
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.all(24),
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 380),
-              child: PaperLabel(
-                child: AutofillGroup(
-                  child: Column(
-                    mainAxisSize: .min,
-                    crossAxisAlignment: .stretch,
-                    children: [
-                      Text(
+              child: AutofillGroup(
+                child: Column(
+                  mainAxisSize: .min,
+                  crossAxisAlignment: .stretch,
+                  children: [
+                    const BottleShelf(
+                      liquids: [
+                        AppColors.floral,
+                        AppColors.fresh,
+                        AppColors.amber,
+                        AppColors.citrus,
+                      ],
+                    ),
+                    const SizedBox(height: 28),
+                    Semantics(
+                      header: true,
+                      child: LargeWords(
                         strings.appName,
-                        style: text.headlineMedium,
-                        textAlign: TextAlign.center,
+                        style: text.headlineLarge,
+                        most: 1.35,
                       ),
-                      const SizedBox(height: 24),
-                      TextField(
-                        controller: _email,
-                        decoration: InputDecoration(labelText: strings.email),
-                        keyboardType: TextInputType.emailAddress,
-                        textInputAction: TextInputAction.next,
-                        autocorrect: false,
-                        autofillHints: const [AutofillHints.username],
-                      ),
-                      const SizedBox(height: 16),
-                      TextField(
-                        controller: _password,
-                        decoration: InputDecoration(
-                          labelText: strings.password,
-                        ),
-                        obscureText: true,
-                        textInputAction: TextInputAction.done,
-                        autofillHints: const [AutofillHints.password],
-                        onSubmitted: (_) => _signIn(),
-                      ),
-                      if (_problem case final problem?) ...[
-                        const SizedBox(height: 12),
-                        Semantics(
-                          liveRegion: true,
-                          child: Text(
-                            problem,
-                            style: text.bodyMedium!.copyWith(
-                              color: AppColors.warning,
-                            ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(strings.loginIntro, style: text.bodyLarge),
+                    const SizedBox(height: 24),
+                    TextField(
+                      controller: _email,
+                      decoration: InputDecoration(labelText: strings.email),
+                      keyboardType: TextInputType.emailAddress,
+                      textInputAction: TextInputAction.next,
+                      autocorrect: false,
+                      autofillHints: const [AutofillHints.username],
+                    ),
+                    const SizedBox(height: 16),
+                    TextField(
+                      controller: _password,
+                      decoration: InputDecoration(labelText: strings.password),
+                      obscureText: true,
+                      textInputAction: TextInputAction.done,
+                      autofillHints: const [AutofillHints.password],
+                      onSubmitted: (_) => _signIn(),
+                    ),
+                    if (_problem case final problem?) ...[
+                      const SizedBox(height: 12),
+                      Semantics(
+                        liveRegion: true,
+                        child: Text(
+                          problem,
+                          style: text.bodyMedium!.copyWith(
+                            color: AppColors.warning,
                           ),
                         ),
-                      ],
-                      const SizedBox(height: 20),
-                      FilledButton(
-                        onPressed: _signingIn ? null : _signIn,
-                        child: Text(strings.signIn),
                       ),
                     ],
-                  ),
+                    const SizedBox(height: 20),
+                    FilledButton(
+                      onPressed: _signingIn ? null : _signIn,
+                      child: Text(strings.signIn),
+                    ),
+                  ],
                 ),
               ),
             ),

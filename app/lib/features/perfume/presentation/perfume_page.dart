@@ -6,17 +6,24 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../core/app_nav.dart';
+import '../../../core/bottle.dart';
 import '../../../core/formatters.dart';
 import '../../../core/strings.dart';
 import '../../../core/theme.dart';
 import '../../../core/widgets.dart';
+import '../../follows/domain/follow.dart';
 import '../../follows/presentation/follow_button.dart';
 import '../../follows/presentation/follows_cubit.dart';
 import '../domain/offer.dart';
+import '../domain/offer_ranking.dart';
 import '../domain/perfume.dart';
+import '../domain/perfume_repository.dart';
 import 'offer_text.dart';
 import 'perfume_cubit.dart';
 import 'price_history_chart.dart';
+import 'scent_text.dart';
+import 'type_shelf.dart';
 
 /// Shop pages and Scento open in a new tab; nothing but https does.
 Future<void> _open(String address) async {
@@ -25,60 +32,37 @@ Future<void> _open(String address) async {
   await launchUrl(uri, webOnlyWindowName: '_blank');
 }
 
-/// Expects a [PerfumeCubit] above it. [under]: the page it was opened from,
-/// '' for the search.
-class const PerfumePage({super.key, final String under = ''})
+/// Expects a [PerfumeCubit] above it. [under]: where it was opened from.
+class const PerfumePage({super.key, final AppPlace under = .home})
     extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = context.strings;
-    final back = under.isEmpty ? strings.back : strings.goBack;
-    final backTo = under.isEmpty ? '/' : under;
     return Scaffold(
+      bottomNavigationBar: AppNav(under),
       body: BlocConsumer<PerfumeCubit, PerfumeState>(
         listenWhen: (before, now) => before.movedTo != now.movedTo,
         // In place of this address, which leads nowhere from now on.
         listener: (context, state) {
           // Who followed this one follows the other now.
           unawaited(context.read<FollowsCubit>().load());
+          final place = under == .home ? '' : under.path;
           Router.neglect(
             context,
-            () => context.go('$under/perfume/${state.movedTo}'),
+            () => context.go('$place/perfume/${state.movedTo}'),
           );
         },
         builder: (context, state) => ListView(
-          padding: EdgeInsets.only(
-            bottom: 32 + MediaQuery.paddingOf(context).bottom,
-          ),
+          padding: const EdgeInsets.only(bottom: 32),
           children: [
-            JuiceBand(
-              child: Column(
-                crossAxisAlignment: .stretch,
-                children: [
-                  Row(
-                    mainAxisAlignment: .spaceBetween,
-                    children: [
-                      BackArrow(back, to: backTo),
-                      if (state.details case final details?)
-                        FollowButton(
-                          perfumeId: details.perfume.id,
-                          sizes: state.sizes,
-                          sizeMl: state.sizeMl,
-                        ),
-                    ],
-                  ),
-                  if (state.details case final details?)
-                    _BottleLabel(details.perfume, state),
-                ],
-              ),
-            ),
+            _Top(state, under: under),
             ...switch (state.status) {
               .loading => const [LinearProgressIndicator()],
               .missing => [
                 PageMessage(
                   text: strings.perfumeMissing,
-                  action: back,
-                  onAction: () => context.go(backTo),
+                  action: strings.goBack,
+                  onAction: () => context.go(under.path),
                 ),
               ],
               .failed => [
@@ -108,93 +92,110 @@ class const PerfumePage({super.key, final String under = ''})
 
   static List<Widget> _ready(BuildContext context, PerfumeState state) {
     final strings = context.strings;
-    final offers = state.visible;
+    final perfume = state.details!.perfume;
+    final nothing = state.details!.offers.isEmpty;
+    // Every shop answered, and none sells it.
+    final nobody =
+        nothing &&
+        !state.refreshing &&
+        !state.refreshFailed &&
+        state.notRefreshed.isEmpty;
     final lowest = state.lowest;
-    final notes = state.details?.perfume.notes;
-    final nothing = state.details?.offers.isEmpty ?? true;
+    final notes = perfume.notes;
     return [
-      _Choices(state),
+      TypeShelf(
+        shelf: state.shelf,
+        chosen: state.chosen,
+        sizeMl: state.sizeMl,
+        liquid: liquidOf(notes?.family),
+        empty: nobody,
+        onChosen: context.read<PerfumeCubit>().toggleType,
+      ),
+      _Sizes(state),
+      _Target(state),
       _Notices(state),
-      if (offers.isNotEmpty) ...[
+      if (!nothing)
+        _Offers(state)
+      else if (nobody)
+        BlocBuilder<FollowsCubit, FollowsState>(
+          builder: (context, follows) => PageMessage(
+            text: strings.noOffers,
+            help: follows.of(perfume.id) == null
+                ? strings.noOffersHelp
+                : strings.noOffersFollowed,
+          ),
+        )
+      else if (state.refreshing) ...[
         _SectionTitle(strings.offers),
         PageWidth(
           child: SizedBox(
             width: double.infinity,
             child: Text(
-              strings.offersNote,
+              strings.offersSoon,
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ),
         ),
-        for (final (index, offer) in offers.indexed) ...[
-          if (index > 0) const Divider(),
-          _OfferRow(offer, cheapest: index == 0 && offer.inStock),
-        ],
-      ] else if (!nothing)
-        PageMessage(text: strings.noOffersShown)
-      else if (!state.refreshing &&
-          !state.refreshFailed &&
-          state.notRefreshed.isEmpty)
-        PageMessage(text: strings.noOffers),
+      ],
       if (!nothing) _History(state),
-      if (lowest.isNotEmpty) _LowestSeen(lowest),
+      if (lowest.isNotEmpty) _LowestSeen(lowest, sizeMl: state.shownSize),
       if (notes != null && !notes.isEmpty) _Notes(notes),
     ];
   }
 }
 
-/// The perfume as its bottle names it. The size is the chosen one, or all
-/// there are.
-class const _BottleLabel(final Perfume perfume, final PerfumeState state)
+/// The way back, the heart and the perfume's name, in the colour of its scent.
+class const _Top(final PerfumeState state, {required final AppPlace under})
     extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = context.strings;
     final text = Theme.of(context).textTheme;
-    final sizes = switch (state.sizeMl) {
-      final size? => [size],
-      null => state.sizes,
-    };
-    final size = sizes.isEmpty ? '' : strings.size(sizes.join(', '));
-    return Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 380, minWidth: 260),
-        child: PaperLabel(
+    final perfume = state.details?.perfume;
+    return ColoredBox(
+      color: liquidOf(perfume?.notes?.family).tile,
+      child: SafeArea(
+        bottom: false,
+        child: PageWidth(
+          padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
           child: Column(
+            crossAxisAlignment: .stretch,
             children: [
-              if (perfume.brand case final brand?) ...[
-                Text(brand, style: text.bodyLarge, textAlign: .center),
+              Row(
+                mainAxisAlignment: .spaceBetween,
+                children: [
+                  BackArrow(strings.goBack, to: under.path),
+                  if (perfume != null)
+                    Transform.translate(
+                      // The heart itself ends where the text does.
+                      offset: const Offset(12, 0),
+                      child: FollowButton(perfumeId: perfume.id),
+                    ),
+                ],
+              ),
+              if (perfume != null) ...[
                 const SizedBox(height: 4),
+                if (perfume.brand case final brand?)
+                  Text(brand, style: text.bodyLarge),
+                Semantics(
+                  header: true,
+                  child: LargeWords(
+                    perfume.name,
+                    style: text.displaySmall,
+                    most: 1.2,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  perfumeKind(
+                    strings,
+                    perfume.concentration,
+                    perfume.gender,
+                    perfume.notes?.family,
+                  ),
+                  style: text.bodyMedium,
+                ),
               ],
-              Semantics(
-                header: true,
-                child: Text(
-                  perfume.name,
-                  style: text.headlineMedium,
-                  textAlign: .center,
-                ),
-              ),
-              const SizedBox(height: 10),
-              Text(
-                perfumeKind(
-                  strings,
-                  concentrationName(perfume.concentration),
-                  perfume.gender,
-                ),
-                style: text.bodyMedium,
-                textAlign: .center,
-              ),
-              AnimatedSwitcher(
-                duration: MediaQuery.disableAnimationsOf(context)
-                    ? Duration.zero
-                    : const Duration(milliseconds: 180),
-                child: Text(
-                  size,
-                  key: ValueKey(size),
-                  style: text.labelLarge,
-                  textAlign: .center,
-                ),
-              ),
             ],
           ),
         ),
@@ -203,70 +204,100 @@ class const _BottleLabel(final Perfume perfume, final PerfumeState state)
   }
 }
 
-/// The sizes and the types, where there is something to choose.
-class const _Choices(final PerfumeState state) extends StatelessWidget {
+/// The sizes, where there is something to choose.
+class const _Sizes(final PerfumeState state) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = context.strings;
     final cubit = context.read<PerfumeCubit>();
     final sizes = state.sizes;
-    final types = state.types;
-    // A type left alone after a refresh may still be a hidden one.
-    final chooseTypes = types.length > 1 || types.any(state.hidden.contains);
-    if (sizes.length < 2 && !chooseTypes) return const SizedBox.shrink();
+    if (sizes.length < 2) return const SizedBox.shrink();
     return PageWidth(
-      padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
-      child: Column(
-        crossAxisAlignment: .stretch,
-        children: [
-          if (sizes.length > 1)
-            _ChoiceRow(strings.sizes, [
-              ChoiceChip(
-                label: Text(strings.allSizes),
-                selected: state.sizeMl == null,
-                onSelected: (_) => cubit.selectSize(null),
-              ),
-              for (final size in sizes)
+      padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+      child: Semantics(
+        container: true,
+        explicitChildNodes: true,
+        label: strings.sizes,
+        child: SizedBox(
+          width: double.infinity,
+          child: Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final size in [null, ...sizes])
                 ChoiceChip(
-                  label: Text(strings.size('$size')),
+                  label: Text(
+                    size == null ? strings.allSizes : strings.size('$size'),
+                  ),
                   selected: state.sizeMl == size,
                   onSelected: (_) => cubit.selectSize(size),
                 ),
-            ]),
-          if (chooseTypes)
-            _ChoiceRow(strings.types, [
-              for (final type in types)
-                // Ticked, unlike the sizes: several can be on at once.
-                FilterChip(
-                  showCheckmark: true,
-                  checkmarkColor: AppColors.ink,
-                  selectedColor: AppColors.paleJuice,
-                  labelStyle: Theme.of(context).textTheme.labelLarge,
-                  label: Text(typeName(strings, type)),
-                  selected: !state.hidden.contains(type),
-                  onSelected: (_) => cubit.toggleType(type),
-                ),
-            ]),
-        ],
+            ],
+          ),
+        ),
       ),
     );
   }
 }
 
-class const _ChoiceRow(final String title, final List<Widget> chips)
-    extends StatelessWidget {
+/// What it is followed for, against the prices of this page.
+class const _Target(final PerfumeState state) extends StatelessWidget {
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: 8),
-    child: Column(
-      crossAxisAlignment: .start,
-      children: [
-        Text(title, style: Theme.of(context).textTheme.bodySmall),
-        const SizedBox(height: 2),
-        Wrap(spacing: 8, runSpacing: 4, children: chips),
-      ],
-    ),
-  );
+  Widget build(BuildContext context) {
+    final strings = context.strings;
+    final text = Theme.of(context).textTheme;
+    final PerfumeDetails(:perfume, :offers) = state.details!;
+    return BlocBuilder<FollowsCubit, FollowsState>(
+      builder: (context, follows) {
+        final choice = follows.of(perfume.id)?.choice;
+        if (choice == null) return const SizedBox.shrink();
+        final FollowChoice(:targetCents, :sizeMl, :types) = choice;
+        final offer = cheapestFor(offers, sizeMl: sizeMl, types: types);
+        String price(int cents) => Formatters.price(cents, context.language);
+        return PageCard(
+          child: Wrap(
+            alignment: .spaceBetween,
+            crossAxisAlignment: .center,
+            spacing: 16,
+            children: [
+              Column(
+                crossAxisAlignment: .start,
+                children: [
+                  Text(switch (targetCents) {
+                    null => strings.noTarget,
+                    final target
+                        when offer != null && offer.priceCents <= target =>
+                      strings.targetIsReached(price(target)),
+                    final target => strings.targetIs(price(target)),
+                  }, style: text.labelLarge),
+                  if (offer != null)
+                    Text(
+                      _sentence(
+                        strings.atShopFor(
+                          typeOfSize(strings, offer),
+                          offer.shopName,
+                          price(offer.priceCents),
+                        ),
+                      ),
+                      style: text.bodySmall,
+                    )
+                  else if (offers.isNotEmpty)
+                    Text(strings.followNoPrice, style: text.bodySmall),
+                ],
+              ),
+              TextButton(
+                onPressed: () => openFollowSheet(context, perfume.id),
+                child: Text(strings.change),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  static String _sentence(String words) =>
+      words[0].toUpperCase() + words.substring(1);
 }
 
 /// Whether the prices are being read, and what could not be.
@@ -276,16 +307,17 @@ class const _Notices(final PerfumeState state) extends StatelessWidget {
     final strings = context.strings;
     final text = Theme.of(context).textTheme;
     if (state.refreshing) {
-      return PageWidth(
-        padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+      return PageCard(
         child: Semantics(
           liveRegion: true,
           child: Column(
             crossAxisAlignment: .stretch,
             children: [
               Text(strings.refreshing, style: text.bodyMedium),
-              const SizedBox(height: 8),
-              const LinearProgressIndicator(minHeight: 3),
+              const SizedBox(height: 10),
+              const LinearProgressIndicator(
+                borderRadius: BorderRadius.all(Radius.circular(2)),
+              ),
             ],
           ),
         ),
@@ -306,8 +338,7 @@ class const _Notices(final PerfumeState state) extends StatelessWidget {
             strings.shopNotRead(shop),
     ];
     if (problems.isEmpty) return const SizedBox.shrink();
-    return PageWidth(
-      padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+    return PageCard(
       child: Semantics(
         liveRegion: true,
         child: Column(
@@ -336,7 +367,7 @@ class const _Notices(final PerfumeState state) extends StatelessWidget {
 class const _SectionTitle(final String title) extends StatelessWidget {
   @override
   Widget build(BuildContext context) => PageWidth(
-    padding: const EdgeInsets.fromLTRB(20, 24, 20, 8),
+    padding: const EdgeInsets.fromLTRB(20, 26, 20, 4),
     child: SizedBox(
       width: double.infinity,
       child: Semantics(
@@ -347,79 +378,149 @@ class const _SectionTitle(final String title) extends StatelessWidget {
   );
 }
 
-class const _OfferRow(final Offer offer, {required final bool cheapest})
+/// Where to buy it: the first few, and the rest when asked for.
+class const _Offers(final PerfumeState state) extends StatefulWidget {
+  @override
+  State<_Offers> createState() => _OffersState();
+}
+
+class _OffersState extends State<_Offers> {
+  static const _few = 6;
+  bool _all = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = context.strings;
+    final offers = widget.state.visible;
+    final liquid = liquidOf(widget.state.details?.perfume.notes?.family);
+    final shown = _all || offers.length <= _few
+        ? offers
+        : offers.take(_few).toList();
+    return Column(
+      crossAxisAlignment: .stretch,
+      children: [
+        _SectionTitle(strings.offers),
+        PageWidth(
+          child: SizedBox(
+            width: double.infinity,
+            child: Text(
+              strings.offersNote,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ),
+        ),
+        const SizedBox(height: 4),
+        for (final (index, offer) in shown.indexed) ...[
+          if (index > 0) const Divider(),
+          _OfferRow(offer, liquid),
+        ],
+        if (shown.length < offers.length)
+          PageWidth(
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton(
+                onPressed: () => setState(() => _all = true),
+                child: Text(strings.allOffers(offers.length)),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class const _OfferRow(final Offer offer, final Liquid liquid)
     extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = context.strings;
     final text = Theme.of(context).textTheme;
-    final ink = offer.inStock ? AppColors.ink : AppColors.quietInk;
-    return Material(
-      color: cheapest ? AppColors.paleJuice : Colors.transparent,
-      child: InkWell(
-        onTap: () => unawaited(_open(offer.url)),
-        child: Semantics(
-          link: true,
-          hint: strings.openShop(offer.shopName),
-          child: PageWidth(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: .start,
-                    children: [
-                      Wrap(
-                        spacing: 10,
-                        runSpacing: 4,
-                        crossAxisAlignment: .center,
-                        children: [
-                          Text(
-                            Formatters.price(
-                              offer.priceCents,
-                              context.language,
-                            ),
-                            style: text.titleMedium!.copyWith(color: ink),
-                          ),
-                          if (offer.type != .bottle)
-                            TypeTag(typeName(strings, offer.type)),
-                          if (offer.inStock && offer.preOrder)
-                            TypeTag(strings.preOrder),
-                          if (!offer.inStock)
-                            Text(
-                              strings.outOfStock,
-                              style: text.labelLarge!.copyWith(
-                                color: AppColors.warning,
-                              ),
-                            ),
-                        ],
-                      ),
-                      Text(
-                        '${offer.shopName}, ${sizeName(strings, offer.sizeMl)}',
-                        style: text.bodyMedium!.copyWith(color: ink),
-                      ),
-                      if (contentsText(strings, offer) case final contents?)
-                        Text(contents, style: text.bodyMedium),
-                      if (offer.inStock && offer.preOrder)
-                        Text(strings.preOrderNote, style: text.bodyMedium),
-                      if (offer.notToIslands)
-                        Text(strings.notToIslands, style: text.bodySmall),
-                      Text(
-                        checkedText(strings, offer.checkedAt, clock.now()),
-                        style: text.bodySmall,
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 12),
-                const Icon(
-                  Icons.open_in_new,
-                  size: 20,
-                  color: AppColors.quietInk,
-                ),
-              ],
+    final large = largeText(context);
+    final small = text.bodySmall;
+    final checked = checkedText(strings, offer.checkedAt, clock.now());
+    final drawing = BottleDrawing(
+      type: offer.type,
+      liquid: offer.inStock ? liquid : AppColors.soldOut,
+      width: 36,
+    );
+    final shop = Text(offer.shopName, style: text.labelLarge);
+    final price = Text(
+      Formatters.price(offer.priceCents, context.language),
+      style: offer.inStock
+          ? text.titleMedium
+          : text.titleMedium!.copyWith(
+              fontWeight: FontWeight.w400,
+              color: AppColors.quietInk,
             ),
+    );
+    const opens = Icon(Icons.open_in_new, size: 18, color: AppColors.quietInk);
+    final about = [
+      TaggedText(
+        tags: offerTags(
+          strings,
+          offer.type,
+          preOrder: offer.inStock && offer.preOrder,
+        ),
+        text: [
+          sizeAndType(strings, offer.type, offer.sizeMl),
+          ?contentsText(strings, offer),
+        ].join(', '),
+      ),
+      if (offer.inStock && offer.preOrder)
+        Text(strings.preOrderNote, style: small),
+      if (offer.notToIslands) Text(strings.notToIslands, style: small),
+      if (offer.inStock)
+        Text(checked, style: small)
+      else
+        Text(
+          strings.outOfStockChecked(checked),
+          style: small!.copyWith(
+            fontWeight: FontWeight.w600,
+            color: AppColors.ink,
           ),
+        ),
+    ];
+    return InkWell(
+      onTap: () => unawaited(_open(offer.url)),
+      child: Semantics(
+        link: true,
+        hint: strings.openShop(offer.shopName),
+        child: PageWidth(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+          child: large
+              ? Column(
+                  crossAxisAlignment: .stretch,
+                  children: [
+                    Row(
+                      children: [
+                        drawing,
+                        const SizedBox(width: 14),
+                        Expanded(child: shop),
+                        opens,
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    price,
+                    ...about,
+                  ],
+                )
+              : Row(
+                  children: [
+                    drawing,
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: .stretch,
+                        children: [shop, ...about],
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Column(
+                      crossAxisAlignment: .end,
+                      children: [price, const SizedBox(height: 4), opens],
+                    ),
+                  ],
+                ),
         ),
       ),
     );
@@ -448,19 +549,44 @@ class const _History(final PerfumeState state) extends StatelessWidget {
                   : strings.historyShort,
             );
     }
+    final above = history != null && history.isEnough
+        ? state.aboveLowest
+        : null;
     return Column(
       children: [
         _SectionTitle(strings.history),
         PageWidth(
-          child: SizedBox(width: double.infinity, child: child),
+          child: Column(
+            crossAxisAlignment: .stretch,
+            children: [
+              if (above case (:final type, :final cents))
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Text(
+                    cents == 0
+                        ? strings.isLowest(typeName(strings, type))
+                        : strings.aboveLowest(
+                            typeName(strings, type),
+                            Formatters.price(cents, context.language),
+                          ),
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ),
+              child,
+            ],
+          ),
         ),
       ],
     );
   }
 }
 
-class const _LowestSeen(final List<LowestPrice> prices)
-    extends StatelessWidget {
+class const _LowestSeen(
+  final List<LowestPrice> prices, {
+
+  /// The page's: a price of it does not say its size again.
+  required final int? sizeMl,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = context.strings;
@@ -473,8 +599,10 @@ class const _LowestSeen(final List<LowestPrice> prices)
             children: [
               for (final price in prices)
                 _Fact(
-                  '${typeName(strings, price.type ?? .bottle)}, '
-                  '${sizeName(strings, price.sizeMl)}',
+                  [
+                    typeName(strings, price.type ?? .bottle),
+                    if (price.sizeMl != sizeMl) sizeName(strings, price.sizeMl),
+                  ].join(', '),
                   strings.lowestOn(
                     Formatters.price(price.cents, context.language),
                     Formatters.date(price.seenAt),
@@ -503,17 +631,16 @@ class const _Notes(final PerfumeNotes notes) extends StatelessWidget {
           child: Column(
             crossAxisAlignment: .stretch,
             children: [
-              if (notes.family case final family?)
-                _Fact(strings.family, family),
               for (final (name, words) in [
                 (strings.topNotes, notes.top),
                 (strings.heartNotes, notes.heart),
                 (strings.baseNotes, notes.base),
               ])
-                if (words.isNotEmpty) _Fact(name, words.join(', ')),
+                if (words.isNotEmpty)
+                  _Fact(name, notesText(words, context.language)),
               if (notes.all.isNotEmpty)
                 Text(
-                  notes.all.join(', '),
+                  notesText(notes.all, context.language),
                   style: Theme.of(context).textTheme.bodyLarge,
                 ),
               if (notes.page.isNotEmpty)
@@ -532,21 +659,32 @@ class const _Notes(final PerfumeNotes notes) extends StatelessWidget {
   }
 }
 
-/// A name, and under it what it is.
+/// A name, and beside it what it is; under it when the text is large.
 class const _Fact(final String name, final String value)
     extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
+    final large = largeText(context);
+    final fact = Text(value, style: text.bodyMedium);
     return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
-      child: Column(
-        crossAxisAlignment: .start,
-        children: [
-          Text(name, style: text.bodySmall),
-          Text(value, style: text.bodyLarge),
-        ],
-      ),
+      padding: const EdgeInsets.only(bottom: 6),
+      child: large
+          ? Column(
+              crossAxisAlignment: .stretch,
+              children: [
+                Text(name, style: text.bodySmall),
+                fact,
+              ],
+            )
+          : Row(
+              crossAxisAlignment: .baseline,
+              textBaseline: TextBaseline.alphabetic,
+              children: [
+                SizedBox(width: 106, child: Text(name, style: text.bodySmall)),
+                Expanded(child: fact),
+              ],
+            ),
     );
   }
 }

@@ -20,12 +20,12 @@ void main() {
     expect(history.at(.bottle, DateTime.utc(2026, 12, 3)), isNull);
   });
 
-  test('a hidden type is left out, with its days', () {
+  test('only the chosen types stay, with their days', () {
     final history = PriceHistory([
       point(1, 9000),
       point(2, 9000),
       point(9, 7000, .tester),
-    ]).without({.tester});
+    ]).only({.bottle});
     expect(history.types, [OfferType.bottle]);
     expect(history.last, DateTime.utc(2026, 12, 2));
   });

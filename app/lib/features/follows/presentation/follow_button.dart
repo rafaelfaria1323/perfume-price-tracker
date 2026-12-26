@@ -7,24 +7,19 @@ import '../../../core/formatters.dart';
 import '../../../core/strings.dart';
 import '../../../core/theme.dart';
 import '../../perfume/domain/offer.dart';
+import '../../perfume/domain/offer_ranking.dart';
 import '../../perfume/presentation/offer_text.dart';
+import '../../perfume/presentation/perfume_cubit.dart';
 import '../domain/follow.dart';
 import 'follows_cubit.dart';
 
-/// The heart on a perfume's page.
-class const FollowButton({
-  super.key,
-  required final int perfumeId,
-  required final List<int> sizes,
-
-  /// The size the page shows, offered to who does not follow it yet.
-  final int? sizeMl,
-}) extends StatelessWidget {
+/// The heart on a perfume's page. Expects a [PerfumeCubit] above it.
+class const FollowButton({super.key, required final int perfumeId})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) => BlocBuilder<FollowsCubit, FollowsState>(
     builder: (context, state) {
       final follow = state.of(perfumeId);
-      final cubit = context.read<FollowsCubit>();
       return IconButton(
         tooltip: follow == null
             ? context.strings.follow
@@ -33,35 +28,43 @@ class const FollowButton({
         onPressed: switch (state.status) {
           .loading => null,
           // What is followed is not known: saving could undo it.
-          .failed => () => unawaited(cubit.load()),
-          .ready => () => unawaited(
-            showModalBottomSheet<void>(
-              context: context,
-              isScrollControlled: true,
-              useSafeArea: true,
-              backgroundColor: AppColors.glass,
-              shape: labelShape,
-              builder: (_) => _FollowSheet(
-                cubit: cubit,
-                perfumeId: perfumeId,
-                followed: follow != null,
-                before: follow?.choice ?? FollowChoice(sizeMl: sizeMl),
-                sizes: {...sizes, ?follow?.choice.sizeMl}.toList()..sort(),
-              ),
-            ),
-          ),
+          .failed => () => unawaited(context.read<FollowsCubit>().load()),
+          .ready => () => openFollowSheet(context, perfumeId),
         },
       );
     },
   );
 }
 
+/// To follow the perfume, or change what is wanted of it. Expects a
+/// [PerfumeCubit] above [context].
+void openFollowSheet(BuildContext context, int perfumeId) {
+  final cubit = context.read<FollowsCubit>();
+  final prices = context.read<PerfumeCubit>();
+  final follow = cubit.state.of(perfumeId);
+  unawaited(
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (_) => _FollowSheet(
+        cubit: cubit,
+        prices: prices,
+        perfumeId: perfumeId,
+        followed: follow != null,
+        // Who does not follow it yet is offered the size the page shows.
+        before: follow?.choice ?? FollowChoice(sizeMl: prices.state.sizeMl),
+      ),
+    ),
+  );
+}
+
 class const _FollowSheet({
   required final FollowsCubit cubit,
+  required final PerfumeCubit prices,
   required final int perfumeId,
   required final bool followed,
   required final FollowChoice before,
-  required final List<int> sizes,
 }) extends StatefulWidget {
   @override
   State<_FollowSheet> createState() => _FollowSheetState();
@@ -126,15 +129,25 @@ class _FollowSheetState extends State<_FollowSheet> {
     }
   }
 
+  /// Its prices may still be coming in.
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => BlocBuilder<PerfumeCubit, PerfumeState>(
+    bloc: widget.prices,
+    builder: _sheet,
+  );
+
+  Widget _sheet(BuildContext context, PerfumeState prices) {
     final strings = context.strings;
+    final offers = prices.details?.offers ?? const <Offer>[];
+    final sizes = {...prices.sizes, ?widget.before.sizeMl, ?_size}.toList()
+      ..sort();
+    final cheapest = cheapestFor(offers, sizeMl: _size, types: _types);
     final text = Theme.of(context).textTheme;
     final wrong = text.bodyMedium!.copyWith(color: AppColors.warning);
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(
         20,
-        24,
+        0,
         20,
         24 +
             MediaQuery.viewInsetsOf(context).bottom +
@@ -163,15 +176,15 @@ class _FollowSheetState extends State<_FollowSheet> {
             onChanged: (_) => setState(() {}),
             onSubmitted: (_) => _busy ? null : unawaited(_save()),
           ),
-          if (widget.sizes.isNotEmpty) ...[
-            const SizedBox(height: 16),
-            Text(strings.sizes, style: text.bodySmall),
-            const SizedBox(height: 2),
+          if (sizes.isNotEmpty) ...[
+            const SizedBox(height: 18),
+            Text(strings.sizes, style: text.labelLarge),
+            const SizedBox(height: 8),
             Wrap(
               spacing: 8,
-              runSpacing: 4,
+              runSpacing: 8,
               children: [
-                for (final size in [null, ...widget.sizes])
+                for (final size in [null, ...sizes])
                   ChoiceChip(
                     label: Text(
                       size == null ? strings.anySize : strings.size('$size'),
@@ -182,22 +195,18 @@ class _FollowSheetState extends State<_FollowSheet> {
               ],
             ),
           ],
-          const SizedBox(height: 16),
-          Text(strings.followTypes, style: text.bodySmall),
-          const SizedBox(height: 2),
+          const SizedBox(height: 18),
+          Text(strings.followTypes, style: text.labelLarge),
+          const SizedBox(height: 8),
           Wrap(
             spacing: 8,
-            runSpacing: 4,
+            runSpacing: 8,
             children: [
               for (final type in OfferType.values)
-                FilterChip(
-                  showCheckmark: true,
-                  checkmarkColor: AppColors.ink,
-                  selectedColor: AppColors.paleJuice,
-                  labelStyle: text.labelLarge,
-                  label: Text(typeName(strings, type)),
-                  selected: _types.contains(type),
-                  onSelected: (chosen) => setState(
+                _TypeChip(
+                  typeName(strings, type),
+                  chosen: _types.contains(type),
+                  onChosen: (chosen) => setState(
                     () => _types = chosen
                         ? {..._types, type}
                         : _types.difference({type}),
@@ -207,7 +216,17 @@ class _FollowSheetState extends State<_FollowSheet> {
           ),
           if (_checked && _types.isEmpty)
             Text(strings.typeMissing, style: wrong),
-          const SizedBox(height: 16),
+          if (cheapest != null) ...[
+            const SizedBox(height: 14),
+            Text(
+              strings.cheapestForChoice(
+                typeOfSize(strings, cheapest),
+                Formatters.price(cheapest.priceCents, context.language),
+              ),
+              style: text.bodyMedium,
+            ),
+          ],
+          const SizedBox(height: 12),
           Text(strings.followNote, style: text.bodySmall),
           if (_failed) ...[
             const SizedBox(height: 12),
@@ -217,26 +236,42 @@ class _FollowSheetState extends State<_FollowSheet> {
             ),
           ],
           const SizedBox(height: 16),
-          Wrap(
-            spacing: 20,
-            runSpacing: 8,
-            crossAxisAlignment: .center,
-            children: [
-              FilledButton(
-                onPressed: _busy ? null : _save,
-                child: Text(widget.followed ? strings.save : strings.follow),
-              ),
-              if (widget.followed)
-                TextButton(
-                  onPressed: _busy
-                      ? null
-                      : () => _change(widget.cubit.remove(widget.perfumeId)),
-                  child: Text(strings.unfollow),
-                ),
-            ],
+          FilledButton(
+            onPressed: _busy ? null : _save,
+            child: Text(widget.followed ? strings.save : strings.follow),
           ),
+          if (widget.followed) ...[
+            const SizedBox(height: 6),
+            Center(
+              child: TextButton(
+                onPressed: _busy
+                    ? null
+                    : () => _change(widget.cubit.remove(widget.perfumeId)),
+                child: Text(strings.unfollow),
+              ),
+            ),
+          ],
         ],
       ),
     );
   }
+}
+
+/// Ticked and outlined, unlike the sizes: several can be on at once.
+class const _TypeChip(
+  final String name, {
+  required final bool chosen,
+  required final ValueChanged<bool> onChosen,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) => FilterChip(
+    showCheckmark: true,
+    checkmarkColor: AppColors.ink,
+    selectedColor: AppColors.page,
+    side: chosen ? const BorderSide(color: AppColors.ink, width: 2) : null,
+    labelStyle: Theme.of(context).textTheme.labelLarge,
+    label: Text(name),
+    selected: chosen,
+    onSelected: onChosen,
+  );
 }

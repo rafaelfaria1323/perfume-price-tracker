@@ -10,8 +10,9 @@ import '../features/perfume/domain/perfume_repository.dart';
 import '../features/perfume/presentation/perfume_cubit.dart';
 import '../features/perfume/presentation/perfume_page.dart';
 import '../features/search/domain/search_repository.dart';
+import '../features/search/presentation/home_page.dart';
 import '../features/search/presentation/search_cubit.dart';
-import '../features/search/presentation/search_page.dart';
+import 'app_nav.dart';
 
 /// Where a visitor may be led once signed in.
 final _pages = RegExp(r'^/((following|alerts)(/perfume/\d+)?|perfume/\d+)$');
@@ -25,7 +26,7 @@ GoRouter createRouter({
   String initialLocation = '/',
 }) {
   // Under the page it was opened from, which stays as it was for the way back.
-  GoRoute perfume([String under = '']) => GoRoute(
+  GoRoute perfume(AppPlace under) => GoRoute(
     path: 'perfume/:id',
     builder: (_, state) {
       final id = int.tryParse(state.pathParameters['id']!);
@@ -64,19 +65,24 @@ GoRouter createRouter({
         path: '/',
         builder: (_, _) => BlocProvider(
           create: (_) => SearchCubit(search),
-          child: SearchPage(auth: auth),
+          child: HomePage(auth: auth),
         ),
+        // The bar at the bottom changes the place at once, without a slide.
         routes: [
-          perfume(),
+          perfume(.home),
           GoRoute(
             path: 'following',
-            builder: (_, _) => const FollowingPage(),
-            routes: [perfume('/following')],
+            pageBuilder: (_, state) => NoTransitionPage(
+              key: state.pageKey,
+              child: const FollowingPage(),
+            ),
+            routes: [perfume(.following)],
           ),
           GoRoute(
             path: 'alerts',
-            builder: (_, _) => const AlertsPage(),
-            routes: [perfume('/alerts')],
+            pageBuilder: (_, state) =>
+                NoTransitionPage(key: state.pageKey, child: const AlertsPage()),
+            routes: [perfume(.alerts)],
           ),
         ],
       ),

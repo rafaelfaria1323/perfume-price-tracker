@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 import '../../perfume/domain/offer.dart';
+import '../../perfume/domain/scent_family.dart';
 import 'device_push.dart';
 
 /// A price that reached a target (the view `my_alerts`).
@@ -11,6 +12,7 @@ class const PriceAlert({
   required final String name,
   required final String concentration,
   final String gender = '',
+  final ScentFamily? family,
   required final String shopName,
   required final OfferType type,
   required final int? sizeMl,
@@ -30,6 +32,7 @@ class const PriceAlert({
     name: name,
     concentration: concentration,
     gender: gender,
+    family: family,
     shopName: shopName,
     type: type,
     sizeMl: sizeMl,
@@ -47,6 +50,7 @@ class const PriceAlert({
     name,
     concentration,
     gender,
+    family,
     shopName,
     type,
     sizeMl,

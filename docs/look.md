@@ -1,22 +1,37 @@
-# The look
+# The look: "O frasco"
 
-A perfume bottle and its label. The memorable part is one: the top of every
-page is the colour of the liquid, with the perfume's name on a white paper
-label with one thin line inside its edge, as on a box. Choosing a size changes
-the size on the label. Everything else is quiet.
+White pages, ink, and the drawn bottle. The memorable part is one: the liquid
+in each drawing, and the tile behind it, have the colour of the perfume's scent
+family. There are no perfume photos and no logos.
 
-- **Colours** (`app/lib/core/theme.dart`): ink `#1C2A35`, juice `#DDCB62`, pale
-  juice `#F4EFCB` (only behind what to look at first: the cheapest offer in
-  stock and new alerts), glass `#EFF3F4` (the page), label
-  `#FFFFFF`, warning `#8A2342`.
-- **The price chart** is the only place with other colours, one per type:
-  bottle `#1757AC`, tester `#D95A16`, gift set `#00A888`, refill `#A8347A`.
-  They were checked together on the page's colour, also for colour-blind eyes;
-  each type also has its own dashes, and its price is written under the chart.
-- **Type:** Jost, one family, bundled: the geometric letters of perfume boxes.
-- **Layout:** the label is centred, everything else is left-aligned, at most
-  640 px wide. Offers are rows with a line between them, not cards.
-- **A type that is not a normal bottle** wears its own small label (Tester,
-  Conjunto, Recarga), wherever its price is shown.
-- Sentence case, no icons without a name for screen readers, no motion but the
-  size changing on the label. Must fit 320 px with text at 200 %.
+- **The drawings** (`app/lib/core/bottle.dart`) say what is sold: a bottle, a
+  tester without its cap, a wrapped set, a refill pouch. The type is always
+  written too, and a type that is not a normal bottle wears a small outlined
+  label wherever its price is shown.
+- **The liquid:** floral `#EFA3B4`, fresh `#8CC3D9`, amber `#E0A458`, citrus
+  `#C9D66B`; lilac `#B9A9DA` when the family is not known, so no family may use
+  it. Grey is only for what is sold out, an empty bottle for a page with
+  nothing. Scento's fourteen families share the four colours
+  (`features/perfume/domain/scent_family.dart`).
+- **Other colours** (`app/lib/core/theme.dart`): ink `#1C2A35`, quiet ink
+  `#4A5964`, grey surface `#E8EDF0`, warning and "Novo" `#8A2342`.
+- **The price chart** has its own colours, one per type: bottle `#1757AC`,
+  tester `#D95A16`, gift set `#00A888`, refill `#A8347A`. They were checked
+  together on white, also for colour-blind eyes; each type also has its own
+  dashes, and its price is written under the chart.
+- **Type:** Jost, one family, bundled. Large words grow less than the rest when
+  the text is enlarged.
+- **Layout:** left-aligned, at most 640 px wide, with the three places of the
+  app (Início, A seguir, Alertas) in a bar at the bottom. Offers are rows with
+  a line between them, not cards.
+- **The shelf** on a perfume's page has the cheapest of each type, and is also
+  the filter: the whole column is the button, and several can be on. It turns
+  into rows when a word or a price does not fit its column.
+- **Chosen:** one of several (a size) is filled with ink; any of several (a
+  type) has an ink outline and a tick. "Alvo atingido" is a filled tag, never
+  only a colour.
+- **Notes** are translated by our own list
+  (`features/perfume/presentation/note_names.dart`); a note that is not there
+  stays in English.
+- Sentence case, no icons without a name for screen readers, no motion of our
+  own. Must fit 320 px with text at 200 %.

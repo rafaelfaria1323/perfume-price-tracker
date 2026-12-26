@@ -109,7 +109,7 @@ class _AppState extends State<App> {
         supportedLocales: appLocales,
         localizationsDelegates: appLocalizationsDelegates,
         theme: AppTheme.light,
-        color: AppColors.juice,
+        color: AppColors.page,
         debugShowCheckedModeBanner: false,
         routerConfig: _router,
       ),

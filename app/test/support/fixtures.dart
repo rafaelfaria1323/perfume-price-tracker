@@ -9,6 +9,7 @@ import 'package:perfume_price_tracker/features/perfume/domain/offer.dart';
 import 'package:perfume_price_tracker/features/perfume/domain/perfume.dart';
 import 'package:perfume_price_tracker/features/perfume/domain/perfume_repository.dart';
 import 'package:perfume_price_tracker/features/perfume/domain/price_history.dart';
+import 'package:perfume_price_tracker/features/perfume/domain/scent_family.dart';
 import 'package:perfume_price_tracker/features/search/domain/search_repository.dart';
 
 Offer offer(
@@ -107,12 +108,14 @@ Follow follow(
   Set<OfferType> types = allTypes,
   int? lowestCents,
   bool preOrder = false,
+  ScentFamily? family,
 }) => Follow(
   perfumeId: perfumeId,
   brand: brand,
   name: name,
   concentration: 'eau de parfum',
   gender: 'w',
+  family: family,
   choice: choice(sizeMl: sizeMl, targetCents: targetCents, types: types),
   lowest: lowestCents == null
       ? null
@@ -121,6 +124,7 @@ Follow follow(
           type: .tester,
           sizeMl: 80,
           preOrder: preOrder,
+          shopName: 'Primor',
           checkedAt: clock.now().subtract(const Duration(hours: 2)),
         ),
 );
@@ -171,6 +175,7 @@ PriceAlert alert(
   int? sizeMl = 80,
   bool preOrder = false,
   bool read = false,
+  ScentFamily? family,
 }) => PriceAlert(
   id: id,
   perfumeId: 1,
@@ -178,6 +183,7 @@ PriceAlert alert(
   name: "L'Interdit",
   concentration: concentration,
   gender: 'w',
+  family: family,
   shopName: 'Primor',
   type: type,
   sizeMl: sizeMl,

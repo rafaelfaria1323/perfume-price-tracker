@@ -4,10 +4,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:perfume_price_tracker/core/strings.dart';
-import 'package:perfume_price_tracker/core/theme.dart';
 import 'package:perfume_price_tracker/features/perfume/domain/perfume.dart';
 import 'package:perfume_price_tracker/features/perfume/domain/perfume_repository.dart';
 import 'package:perfume_price_tracker/features/perfume/presentation/offer_text.dart';
+import 'package:perfume_price_tracker/features/perfume/presentation/type_shelf.dart';
 
 import 'support/app.dart';
 import 'support/fixtures.dart';
@@ -26,6 +26,10 @@ final _offers = [
   ),
   offer(5, type: .refill, price: 6000, size: 100, inStock: false),
 ];
+
+/// On the shelf at the top of the page.
+Finder onShelf(String text) =>
+    find.descendant(of: find.byType(TypeShelf), matching: find.text(text));
 
 void main() {
   Future<FakePerfumes> open(
@@ -49,21 +53,34 @@ void main() {
     tester,
   ) async {
     await open(tester);
-    expect(find.text('70,00\u00a0€'), findsOneWidget);
+    // On the shelf, and on its offer.
+    expect(find.text('70,00\u00a0€'), findsNWidgets(2));
+    expect(find.text('87,50\u00a0€'), findsOneWidget);
     expect(find.textContaining('não incluem portes de envio'), findsOneWidget);
-    expect(find.text('Verificado há 3 min'), findsNWidgets(4));
+    expect(find.text('Portes não incluídos'), findsOneWidget);
+    expect(find.text('Verificado há 3 min'), findsNWidgets(3));
     expect(find.text('Verificado há 5 h'), findsOneWidget);
-    expect(find.text('Esgotado'), findsOneWidget);
-    expect(find.text('EDP 50 ml + leite corporal 75 ml'), findsOneWidget);
+    expect(find.text('Esgotado. Verificado há 3 min'), findsOneWidget);
+    expect(onShelf('Esgotado'), findsOneWidget);
     expect(
-      find.text('Perfumes & Companhia, tamanho não indicado'),
+      find.text('tamanho não indicado, EDP 50 ml + leite corporal 75 ml'),
       findsOneWidget,
     );
-    // Once on its offer, once on its filter; a bottle only on the filter.
     for (final type in ['Tester', 'Conjunto', 'Recarga']) {
       expect(find.text(type), findsNWidgets(2), reason: type);
     }
-    expect(find.text('Frasco'), findsOneWidget);
+    expect(find.text('Frasco, 80\u00a0ml'), findsOneWidget);
+    // Cheapest first; what is sold out goes last.
+    final tops = [
+      for (final type in ['Frasco', 'Tester', 'Conjunto', 'Recarga'])
+        tester.getTopLeft(onShelf(type)),
+    ];
+    for (final (index, at) in tops.indexed.skip(1)) {
+      expect(
+        at.dx + at.dy,
+        greaterThan(tops[index - 1].dx + tops[index - 1].dy),
+      );
+    }
   });
 
   testWidgets('a shop that leaves islands out says so', (tester) async {
@@ -80,22 +97,59 @@ void main() {
     expect(find.text('não entrega nas ilhas'), findsOneWidget);
   });
 
-  testWidgets('a size and a type choose the offers; the label follows', (
-    tester,
-  ) async {
+  testWidgets('a size and the types choose the offers', (tester) async {
     await open(tester);
-    await tester.tap(find.text('80\u00a0ml').last);
+    expect(onShelf('20,00\u00a0€'), findsOneWidget);
+    await tester.tap(find.widgetWithText(ChoiceChip, '80\u00a0ml'));
     await tester.settle();
     expect(find.text('20,00\u00a0€'), findsNothing);
-    expect(find.text('70,00\u00a0€'), findsOneWidget);
-    expect(find.text('80\u00a0ml'), findsNWidgets(2));
-    await tester.tap(find.text('Tester').first);
+    expect(onShelf('87,50\u00a0€'), findsOneWidget);
+    // Only a price of another size says it there.
+    expect(onShelf('80\u00a0ml'), findsNothing);
+    expect(onShelf('tamanho não indicado'), findsOneWidget);
+
+    final bottle = find.text('Frasco, 80\u00a0ml');
+    expect(bottle, findsOneWidget);
+    await tester.tap(onShelf('Tester'));
     await tester.settle();
-    expect(find.text('70,00\u00a0€'), findsNothing);
-    expect(find.text('87,50\u00a0€'), findsOneWidget);
+    expect(bottle, findsNothing);
+    await tester.tap(onShelf('Frasco'));
+    await tester.settle();
+    expect(bottle, findsOneWidget);
+    expect(find.textContaining('leite corporal'), findsNothing);
+    await tester.tap(onShelf('Frasco'));
+    await tester.tap(onShelf('Tester'));
+    await tester.settle();
+    expect(find.textContaining('leite corporal'), findsOneWidget);
   });
 
-  testWidgets('a hidden type can always be shown again', (tester) async {
+  testWidgets('the shelf: columns, or rows when they do not fit', (
+    tester,
+  ) async {
+    final handle = tester.ensureSemantics();
+    double lean() =>
+        tester.getTopLeft(onShelf('Tester')).dy -
+        tester.getTopLeft(onShelf('Frasco')).dy;
+    await open(tester, size: const Size(390, 3000));
+    expect(lean(), 0);
+    expect(
+      tester.getSemantics(onShelf('Tester')),
+      isSemantics(isButton: true, isSelected: false),
+    );
+    await tester.tap(onShelf('Tester'));
+    await tester.settle();
+    expect(
+      tester.getSemantics(onShelf('Tester')),
+      isSemantics(isButton: true, isSelected: true),
+    );
+    await open(tester, size: const Size(390, 5000), textScale: 1.6);
+    expect(lean(), greaterThan(40));
+    handle.dispose();
+  });
+
+  testWidgets('a chosen type that is gone does not hide the others', (
+    tester,
+  ) async {
     final perfumes = await open(
       tester,
       saved: details(
@@ -105,16 +159,53 @@ void main() {
         ],
       ),
     );
-    await tester.tap(find.text('Frasco'));
+    await tester.tap(onShelf('Tester'));
     await tester.settle();
     perfumes
       ..saved = details(offers: [offer(1, price: 4000)])
       ..finish();
     await tester.settle();
-    expect(find.text('Nenhuma oferta com estes filtros.'), findsOneWidget);
-    await tester.tap(find.text('Frasco'));
+    expect(find.text('40,00\u00a0€'), findsNWidgets(2));
+  });
+
+  testWidgets('many offers: the first ones, and all when asked', (
+    tester,
+  ) async {
+    await open(
+      tester,
+      saved: details(
+        offers: [
+          for (var id = 1; id <= 15; id++) offer(id, price: 5000 + id * 100),
+        ],
+      ),
+    );
+    expect(find.text('Primor'), findsNWidgets(6));
+    await tester.tap(find.text('Ver as 15 ofertas'));
     await tester.settle();
-    expect(find.text('40,00\u00a0€'), findsOneWidget);
+    expect(find.text('Primor'), findsNWidgets(15));
+    expect(find.text('Ver as 15 ofertas'), findsNothing);
+  });
+
+  testWidgets('the price against the lowest one seen', (tester) async {
+    final perfumes = FakePerfumes()
+      ..saved = details(
+        offers: [offer(1, type: .tester, price: 7000)],
+        lowest: [lowest(.tester, 80, 6900)],
+      );
+    Future<void> show() => tester.pumpApp(
+      perfumes: perfumes,
+      at: '/perfume/1',
+      size: const Size(320, 3000),
+    );
+    const above = 'Tester: 1,00\u00a0€ acima do preço mais baixo visto.';
+    await show();
+    // Not before there is a history to speak of.
+    expect(find.text(above), findsNothing);
+    perfumes.points = {
+      80: [point(1, 6900, .tester), point(2, 7000, .tester)],
+    };
+    await show();
+    expect(find.text(above), findsOneWidget);
   });
 
   testWidgets('a shop that could not be refreshed is named', (tester) async {
@@ -131,8 +222,8 @@ void main() {
       find.textContaining('atualizar a Perfumes & Companhia'),
       findsNothing,
     );
-    expect(find.text('70,00\u00a0€'), findsOneWidget);
-    expect(find.text('Verificado há 3 min'), findsNWidgets(4));
+    expect(find.text('70,00\u00a0€'), findsNWidgets(2));
+    expect(find.text('Verificado há 3 min'), findsNWidgets(3));
   });
 
   testWidgets('first time: says it is reading, then that there is nothing', (
@@ -157,7 +248,7 @@ void main() {
           name: "L'Interdit",
           concentration: 'eau de parfum',
           notes: PerfumeNotes(
-            family: 'Floral',
+            family: .floral,
             top: ['Pear', 'Bergamot'],
             base: ['Patchouli'],
             page: 'https://www.scento.com/perfume/x',
@@ -167,7 +258,7 @@ void main() {
         lowest: [lowest(.bottle, 80, 8000), lowest(.tester, 80, 6900)],
       ),
     );
-    expect(find.text('Pear, Bergamot'), findsOneWidget);
+    expect(find.text('Pera, bergamota'), findsOneWidget);
     expect(find.text('Coração'), findsNothing);
     expect(find.text('Ver no Scento'), findsOneWidget);
     expect(find.text('Tester, 80\u00a0ml'), findsOneWidget);
@@ -183,8 +274,8 @@ void main() {
         ],
       ),
     );
-    expect(find.text('Che Profumo, 80\u00a0ml'), findsOneWidget);
-    expect(find.text('Sem tampa'), findsOneWidget);
+    expect(find.text('Che Profumo'), findsOneWidget);
+    expect(find.text('80\u00a0ml, sem tampa'), findsOneWidget);
     expect(find.text('no cap'), findsNothing);
   });
 
@@ -202,9 +293,9 @@ void main() {
         lowest: [lowest(.bottle, 80, 8000)],
       ),
     );
-    expect(find.text('Liberty Niche Boutique, 80\u00a0ml'), findsOneWidget);
-    expect(find.text('Almacén de Perfumes, 80\u00a0ml'), findsOneWidget);
-    expect(find.text('Pré-encomenda'), findsOneWidget);
+    expect(find.text('Liberty Niche Boutique'), findsOneWidget);
+    expect(find.text('Almacén de Perfumes'), findsOneWidget);
+    expect(find.text('Pré-encomenda'), findsNWidgets(2));
     expect(
       find.text(
         'Demora semanas a chegar: a loja só o encomenda depois da compra.',
@@ -260,7 +351,7 @@ void main() {
     );
     perfumes.finish({'primor': .failed, 'pc': .reading});
     await tester.settle();
-    expect(find.text('70,00\u00a0€'), findsOneWidget);
+    expect(find.text('70,00\u00a0€'), findsNWidgets(2));
   });
 
   testWidgets('nothing saved and a shop not read: no false claims', (
@@ -308,15 +399,19 @@ void main() {
     expect(perfumes.refreshed, [1, 1]);
   });
 
-  testWidgets('the cheapest is marked, unless it is sold out', (tester) async {
-    Finder marked() => find.byWidgetPredicate(
-      (widget) => widget is Material && widget.color == AppColors.paleJuice,
-      description: 'the pale mark',
+  testWidgets('the cheapest is named, unless all are sold out', (tester) async {
+    await open(tester);
+    expect(onShelf('Mais barato'), findsOneWidget);
+    await open(
+      tester,
+      saved: details(
+        offers: [
+          offer(1, inStock: false),
+          offer(2, type: .tester, inStock: false),
+        ],
+      ),
     );
-    await open(tester, saved: details(offers: [offer(1), offer(2)]));
-    expect(marked(), findsOneWidget);
-    await open(tester, saved: details(offers: [offer(1, inStock: false)]));
-    expect(marked(), findsNothing);
+    expect(onShelf('Mais barato'), findsNothing);
   });
 
   test('a phone clock that is behind does not make a price fresh', () {

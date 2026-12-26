@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 import '../../perfume/domain/offer.dart';
+import '../../perfume/domain/scent_family.dart';
 import '../../search/domain/search_repository.dart';
 
 const Set<OfferType> allTypes = {.bottle, .tester, .giftSet, .refill};
@@ -25,6 +26,7 @@ class const Follow({
   required final String name,
   required final String concentration,
   final String gender = '',
+  final ScentFamily? family,
   required final FollowChoice choice,
 
   /// The cheapest in stock of what was chosen.
@@ -42,7 +44,16 @@ class const Follow({
     name,
     concentration,
     gender,
+    family,
     choice,
     lowest,
   ];
 }
+
+/// Those that reached their target first; otherwise as they were.
+List<Follow> reachedFirst(List<Follow> follows) => [
+  for (final follow in follows)
+    if (follow.reached) follow,
+  for (final follow in follows)
+    if (!follow.reached) follow,
+];

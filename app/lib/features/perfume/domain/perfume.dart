@@ -1,5 +1,7 @@
 import 'package:equatable/equatable.dart';
 
+import 'scent_family.dart';
+
 class const Perfume({
   required final int id,
 
@@ -33,7 +35,7 @@ class const Perfume({
 
 /// What it smells of, from Scento, credited with a link to [page].
 class const PerfumeNotes({
-  final String? family,
+  final ScentFamily? family,
   final List<String> top = const [],
   final List<String> heart = const [],
   final List<String> base = const [],
@@ -48,7 +50,7 @@ class const PerfumeNotes({
       _ => const [],
     };
     return PerfumeNotes(
-      family: json['family'] as String?,
+      family: ScentFamily.fromScento(json['family'] as String?),
       top: words('top'),
       heart: words('heart'),
       base: words('base'),
