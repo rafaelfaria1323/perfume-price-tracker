@@ -159,13 +159,19 @@ lack: Amouage, Initio, Maison Crivelli, Maison Francis Kurkdjian, Kilian.
   reads agrees with the list.
 - **Pre-orders**: 61 of the 68 the app takes. The shop orders them only once
   they are bought: about 15 working days, it says. The app shows
-  "Pré-encomenda" wherever it shows their price, alerts and notifications too.
+  "Pré-encomenda" beside their price, in alerts and notifications too. The
+  history and the lowest price seen say only that it may have been one. At one
+  price, what the shop has comes first.
 - **Testers**: "Unboxed" is the same bottle without its box, new, full and with
   its cap. 1 for sale on that day.
 - **Left out**: 8 whose page says only "Perfumes & Colognes", which does not
   tell the concentration (Xerjoff Naxos and Alexandria II, three Orto Parisi,
   two Byredo, Amouage Outlands), and Borntostandout Black Crème, which reads
   like a cream.
+- **Its categories can be wrong**: Nishane Hacivat, sold out on that day, is
+  among the eaux de parfum while its text says extrait. Such a one is left out.
+- **`agents.md`** is Shopify's standard text: `shops.md`, "Reading pages
+  directly", says how we read it.
 - **Delivery** to Portugal: 8.45 €, free from 250 €. Its product pages say 8.45 €
   up to 249.99 € and nothing at 259.99 €; the 250 € is read from that. Not
   checked at its checkout.

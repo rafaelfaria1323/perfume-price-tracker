@@ -31,6 +31,17 @@ begin
   update offers set in_stock = false where size_ml = 50;
   assert (select lowest_pre_order from search_perfumes('guidance')), 'the search, of the 100 ml';
 
+  -- At one price, the one the shop has, whichever was read first: the others'
+  -- ids are lower.
+  perform save_page(page, '[
+    {"sku": "1", "gtin": null, "size_ml": 100, "offer_type": "bottle", "contents": null, "price_cents": 20000, "in_stock": true, "pre_order": true},
+    {"sku": "3", "gtin": null, "size_ml": 100, "offer_type": "bottle", "contents": null, "price_cents": 20000, "in_stock": true}]',
+    true, 'Amouage', 'Guidance');
+  assert (select not lowest_pre_order from search_perfumes('guidance')), 'the search, in stock';
+  assert (select not lowest_pre_order from my_follows), 'the followed, in stock';
+  perform make_alerts();
+  assert (select not pre_order from my_alerts where total_cents = 20845), 'the alert, in stock';
+
   -- It arrived.
   perform save_page(page, offers_read #- '{0,pre_order}', true, 'Amouage', 'Guidance');
   assert not exists (select from perfume_offers where pre_order), 'in the shop now';

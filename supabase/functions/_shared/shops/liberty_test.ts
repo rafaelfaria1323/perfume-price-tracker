@@ -23,10 +23,15 @@ const listed = (pages: Record<string, string | Error>) => {
   };
   return { asked, read: () => liberty.readList(get, 0) };
 };
-const listUrl = "https://libertynicheboutique.com/products.json?limit=5&page=1";
+const listUrl = "https://libertynicheboutique.com/products.json?limit=4&page=1";
 
 /** What the list would call a product with this title, house and category. */
-const named = async (title: string, vendor: string, category: string) => {
+const named = async (
+  title: string,
+  vendor: string,
+  category: string,
+  description = "",
+) => {
   const url = at("x");
   const product = {
     title,
@@ -38,7 +43,7 @@ const named = async (title: string, vendor: string, category: string) => {
   const { products } = await listed({
     [listUrl]: JSON.stringify({ products: [product] }),
     [url]: `<script type="application/ld+json">${
-      JSON.stringify({ ...page, name: title, category })
+      JSON.stringify({ ...page, name: title, category, description })
     }</script>`,
   }).read();
   const perfume = parseName(products[0]?.name ?? "");
@@ -78,7 +83,7 @@ Deno.test("Liberty: a page it does not understand is refused", () => {
   for (
     const page of [
       "<html></html>",
-      preOrder.replace('"EUR"', '"EUR"').replaceAll('"EUR"', '"GBP"'),
+      preOrder.replaceAll('"EUR"', '"GBP"'),
       preOrder.replace(/"price": "199.99"/, '"price": null'),
       // Another product's page.
       preOrder.replaceAll("grand-soir", "gentle-fluidity"),
@@ -144,6 +149,16 @@ Deno.test("Liberty: the names as the other shops write them", async () => {
     await named("BDK Gris Charnel Extrait", "BDK Parfums", "Eaux de Parfum"),
     null,
   );
+  // Its category says one thing and its text another.
+  assertEquals(
+    await named(
+      "Nishane Hacivat - Sealed",
+      "Nishane",
+      "Eaux de Parfum",
+      "Hacivat Extrait de Parfum is a chypre.",
+    ),
+    null,
+  );
   const initio = preOrder.replace(
     '"Maison Francis Kurkdjian"',
     '"Initio Parfums Privés"',
@@ -164,6 +179,11 @@ Deno.test("Liberty: one bad page does not end the reading, a refusal does", asyn
     [at("xerjoff-naxos")]: "<html></html>",
   };
   assertEquals(await listed(pages).read(), { products: [], next: 1 });
+  // A page that is slow or broken every time would hide all that come after it.
+  assertEquals(
+    await listed({ ...pages, [preOrderUrl]: new Error("HTTP 500") }).read(),
+    { products: [], next: 1 },
+  );
   await assertRejects(
     listed({ ...pages, [preOrderUrl]: new SourcePaused("403") }).read,
     SourcePaused,

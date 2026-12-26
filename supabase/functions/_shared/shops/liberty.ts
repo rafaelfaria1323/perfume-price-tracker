@@ -1,4 +1,4 @@
-import { NotAllowed, PageGone } from "../fetcher.ts";
+import { SourcePaused } from "../fetcher.ts";
 import {
   centsOf,
   gtinOf,
@@ -27,7 +27,7 @@ const CONCENTRATIONS: Record<string, string> = {
   "Eaux de Toilette": "Eau de Toilette",
   "Eaux de Cologne": "Eau de Cologne",
 };
-// Written shorter elsewhere.
+// Without what it adds to the house's name.
 const HOUSES: [string, string][] = [
   ["Initio Parfums Privés", "Initio"],
   ["Goldfield & Banks Australia", "Goldfield & Banks"],
@@ -50,14 +50,17 @@ const productOf = (html: string): Json => {
 };
 
 /** "Nishane Ani Extrait de Parfum tester"; null when the page does not say
- * its concentration, or says another than its title. */
+ * its concentration, or contradicts itself. */
 function nameOf(product: Json): string | null {
   const title = textOf(product.name);
   const concentration = CONCENTRATIONS[textOf(product.category)];
   const name = houseOf(title).replace(/ - (?:Sealed|Unboxed)$/i, "");
   const extrait = / Extrait(?: de Parfum)?$/i;
   if (!concentration) return null;
-  if (extrait.test(name) && !concentration.startsWith("Extrait")) return null;
+  if (
+    !concentration.startsWith("Extrait") &&
+    (extrait.test(name) || /\bextrait\b/i.test(textOf(product.description)))
+  ) return null;
   const tester = typeOf(title) === "tester" ? " tester" : "";
   return `${name.replace(extrait, "")} ${concentration}${tester}`;
 }
@@ -93,11 +96,11 @@ function parsePage(html: string, url: string) {
   return { brand: houseOf(brand), offers, moreUrls: [] };
 }
 
-// Five products of the shop's own list at a time, and the page of each that can
-// be bought: six requests at most, so that a run ends in time.
+// Four products of the shop's own list at a time, and the page of each that can
+// be bought: five requests at most, so that a run ends in time.
 async function readList(get: Get, start: number) {
   const body = await get(
-    `${origin}/products.json?limit=5&page=${start + 1}`,
+    `${origin}/products.json?limit=4&page=${start + 1}`,
   );
   let listed: unknown;
   try {
@@ -116,11 +119,8 @@ async function readList(get: Get, start: number) {
       const name = nameOf(productOf(await get(url)));
       if (name) products.push({ url, name });
     } catch (error) {
-      // The others are still there.
-      if (
-        !(error instanceof PageGone || error instanceof NotAllowed ||
-          error instanceof PageNotUnderstood)
-      ) throw error;
+      // The others are still there, unless the shop refuses us.
+      if (error instanceof SourcePaused) throw error;
       console.error(`${url}: ${error}`);
     }
   }

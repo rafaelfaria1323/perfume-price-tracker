@@ -4,7 +4,7 @@ insert into public.shops (id, name, delivery_cents, free_delivery_from_cents, de
   values ('liberty', 'Liberty Niche Boutique', 845, 25000, '2026-12-26');
 insert into public.fetch_state (source) values ('liberty');
 
--- About a hundred pages, 15 a run: two hours, so that a slow day still ends it.
+-- About a hundred pages, 12 a run: two hours, so that a slow day still ends it.
 select cron.schedule('list-liberty', '*/5 3-4 * * 4', $$select public.ask_list('liberty')$$);
 
 -- Most of what it sells it orders only once it is bought. That can be bought,
@@ -13,8 +13,8 @@ alter table public.offers add column pre_order boolean not null default false;
 comment on column public.offers.pre_order is
   'The shop orders it only once it is bought: it takes weeks to arrive.';
 
--- From here on, everything that shows a price says it as well; the rest is as
--- it was.
+-- From here on, everything that shows a price says it as well, and at one price
+-- what the shop has comes first; the rest is as it was.
 create or replace view public.perfume_offers with (security_invoker = true) as
 select o.id as offer_id, p.perfume_id, p.shop_id, s.name as shop_name, p.url, p.title,
   o.gtin, o.size_ml, o.offer_type, o.price_cents, d.delivery_cents,
@@ -127,7 +127,7 @@ as $$
       o.total_cents is not null as delivery_known, o.checked_at, o.pre_order
     from public.perfume_offers o
     where o.perfume_id = p.id and o.in_stock
-    order by 1, o.total_cents is null, o.offer_id
+    order by 1, o.total_cents is null, o.pre_order, o.offer_id
     limit 1
   ) l on true
   where exists (select from words)
@@ -152,7 +152,7 @@ left join lateral (
   from public.perfume_offers o
   where o.perfume_id = f.perfume_id and o.in_stock and o.offer_type = any (f.types)
     and (f.size_ml is null or o.size_ml = f.size_ml)
-  order by 1, o.total_cents is null, o.offer_id
+  order by 1, o.total_cents is null, o.pre_order, o.offer_id
   limit 1
 ) l on true;
 
@@ -162,6 +162,41 @@ select a.id, o.perfume_id, p.brand, p.name, p.gender, p.concentration, o.shop_na
 from public.alerts a
 join public.perfume_offers o on o.offer_id = a.offer_id
 join public.perfumes p on p.id = o.perfume_id;
+
+create or replace function public.make_alerts() returns int
+language sql security definer
+set search_path = ''
+as $$
+  with found as (
+    select distinct on (f.user_id, f.perfume_id, o.offer_type)
+      f.user_id, f.target_cents, o.offer_id, c.cents, o.total_cents is not null as delivery_known
+    from public.follows f
+    join public.perfume_offers o on o.perfume_id = f.perfume_id
+    cross join lateral (select coalesce(o.total_cents, o.price_cents) as cents) c
+    where o.in_stock and o.checked_at > now() - interval '1 day'
+      and o.offer_type = any (f.types)
+      and (f.size_ml is null or o.size_ml = f.size_ml)
+      and c.cents <= f.target_cents
+    order by f.user_id, f.perfume_id, o.offer_type, c.cents, o.total_cents is null, o.pre_order, o.offer_id
+  ), made as (
+    insert into public.alerts (user_id, offer_id, total_cents, delivery_known)
+      select n.user_id, n.offer_id, n.cents, n.delivery_known from found n
+      where not exists (
+        select from public.alerts a
+        where a.user_id = n.user_id and a.offer_id = n.offer_id and a.total_cents <= n.cents
+          and not exists (
+            select from public.price_points h
+            join public.offers o on o.id = h.offer_id
+            join public.shop_products p on p.id = o.shop_product_id
+            join public.shops s on s.id = p.shop_id
+            where h.offer_id = a.offer_id and h.observed_at > a.created_at
+              and (not h.in_stock or n.target_cents < h.price_cents
+                + case when h.price_cents >= s.free_delivery_from_cents then 0
+                  else coalesce(s.delivery_cents, 0) end)))
+      returning 1
+  )
+  select count(*)::int from made
+$$;
 
 drop function public.pending_pushes();
 create function public.pending_pushes()

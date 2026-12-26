@@ -77,7 +77,7 @@ price and spot fake discounts.
   My Origines came with it, for normal bottles and sets, and then Acque
   Profumeria, for more testers. Liberty Niche Boutique was added on
   2026-12-26, for niche houses; most of what it sells it orders only once it
-  is bought, and the app says so wherever it shows the price.
+  is bought, and the app says so beside the price.
   Scento's terms are read and suit this use.
 
 ## How it is built (call)

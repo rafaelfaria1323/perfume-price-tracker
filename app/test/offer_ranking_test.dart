@@ -21,6 +21,11 @@ void main() {
     expect(ids(rankOffers([same, bottle, unknown, tester])), [1, 4, 2, 5]);
   });
 
+  test('at the same amount, what the shop still has to order comes after', () {
+    final ordered = offer(1, price: 8750, preOrder: true);
+    expect(ids(rankOffers([ordered, bottle])), [2, 1]);
+  });
+
   test('out of stock last, however cheap', () {
     final gone = offer(6, price: 100, inStock: false);
     expect(ids(rankOffers([gone, bottle])), [2, 6]);
@@ -74,9 +79,11 @@ void main() {
       'total_cents': null,
       'contents': 'EDT 100 ml + gel',
       'in_stock': true,
+      'pre_order': true,
       'checked_at': '2026-12-25T18:34:46+00:00',
     });
     expect(read.type, OfferType.giftSet);
+    expect(read.preOrder, isTrue);
     expect(read.deliveryCents, isNull);
     expect(read.amountCents, 9900);
     expect(read.checkedAt, DateTime.utc(2026, 12, 25, 18, 34, 46));
