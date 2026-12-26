@@ -18,7 +18,7 @@ shops on 2026-12-26; the pages themselves were not read:
 | Primor | A large chain with shops; complaints of orders and refunds that never came (Trustpilot, Portal da Queixa) | Good, but deliveries can fail |
 | My Origines | Some 186,000 reviews (Trustpilot); mostly praised elsewhere, one complaint of a scam (Test-Achats) | Good, with complaints |
 | Acque Profumeria | 4.4 of 5, 352 reviews (Trustpilot), for its `.com` address: not confirmed that it is the same shop as the `.it` we read. Complaints of damaged bottles, and of testers not announced as such | Probably fine, with complaints |
-| Liberty Niche Boutique | No independent review found; Rafael has bought from it (2026-12-26) | Kept (Rafael) |
+| Liberty Niche Boutique | No independent review found; Rafael has bought from it before (said on 2026-12-26) | Kept (Rafael) |
 | Almacén de Perfumes Outlet | 3.9 of 5, 6 reviews (Trustpilot); claims of fraud on ScamDoc, some perhaps about another shop | **Doubtful: switched off** |
 
 ## 2026-12-25: first check of five shops
