@@ -11,9 +11,11 @@ import {
 } from "./shops/adapter.ts";
 import { acqueProfumeria } from "./shops/acque_profumeria.ts";
 import { almacen } from "./shops/almacen.ts";
+import { arabicParfums } from "./shops/arabic_parfums.ts";
 import { liberty } from "./shops/liberty.ts";
 import { cheProfumo } from "./shops/che_profumo.ts";
 import { myOrigines } from "./shops/my_origines.ts";
+import { newscent } from "./shops/newscent.ts";
 import { perfumesCompanhia } from "./shops/perfumes_companhia.ts";
 import { parfumdreams } from "./shops/parfumdreams.ts";
 import { parfumgroup } from "./shops/parfumgroup.ts";
@@ -114,6 +116,8 @@ const ADAPTERS: Record<ShopId, ShopAdapter> = {
   scentamor,
   parfumgroup,
   parfumdreams,
+  newscent,
+  arabicparfums: arabicParfums,
   almacen,
 };
 // An Edge Function may run 150 s; a page with all its sizes takes up to 40 s.

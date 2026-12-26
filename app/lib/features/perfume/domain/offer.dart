@@ -21,6 +21,8 @@ const shopNames = {
   'scentamor': 'Scentamor',
   'parfumgroup': 'ParfumGroup',
   'parfumdreams': 'Parfumdreams',
+  'newscent': 'Newscent',
+  'arabicparfums': 'Arabic Parfums',
   'almacen': 'Almacén de Perfumes',
 };
 

@@ -1,0 +1,106 @@
+{
+ "products": [
+  {
+   "title": "Khamrah LATTAFA 100ml",
+   "handle": "khamrah-lattafa-100ml",
+   "vendor": "LATTAFA",
+   "product_type": "Eau de Parfum",
+   "tags": [
+    "Unisex Parfums"
+   ],
+   "body_html": "<p></p>",
+   "variants": [
+    {
+     "title": "Frasco Original",
+     "available": true,
+     "price": "29.99"
+    }
+   ]
+  },
+  {
+   "title": "Marwa ARABIYAT PRESTIGE 100ml TESTER",
+   "handle": "marwa-arabiyat-prestige-tester-100ml",
+   "vendor": "ARABIYAT",
+   "product_type": "Eau de Parfum",
+   "tags": [
+    "Homme Parfums"
+   ],
+   "body_html": "<p></p>",
+   "variants": [
+    {
+     "title": "Default Title",
+     "available": true,
+     "price": "34.99"
+    }
+   ]
+  },
+  {
+   "title": "Terra RAYHAAN 100ml",
+   "handle": "terra-rayhaan",
+   "vendor": "RAYHAAN",
+   "product_type": "",
+   "tags": [
+    "Homme Parfums"
+   ],
+   "body_html": "<p>Eau de Parfum</p>",
+   "variants": [
+    {
+     "title": "Frasco Orginal",
+     "available": true,
+     "price": "33.99"
+    }
+   ]
+  },
+  {
+   "title": "Turathi Blue AFNAN 90ml",
+   "handle": "turathi-blue-afnan-90ml",
+   "vendor": "AFNAN",
+   "product_type": "",
+   "tags": [
+    "Homme Parfums"
+   ],
+   "body_html": "<p></p>",
+   "variants": [
+    {
+     "title": "Frasco Original",
+     "available": true,
+     "price": "38.99"
+    }
+   ]
+  },
+  {
+   "title": "Raghba LATTAFA 100ml + Deo 50ml",
+   "handle": "raghba-lattafa-100ml-deo-50ml",
+   "vendor": "LATTAFA",
+   "product_type": "",
+   "tags": [
+    "Unisex Parfums"
+   ],
+   "body_html": "<p></p>",
+   "variants": [
+    {
+     "title": "Frasco Original",
+     "available": false,
+     "price": "15.99"
+    }
+   ]
+  },
+  {
+   "title": "Guidance AMOUAGE 100ml",
+   "handle": "guidance-amouage-100ml",
+   "vendor": "AMOUAGE",
+   "product_type": "Eau de Parfum",
+   "tags": [
+    "Femme Parfums"
+   ],
+   "body_html": "<p></p>",
+   "variants": [
+    {
+     "title": "Frasco Original",
+     "available": false,
+     "price": "329.99"
+    }
+   ]
+  }
+ ]
+}
