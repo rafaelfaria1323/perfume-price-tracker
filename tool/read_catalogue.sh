@@ -4,10 +4,10 @@
 set -euo pipefail
 
 from=0
-# The longest list has some 12 parts; 20 is there so that a mistake cannot go on
-# for ever.
+# The longest list takes some 12 calls, and up to twice as many when its workers
+# were used before; 40 is there so that a mistake cannot go on for ever.
 tries=0
-for _ in $(seq 20); do
+for _ in $(seq 40); do
   if ! answer=$(curl --fail-with-body -sS --max-time 170 \
     -H "x-refresh-secret: $REFRESH_SECRET" -H "content-type: application/json" \
     -d "{\"catalogue\":\"$2\",\"from\":$from}" "$1"); then

@@ -77,9 +77,9 @@ including the key pair for notifications, which it makes once.
 | Tuesdays, 03:00 | Acque Profumeria's list |
 | Wednesdays, 03:00 | Perfumes & Companhia's list |
 | Thursdays, 03:00 | Liberty Niche Boutique's list |
-| Sundays, 03:00 | Scentamor's list |
 | Fridays, 03:00 | Che Profumo's list |
 | Saturdays, 03:00 | My Origines' lists |
+| Sundays, 03:00 | Scentamor's list |
 
 **Integrations > Cron** in Supabase shows whether each one ran. On an iPhone,
 notifications work only in the app added to the home screen. **Alertas > Enviar

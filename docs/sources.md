@@ -190,11 +190,11 @@ houses.
   extraits under "Eau de Parfum" as well, so that is not used.
 - **Product page**: size, price, barcode and stock. On the 8 looked at, they
   agree with the list.
-- **Taken**: 1,059 perfumes in stock, 19 of them Mind Games.
-- **Left out**: samples ("Abfüllung") and discovery sets; 24 eaux de parfum
+- **Taken**: 1,060 perfumes in stock, 19 of them Mind Games.
+- **Left out**: samples ("Abfüllung") and discovery sets; 23 eaux de parfum
   whose text calls them an extrait further down (Mind Games Prodigy); those
   whose first line has no concentration (Mind Games Gambit); three of Jan Barba,
-  a name that reads as "beard"; Nuit Vagabonde Cuir de Peau, the same words as
+  a name that reads as "beard"; a night serum; Nuit Vagabonde Cuir de Peau, the same words as
   its Peau de Cuir.
 - **Testers**: none seen.
 - **Delivery** to Portugal: 12.90 €, free from 250 €, as its delivery page says.

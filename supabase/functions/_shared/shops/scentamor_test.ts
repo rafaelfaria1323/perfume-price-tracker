@@ -180,6 +180,22 @@ Deno.test("Scentamor: two perfumes of one house are not made one", async () => {
   assertEquals(await told("Cuir de Peau", "Eau de Parfum"), undefined);
 });
 
+Deno.test("Scentamor: a name that ends in a letter, a house called perfume", async () => {
+  assertEquals(
+    await named("New Notes", "Mangomina D", "<p>Extrait de Parfum</p>"),
+    ["New Notes Mangomina D Extrait", "parfum", "bottle"],
+  );
+  assertEquals(
+    await named("Aura Perfume", "Gwen", "<p>Extrait de Parfum</p>"),
+    ["Aura Gwen Extrait", "parfum", "bottle"],
+  );
+  // It says what it is not.
+  assertEquals(
+    await named("X", "Y", "<p>Eau de Parfum</p>und kein Extrait de Parfum"),
+    ["X Y", "eau de parfum", "bottle"],
+  );
+});
+
 Deno.test("Scentamor: a bottle with two small ones is a set", async () => {
   const text = "Mind Games MENTOR Extrait de Parfum Set";
   assertEquals(

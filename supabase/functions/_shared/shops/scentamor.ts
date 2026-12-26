@@ -22,6 +22,8 @@ const HOUSES: Record<string, string> = {
   "Meo Fusciuni Parfums": "Meo Fusciuni",
   "Houbigant Paris": "Houbigant",
   "Czech Speake": "Czech & Speake",
+  // parseName() drops the word.
+  "Aura Perfume": "Aura",
 };
 
 // The page files extraits under "Eau de Parfum" too. Only the first line of the
@@ -86,7 +88,7 @@ function nameOf(product: Json): string | null {
     !concentration || another || !agrees || SEVERAL_SMALL.test(title) ||
     title === SAME_WORDS ||
     (concentration !== "extrait de parfum" &&
-      /\bextrait\s+de\s+parfum\b/i.test(decodeEntities(text)))
+      /(?<!\bkein\s+)\bextrait\s+de\s+parfum\b/i.test(decodeEntities(text)))
   ) return null;
   const vendor = decodeEntities(textOf(product.vendor));
   const name = title.replace(CONCENTRATION, " ")
