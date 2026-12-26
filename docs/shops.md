@@ -184,6 +184,31 @@ Fapex, Loverte, Aromania, Flaconi.
 KuantoKusta compares prices of more than 1,000 Portuguese shops (search). It is
 a comparison site like ours, not a shop, and refused our request (403).
 
+## Who sells: what buyers say
+
+The shops that could still be added, searched on 2026-12-26 (Rafael asked). All
+of it is from a search engine's summaries: the review pages were not opened. A
+mark says how buyers felt, not that a perfume is genuine. The shops in use are in
+`sources.md`; the shops not named here, or in "Tester shops left out", were not
+checked.
+
+| Shop | Buyers say | So |
+|---|---|---|
+| ParfumGroup | 4.6 of 5, some 43,000 reviews (Trustpilot); 4,239 more on Trusted Shops | Good |
+| easyCosmetic | 4.8 of 5 (Trusted Shops); 4.5, 239 reviews of its Belgian site (Trustpilot); one buyer doubts a perfume | Good |
+| Parfumdreams | 4.5 of 5, 49,310 reviews (erfahrungen.com); 3.5 to 4 on Trustpilot, by country; late or lost parcels | Good, but deliveries can fail |
+| Beauty The Shop | 4.3 of 5, 4,119 reviews (Trustpilot) | Good |
+| Newscent | 4.5 of 5, 350 reviews (Trustpilot); does not answer bad ones | Good |
+| Incenza | 4.2 of 5, 689 reviews (Trustpilot); 4.68, 585 (iGraal); complaints of its service | Good, with complaints |
+| Parfumdo | 4.61 of 5, 66 reviews (iGraal); one report of a fake (ScamDoc), which also warns of copies of its site | Probably fine; only `parfumdo.com` |
+| Tendance Parfums | 3.9 of 5, 319 reviews (Trustpilot); a parcel lost | Probably fine |
+| Druni | 4.5 of 5 in one article, source not given; 2.4, 60 ratings (GoWork), lost orders | Mixed |
+| Makeup | Late orders and slow refunds (Portal da Queixa); 6 reviews of its Portuguese site (Trustpilot) | Mixed |
+| Deloox | 3 of 5, some 6,000 reviews of its Dutch site, 4 to 4.5 on others (Trustpilot); some buyers say fake, others genuine | **Doubtful** |
+| Brasty | 2 of 5 on its Spanish, German and Austrian sites (Trustpilot); several say fake | **Avoid** |
+| Tabaccheria della Porta, Tester Parfum, profumitester.it, venditatesterprofumi.com, Perfumerías Chic, E-Glamour, Perfumeria.pl | Nothing found: all of them sell testers | **Unproven** |
+| Perfumário, Essensio, Soperfumes, Don Perfume, Perfumes París, La Tua Profumeria | Nothing found | Unproven |
+
 ## Buying from outside the EU
 
 Since 2026-07-01 the EU charges 3 € of customs duty per item on parcels worth
