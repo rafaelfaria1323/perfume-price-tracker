@@ -106,7 +106,8 @@ class const PerfumePage({super.key, final AppPlace under = .home})
       TypeShelf(
         shelf: state.shelf,
         chosen: state.chosen,
-        sizeMl: state.sizeMl,
+        // With one size there is nothing to choose, so no size on the page.
+        sizeMl: state.sizes.length < 2 ? null : state.sizeMl,
         liquid: liquidOf(notes?.family),
         empty: nobody,
         onChosen: context.read<PerfumeCubit>().toggleType,
@@ -138,7 +139,7 @@ class const PerfumePage({super.key, final AppPlace under = .home})
         ),
       ],
       if (!nothing) _History(state),
-      if (lowest.isNotEmpty) _LowestSeen(lowest, sizeMl: state.shownSize),
+      if (lowest.isNotEmpty) _LowestSeen(lowest),
       if (notes != null && !notes.isEmpty) _Notes(notes),
     ];
   }
@@ -263,7 +264,21 @@ class const _Target(final PerfumeState state) extends StatelessWidget {
                 strings.targetIsReached(price(target)),
               final target => strings.targetIs(price(target)),
             }, style: text.labelLarge),
-            if (offer != null)
+            Text(
+              [
+                if (sizeMl == null)
+                  strings.everySize
+                else
+                  strings.size('$sizeMl'),
+                if (types.length == OfferType.values.length)
+                  strings.allTypes
+                else
+                  for (final type in OfferType.values)
+                    if (types.contains(type)) typeName(strings, type),
+              ].join(', '),
+              style: text.bodySmall,
+            ),
+            if (offer != null) ...[
               Text(
                 _sentence(
                   strings.atShopFor(
@@ -273,8 +288,12 @@ class const _Target(final PerfumeState state) extends StatelessWidget {
                   ),
                 ),
                 style: text.bodySmall,
-              )
-            else if (offers.isNotEmpty)
+              ),
+              Text(
+                checkedText(strings, offer.checkedAt, clock.now()),
+                style: text.bodySmall,
+              ),
+            ] else if (offers.isNotEmpty)
               Text(strings.followNoPrice, style: text.bodySmall),
           ],
         );
@@ -412,7 +431,7 @@ class _OffersState extends State<_Offers> {
         ),
         const SizedBox(height: 4),
         for (final (index, offer) in shown.indexed) ...[
-          if (index > 0) const Divider(),
+          if (index > 0) const PageWidth(child: Divider()),
           _OfferRow(offer, liquid),
         ],
         if (shown.length < offers.length)
@@ -550,9 +569,6 @@ class const _History(final PerfumeState state) extends StatelessWidget {
                   : strings.historyShort,
             );
     }
-    final above = history != null && history.isEnough
-        ? state.aboveLowest
-        : null;
     return Column(
       children: [
         _SectionTitle(strings.history),
@@ -560,7 +576,7 @@ class const _History(final PerfumeState state) extends StatelessWidget {
           child: Column(
             crossAxisAlignment: .stretch,
             children: [
-              if (above case (:final type, :final cents))
+              if (state.aboveLowest case (:final type, :final cents))
                 Padding(
                   padding: const EdgeInsets.only(bottom: 10),
                   child: Text(
@@ -582,12 +598,8 @@ class const _History(final PerfumeState state) extends StatelessWidget {
   }
 }
 
-class const _LowestSeen(
-  final List<LowestPrice> prices, {
-
-  /// The page's: a price of it does not say its size again.
-  required final int? sizeMl,
-}) extends StatelessWidget {
+class const _LowestSeen(final List<LowestPrice> prices)
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = context.strings;
@@ -600,10 +612,8 @@ class const _LowestSeen(
             children: [
               for (final price in prices)
                 _Fact(
-                  [
-                    typeName(strings, price.type ?? .bottle),
-                    if (price.sizeMl != sizeMl) sizeName(strings, price.sizeMl),
-                  ].join(', '),
+                  '${typeName(strings, price.type ?? .bottle)}, '
+                  '${sizeName(strings, price.sizeMl)}',
                   strings.lowestOn(
                     Formatters.price(price.cents, context.language),
                     Formatters.date(price.seenAt),

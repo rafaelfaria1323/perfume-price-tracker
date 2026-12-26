@@ -29,6 +29,8 @@ class const AppNav(
       (alerts) => alerts.state.unread,
     );
     return DecoratedBox(
+      // Over the bar, which paints its own white.
+      position: .foreground,
       decoration: const BoxDecoration(
         border: Border(top: BorderSide(color: AppColors.line)),
       ),

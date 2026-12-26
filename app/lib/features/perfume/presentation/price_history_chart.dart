@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/bottle.dart';
 import '../../../core/dashes.dart';
 import '../../../core/formatters.dart';
 import '../../../core/strings.dart';
@@ -121,14 +122,22 @@ class _PriceHistoryChartState extends State<PriceHistoryChart> {
         ),
         const SizedBox(height: 4),
         ExcludeSemantics(
-          child: Wrap(
-            alignment: .spaceBetween,
-            spacing: 12,
-            children: [
-              Text(Formatters.day(history.first), style: text.bodySmall),
-              Text(Formatters.day(history.last), style: text.bodySmall),
-            ],
-          ),
+          // Under each other the two would not say what they are.
+          child: largeText(context)
+              ? Text(
+                  context.strings.fromTo(
+                    Formatters.day(history.first),
+                    Formatters.day(history.last),
+                  ),
+                  style: text.bodySmall,
+                )
+              : Row(
+                  mainAxisAlignment: .spaceBetween,
+                  children: [
+                    Text(Formatters.day(history.first), style: text.bodySmall),
+                    Text(Formatters.day(history.last), style: text.bodySmall),
+                  ],
+                ),
         ),
         const SizedBox(height: 12),
         // Read out with the chart.

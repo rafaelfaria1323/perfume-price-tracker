@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:clock/clock.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/bottle.dart';
@@ -19,7 +20,7 @@ class const TypeShelf({
   required final List<Offer> shelf,
   required final Set<OfferType> chosen,
 
-  /// The size the page shows; a price of another says its own.
+  /// The size chosen under the shelf; every other price says its own.
   required final int? sizeMl,
   required final Liquid liquid,
 
@@ -43,25 +44,34 @@ class const TypeShelf({
         ),
       );
     }
-    return Column(
-      crossAxisAlignment: .stretch,
-      children: [
-        LayoutBuilder(
-          builder: (context, constraints) {
-            final each = (min(640, constraints.maxWidth) - 24) / shelf.length;
-            return _fit(context, each) ? _columns(context) : _rows(context);
-          },
-        ),
-        const SizedBox(height: 8),
-        PageWidth(
-          child: Text(
-            context.strings.withoutDelivery,
-            style: Theme.of(context).textTheme.bodySmall,
-            textAlign: .center,
-          ),
-        ),
-        const SizedBox(height: 4),
-      ],
+    // The oldest: every price here was checked then or later.
+    final oldest = shelf
+        .map((offer) => offer.checkedAt)
+        .reduce((a, b) => a.isBefore(b) ? a : b);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final each = (min(640, constraints.maxWidth) - 24) / shelf.length;
+        final fits = _fit(context, each);
+        return Column(
+          crossAxisAlignment: .stretch,
+          children: [
+            if (fits) _columns(context) else _rows(context),
+            const SizedBox(height: 8),
+            PageWidth(
+              child: SizedBox(
+                width: double.infinity,
+                child: Text(
+                  '${context.strings.withoutDelivery}. '
+                  '${checkedText(context.strings, oldest, clock.now())}',
+                  style: Theme.of(context).textTheme.bodySmall,
+                  textAlign: fits ? .center : .start,
+                ),
+              ),
+            ),
+            const SizedBox(height: 4),
+          ],
+        );
+      },
     );
   }
 
@@ -83,7 +93,7 @@ class const TypeShelf({
                 color: AppColors.quietInk,
               ),
       ),
-      if (offer.sizeMl != sizeMl)
+      if (offer.sizeMl == null || offer.sizeMl != sizeMl)
         (text: sizeName(strings, offer.sizeMl), style: theme.bodySmall!),
       if (!offer.inStock)
         (text: strings.outOfStock, style: strong)

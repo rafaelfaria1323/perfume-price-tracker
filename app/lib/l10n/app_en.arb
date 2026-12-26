@@ -42,7 +42,7 @@
   "refresh": "Refresh",
   "offersNote": "Prices do not include delivery. See its cost at the shop before you buy.",
   "withoutDelivery": "Delivery not included",
-  "notToIslands": "does not deliver to islands",
+  "notToIslands": "Does not deliver to islands",
   "outOfStock": "Out of stock",
   "checkedNow": "Checked just now",
   "checkedMinutes": "Checked {count} min ago",
@@ -129,5 +129,8 @@
   "reached": "Target reached",
   "targetIsReached": "Target: {price}, reached",
   "aboveTarget": "{price} above the target of {target}",
-  "change": "Change"
+  "change": "Change",
+  "allTypes": "every type",
+  "everySize": "Any size",
+  "fromTo": "{from} to {to}"
 }

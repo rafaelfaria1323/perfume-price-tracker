@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:material_ui/material_ui.dart';
 
 import '../features/perfume/domain/offer.dart';
@@ -183,23 +181,44 @@ class const BottleShelf({
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final large = largeText(context);
-    final each = [
-      for (final type in OfferType.values)
-        Expanded(
-          child: Column(
-            children: [
-              LayoutBuilder(
-                builder: (context, constraints) => BottleDrawing(
+    if (!largeText(context)) return _shelf(context, OfferType.values);
+    return Column(
+      children: [
+        _shelf(context, OfferType.values.sublist(0, 2)),
+        const SizedBox(height: 16),
+        _shelf(context, OfferType.values.sublist(2)),
+      ],
+    );
+  }
+
+  Widget _shelf(BuildContext context, List<OfferType> types) => Column(
+    crossAxisAlignment: .stretch,
+    children: [
+      Row(
+        crossAxisAlignment: .end,
+        children: [
+          for (final type in types)
+            Expanded(
+              child: Center(
+                heightFactor: 1,
+                child: BottleDrawing(
                   type: type,
                   liquid: liquids[type.index],
-                  width: min(58, constraints.maxWidth - 8),
+                  width: 58,
                 ),
               ),
-              const SizedBox(width: double.infinity, child: ShelfLine()),
-              if (names case final names?)
-                Padding(
-                  padding: const EdgeInsets.only(top: 6),
+            ),
+        ],
+      ),
+      const ShelfLine(),
+      if (names case final names?)
+        Padding(
+          padding: const EdgeInsets.only(top: 6),
+          child: Row(
+            crossAxisAlignment: .start,
+            children: [
+              for (final type in types)
+                Expanded(
                   child: Text(
                     names[type.index],
                     textAlign: .center,
@@ -210,16 +229,8 @@ class const BottleShelf({
             ],
           ),
         ),
-    ];
-    if (!large) return Row(crossAxisAlignment: .start, children: each);
-    return Column(
-      children: [
-        Row(crossAxisAlignment: .start, children: each.sublist(0, 2)),
-        const SizedBox(height: 16),
-        Row(crossAxisAlignment: .start, children: each.sublist(2)),
-      ],
-    );
-  }
+    ],
+  );
 }
 
 /// What the drawings stand on.

@@ -54,12 +54,14 @@ class const PerfumeState({
   );
 
   /// How far the cheapest offer in stock is above the lowest price seen of its
-  /// own type and size. Null when that is not known.
+  /// own type and size. Null when that is not known, or that type was only
+  /// seen on one day: it would always be its own lowest.
   ({OfferType type, int cents})? get aboveLowest {
     final offer = visible.firstOrNull;
     if (offer == null || !offer.inStock || offer.sizeMl != shownSize) {
       return null;
     }
+    if (!(history?.only({offer.type}).isEnough ?? false)) return null;
     for (final seen in details?.lowest ?? const <LowestPrice>[]) {
       if (seen.type != offer.type || seen.sizeMl != offer.sizeMl) continue;
       final cents = offer.priceCents - seen.cents;
@@ -192,6 +194,11 @@ class PerfumeCubit extends Cubit<PerfumeState> {
             sizeMl: refreshed.sizes.contains(refreshed.sizeMl)
                 ? null
                 : () => null,
+            // The other sizes are read again when they are chosen.
+            histories: {
+              if (refreshed.histories[refreshed.shownSize] case final shown?)
+                refreshed.shownSize!: shown,
+            },
           )
           .tidy,
     );

@@ -57,7 +57,11 @@ void main() {
     expect(find.text('70,00\u00a0€'), findsNWidgets(2));
     expect(find.text('87,50\u00a0€'), findsOneWidget);
     expect(find.textContaining('não incluem portes de envio'), findsOneWidget);
-    expect(find.text('Portes não incluídos'), findsOneWidget);
+    // Its oldest price.
+    expect(
+      onShelf('Portes não incluídos. Verificado há 3 min'),
+      findsOneWidget,
+    );
     expect(find.text('Verificado há 3 min'), findsNWidgets(3));
     expect(find.text('Verificado há 5 h'), findsOneWidget);
     expect(find.text('Esgotado. Verificado há 3 min'), findsOneWidget);
@@ -94,7 +98,7 @@ void main() {
       ),
       textScale: 2,
     );
-    expect(find.text('não entrega nas ilhas'), findsOneWidget);
+    expect(find.text('Não entrega nas ilhas'), findsOneWidget);
   });
 
   testWidgets('a size and the types choose the offers', (tester) async {
@@ -145,6 +149,22 @@ void main() {
     await open(tester, size: const Size(390, 5000), textScale: 1.6);
     expect(lean(), greaterThan(40));
     handle.dispose();
+  });
+
+  testWidgets('a price is not shown without its size', (tester) async {
+    await open(
+      tester,
+      saved: details(
+        offers: [
+          offer(1, size: 100),
+          offer(2, type: .giftSet, size: null),
+        ],
+        lowest: [lowest(.bottle, 100, 8000)],
+      ),
+    );
+    expect(onShelf('100\u00a0ml'), findsOneWidget);
+    expect(onShelf('tamanho não indicado'), findsOneWidget);
+    expect(find.text('Frasco, 100\u00a0ml'), findsNWidgets(2));
   });
 
   testWidgets('a chosen type that is gone does not hide the others', (

@@ -172,13 +172,30 @@ void main() {
         lowest(null, 80, 5000),
         lowest(.tester, 50, 4000),
         lowest(.tester, 80, 6900),
+        lowest(.refill, 80, 8000),
       ],
     );
+    repository.points = {
+      80: [
+        point(1, 6900, .tester),
+        point(2, 7000, .tester),
+        point(1, 9000),
+        point(2, 9000),
+        point(2, 8000, .refill),
+      ],
+    };
     unawaited(cubit.load());
+    await settle();
+    cubit.selectSize(80);
     await settle();
     expect(cubit.state.aboveLowest, (type: OfferType.tester, cents: 100));
     // Never seen: nothing to say.
     cubit.toggleType(.bottle);
+    expect(cubit.state.aboveLowest, isNull);
+    // Only seen today: its own lowest, which says nothing.
+    cubit
+      ..toggleType(.bottle)
+      ..toggleType(.refill);
     expect(cubit.state.aboveLowest, isNull);
   });
 

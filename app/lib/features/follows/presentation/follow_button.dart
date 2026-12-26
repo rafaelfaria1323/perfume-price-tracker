@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:clock/clock.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -224,6 +225,10 @@ class _FollowSheetState extends State<_FollowSheet> {
                 Formatters.price(cheapest.priceCents, context.language),
               ),
               style: text.bodyMedium,
+            ),
+            Text(
+              checkedText(strings, cheapest.checkedAt, clock.now()),
+              style: text.bodySmall,
             ),
           ],
           const SizedBox(height: 12),

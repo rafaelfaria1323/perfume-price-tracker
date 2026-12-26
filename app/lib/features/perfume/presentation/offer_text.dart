@@ -21,8 +21,10 @@ String typeOfSize(AppLocalizations strings, Offer offer) {
   return [
     if (offer.sizeMl case final size?)
       strings.typeOfSize(type, strings.size('$size'))
-    else
+    else ...[
       type,
+      strings.sizeUnknown,
+    ],
     if (offer.preOrder) strings.preOrder.toLowerCase(),
   ].join(', ');
 }

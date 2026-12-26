@@ -151,12 +151,16 @@ void main() {
       size: const Size(320, 1800),
     );
     expect(find.text('Alvo: 75,00\u00a0€, atingido'), findsOneWidget);
+    expect(find.text('Qualquer tamanho, todos os tipos'), findsOneWidget);
     expect(
       find.text('Tester de 80\u00a0ml na Primor, a 70,00\u00a0€'),
       findsOneWidget,
     );
+    // On the card, and on the two offers.
+    expect(find.text('Verificado há 3 min'), findsNWidgets(3));
     await tester.tap(find.text('Alterar'));
     await tester.settle();
+    expect(find.text('Verificado há 3 min'), findsNWidgets(4));
     expect(
       find.textContaining('esta escolha: tester de 80\u00a0ml, 70,00\u00a0€'),
       findsOneWidget,

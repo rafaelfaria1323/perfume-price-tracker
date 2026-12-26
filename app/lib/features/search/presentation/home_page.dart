@@ -140,7 +140,12 @@ class const _SearchField(
         textInputAction: TextInputAction.search,
         style: Theme.of(context).textTheme.bodyLarge,
         decoration: InputDecoration(
-          hintText: context.strings.searchHint,
+          hint: LargeWords(
+            context.strings.searchHint,
+            style: Theme.of(context).textTheme.bodyLarge!
+                .copyWith(color: AppColors.quietInk),
+            most: 1.5,
+          ),
           fillColor: written ? AppColors.page : AppColors.surface,
           contentPadding: const EdgeInsets.symmetric(
             horizontal: 20,
@@ -313,31 +318,31 @@ class const _Home() extends StatelessWidget {
     final rest = ordered.skip(reached == null ? 0 : 1).take(_rows);
     return [
       if (reached != null) _ReachedCard(reached),
-      PageWidth(
-        padding: const EdgeInsets.fromLTRB(20, 18, 20, 4),
-        child: Column(
-          crossAxisAlignment: .stretch,
-          children: [
-            Wrap(
-              alignment: .spaceBetween,
-              crossAxisAlignment: .center,
-              spacing: 12,
-              children: [
-                Semantics(
-                  header: true,
-                  child: Text(strings.following, style: text.titleLarge),
-                ),
-                TextButton(
-                  onPressed: () => context.go('/following'),
-                  child: Text(strings.seeAll),
-                ),
-              ],
-            ),
-            if (rest.isNotEmpty)
+      if (rest.isNotEmpty)
+        PageWidth(
+          padding: const EdgeInsets.fromLTRB(20, 18, 20, 4),
+          child: Column(
+            crossAxisAlignment: .stretch,
+            children: [
+              Wrap(
+                alignment: .spaceBetween,
+                crossAxisAlignment: .center,
+                spacing: 12,
+                children: [
+                  Semantics(
+                    header: true,
+                    child: Text(strings.following, style: text.titleLarge),
+                  ),
+                  TextButton(
+                    onPressed: () => context.go('/following'),
+                    child: Text(strings.seeAll),
+                  ),
+                ],
+              ),
               Text(strings.withoutDeliveryAll, style: text.bodySmall),
-          ],
+            ],
+          ),
         ),
-      ),
       for (final follow in rest)
         FollowRow(
           follow,

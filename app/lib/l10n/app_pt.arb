@@ -84,7 +84,7 @@
   "refresh": "Atualizar",
   "offersNote": "Os preços não incluem portes de envio. Veja o custo na loja antes de comprar.",
   "withoutDelivery": "Portes não incluídos",
-  "notToIslands": "não entrega nas ilhas",
+  "notToIslands": "Não entrega nas ilhas",
   "outOfStock": "Esgotado",
   "checkedNow": "Verificado agora mesmo",
   "checkedMinutes": "Verificado há {count} min",
@@ -328,5 +328,18 @@
       }
     }
   },
-  "change": "Alterar"
+  "change": "Alterar",
+  "allTypes": "todos os tipos",
+  "everySize": "Qualquer tamanho",
+  "fromTo": "{from} a {to}",
+  "@fromTo": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  }
 }
