@@ -82,7 +82,7 @@ void main() {
     expect(find.text('desde 70,00\u00a0€'), findsOneWidget);
     expect(find.byType(TypeTag), findsOneWidget);
     expect(find.text('Tester'), findsOneWidget);
-    expect(find.text('80\u00a0ml, sem portes'), findsOneWidget);
+    expect(find.text('80\u00a0ml, portes não incluídos'), findsOneWidget);
     expect(find.text('Verificado a 01/06/2026'), findsOneWidget);
     expect(find.textContaining('até 30 resultados'), findsNothing);
     expect(find.text('Abra para ver os preços'), findsOneWidget);

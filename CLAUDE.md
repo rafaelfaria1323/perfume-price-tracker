@@ -68,6 +68,7 @@ by pg_cron (`docs/hosting.md`, 5); `catalogue.yml` reads the lists by hand.
 
 - Per feature: `domain/` and the cubits are plain Dart (`package:bloc`, no
   Flutter), `data/` talks to Supabase, `presentation/` draws.
+- Delivery is "portes não incluídos", never "sem portes": that can mean free.
 - Texts only from the ARB files (`context.strings`), prices through
   `Formatters`; colours and text styles only from `core/theme.dart`.
 - A price is never shown without what it is for: type, size, that delivery is

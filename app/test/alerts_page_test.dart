@@ -25,7 +25,7 @@ void main() {
     expect(find.text('74,99\u00a0€'), findsNWidgets(3));
     expect(find.text('80\u00a0ml na Primor'), findsNWidgets(2));
     expect(find.text('tamanho não indicado na Primor'), findsOneWidget);
-    expect(find.text('sem portes'), findsNWidgets(3));
+    expect(find.text('portes não incluídos'), findsNWidgets(3));
     expect(find.text('Tester'), findsOneWidget);
     expect(find.text('Conjunto'), findsOneWidget);
     expect(find.text('Alerta de 25/12/2026'), findsNWidgets(3));

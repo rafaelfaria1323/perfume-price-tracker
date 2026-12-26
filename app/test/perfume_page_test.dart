@@ -50,7 +50,7 @@ void main() {
   ) async {
     await open(tester);
     expect(find.text('70,00\u00a0€'), findsOneWidget);
-    expect(find.textContaining('Preços sem portes de envio'), findsOneWidget);
+    expect(find.textContaining('não incluem portes de envio'), findsOneWidget);
     expect(find.text('Verificado há 3 min'), findsNWidgets(4));
     expect(find.text('Verificado há 5 h'), findsOneWidget);
     expect(find.text('Esgotado'), findsOneWidget);
@@ -212,7 +212,7 @@ void main() {
       findsOneWidget,
     );
     expect(
-      find.text('Sem portes. Pode ter sido de uma pré-encomenda.'),
+      find.text('Portes não incluídos. Pode ter sido de uma pré-encomenda.'),
       findsOneWidget,
     );
   });

@@ -102,8 +102,8 @@ Portugal, and agreed to the app reading it (2026-12-25).
 - **Barcodes** are on some pages only (1 of 4 testers looked at), so most
   products meet the other shops' by brand and name: 315 did on that day.
 - **Delivery** to Portugal: 21 €, "standard international shipping" at its
-  checkout (Rafael, 2026-12-25). Whether a large order goes free is not known,
-  so the 21 € are always counted. The 5 €, free from 79.99 €, is for Italy.
+  checkout (Rafael, 2026-12-25). Whether a large order goes free is not known.
+  The 5 €, free from 79.99 €, is for Italy.
 
 ## My Origines (normal bottles, refills and sets), read on 2026-12-25
 
@@ -169,7 +169,7 @@ checkout (2026-12-25).
   Christmas one of 10 % to 30 % until 6 January, is not counted: the shop may
   be cheaper than shown.
 - **Delivery** to Portugal: 20 € (Rafael, 2026-12-25). Whether a large order
-  goes free is not known, so the 20 € are always counted. Its shipping page
+  goes free is not known. Its shipping page
   says 5.50 €, free from 60 €, for Italy and Europe alike; the checkout is what
   counts.
 
@@ -256,7 +256,7 @@ dearer delivery is no reason to leave it out (Rafael).
 - **Delivery** to Portugal: 16.90 €, at the checkout (Rafael) and on its delivery
   page; its shipping policy still says 9.99 €. Not to islands, which the app
   says. Some products ("Gratis Versand") are said to make the order free;
-  whether abroad too is not known, so the 16.90 € are always counted.
+  whether abroad too is not known.
 
 ## Parfumdreams (designer and niche), read on 2026-12-26
 
@@ -330,8 +330,7 @@ for the schedule, and the shop back in the other two.
   a tester), old bottles, samples, several bottles at one price (its "Zona Outlet"), and
   cosmetics.
 - **Delivery** to Portugal: 16 €, also with 150 € in the basket (Rafael,
-  2026-12-26). Whether a larger order goes free is not known, so the 16 € are
-  always counted.
+  2026-12-26). Whether a larger order goes free is not known.
 
 ## Scento (perfume information), read on 2026-12-25
 
