@@ -46,7 +46,7 @@ const ONLY_FOR: [RegExp, string][] = [
 ];
 
 const OTHER_THINGS = word(
-  "hair|cheveux|cabelos?|mist|deo|stick|atomizer|oil|mini|discovery|kit|foundation|" +
+  "recharge|hair|cheveux|cabelos?|mist|deo|stick|atomizer|oil|mini|discovery|kit|foundation|" +
     "bain|shampoo|creme|lait|lotion|sem-perfume|home|serum|bioserum",
 );
 
@@ -60,6 +60,15 @@ const REFILL = word("refill|recarga");
 /** Names the shop writes in its own way. */
 const WRITTEN: [RegExp, string][] = [
   [/^giorgio-armani-(code|acqua-di-gio)-homme(?![a-z])/, "giorgio-armani-$1"],
+  // The women's: his are all "code-homme".
+  [
+    /^giorgio-armani-armani-code-eau-de-parfum$/,
+    "giorgio-armani-code-femme-eau-de-parfum",
+  ],
+  [
+    /^(gucci-guilty|issey-miyake-l-eau-d-issey)-homme(?![a-z])/,
+    "$1-pour-homme",
+  ],
   [/^rabanne-paco-rabanne(?![a-z])/, "rabanne"],
   [/^rabanne-1-million-men(?![a-z])/, "rabanne-1-million"],
   [/^dolce-gabbana-the-one-men(?![a-z])/, "dolce-gabbana-the-one-for-men"],
@@ -84,7 +93,8 @@ function nameOf(slug: string): string | null {
   const name = written
     .replace(everywhere(strength?.[0] ?? word("extrait|perfume")), "-")
     .replace(NOT_THE_NAME, "-");
-  const [him, her] = [FOR_HIM.test(slug), FOR_HER.test(slug)];
+  const both = `${slug} ${written}`;
+  const [him, her] = [FOR_HIM.test(both), FOR_HER.test(both)];
   return [
     name,
     strength?.[1] ?? other?.[1],
@@ -208,6 +218,10 @@ function parsePage(html: string, url: string): ParsedPage {
   if (newer && !slug.includes("/p/chanel-")) throw new PageGone(url);
 
   const gtin = gtinOf(html.match(/itemprop="gtin13"\s+content="(\d+)"/)?.[1]);
+  // Whose barcode it is: asked for one size, the shop may show another.
+  const shown = numberIn(
+    html.match(/<link rel="canonical" href="([^"]+)"/)?.[1] ?? "",
+  );
   const chosen = html.match(/class="wns-pdp-variant-row__name">([^<]*)</)?.[1];
   const currency = said(product, "price_currency_code");
   const offers = sizes.flatMap(({ text, sku, at }): ParsedOffer[] => {
@@ -219,7 +233,7 @@ function parsePage(html: string, url: string): ParsedPage {
     if (!sizeMl || !sku) return [];
     return [{
       sku,
-      gtin: sku === ours ? gtin : null,
+      gtin: sku === shown ? gtin : null,
       sizeMl,
       offerType: set
         ? "gift_set"

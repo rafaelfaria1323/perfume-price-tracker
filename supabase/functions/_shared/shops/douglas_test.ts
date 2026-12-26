@@ -105,6 +105,18 @@ Deno.test("Douglas: names", async () => {
         "Hugo Boss Bottled Elixir | parfum  bottle",
       ],
       [
+        "giorgio-armani-armani-code-eau-de-parfum",
+        "Armani Code Femme | eau de parfum w bottle",
+      ],
+      [
+        "gucci-guilty-homme-parfum-spray",
+        "Gucci Guilty pour Homme | parfum m bottle",
+      ],
+      [
+        "issey-miyake-l-eau-d-issey-homme-eau-de-toilette",
+        "Issey Miyake Leau Dissey pour Homme | eau de toilette m bottle",
+      ],
+      [
         "givenchy-l-interdit-elixir",
         "Givenchy Linterdit Elixir | eau de parfum  bottle",
       ],
@@ -141,6 +153,7 @@ Deno.test("Douglas: what is no perfume, or does not say which", async () => {
     await listed(
       ...[
         "rituals-hair-perfume",
+        "hermes-edt-vapo-recharge",
         "chanel-eau-de-parfum-vaporizador",
         "carolina-herrera-good-girl-hair-mist-edp-spray",
         "rabanne-parfum-deo-stick",
@@ -297,6 +310,18 @@ Deno.test("Douglas: a page with several sizes", () => {
     ],
     moreUrls: [],
   });
+});
+
+Deno.test("Douglas: the barcode is of the size the page shows", () => {
+  // Asked for one size, the shop may show another.
+  const other = (id: string) =>
+    sizes.replace(/(rel="canonical".*-)1301323/, `$1${id}`);
+  const withCode = (html: string) =>
+    douglas.parsePage(html, sizesUrl).offers.filter(({ gtin }) => gtin)
+      .map(({ sku }) => sku);
+  assertEquals(withCode(other("753760")), ["753760"]);
+  assertEquals(withCode(other("999")), []);
+  assertEquals(withCode(sizes.replace(/<link.*/, "")), []);
 });
 
 Deno.test("Douglas: a page with one size, and a gift set", () => {

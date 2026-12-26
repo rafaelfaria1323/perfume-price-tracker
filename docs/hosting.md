@@ -42,7 +42,7 @@ Never paste these in a chat, an issue or a file: the repository may be public.
    Scentamor under 1 (7 pages), ParfumGroup about 2 (13 pages),
    Parfumdreams about 15 (113 pages), Newscent about 1 (5 pages), Arabic
    Parfums about 3 (fewer than 20 pages), Perfume's Club about 30 (some
-   225 pages) and Douglas about 3 (some 22 pages), politely.
+   225 pages) and Douglas about 3 (some 23 pages), politely.
    It is done when each answers `"next":null`.
 
 ## 4. Cloudflare Pages (stage 2)

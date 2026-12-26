@@ -467,18 +467,22 @@ most of its shops say, each counted once.
   the filters and a list's second page. None of those is asked for.
 - **List**: one sitemap has every product, some 16,600 of all kinds, and the
   addresses name them. Chanel's do not ("chanel-eau-de-parfum-vaporizador"): its
-  perfumes are named on the pages of its 20 lines. Some 22 requests a week.
+  perfumes are named on the pages of its 20 lines. Some 23 requests a week.
 - **One address for each perfume.** Every size has its own, and the page of one
   shows them all, so only the newest of a name is listed and read. An address
-  that has a newer one on its page counts as gone. Two products with exactly the
+  that has a newer one on its page counts as gone, and its prices are hidden until
+  the next weekly list has the newer. Two products with exactly the
   same name (an older bottle, "Zadig") are seen as one: only the newest shows.
 - **Prices**, sizes and stock are in the page, in what it tells the shop's own
-  search. Only the chosen size has its **barcode** there.
+  search. Only the size shown has its **barcode** there, and that may be
+  another than the one asked for.
 - **Concentration** comes from the address. A few say only "elixir" or "perfume":
   the reader knows what they are for some houses, and leaves the others out.
 - **Gift sets** say the size of the bottle, and not what else is in the box.
-- **Left out**: hair and body mists, oils, creams, small rollers, and Chanel's
-  bag-size sprays and their refills.
+- **Left out**: hair and body mists, oils, creams, and Chanel's bag-size sprays and
+  their refills. Also the Chanel perfumes whose address names no concentration
+  (N°5 Eau Première, Allure Homme Sport Eau Extrême, Coco Mademoiselle L'Eau
+  Privée, Bleu L'Exclusif). Dior's "Roller Pearl" are in, by that name.
 - **Scent family** only when the shop names a single one: several come in the
   order of the alphabet.
 - **Delivery** is free from 35 €; the cost below that was not seen.
