@@ -158,7 +158,7 @@ were seen, unless it says so.
 | **Primor** | Spain | in `sources.md` | in `sources.md` | **In use** |
 | **Perfumes & Companhia** | Portugal | in `sources.md` | in `sources.md` | **In use** |
 | **My Origines**, `my-origines.com/pt` | France, Portuguese site | CTT 4.95 €, free from 59 €; express 5.95 € (read) | Its terms say nothing about it (Rafael); robots.txt says products and lists may be read (read) | **In use** (`sources.md`). No testers |
-| Parfumdreams, `parfumdreams.pt` | Germany (Parfümerie Akzente GmbH, Heilbronn, HRB 581012) | 5.95 €, free from 49 € (read, 2026-12-26) | Its legal notice ("Impresso") allows copying "only for personal purposes" and forbids any other processing, duplication or distribution without consent; its terms say nothing (read, 2026-12-26) | Ask. Sizes, prices, stock and most barcodes on the page, some 3,000 perfume addresses in its sitemap. Of ten sizes of three perfumes, all were dearer than at Primor and seven cheaper than at My Origines, before delivery and without its code for 11 % off; Perfumes & Companhia was not compared. No testers found (no address in its sitemap says so). Also a feed on Awin (search) |
+| Parfumdreams, `parfumdreams.pt` | Germany (Parfümerie Akzente GmbH, Heilbronn, HRB 581012) | 5.95 €, free from 49 € (read, 2026-12-26) | Its legal notice ("Impresso") allows copying "only for personal purposes" and forbids any other processing, duplication or distribution without consent; the sentence before speaks of "commercial purposes"; its terms say nothing (read, 2026-12-26) | Ask. Sizes, prices, stock and most barcodes on the page, some 3,000 perfume addresses in its sitemap. Of ten sizes of three perfumes, all were dearer than at Primor and seven cheaper than at My Origines, before delivery and without its code for 11 % off; Perfumes & Companhia was not compared. No testers found (no address in its sitemap says so). Also a feed on Awin (search) |
 | Tendance Parfums | France | Pickup 7 €, 3.90 € from 60 €; home 15.90 €, 9.90 € from 60 € (read) | Needs permission beyond strictly private use; the photos never (read) | Ask. Its "testeurs" page shows mostly small sizes and normal products (read) |
 | Druni | Spain | 3.95 €, free from 25 € (read) | Forbidden (read) | Written yes |
 | Deloox | Netherlands | 5.95 €, 2.95 € from 30 € (read) | No ban found in its terms (read) | Its perfume list and sitemap gave a robot check, so not read directly |
@@ -269,7 +269,9 @@ the price includes Portuguese VAT.
 8. **Write to Parfumdreams, Newscent and easyCosmetic** for permission. Rafael
    had asked for Parfumdreams to be built (2026-12-26), before its legal notice
    was read; nothing was built.
-9. **Affiliate networks, only if Rafael decides so**: `sources.md` leaves feeds
+9. **Scentamor's Impressum**: Rafael reads it, as it is closed to programs. If it
+   forbids copying, the shop, in use now, is to be treated like Parfumdreams.
+10. **Affiliate networks, only if Rafael decides so**: `sources.md` leaves feeds
    for later and allows free sources only. They need an identity and a bank
    account. Awin has Worten, Parfumdreams and Primor, and takes a small deposit
    (its pages say 1 € or £5) that comes back with the first payment for sales,
