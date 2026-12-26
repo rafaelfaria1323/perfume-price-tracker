@@ -38,8 +38,13 @@ const OTHER_THINGS = word(
     "deodorant|lotion|balm|balsam|cream|creme|gel|oil|oel|huile|lhuile|powder|puder|mist|candle|" +
     "kerze|dinterieur|raumduft|diffuser|le-rouge-parfum|set|pen|solid|purse|taschenspray|twist|chain|" +
     "probe|sample|discovery|travel(?:-refill|-deluxe)?-set|mini-spray|atomizer|aftershave|" +
-    "after-shave|purifying|renewing|wash|serum|ultime|kerastase",
+    "after-shave|purifying|renewing|wash|serum|kerastase",
 );
+// Those that some perfumes are called too: their line says so.
+const ALSO_NAMES = /^(?:oil|powder|twist|discovery)$/;
+// Not the perfumes that the same words name: the Gentleman of 1974 and that of
+// 2017, "Boss Woman" and "Hugo Woman".
+const SAME_WORDS = /^(?:givenchy\/givenchy-gentleman|hugo-boss\/boss-woman)\//;
 const SET = /-geschenkset$/;
 const REFILL = word("refills?|nachfuellung|recharge");
 const NOT_THE_NAME = word(
@@ -56,12 +61,14 @@ const WRITTEN: [RegExp, string][] = [
   [/^(?:4711-)?acqua-colonia-4711/, "4711-acqua-colonia"],
   [/^donna-karan-ny-(?:dkny-)?/, "dkny-"],
   [/^giorgio-armani-emporio-/, "giorgio-armani-"],
-  [/^(giorgio-armani-(?:acqua-di-gio|code))-homme/, "$1"],
+  // For whom is kept: some have a women's perfume of the same name.
+  [/^(giorgio-armani-(?:acqua-di-gio|code))-homme/, "$1-para-homem"],
   [/^gucci-flora-by-gucci-/, "gucci-flora-"],
   [/^goutal-/, "annick-goutal-"],
   [/^kilian-/, "kilian-paris-"],
   [/^montale-/, "montale-paris-"],
-  [/^(yves-saint-laurent-y)-men/, "$1"],
+  [/^(yves-saint-laurent-y)-men/, "$1-para-homem"],
+  [/^(yves-saint-laurent-y)(?=-eau-de)/, "$1-para-mulher"],
   [/^(carolina-herrera-212-vip)-men-black/, "$1-black"],
 ];
 
@@ -69,7 +76,12 @@ const WRITTEN: [RegExp, string][] = [
  * is the house, its line and the product: the last says it all. */
 function nameOf(path: string): string | null {
   const [house, line, slug] = path.split("/");
-  if (!slug || slug.search(OTHER_THINGS) >= 0) return null;
+  if (!slug || SAME_WORDS.test(path)) return null;
+  const things = slug.split("-").filter((part) =>
+    ALSO_NAMES.test(part) && line.split("-").includes(part)
+  );
+  const checked = slug.split("-").filter((part) => !things.includes(part));
+  if (checked.join("-").search(OTHER_THINGS) >= 0) return null;
   let name = slug.replace(SET, "").replace(REFILL, "-")
     .replace(NOT_THE_NAME, "-");
   // An older bottle of the same perfume.
@@ -78,7 +90,12 @@ function nameOf(path: string): string | null {
   for (const [theirs, ours] of STRENGTHS) name = name.replace(theirs, ours);
   if (LINE.test(line) && name.startsWith(`${house}-${line}-`)) {
     const rest = name.slice(house.length + line.length + 2);
-    if (rest.search(STRENGTH) !== 0) name = `${house}-${rest}`;
+    const forWhom = line === "the-mens-collection"
+      ? "-para-homem"
+      : line === "the-womens-collection"
+      ? "-para-mulher"
+      : "";
+    if (rest.search(STRENGTH) !== 0) name = `${house}-${rest}${forWhom}`;
   }
   for (const [theirs, ours] of WRITTEN) name = name.replace(theirs, ours);
   return name;

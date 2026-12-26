@@ -124,6 +124,53 @@ Deno.test("easyCosmetic: names", async () => {
   ) assertEquals(await names(path), [expected], path);
 });
 
+Deno.test("easyCosmetic: perfumes of the same name stay apart", async () => {
+  const roja = "roja/the-mens-collection/roja-the-mens-collection-enigma";
+  const products = await listed(
+    ...[
+      "yves-saint-laurent/y/yves-saint-laurent-y-edt-vapo",
+      "yves-saint-laurent/y-men/yves-saint-laurent-y-men-edt-vapo",
+      `${roja}-parfum-spray`,
+      `${roja}-parfum-spray`.replaceAll("mens", "womens"),
+      "giorgio-armani/code-homme/giorgio-armani-code-homme-edt-vapo",
+      "givenchy/gentleman/givenchy-gentleman-edt-vapo",
+      "hugo-boss/hugo-woman/hugo-boss-hugo-woman-edp-vapo",
+      // Left out: the Gentleman of 1974, and "Boss Woman", whose name counts
+      // the same words as "Hugo Woman".
+      "givenchy/givenchy-gentleman/givenchy-givenchy-gentleman-edt-vapo",
+      "hugo-boss/boss-woman/hugo-boss-boss-woman-edp-vapo",
+    ].map((path) => `${path}.aspx`),
+  );
+  assertEquals(
+    products.map(({ name }) => {
+      const { title, gender } = parseName(name!)!;
+      return `${title} ${gender}`;
+    }),
+    [
+      "Yves Saint Laurent Y w",
+      "Yves Saint Laurent Y m",
+      "Roja Enigma m",
+      "Roja Enigma w",
+      "Armani Code m",
+      "Givenchy Gentleman ",
+      "Hugo Boss Hugo Woman ",
+    ],
+  );
+});
+
+Deno.test("easyCosmetic: a word for things that is a perfume's name", async () => {
+  assertEquals(
+    await names(
+      "miu-miu/twist/miu-miu-twist-edp-vapo",
+      "juliette-has-a-gun/oil-fiction/juliette-has-a-gun-oil-fiction-edp-vapo",
+    ),
+    [
+      "Miu Miu Twist | eau de parfum bottle",
+      "Juliette Has A Gun Oil Fiction | eau de parfum bottle",
+    ],
+  );
+});
+
 Deno.test("easyCosmetic: a gift set takes the only strength", async () => {
   const le = "jean-paul-gaultier/le-male/jean-paul-gaultier-le-male";
   const good = "carolina-herrera/good-girl/carolina-herrera-good-girl";

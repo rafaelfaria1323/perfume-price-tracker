@@ -541,8 +541,13 @@ most of its shops say, each counted once.
   looked at were right); the page says what it holds.
 - **The same perfume at two addresses** is common (refillable, or an older
   bottle): both are read, and each shows its own prices.
-- **Left out**: hair and body products, solid perfumes, purse sprays, travel sets
-  and minis. It has no testers.
+- **Perfumes of the same name** stay apart: "Y" for men and for women, Roja's
+  "Enigma" for men and for women. Two are left out, as their names count the same
+  words as another's: Givenchy's Gentleman of 1974 (the one of 2017 is in) and
+  "Boss Woman" ("Hugo Woman" is in).
+- **Left out**: hair and body products, solid perfumes, purse sprays, travel sets,
+  minis, and what has no strength in its address (Bohoboco's "perfume", N°5
+  L'Eau). It has no testers.
 - **Scent family**: the page names several feelings ("sweet", "spicy"), not a
   family, so none is taken. **For whom** is only on the page, so the list says it
   for few.

@@ -10,10 +10,10 @@ begin
      "concentration": "eau de parfum", "offer_type": "bottle"}]');
   perform save_catalogue('easycosmetic', '[
     {"url": "https://www.easycosmetic.de/dior/sauvage/dior-sauvage-edp-vapo.aspx",
-     "title": "Dior Sauvage", "match_key": "dior sauvage", "gender": null,
+     "title": "Dior Sauvage", "match_key": "dior sauvage", "gender": "",
      "concentration": "eau de parfum", "offer_type": "bottle"},
     {"url": "https://www.easycosmetic.de/dior/sauvage/dior-sauvage-refill-eau-de-parfum.aspx",
-     "title": "Dior Sauvage", "match_key": "dior sauvage", "gender": null,
+     "title": "Dior Sauvage", "match_key": "dior sauvage", "gender": "",
      "concentration": "eau de parfum", "offer_type": "refill"}]');
   select min(perfume_id), count(distinct perfume_id) into perfume, found
     from shop_products where shop_id in ('druni', 'easycosmetic');

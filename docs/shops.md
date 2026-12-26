@@ -184,7 +184,7 @@ were seen, unless it says so.
 | Perfumário | Portugal | 3.95 €, free from 50 € (search) | Not read; refused (403) | Ask |
 | Essensio | Portugal | Free from 50 € (search) | ? | To check |
 | Wells | Portugal | From 2.99 €, free from 39 € (search) | ? | To check |
-| Sephora | France, Portuguese site | 2.95 €, free from 39 € (search, 5 years old) | ? | To check |
+| Sephora | France, Portuguese site | 2.95 €, free from 39 € (search, 5 years old) | Not read: `www.sephora.pt` refuses programs, even for robots.txt (403, 2026-12-26). Do not try again | Written yes |
 | Fnac, Auchan | Portuguese sites | Auchan from 5.90 € (search); Fnac ? | ? | To check |
 | El Corte Inglés | Spain, Portuguese site | ? | Not read; it refuses programs, even for robots.txt (403, 2026-12-26) | None; do not try again |
 | **Perfume's Club** | Spain, Portuguese site | 3.95 to 4.95 € on the pages looked at (read) | Forbidden (`sources.md`) | **In use** (`sources.md`) |
