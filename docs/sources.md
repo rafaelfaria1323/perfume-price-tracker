@@ -40,6 +40,7 @@ shops on 2026-12-26; the pages themselves were not read:
 | Liberty Niche Boutique | No independent review found; Rafael has bought from it before (said on 2026-12-26) | Kept (Rafael) |
 | Newscent | 4.5 of 5, 350 reviews (Trustpilot); does not answer bad ones. Jayesh Champklal Popat Unipessoal Lda, Amadora (its own page) | Good |
 | Arabic Parfums | Mostly good reviews (Trustpilot), for its `.es` address; number not noted | Probably fine |
+| Perfume's Club | Mixed: 4.5 of 5, 620 reviews of its Belgian site, 4.1, 217, of its Austrian one, 3.3, 51, of its American one (Trustpilot); Portal da Queixa has it near the bottom of its kind, with 3 of 10 complaints solved: slow refunds, wrong articles, one doubt about a scent | Known and large, but refunds can be slow |
 | Almacén de Perfumes Outlet | 3.9 of 5, 6 reviews (Trustpilot); claims of fraud on ScamDoc, some perhaps about another shop | **Doubtful: switched off** |
 
 ## 2026-12-25: first check of five shops
@@ -50,7 +51,7 @@ A few pages per shop, read once with an honest user agent. Not legal advice.
 |---|---|---|---|
 | Primor | Yes | No ban found in the general conditions of the Spanish site | Candidate |
 | Perfumes & Companhia | Yes | No ban found in the terms page | Candidate |
-| Perfume's Club | Yes | Reproduction of any content forbidden without written agreement | Only with an agreement; has an affiliate programme |
+| Perfume's Club | Yes | Reproduction of any content forbidden without written agreement | Only with an agreement; has an affiliate programme. In use since 2026-12-26 by Rafael's decision above |
 | Douglas | Yes | Forbids software that copies the site or its content | Not read; only through an official feed |
 | Notino | robots.txt only; the home page answered 403 | Not read | Not read; only through an official feed |
 
@@ -422,3 +423,35 @@ most of its shops say, each counted once.
   those whose name tells another house than the shop's label does.
 - **Barcodes** are on some pages only.
 - **Delivery** to Portugal: 8.99 €, free from 99 € (its own page).
+
+## Perfume's Club (normal bottles, refills and gift sets), read on 2026-12-26
+
+`www.perfumesclub.pt`, the Portuguese site of a Spanish shop.
+
+- **Terms** forbid reproducing any content without written agreement. Read by
+  Rafael's decision above, not with the shop's permission.
+- **robots.txt** opens the products and each house's page, and closes the search,
+  the filters and a list's second page. None of those is asked for.
+- **List**: the houses come from its sitemap of perfumes (209 of them), then a
+  page for each, once a week. A page shows at most 56 products: the 8 houses with
+  that many are also read for women and for men, some 225 pages in all, and the sitemap once in each call. What a
+  house has beyond 56 for women or for men is not seen (Guerlain, Saphir).
+  Of some 3,500 products the app takes some 2,930, 180 of them gift sets.
+- **Names** are partly translated by a machine ("água doce" for "agua fresca"),
+  and its addresses are sometimes another product's: the reader puts right what
+  it knows. An odd name can remain, as a perfume of its own.
+- **Concentration**: a parfum is filed under "Eau de Parfum" too. The name says
+  it, or else the address; where neither does ("The Scent Elixir"), it stays an
+  eau de parfum, apart from the other shops' parfum.
+- **Gift sets** tell their concentration only on their own page. One is taken
+  when the bottles of the same name have a single concentration; the others, some
+  200, are left out. Its page is refused when the box holds an eau de toilette or
+  a cologne and the bottle is stronger, or the other way round. An eau de parfum
+  and a parfum cannot be told apart there: the shop writes "Eau de Parfum" for
+  both.
+- **Left out** too: body and hair mists, gels, solid perfumes, baby colognes,
+  perfumed oils.
+- **Scent family** only when the shop names a single one: several come in the
+  order of the alphabet.
+- **Barcodes** are on the pages, one for each size.
+- **Delivery** to Portugal: 3.95 € on a page looked at, 4.95 € on another.

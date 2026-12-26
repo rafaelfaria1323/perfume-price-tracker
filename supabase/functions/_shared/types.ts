@@ -10,6 +10,7 @@ export type ShopId =
   | "parfumdreams"
   | "newscent"
   | "arabicparfums"
+  | "perfumesclub"
   | "almacen";
 
 export type OfferType = "bottle" | "tester" | "gift_set" | "refill";

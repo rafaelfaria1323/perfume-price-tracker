@@ -23,6 +23,7 @@ const shopNames = {
   'parfumdreams': 'Parfumdreams',
   'newscent': 'Newscent',
   'arabicparfums': 'Arabic Parfums',
+  'perfumesclub': 'Perfume\'s Club',
   'almacen': 'Almacén de Perfumes',
 };
 

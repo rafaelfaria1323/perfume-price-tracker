@@ -19,6 +19,7 @@ import { newscent } from "./shops/newscent.ts";
 import { perfumesCompanhia } from "./shops/perfumes_companhia.ts";
 import { parfumdreams } from "./shops/parfumdreams.ts";
 import { parfumgroup } from "./shops/parfumgroup.ts";
+import { perfumesClub } from "./shops/perfumes_club.ts";
 import { primor } from "./shops/primor.ts";
 import { scentamor } from "./shops/scentamor.ts";
 import type { Concentration, Gender, OfferType, ShopId } from "./types.ts";
@@ -118,6 +119,7 @@ const ADAPTERS: Record<ShopId, ShopAdapter> = {
   parfumdreams,
   newscent,
   arabicparfums: arabicParfums,
+  perfumesclub: perfumesClub,
   almacen,
 };
 // An Edge Function may run 150 s; a page with all its sizes takes up to 40 s.
@@ -262,9 +264,11 @@ export async function refreshCatalogue(
 ): Promise<ListRead> {
   const until = Math.min(now() + BUDGET_MS, stoppedAt - PART_MS);
   const read: ListRead = { listed: 0, added: 0, next: start };
-  const readPart = async (shop: ShopId, from: number) => {
+  // The same one for every part: an adapter may keep what it got with it.
+  const getOf = (url: string) => get(shop, url);
+  const readPart = async (from: number) => {
     try {
-      return await ADAPTERS[shop].readList((url) => get(shop, url), from);
+      return await ADAPTERS[shop].readList(getOf, from);
     } catch (error) {
       // Not a list any more: asked for again next week, not in five minutes.
       if (
@@ -277,7 +281,7 @@ export async function refreshCatalogue(
     }
   };
   while (read.next !== null) {
-    const { products, next } = await readPart(shop, read.next);
+    const { products, next } = await readPart(read.next);
     const listed = products.flatMap((product) => listedAs(shop, product));
     for (let i = 0; i < listed.length; i += BATCH) {
       read.added += await store.saveCatalogue(shop, listed.slice(i, i + BATCH));
