@@ -26,8 +26,10 @@ Delivery is to mainland Portugal: the cost, then the order it is free from.
 2. **Acque Profumeria** came next and is in use too (`sources.md`): an Italian
    shop with some 290 testers and unboxed bottles, barcodes on the page, and
    delivery to Portugal for 20 € (Rafael).
-3. **Franyu** and **Almacén de Perfumes Outlet**, both Spanish, come after it,
-   if they deliver at all: Franyu's contact page speaks only of Spain.
+3. **Almacén de Perfumes Outlet**, Spanish, is the best next one for testers:
+   some 590, and 16 € to Portugal (Rafael, 2026-12-26). **Rafael reads its
+   terms first**: they refuse our program. Franyu and 1perfumery do not deliver
+   to Portugal (Rafael, 2026-12-26).
 4. **Liberty Niche Boutique** is in use since 2026-12-26 (`sources.md`):
    Portuguese, small, niche houses, mostly pre-orders.
 5. **Scentamor** is in use since 2026-12-26 (`sources.md`): German, 113 niche
@@ -67,11 +69,11 @@ Delivery is to mainland Portugal: the cost, then the order it is free from.
 | **Arabic Parfums**, `arabicparfums.com` | Spain | 77, of which 75 in stock: Xerjoff Erba Pura 100 ml at 179.99 €, Nishane Hacivat 100 ml at 179.99 €, Acqua di Parma, Penhaligon's, Orto Parisi, and many Al Haramain and Swiss Arabian (read, 2026-12-26). Mostly good reviews, on its `.es` address (users, Trustpilot, search, 2026-12-26) | 8.99 €, free from 99 €, 2 to 5 days (read, 2026-12-26) | **Forbidden**: its terms name scraping, and copying needs written permission (read, 2026-12-26), though robots.txt opens the pages | None: Rafael chose not to ask (2026-12-26) |
 | Near Store, `nearstore.com` | USA, by its terms (read, 2026-12-26) | 70, of which 43 in stock, older and cheaper names (read, 2026-12-26) | "Free on every product"; no country named (read, 2026-12-26) | "Unauthorized use is prohibited" (read, 2026-12-26) | Not worth it |
 | Sobelia, `www.sobelia.com` | ? The company is an LLC, sent by USPS, TNT or DHL (read, 2026-12-26) | Yes (read, 2026-12-26) | ? | Forbidden without written consent (read, 2026-12-26) | Not worth it |
-| **Franyu**, `franyu.es` | Spain (Plasencia) | Mostly testers and unboxed bottles, among 450+ products; some boxed ones and cosmetics too. Manifesto 90 ml at 109.90 €, with the batch codes and dates of its bottles (read). 4 of 5, only 3 reviews (users, Trustpilot) | "To all of Spain", says its contact page; other places and the cost only at the checkout; free from 200 € (read). **Doubtful: Rafael confirms** | Reproduction and commercial use need permission "when legally necessary"; robots.txt says product pages may be read (read) | Candidate: price and stock on the page (read) |
-| **Almacén de Perfumes Outlet** | Spain | An asterisk marks them, among 1,053 products: Bvlgari Pour Homme 100 ml at 71.28 € (read). A user complains that PayPal is refused (users, Trustpilot) | Mainland Spain 6 €; "rest of Europe: ask" (read). **Rafael asks** | Its terms open in a window we did not read; robots.txt allows all (read) | Candidate, after its answer and once its terms are read. Its "Zona Outlet" prices are for two bottles (read) |
+| **Franyu**, `franyu.es` | Spain (Plasencia) | Mostly testers and unboxed bottles, among 450+ products; some boxed ones and cosmetics too. Manifesto 90 ml at 109.90 €, with the batch codes and dates of its bottles (read). 4 of 5, only 3 reviews (users, Trustpilot) | **Does not deliver to Portugal (Rafael, 2026-12-26)** | Reproduction and commercial use need permission "when legally necessary"; robots.txt says product pages may be read (read) | None |
+| **Almacén de Perfumes Outlet**, `www.almacendeperfumesoutlet.com` | Spain | 596 products of 1,053 carry the asterisk that marks a tester, 591 of them with a size: Dior, Hugo Boss, Rabanne, Kenzo, Guerlain, Hermès, such as Phantom Parfum 100 ml at 66.42 € and J'adore Infinissime 100 ml at 85.50 €. "New and full, in a plain box or none, some without a cap" (read, 2026-12-26). A user complains that PayPal is refused (users, Trustpilot) | **16 €, and still 16 € with 150 € in the basket (Rafael, 2026-12-26)**. Mainland Spain 6 € (read) | **Not known: Rafael reads them.** Its terms open in a window that answers our program "access denied", so do not try again; robots.txt allows all (read, 2026-12-26) | Candidate, once its terms are read. One page, `/print/`, lists every product with its price: one request. It has no links, barcodes or stock, and shortens house names ("P R", "C K", "H B") (read, 2026-12-26). Its "Zona Outlet" prices are for two bottles (read) |
 | Coloniastock, `coloniastock.com` | Spain | 70, mostly older and cheaper names: Cabotine 100 ml at 16 € (read). 4.7 of 5, some 35 reviews (users, Trustpilot) | "We ship to Europe"; free from 25 € in mainland Spain only (read) | Forbidden without authorisation (read) | Written yes |
 | Europarfemy, `europarfemy.cz` | Czechia | A section of its own (read) | Czechia and Slovakia only (read) | A word search of its terms found nothing (read) | None |
-| 1perfumery, `1perfumery.co.uk` | United Kingdom, sends from Poland (search) | A section for men and one for women (search) | All the EU in 2 or 5 working days (search) | Not read: the connection was cut | Rafael looks at it |
+| 1perfumery, `1perfumery.co.uk` | United Kingdom, sends from Poland (search) | A section for men and one for women (search) | **Does not deliver to Portugal (Rafael, 2026-12-26)**; its pages said all the EU (search) | Not read: the connection was cut | None |
 | Profumino, `profumino.it` | Italy, sent from Slovenia (users) | Yes (users) | ? | ? | Leave out: on Parfumo, about its closed German site, three were satisfied and two not, one calling the tester diluted (users, 2018 and 2019); Trustpilot has a similar complaint (users) |
 | ElitParfum | Hungary | Yes; buyers complain of getting one without knowing (users, árukereső.hu) | ? | ? | Not checked |
 | Parfum Tester, Parfumuri Testere, Parfumuri-tester.ro | Romania | Yes, the first says 300+ (search) | Romania only for the last (search); the others only name Romania | ? | None |
@@ -197,9 +199,8 @@ the price includes Portuguese VAT.
 
 1. **Che Profumo**: done.
 2. **My Origines**: done.
-3. **Rafael checks delivery to Portugal**, with one tester in the basket:
-   Franyu, 1perfumery. Almacén de Perfumes Outlet has to be asked
-   (its page gives an email and a telephone).
+3. **Rafael reads the terms of Almacén de Perfumes Outlet**; then it can be
+   built.
 4. **Acque Profumeria**: done.
 5. **Liberty Niche Boutique** and **Scentamor**: done.
 6. **Write to Makeup** for permission: many testers, cheap delivery. The
@@ -250,5 +251,6 @@ not ours (read). Parfumswinkel led to an address outside our network's list,
 so it was not read.
 
 A third search, on 2026-12-26, for more testers: 23 searches in eight
-languages, then up to 8 pages of five shops, in the same way. Nothing usable
+languages, then up to 8 pages of five shops, in the same way, and 9 of Almacén de
+Perfumes Outlet once Rafael knew that it delivers. Nothing usable
 came up for Greece, Poland or the Baltic countries.
