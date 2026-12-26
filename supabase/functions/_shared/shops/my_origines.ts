@@ -1,4 +1,5 @@
 import { NotAllowed, PageGone } from "../fetcher.ts";
+import { familyIn } from "../families.ts";
 import { decodeEntities } from "../html.ts";
 import {
   centsOf,
@@ -160,6 +161,7 @@ function parsePage(html: string, url: string): ParsedPage {
     brand: brand.replace(ST_LAURENT, "Yves Saint Laurent"),
     offers,
     moreUrls: [],
+    ...familyIn(html, /família olfativa/i),
   };
 }
 

@@ -56,8 +56,8 @@ void main() {
       name: "L'Interdit",
       concentration: 'eau de parfum',
       gender: 'w',
+      family: .floral,
       notes: PerfumeNotes(
-        family: .floral,
         top: ['Pear', 'Bergamot'],
         heart: ['Tuberose', 'Orange Blossom', 'Jasmine'],
         base: ['Patchouli', 'Vanilla', 'Vetiver'],

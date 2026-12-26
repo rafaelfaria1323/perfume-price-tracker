@@ -259,6 +259,23 @@ void main() {
     expect(find.text('Preço mais baixo visto'), findsNothing);
   });
 
+  testWidgets('a scent family without any notes', (tester) async {
+    await open(
+      tester,
+      saved: details(
+        perfume: const Perfume(
+          id: 1,
+          name: 'Fame',
+          concentration: 'eau de parfum',
+          family: .woody,
+        ),
+        offers: _offers,
+      ),
+    );
+    expect(find.text('Eau de Parfum, amadeirado'), findsOneWidget);
+    expect(find.text('Ver no Scento'), findsNothing);
+  });
+
   testWidgets('notes with their source, and the lowest prices', (tester) async {
     await open(
       tester,
@@ -267,8 +284,8 @@ void main() {
           id: 1,
           name: "L'Interdit",
           concentration: 'eau de parfum',
+          family: .floral,
           notes: PerfumeNotes(
-            family: .floral,
             top: ['Pear', 'Bergamot'],
             base: ['Patchouli'],
             page: 'https://www.scento.com/perfume/x',

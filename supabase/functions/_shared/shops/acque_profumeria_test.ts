@@ -512,3 +512,16 @@ Deno.test("Acque Profumeria: a barcode of 12 digits", () => {
     "0737052352046",
   );
 });
+
+Deno.test("Acque Profumeria: the scent family its list tells", async () => {
+  const { products } = await acqueProfumeria.readList(
+    () => Promise.resolve(list),
+    0,
+  );
+  const families = products.map((
+    p,
+  ) => [p.url.split("/products/")[1], p.family]);
+  assertEquals(families.filter(([, family]) => family), [
+    ["thierry-mugler-angel-eau-de-parfum", "Amber & Resin"],
+  ]);
+});

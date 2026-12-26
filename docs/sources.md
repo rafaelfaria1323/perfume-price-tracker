@@ -348,7 +348,7 @@ Checked on 2026-12-26 with 35 of our perfumes (15 sold by three or more shops,
 So roughly one in four of the popular ones, and by the 20 about 5-10% of our
 10,300 (a small sample).
 
-## Scent families in the shops (read on 2026-12-26, not used yet)
+## Scent families in the shops (read on 2026-12-26)
 
 - ParfumGroup: in the list read every week ("Duftrichtung: Blumig-holzig"),
   227 of 250 products looked at; notes in 235.
@@ -360,8 +360,13 @@ So roughly one in four of the popular ones, and by the 20 about 5-10% of our
 - Primor: notes on the page, no family. Not seen at Che Profumo, Liberty and
   Parfumdreams; Scentamor has only tags.
 
-Their words are the usual ones (floral, woody, oriental...), not Scento's 14
-families: using them needs a table from one to the other.
+Used from the first four: the two lists give it to every perfume in them once
+a week, the two pages when a perfume is opened or followed, and no request is
+made for it. Only the family is kept, not the notes. The words are turned into
+Scento's families by `supabase/functions/_shared/families.ts`: the first word
+that names one counts; "aromatic", "fresh", "fougère" and "chypre" only when
+no other does. A perfume shows Scento's family when it has one, else what most
+of its shops say.
 
 ## Later, not in the first version (Rafael, 2026-12-25: free sources only)
 

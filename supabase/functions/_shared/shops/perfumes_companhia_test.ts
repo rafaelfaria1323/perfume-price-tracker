@@ -152,3 +152,17 @@ Deno.test("Perfumes & Companhia: another product's page is refused", () => {
     PageNotUnderstood,
   );
 });
+
+Deno.test("Perfumes & Companhia: the scent family of its own tab", () => {
+  // As on its pages on 2026-12-26; the tabs before it change.
+  const tab = (index: number) =>
+    `<span class="tabSelector" data-index="0" data-tabset-id="9"> Descrição </span>
+    <span class="tabSelector" data-index="${index}" data-tabset-id="9"> Fam&iacute;lia Olfativa </span>
+    <div class="tabContent" data-index="0" data-tabset-id="9"> Um perfume amadeirado </div>
+    <div class="tabContent" data-index="2" data-tabset-id="9"> Floral Feminino<br/>Manga, Incenso </div>`;
+  const family = (html: string) =>
+    perfumesCompanhia.parsePage(html, url).family;
+  assertEquals(family(bottle), undefined);
+  assertEquals(family(bottle + tab(2)), "Petal Garden");
+  assertEquals(family(bottle + tab(3)), undefined);
+});

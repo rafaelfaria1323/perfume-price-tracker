@@ -36,6 +36,7 @@ export interface Listed {
   gender: Gender;
   concentration: Concentration;
   offer_type: OfferType;
+  family?: string;
 }
 
 export interface PerfumeRow {
@@ -59,6 +60,8 @@ export interface Store {
     brand: string,
     name: string,
   ): Promise<number>;
+  /** The scent family the shop writes. */
+  saveFamily(product: number, family: string): Promise<void>;
   markFailed(product: number, unreadable: boolean): Promise<void>;
   perfumeOf(perfume: number): Promise<PerfumeRow>;
   saveInfo(perfume: number, info: PerfumeInfo | null): Promise<void>;
@@ -192,6 +195,7 @@ async function refreshProduct(
         name,
       ),
     );
+    if (page.family) await store.saveFamily(product.id, page.family);
     if (problem === null) return "updated";
     console.error(`${product.url}, in part: ${problem}`);
     return problem instanceof SourcePaused ? "paused" : "failed";
@@ -287,7 +291,10 @@ export async function refreshCatalogue(
   return read;
 }
 
-function listedAs(shop: ShopId, { url, name }: ListedProduct): Listed[] {
+function listedAs(
+  shop: ShopId,
+  { url, name, family }: ListedProduct,
+): Listed[] {
   const perfume = name ? parseName(name) : parseAddress(shop, url);
   if (!perfume) return [];
   return [{
@@ -297,5 +304,6 @@ function listedAs(shop: ShopId, { url, name }: ListedProduct): Listed[] {
     gender: perfume.gender,
     concentration: perfume.concentration,
     offer_type: perfume.offerType,
+    ...(family && { family }),
   }];
 }

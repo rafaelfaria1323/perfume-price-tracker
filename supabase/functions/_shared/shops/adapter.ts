@@ -18,6 +18,8 @@ export interface ParsedPage {
   offers: ParsedOffer[];
   /** Addresses of the sizes this page does not show. */
   moreUrls: string[];
+  /** Its scent family (families.ts), when the page tells it. */
+  family?: string;
 }
 
 /** A product of a shop's list. */
@@ -25,6 +27,8 @@ export interface ListedProduct {
   url: string;
   /** What the list calls it, where the address does not say enough. */
   name?: string;
+  /** Its scent family (families.ts), when the list tells it. */
+  family?: string;
 }
 
 export type Get = (url: string) => Promise<string>;

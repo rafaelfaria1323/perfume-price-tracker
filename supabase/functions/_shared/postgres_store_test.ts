@@ -101,6 +101,14 @@ Deno.test({ name: "the store, on a real database", ignore: !url }, async () => {
       info,
     );
 
+    // Scento gives no family: the shop's own.
+    await store.saveFamily(page, "Petal Garden");
+    assertEquals(
+      (await sql`select p.scent_family from perfumes p where id = ${id}`)[0]
+        .scent_family,
+      "Petal Garden",
+    );
+
     await store.markFailed(page, true);
     assertEquals(
       (await sql`select needs_review from shop_products where id = ${page}`)[0]

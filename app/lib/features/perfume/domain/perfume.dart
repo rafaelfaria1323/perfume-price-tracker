@@ -12,6 +12,7 @@ class const Perfume({
 
   /// 'm', 'w', or empty when no shop says.
   final String gender = '',
+  final ScentFamily? family,
   final PerfumeNotes? notes,
 }) extends Equatable {
   factory Perfume.fromJson(Map<String, dynamic> json) => Perfume(
@@ -20,6 +21,7 @@ class const Perfume({
     name: json['name'] as String,
     concentration: json['concentration'] as String,
     gender: json['gender'] as String,
+    family: ScentFamily.fromScento(json['family'] as String?),
     notes: switch (json['info']) {
       final Map<String, dynamic> info => PerfumeNotes.fromJson(info),
       _ => null,
@@ -27,15 +29,23 @@ class const Perfume({
   );
 
   /// The columns [Perfume.fromJson] reads.
-  static const columns = 'id, brand, name, gender, concentration, info';
+  static const columns =
+      'id, brand, name, gender, concentration, info, family:scent_family';
 
   @override
-  List<Object?> get props => [id, brand, name, concentration, gender, notes];
+  List<Object?> get props => [
+    id,
+    brand,
+    name,
+    concentration,
+    gender,
+    family,
+    notes,
+  ];
 }
 
 /// What it smells of, from Scento, credited with a link to [page].
 class const PerfumeNotes({
-  final ScentFamily? family,
   final List<String> top = const [],
   final List<String> heart = const [],
   final List<String> base = const [],
@@ -50,7 +60,6 @@ class const PerfumeNotes({
       _ => const [],
     };
     return PerfumeNotes(
-      family: ScentFamily.fromScento(json['family'] as String?),
       top: words('top'),
       heart: words('heart'),
       base: words('base'),
@@ -60,14 +69,10 @@ class const PerfumeNotes({
   }
 
   bool get isEmpty =>
-      family == null &&
-      top.isEmpty &&
-      heart.isEmpty &&
-      base.isEmpty &&
-      all.isEmpty;
+      top.isEmpty && heart.isEmpty && base.isEmpty && all.isEmpty;
 
   @override
-  List<Object?> get props => [family, top, heart, base, all, page];
+  List<Object?> get props => [top, heart, base, all, page];
 }
 
 /// "eau de parfum" as it is written on a box, in either language.

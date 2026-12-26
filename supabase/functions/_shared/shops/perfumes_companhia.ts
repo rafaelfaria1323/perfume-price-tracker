@@ -1,3 +1,5 @@
+import { familyOf } from "../families.ts";
+import { decodeEntities } from "../html.ts";
 import { offerTypeOf } from "../naming.ts";
 import {
   centsOf,
@@ -81,6 +83,17 @@ function parseHtml(html: string, url: string): ParsedPage {
   };
 }
 
+/** "Floral Feminino", in the tab called "Família Olfativa". */
+function familyOfTab(html: string): { family?: string } {
+  const [, tab] = html.match(
+    /<span[^>]*(data-index="\d+" data-tabset-id="[^"]+")[^>]*>\s*Fam(?:í|&iacute;)lia Olfativa\s*</,
+  ) ?? [];
+  // The tab's text has the numbers of its button, which comes first.
+  const said = tab && html.split(tab)[2]?.match(/^[^>]*>([^<]*)/)?.[1];
+  const family = said && familyOf(decodeEntities(said));
+  return family ? { family } : {};
+}
+
 /** What a size button answers. */
 function parseSize(body: string): ParsedPage {
   let product: unknown;
@@ -149,5 +162,7 @@ export const perfumesCompanhia: ShopAdapter = {
   origin,
   readList,
   parsePage: (body, url) =>
-    body.trimStart().startsWith("{") ? parseSize(body) : parseHtml(body, url),
+    body.trimStart().startsWith("{")
+      ? parseSize(body)
+      : { ...parseHtml(body, url), ...familyOfTab(body) },
 };

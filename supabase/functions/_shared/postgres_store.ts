@@ -68,6 +68,11 @@ export class PostgresStore implements Store {
     return row.id;
   }
 
+  async saveFamily(product: number, family: string): Promise<void> {
+    await this.#sql`
+      update public.shop_products set family = ${family} where id = ${product}`;
+  }
+
   async markFailed(product: number, unreadable: boolean): Promise<void> {
     await this.#sql`select public.mark_failed(${product}, ${unreadable})`;
   }

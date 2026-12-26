@@ -1,3 +1,4 @@
+import { familyIn } from "../families.ts";
 import { decodeEntities } from "../html.ts";
 import { parseName, sameHouse, squash } from "../naming.ts";
 import {
@@ -306,6 +307,7 @@ async function readList(get: Get, start: number) {
       ? [{
         url: `${origin}/products/${handle}`,
         name: `${read.name} ${LISTED_AS[first.offerType]}`.trim(),
+        ...familyIn(textOf(product.body_html), /famiglia olfattiva/i),
       }]
       : [];
   });
