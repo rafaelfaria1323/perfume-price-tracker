@@ -32,12 +32,10 @@ Delivery is to mainland Portugal: the cost, then the order it is free from.
    Portuguese, small, niche houses, mostly pre-orders.
 5. **Scentamor** is in use since 2026-12-26 (`sources.md`): German, 113 niche
    houses, Mind Games included.
-6. **Casa del Profumo** is the best next one for testers: 750 of them, the
-   big names and niche houses alike, and nothing against copying in its terms.
-   Its delivery page speaks only of Italy: **Rafael checks Portugal first**.
-7. **Arabic Parfums** has niche testers at good prices and delivers to Portugal
-   for 8.99 €, free from 99 €, but its terms forbid scraping: only with a
-   written yes.
+6. **Casa del Profumo** has 750 testers but delivers only in Italy (Rafael,
+   2026-12-26).
+7. **Arabic Parfums** has niche testers and delivers to Portugal, but its terms
+   forbid scraping, and Rafael chose not to ask for permission (2026-12-26).
 8. The other big sellers need more: Makeup, MyPerfumeShop and El Roble forbid
    copying; Worten and JD want permission; most of the others' terms are not
    read yet. Notino and Worten have affiliate programmes, but whether those
@@ -65,8 +63,8 @@ Delivery is to mainland Portugal: the cost, then the order it is free from.
 | Elnino Parfum | Czechia | Many; sold "not for personal use" (search) | ? | ? | No Portuguese site found |
 | Parfimo | Czechia | Yes (search) | ? Portugal not in the countries seen (search) | ? | No Portuguese site found |
 | **Acque Profumeria**, `acqueprofumeria.it` | Italy (Catania) | 184 in its list, nearly all in stock: "senza scatola", new and never used, such as Boss Bottled Night 100 ml at 59.90 €, 53.91 € with a Christmas discount taken off in the basket (read). 4.4 of 5 on Trustpilot; complaints of damaged bottles, and of testers not announced as such (users) | **20 € (Rafael)**. Its pages say 5.50 € for Italy and Europe, free from 60 € (70 € in its terms) (read); its checkout says otherwise | Its sale terms say nothing about it; robots.txt says product pages may be read (read) | **In use** (`sources.md`) |
-| **Casa del Profumo**, `www.casadelprofumo.it` | Luxembourg company, Italian site; returns go to a GLS depot in northern Italy (read, 2026-12-26) | 750 testers: Rabanne 1 Million 100 ml at 52.90 €, D&G Pour Homme 125 ml at 29.63 €, Acqua di Giò 100 ml at 56.21 €; its filters count 39 of Xerjoff, 10 of Creed, 3 of Initio, 2 of Nishane, 1 of Tom Ford and 1 of Mind Games (read, 2026-12-26). 4.5 of 5 from 1,455 reviews in a year, 4.1 in the last month (users, Trovaprezzi, search, 2026-12-26) | Its delivery page has only Italy's: 5.90 €, free from 99 €. Its terms foresee delivery abroad, with extra costs, and name no country (read, 2026-12-26). **Doubtful: Rafael confirms** | Its sale terms, read whole, say nothing about copying or programs: silence, not a permission; robots.txt leaves products and lists open (read, 2026-12-26) | Candidate, the best for testers if it delivers: barcode, price, stock, size, concentration and gender are all in its list pages (read, 2026-12-26) |
-| **Arabic Parfums**, `arabicparfums.com` | Spain | 77, of which 75 in stock: Xerjoff Erba Pura 100 ml at 179.99 €, Nishane Hacivat 100 ml at 179.99 €, Acqua di Parma, Penhaligon's, Orto Parisi, and many Al Haramain and Swiss Arabian (read, 2026-12-26). Mostly good reviews, on its `.es` address (users, Trustpilot, search, 2026-12-26) | 8.99 €, free from 99 €, 2 to 5 days (read, 2026-12-26) | **Forbidden**: its terms name scraping, and copying needs written permission (read, 2026-12-26), though robots.txt opens the pages | Written yes. The best one to write to |
+| **Casa del Profumo**, `www.casadelprofumo.it` | Luxembourg company, Italian site; returns go to a GLS depot in northern Italy (read, 2026-12-26) | 750 testers: Rabanne 1 Million 100 ml at 52.90 €, D&G Pour Homme 125 ml at 29.63 €, Acqua di Giò 100 ml at 56.21 €; its filters count 39 of Xerjoff, 10 of Creed, 3 of Initio, 2 of Nishane, 1 of Tom Ford and 1 of Mind Games (read, 2026-12-26). 4.5 of 5 from 1,455 reviews in a year, 4.1 in the last month (users, Trovaprezzi, search, 2026-12-26) | Its delivery page has only Italy's: 5.90 €, free from 99 €. Its terms foresee delivery abroad, with extra costs, and name no country (read, 2026-12-26). **Does not deliver to Portugal (Rafael, 2026-12-26)** | Its sale terms, read whole, say nothing about copying or programs: silence, not a permission; robots.txt leaves products and lists open (read, 2026-12-26) | None |
+| **Arabic Parfums**, `arabicparfums.com` | Spain | 77, of which 75 in stock: Xerjoff Erba Pura 100 ml at 179.99 €, Nishane Hacivat 100 ml at 179.99 €, Acqua di Parma, Penhaligon's, Orto Parisi, and many Al Haramain and Swiss Arabian (read, 2026-12-26). Mostly good reviews, on its `.es` address (users, Trustpilot, search, 2026-12-26) | 8.99 €, free from 99 €, 2 to 5 days (read, 2026-12-26) | **Forbidden**: its terms name scraping, and copying needs written permission (read, 2026-12-26), though robots.txt opens the pages | None: Rafael chose not to ask (2026-12-26) |
 | Near Store, `nearstore.com` | USA, by its terms (read, 2026-12-26) | 70, of which 43 in stock, older and cheaper names (read, 2026-12-26) | "Free on every product"; no country named (read, 2026-12-26) | "Unauthorized use is prohibited" (read, 2026-12-26) | Not worth it |
 | Sobelia, `www.sobelia.com` | ? The company is an LLC, sent by USPS, TNT or DHL (read, 2026-12-26) | Yes (read, 2026-12-26) | ? | Forbidden without written consent (read, 2026-12-26) | Not worth it |
 | **Franyu**, `franyu.es` | Spain (Plasencia) | Mostly testers and unboxed bottles, among 450+ products; some boxed ones and cosmetics too. Manifesto 90 ml at 109.90 €, with the batch codes and dates of its bottles (read). 4 of 5, only 3 reviews (users, Trustpilot) | "To all of Spain", says its contact page; other places and the cost only at the checkout; free from 200 € (read). **Doubtful: Rafael confirms** | Reproduction and commercial use need permission "when legally necessary"; robots.txt says product pages may be read (read) | Candidate: price and stock on the page (read) |
@@ -200,12 +198,11 @@ the price includes Portuguese VAT.
 1. **Che Profumo**: done.
 2. **My Origines**: done.
 3. **Rafael checks delivery to Portugal**, with one tester in the basket:
-   **Casa del Profumo first**, then Franyu and 1perfumery. Almacén de Perfumes Outlet has to be asked
+   Franyu, 1perfumery. Almacén de Perfumes Outlet has to be asked
    (its page gives an email and a telephone).
 4. **Acque Profumeria**: done.
 5. **Liberty Niche Boutique** and **Scentamor**: done.
-6. **Write to Arabic Parfums** for permission: niche testers, cheap delivery.
-   **Then to Makeup**: many testers, cheap delivery. The
+6. **Write to Makeup** for permission: many testers, cheap delivery. The
    Tabaccheria della Porta too, once Rafael has read its terms.
 7. **Affiliate networks, only if Rafael decides so**: `sources.md` leaves feeds
    for later and allows free sources only. They need an identity and a bank
