@@ -42,6 +42,7 @@ shops on 2026-12-26; the pages themselves were not read:
 | Arabic Parfums | Mostly good reviews (Trustpilot), for its `.es` address; number not noted | Probably fine |
 | Perfume's Club | Mixed: 4.5 of 5, 620 reviews of its Belgian site, 4.1, 217, of its Austrian one, 3.3, 51, of its American one (Trustpilot); Portal da Queixa has it near the bottom of its kind, with 3 of 10 complaints solved: slow refunds, wrong articles, one doubt about a scent | Known and large, but refunds can be slow |
 | Douglas | A large chain with shops in Portugal; 3.8 of 5, 126 reviews (Trustpilot); Portal da Queixa calls it "reasonable": articles missing, slow refunds, a customer service that does not answer | Good, but online orders have complaints |
+| Druni | A large Spanish chain; Portal da Queixa calls it "reasonable": it answers 93 % of the complaints and solves 62 %: articles missing or wrong, late orders, slow refunds, little help in Portuguese. No Trustpilot number found | Known and large, but online orders have complaints |
 | Almacén de Perfumes Outlet | 3.9 of 5, 6 reviews (Trustpilot); claims of fraud on ScamDoc, some perhaps about another shop | **Doubtful: switched off** |
 
 ## 2026-12-25: first check of five shops
@@ -486,3 +487,32 @@ most of its shops say, each counted once.
 - **Scent family** only when the shop names a single one: several come in the
   order of the alphabet.
 - **Delivery** is free from 35 €; the cost below that was not seen.
+
+## Druni (normal bottles, refills and gift sets), read on 2026-12-26
+
+`www.druni.pt`, the Portuguese site of a Spanish chain.
+
+- **Terms** forbid copying, passing on or using its contents without written
+  permission. They say nothing of programs. Read by Rafael's decision above, not
+  with the shop's permission.
+- **robots.txt** opens the products and names the sitemap, and closes the search,
+  the filters and the basket. None of those is asked for.
+- **List**: one sitemap has every address of the shop, some 39,000, and one
+  request a week reads it. An address is the name, the house, the strength and
+  for whom ("one-million-black-rabanne-eau-de-parfum-para-hombre"). The houses are
+  in the same sitemap ("marcas/rabanne"), so the reader knows where the name
+  ends and puts the house in front. A house that is not there stays at the end
+  of the name.
+- **Strength** comes from the address too. What it calls "perfume" is a parfum,
+  and so is a name that ends in "parfum" ("One Million Parfum"), which the shop
+  files under eau de parfum. "Le Parfum" is a name, and follows the address.
+- **Prices**, sizes, stock and barcodes are in the page's structured data, one
+  for each size. With a single size, only the page's title says it.
+- **The same perfume at two addresses** happens (an older bottle, or an article
+  entered again): both are read, and each shows its own prices.
+- **Gift sets** often do not say the size of the bottle.
+- **Left out**: hair and body mists, creams, babies' colognes, solid and home
+  perfumes, minis and calendars. Children's perfumes are in. Of Chanel's perfumes
+  the shop has two, both limited editions.
+- **Scent family**: the page names none in its data.
+- **Delivery**: 3.95 €, free from 25 €.
