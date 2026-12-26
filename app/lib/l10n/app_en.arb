@@ -48,6 +48,7 @@
   "freeDelivery": "free delivery",
   "withDelivery": "{price} + {delivery} delivery",
   "deliveryUnknown": "delivery cost unknown",
+  "notToIslands": "does not deliver to islands",
   "outOfStock": "Out of stock",
   "checkedNow": "Checked just now",
   "checkedMinutes": "Checked {count} min ago",

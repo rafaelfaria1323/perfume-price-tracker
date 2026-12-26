@@ -14,11 +14,12 @@ shops on 2026-12-26; the pages themselves were not read:
 |---|---|---|
 | Che Profumo | 4.9 of 5, over 500 reviews (Trustpilot); several say its testers are original | Good |
 | Scentamor | About 4.95 of 5, 284 reviews (Trusted Shops, which checked its identity) | Good |
+| ParfumGroup | 4.6 of 5, some 43,000 reviews (Trustpilot), and 4,239 on Trusted Shops, one of them about a lost parcel. ParfumGroup GmbH, Büdingen, HRB 9434, tax number shown (its own page) | Good |
 | Perfumes & Companhia | A known Portuguese chain; Portal da Queixa has complaints of late orders, and one doubt about authenticity | Good |
 | Primor | A large chain with shops; complaints of orders and refunds that never came (Trustpilot, Portal da Queixa) | Good, but deliveries can fail |
 | My Origines | Some 186,000 reviews (Trustpilot); mostly praised elsewhere, one complaint of a scam (Test-Achats) | Good, with complaints |
 | Acque Profumeria | 4.4 of 5, 352 reviews (Trustpilot), for its `.com` address: not confirmed that it is the same shop as the `.it` we read. Complaints of damaged bottles, and of testers not announced as such | Probably fine, with complaints |
-| Liberty Niche Boutique | No independent review found | Unproven |
+| Liberty Niche Boutique | No independent review found; Rafael has bought from it before (said on 2026-12-26) | Kept (Rafael) |
 | Almacén de Perfumes Outlet | 3.9 of 5, 6 reviews (Trustpilot); claims of fraud on ScamDoc, some perhaps about another shop | **Doubtful: switched off** |
 
 ## 2026-12-25: first check of five shops
@@ -216,6 +217,35 @@ houses.
   its Peau de Cuir.
 - **Testers**: none seen.
 - **Delivery** to Portugal: 12.90 €, free from 250 €, as its delivery page says.
+
+## ParfumGroup (designer, Arabic and niche), read on 2026-12-26
+
+`parfumgroup.de`, Germany. Added for the number of its perfumes: a dearer
+delivery only puts it lower in the list (Rafael).
+
+- **Terms**: nothing about reading, copying or programs. That is silence, not
+  a permission.
+- **robots.txt** opens the lists and the product pages to every program.
+- **List**: `/collections/parfum/products.json`, 2,810 products in stock in 12
+  requests and an empty one. It says every size, and what is in stock.
+- **Product page**: every size with its price, stock and barcode. On the 8
+  looked at, they agree with the list. Sold out, some have a price of 0 €.
+- **Taken**: some 2,730 perfumes; about 1,280 the app had already. More join
+  them by barcode once their pages are read: the shop adds years ("2021") and
+  "Pour Homme" where others do not.
+- **Sizes**: "Nachfüllpackung" is a refill, "Nachfüllbar" a bottle that can be
+  refilled. What a set holds is shown in the shop's German.
+- **Left out**: samples and miniatures under 10 ml, old versions ("Alte
+  Vision"), several bottles at one price, hair and home perfumes, products
+  that are only a gift set (mostly several perfumes), and "Hugo Boss Woman",
+  the same words as "Hugo Woman". Two perfumes called "Crème" are lost too,
+  which every shop's reader takes for a cream.
+- **For whom**: from its tags, unless the name says the opposite.
+- **Testers**: none.
+- **Delivery** to Portugal: 16.90 €, at the checkout (Rafael) and on its delivery
+  page; its shipping policy still says 9.99 €. Not to islands, which the app
+  says. Some products ("Gratis Versand") are said to make the order free;
+  whether abroad too is not known, so the 16.90 € are always counted.
 
 ## Almacén de Perfumes Outlet (testers), read on 2026-12-26: switched off
 

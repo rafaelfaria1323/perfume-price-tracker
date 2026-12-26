@@ -19,6 +19,7 @@ const shopNames = {
   'acque': 'Acque Profumeria',
   'liberty': 'Liberty Niche Boutique',
   'scentamor': 'Scentamor',
+  'parfumgroup': 'ParfumGroup',
   'almacen': 'Almacén de Perfumes',
 };
 
@@ -66,6 +67,9 @@ class const Offer({
 
   /// What the database writes in [contents] for a bottle without its cap.
   static const noCap = 'no cap';
+
+  /// Its delivery page leaves islands out.
+  bool get notToIslands => shopName == shopNames['parfumgroup'];
 
   /// What is paid: with delivery when that is known.
   int get amountCents => priceCents + (deliveryCents ?? 0);

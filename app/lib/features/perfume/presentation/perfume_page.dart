@@ -402,6 +402,8 @@ class const _OfferRow(final Offer offer, {required final bool cheapest})
                         deliveryText(strings, context.language, offer),
                         style: text.bodySmall,
                       ),
+                      if (offer.notToIslands)
+                        Text(strings.notToIslands, style: text.bodySmall),
                       Text(
                         checkedText(strings, offer.checkedAt, clock.now()),
                         style: text.bodySmall,

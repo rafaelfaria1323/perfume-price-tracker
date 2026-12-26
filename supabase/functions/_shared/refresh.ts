@@ -15,6 +15,7 @@ import { liberty } from "./shops/liberty.ts";
 import { cheProfumo } from "./shops/che_profumo.ts";
 import { myOrigines } from "./shops/my_origines.ts";
 import { perfumesCompanhia } from "./shops/perfumes_companhia.ts";
+import { parfumgroup } from "./shops/parfumgroup.ts";
 import { primor } from "./shops/primor.ts";
 import { scentamor } from "./shops/scentamor.ts";
 import type { Concentration, Gender, OfferType, ShopId } from "./types.ts";
@@ -107,6 +108,7 @@ const ADAPTERS: Record<ShopId, ShopAdapter> = {
   acque: acqueProfumeria,
   liberty,
   scentamor,
+  parfumgroup,
   almacen,
 };
 // An Edge Function may run 150 s; a page with all its sizes takes up to 40 s.

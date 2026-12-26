@@ -68,6 +68,20 @@ void main() {
     expect(find.text('Frasco'), findsOneWidget);
   });
 
+  testWidgets('a shop that leaves islands out says so', (tester) async {
+    await open(
+      tester,
+      saved: details(
+        offers: [
+          offer(1, shop: 'parfumgroup', delivery: 1690),
+          offer(2),
+        ],
+      ),
+      textScale: 2,
+    );
+    expect(find.text('não entrega nas ilhas'), findsOneWidget);
+  });
+
   testWidgets('a size and a type choose the offers; the label follows', (
     tester,
   ) async {

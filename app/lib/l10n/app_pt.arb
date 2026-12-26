@@ -107,6 +107,7 @@
     }
   },
   "deliveryUnknown": "portes desconhecidos",
+  "notToIslands": "não entrega nas ilhas",
   "outOfStock": "Esgotado",
   "checkedNow": "Verificado agora mesmo",
   "checkedMinutes": "Verificado há {count} min",

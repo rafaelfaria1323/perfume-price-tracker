@@ -34,11 +34,13 @@ Delivery is to mainland Portugal: the cost, then the order it is free from.
    Portuguese, small, niche houses, mostly pre-orders.
 5. **Scentamor** is in use since 2026-12-26 (`sources.md`): German, 113 niche
    houses, Mind Games included.
-6. **Casa del Profumo** has 750 testers but delivers only in Italy (Rafael,
+6. **ParfumGroup** is in use since 2026-12-26 (`sources.md`): German, 2,700
+   perfumes in stock, 16.90 € to Portugal (Rafael), no testers.
+7. **Casa del Profumo** has 750 testers but delivers only in Italy (Rafael,
    2026-12-26).
-7. **Arabic Parfums** has niche testers and delivers to Portugal, but its terms
+8. **Arabic Parfums** has niche testers and delivers to Portugal, but its terms
    forbid scraping, and Rafael chose not to ask for permission (2026-12-26).
-8. The other big sellers need more: Makeup, MyPerfumeShop and El Roble forbid
+9. The other big sellers need more: Makeup, MyPerfumeShop and El Roble forbid
    copying; Worten and JD want permission; most of the others' terms are not
    read yet. Notino and Worten have affiliate programmes, but whether those
    give a price list is known only after joining.
@@ -147,10 +149,10 @@ were seen, unless it says so.
 | Perfumerias.com | Spain | 4.95 €, free from 69 € (search) | ? | Bad reviews: 2.5 of 5 (search) |
 | easyCosmetic | Germany | 9.99 € (search) | ? | To check |
 | Parfum-Zentrum | Germany | 13.70 €, never free: the free delivery from 99 € is for Germany only (read) | ? | None directly: it refused our third page (403). No testers: it sells no display products (search) |
-| Parfumgroup | Germany | 13.90 € (search) | ? | To check |
+| **ParfumGroup**, `parfumgroup.de` | Germany (ParfumGroup GmbH, Büdingen, HRB 9434, tax number shown) | **16.90 €** at the checkout (Rafael, 2026-12-26) and on its delivery page; its shipping policy still says 9.99 € (both read, 2026-12-26). No free delivery abroad, but some products make the whole order free; not to islands; 3 to 5 days on one page, 5 to 7 on the other (read) | Its terms say nothing about copying or programs; robots.txt says products, lists and terms may be read (read, 2026-12-26) | **In use** (`sources.md`): 2,810 products in stock, sizes, prices and barcodes on the page. The two bottles compared were dearer with delivery (Boss Bottled Night 100 ml: 58.69 €, against 55.53 € at My Origines; Dior Homme Parfum 125 ml: 162.99 € before delivery, against 152.95 € at Primor), but a dearer shop does no harm. No testers |
 | Parfumdo | France | 15.80 €, free from 120 € (search) | ? | To check |
 | La Tua Profumeria | Italy | 20 € (search) | ? | To check |
-| Brasty | Czechia | ? Sells in 14 EU countries (search) | ? | To check |
+| Brasty | Czechia | ? Sells in 14 EU countries (search) | ? | Avoid, unless checked again ("Who sells") |
 | Incenza | France | ? | ? | To check |
 | Soperfumes, Newscent, Perfumes Árabes, CNobre, Loja Glamourosa, Dolce Care | Portugal | ? | ? | Named on Trustpilot (search) |
 | Mazzolari, `mazzolari.com` | Italy | ? Its site is in five languages, prices in dollars for us (read); a Parfumo user trusts it (users, 2021) | ? | Niche. To check |
@@ -184,6 +186,34 @@ Fapex, Loverte, Aromania, Flaconi.
 KuantoKusta compares prices of more than 1,000 Portuguese shops (search). It is
 a comparison site like ours, not a shop, and refused our request (403).
 
+## Who sells: what buyers say
+
+The shops that could still be added, searched on 2026-12-26 (Rafael asked). All
+of it is from a search engine's summaries: the review pages were not opened. A
+mark says how buyers felt, not that a perfume is genuine, and none of the
+complaints is proven. The shops in use are in `sources.md`. Shops not named here
+were not searched this time; the tables above have buyers' opinions of some.
+
+| Shop | Buyers say | So |
+|---|---|---|
+| ParfumGroup | 4.6 of 5, some 43,000 reviews (Trustpilot); 4,239 more on Trusted Shops | Good |
+| easyCosmetic | 4.8 of 5 (Trusted Shops, number not shown); 4.5, 239 reviews of its Belgian site (Trustpilot); one buyer doubts a perfume | Good, with one complaint |
+| Parfumdreams | 4.5 of 5, 49,310 reviews (erfahrungen.com); 3.5 to 4 on Trustpilot, by country; late or lost parcels | Good, but deliveries can fail |
+| Beauty The Shop | 4.3 of 5, 4,119 reviews (Trustpilot) | Good |
+| Newscent | 4.5 of 5, 350 reviews (Trustpilot); does not answer bad ones | Good |
+| Incenza | 4.2 of 5, 689 reviews (Trustpilot); 4.68, 585 (iGraal); complaints of its service | Good, with complaints |
+| Parfumdo | 4.61 of 5, 66 reviews (iGraal); one report of a fake (ScamDoc), which also warns of copies of its site | Probably fine; only `parfumdo.com` |
+| Tendance Parfums | 3.9 of 5, 319 reviews (Trustpilot); a parcel lost | Probably fine |
+| Druni | 4.5 of 5 in one article, source not given; complaints of lost online orders on GoWork, whose 2.4 from 60 ratings may include staff | Mixed |
+| Makeup | Late orders and slow refunds (Portal da Queixa); 6 reviews of its Portuguese site (Trustpilot) | Mixed |
+| Deloox | 3 of 5, some 6,000 reviews of its Dutch site, 4 to 4.5 on others (Trustpilot); some buyers say fake, others genuine | **Doubtful** |
+| Brasty | 2 of 5 on its German (636 reviews), Spanish (344) and Austrian (184) sites, 4 on its British one (29) (Trustpilot); some buyers on three of its sites say fake, others genuine | **Avoid, unless checked again** |
+| Tabaccheria della Porta, Tester Parfum, profumitester.it, venditatesterprofumi.com, Perfumerías Chic, E-Glamour, Perfumeria.pl | Nothing found. They sell testers, where copies are most feared | **Unproven** |
+| Profumi Tester Online | Mostly good reviews (Trustpilot, seen before; number not noted). Sells testers | Probably fine |
+| Coloniastock | 4.7 of 5, some 35 reviews (Trustpilot, seen before). Sells testers | Good, but few reviews |
+| Soperfumes | Named on Trustpilot, no mark found | Unproven |
+| Perfumário, Essensio, Don Perfume, Perfumes París, La Tua Profumeria | Nothing found | Unproven |
+
 ## Buying from outside the EU
 
 Since 2026-07-01 the EU charges 3 € of customs duty per item on parcels worth
@@ -201,9 +231,10 @@ the price includes Portuguese VAT.
 2. **My Origines**: done.
 3. **Almacén de Perfumes Outlet**: built, then switched off.
 4. **Acque Profumeria**: done.
-5. **Liberty Niche Boutique** and **Scentamor**: done.
-6. **Write to Makeup** for permission: many testers, cheap delivery. The
-   Tabaccheria della Porta too, once Rafael has read its terms.
+5. **Liberty Niche Boutique**, **Scentamor** and **ParfumGroup**: done.
+6. **Write to Makeup** for permission: many testers, cheap delivery, but mixed
+   reviews ("Who sells"). The Tabaccheria della Porta too, once Rafael has read
+   its terms and something is known of its buyers.
 7. **Affiliate networks, only if Rafael decides so**: `sources.md` leaves feeds
    for later and allows free sources only. They need an identity and a bank
    account. Awin has Worten, Parfumdreams and Primor, and takes a small deposit
@@ -253,3 +284,7 @@ A third search, on 2026-12-26, for more testers: 23 searches in eight
 languages, then up to 8 pages of five shops, in the same way, and 9 of Almacén de
 Perfumes Outlet once Rafael knew that it delivers. Nothing usable
 came up for Greece, Poland or the Baltic countries.
+
+On the same day, 22 searches for what buyers say of the shops that could still be
+added ("Who sells"). No page was opened. Then some 40 pages
+of ParfumGroup, one at a time and after its robots.txt.
