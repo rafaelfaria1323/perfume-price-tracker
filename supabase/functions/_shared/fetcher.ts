@@ -14,6 +14,7 @@ const ORIGINS: Record<Source, string> = {
   liberty: "https://libertynicheboutique.com",
   scentamor: "https://www.scentamor.de",
   parfumgroup: "https://parfumgroup.de",
+  parfumdreams: "https://www.parfumdreams.pt",
   almacen: "https://www.almacendeperfumesoutlet.com",
   scento: "https://www.scento.com",
 };

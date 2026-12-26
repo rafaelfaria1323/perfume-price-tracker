@@ -2,6 +2,13 @@
 
 Rule: before anything reads a source regularly, its access is checked and
 recorded here. robots.txt is not permission; the terms of use decide.
+Read the legal notice too (Impressum, "aviso legal", "ficha técnica"): Parfumdreams
+and easyCosmetic limit copying there, not in their terms. Looked for again at the
+shops in use on 2026-12-26: those of ParfumGroup and Liberty forbid nothing, Che
+Profumo's is empty, and Primor, Perfumes & Companhia, My Origines and Acque
+Profumeria link to none on the pages looked at. Scentamor's is closed to programs:
+Rafael read it that day, and it says nothing about copying. All this is silence,
+not a permission.
 
 ## Who sells: checked before a shop is built
 
@@ -15,6 +22,7 @@ shops on 2026-12-26; the pages themselves were not read:
 | Che Profumo | 4.9 of 5, over 500 reviews (Trustpilot); several say its testers are original | Good |
 | Scentamor | About 4.95 of 5, 284 reviews (Trusted Shops, which checked its identity) | Good |
 | ParfumGroup | 4.6 of 5, some 43,000 reviews (Trustpilot), and 4,239 on Trusted Shops, one of them about a lost parcel. ParfumGroup GmbH, Büdingen, HRB 9434, tax number shown (its own page) | Good |
+| Parfumdreams | 4.5 of 5, 49,310 reviews (erfahrungen.com); 3.5 to 4 on Trustpilot, by country; late or lost parcels. Parfümerie Akzente GmbH, Heilbronn, HRB 581012 (its own page) | Good, but deliveries can fail |
 | Perfumes & Companhia | A known Portuguese chain; Portal da Queixa has complaints of late orders, and one doubt about authenticity | Good |
 | Primor | A large chain with shops; complaints of orders and refunds that never came (Trustpilot, Portal da Queixa) | Good, but deliveries can fail |
 | My Origines | Some 186,000 reviews (Trustpilot); mostly praised elsewhere, one complaint of a scam (Test-Achats) | Good, with complaints |
@@ -246,6 +254,43 @@ delivery only puts it lower in the list (Rafael).
   page; its shipping policy still says 9.99 €. Not to islands, which the app
   says. Some products ("Gratis Versand") are said to make the order free;
   whether abroad too is not known, so the 16.90 € are always counted.
+
+## Parfumdreams (designer and niche), read on 2026-12-26
+
+`www.parfumdreams.pt`, Germany, with a Portuguese site. Added for the number of
+its perfumes and its cheap delivery.
+
+- **Terms**: nothing about reading, copying or programs. Its **legal notice**
+  ("Impresso") does: copying is allowed only "para fins pessoais"; any other
+  processing, duplication or distribution needs consent, and so does copying
+  "para fins comerciais". Rafael knows this wording and decided on 2026-12-26
+  that this app, a personal project, may read it. **That is his reading, not the
+  shop's permission.** If the app is ever opened to more people or earns
+  money, ask the shop first or switch it off.
+- **robots.txt** opens the lists, their pages (`?p=`) and the products; it closes
+  the filters, the search and the account pages, which are never asked for.
+- **List**: perfumes for women and for men and their gift sets, 30 products a
+  page: 113 requests, about 15 minutes a week. Only what is in stock. The
+  sitemap has some 3,000 addresses, sold out ones too, but they do not say
+  which version of a perfume they are.
+- **Product page**: every size with its price and stock, most with a barcode.
+- **Taken**: some 2,190 products. About half have a name the app had already;
+  more join by barcode once their pages are read.
+- **Names**: a range and a version. Both make the name ("Irresistible", "Very
+  Floral"), unless the range only groups perfumes ("Les Males", "Le Male").
+  `parfumdreams.ts` holds those ranges, the houses that work so throughout
+  (Montale, Mancera, Nishane...) and the few names the shop translates ("Linda
+  gardénia" for "Gorgeous Gardenia").
+- **Price**: the one everybody pays. Not counted: the lower one of its
+  PREMIUM club, nor codes shown on the page.
+- **Left out**: under 10 ml, sets of several perfumes or of small ones to try,
+  sets that do not say what they hold, hair and home perfumes, products that
+  do not say which perfume they are ("Classic Collection"), and those that give
+  no concentration in words we know.
+- **For whom**: from its section, when that says it.
+- **Testers**: none found.
+- **Delivery** to Portugal: 5.95 €, free from 49 €, by GLS in 5 to 6 working days,
+  as its delivery page says. It says nothing about islands.
 
 ## Almacén de Perfumes Outlet (testers), read on 2026-12-26: switched off
 

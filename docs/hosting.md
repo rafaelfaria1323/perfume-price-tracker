@@ -39,7 +39,8 @@ Never paste these in a chat, an issue or a file: the repository may be public.
    takes seconds, Acque Profumeria about 1 minute (7 pages), Che Profumo about
    2 (18 pages), Perfumes & Companhia about 5 (21 pages), My Origines about
    20 (118 pages), Liberty Niche Boutique about 12 (some 100 pages),
-   Scentamor under 1 (7 pages) and ParfumGroup about 2 (13 pages), politely.
+   Scentamor under 1 (7 pages), ParfumGroup about 2 (13 pages) and
+   Parfumdreams about 15 (113 pages), politely.
    It is done when each answers `"next":null`.
 
 ## 4. Cloudflare Pages (stage 2)
@@ -74,6 +75,7 @@ including the key pair for notifications, which it makes once.
 | every day, 05:00 to 07:50 | the followed perfumes' prices |
 | every day, 08:05 | the alerts, and from 08:10 their notifications |
 | Mondays, 03:00 | Primor's list |
+| Mondays, 04:00 | Parfumdreams' lists |
 | Tuesdays, 03:00 | Acque Profumeria's list |
 | Wednesdays, 03:00 | Perfumes & Companhia's list |
 | Thursdays, 03:00 | Liberty Niche Boutique's list |
