@@ -42,7 +42,8 @@ Delivery is to mainland Portugal: the cost, then the order it is free from.
    forbid scraping, and Rafael chose not to ask for permission (2026-12-26).
 9. **Mister Tester** is the only new name worth a look from the fourth search:
    Italian, testers, says it sends to Europe. Rafael looks at its checkout for
-   Portugal first; some buyers call its testers diluted ("The fourth search").
+   Portugal first. Most buyers say genuine, but one calls its testers diluted
+   and another suspects copies ("The fourth search").
 10. The other big sellers need more: Makeup, MyPerfumeShop and El Roble forbid
    copying; Worten and JD want permission; most of the others' terms are not
    read yet. Notino and Worten have affiliate programmes, but whether those
@@ -112,21 +113,24 @@ The reasons are what we read or what buyers wrote. None of it is proven.
 
 ### The fourth search, 2026-12-26
 
-All from a search engine's summaries, except Fragrance.com, whose pages were read.
+All from a search engine's summaries, except that Fragrance.com has closed,
+which was read. What buyers wrote is not proven.
 
 | Shop | Country | Testers | Delivery to Portugal | So |
 |---|---|---|---|---|
 | **Mister Tester**, `profumigrandimarchi.it` | Italy | Its trade. 4.1 of 5, some 1,070 reviews, most of them 4 to 6 years old (Trustpilot); most say genuine, one calls four testers diluted, another suspects copies | "In Italy and in Europe"; the cost to Portugal not found; buyers call the 7 € in Italy dear | **Rafael looks at its checkout**, then its terms |
-| Fragrance.com Europe, `eu.fragrance.com` | Netherlands, of FragranceNet | A section of its own | Was 7.95 €, free from 75 € | **Closed**: every page says that it no longer sells in Europe (read) |
+| Fragrance.com Europe, `eu.fragrance.com` | Netherlands, of FragranceNet | A section of its own | Was 7.95 €, free from 75 € (search) | **Closed**: the pages read say that it no longer sells in Europe (read) |
 | Parfumerie.nl | Netherlands | Some; 4.8 of 5 (Trustpilot) | Sends only within the Netherlands | None |
 | Profi-Parfemy, `profi-parfemy.cz` | Czechia | Many; 97 % (Zboží.cz), 4.6 of 5 from 10,591 reviews on its own page | Only Czech delivery seen | None, unless it turns out to send abroad |
 | Coolpriser | Denmark, with sites for the Netherlands and the Nordic countries | A section | No Portuguese site or delivery found; 3.5 to 4 of 5, by country (Trustpilot) | None |
 | Parfumdeo, `parfumdeo.nl` | Netherlands | None found | 14.95 € | Leave out: most of 47 reviews are unhappy, some doubt its perfumes (Trustpilot) |
 | Misterparfum | ? French site, sends by DHL | Yes | ? | Leave out: some orders never came, some call it a scam (Trustpilot) |
 | 1Parfum.fr | Poland | A section, lesser-known houses | All the EU | Leave out: its front page calls itself "dupe parfum" |
-| Golden Fox, `goldenfox.nl` | Netherlands | "Testers" up to 3 free with an order, so samples | Europe 5.95 € | Leave out: has an "inspired" collection, not the brands' perfume |
-| Tester Parfum, `testerparfum.it` | Italy | Yes | ? | Leave out: a buyer says copies, paid only on delivery (Trustpilot) |
-| PerfumyiTestery, Testerowo, Testery-perfum.pl | Poland | Yes | ? | Leave out: orders not sent, or said to be copies (Opineo, Ceneo) |
+| Golden Fox, `goldenfox.nl` | Netherlands | "Testers", up to 3 sent free: probably samples | Europe 5.95 € | Leave out: sells an "inspired" collection, which is not the brands' perfume |
+| Tester Parfum, `testerparfum.it` | Italy | Yes | ? | Leave out: the one review found says that it sells copies and that one can only pay on delivery (Trustpilot) |
+| PerfumyiTestery | Poland | Yes | ? | Mixed: one order never sent, another buyer happy five times (Opineo). Not checked further |
+| Testerowo, `testerowo.eu` | Poland | Yes | ? | Leave out: some buyers say copies, others praise it (Ceneo) |
+| Testery-perfum.pl (not `testery-perfumy.pl`, above) | Poland | Yes | ? | Leave out: several say copies or a scam, 2010 to 2022 (Opineo) |
 | Fragrance Testers, Perfume Testers, Tester Perfumes | United Kingdom | Yes | The last sends only within the country | None: 1.6 and 2.5 of 5 for the first two (Trustpilot) |
 
 Seen by name only: 1banpresents, Las Fragancias, Quasar Product, AlHimyan,
@@ -257,10 +261,12 @@ the price includes Portuguese VAT.
 3. **Almacén de Perfumes Outlet**: built, then switched off.
 4. **Acque Profumeria**: done.
 5. **Liberty Niche Boutique**, **Scentamor** and **ParfumGroup**: done.
-6. **Write to Makeup** for permission: many testers, cheap delivery, but mixed
+6. **Mister Tester**: Rafael looks at its checkout for Portugal; then its terms
+   and recent reviews.
+7. **Write to Makeup** for permission: many testers, cheap delivery, but mixed
    reviews ("Who sells"). The Tabaccheria della Porta too, once Rafael has read
    its terms and something is known of its buyers.
-7. **Affiliate networks, only if Rafael decides so**: `sources.md` leaves feeds
+8. **Affiliate networks, only if Rafael decides so**: `sources.md` leaves feeds
    for later and allows free sources only. They need an identity and a bank
    account. Awin has Worten, Parfumdreams and Primor, and takes a small deposit
    (its pages say 1 € or £5) that comes back with the first payment for sales,
