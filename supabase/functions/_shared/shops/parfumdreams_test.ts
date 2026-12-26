@@ -371,3 +371,100 @@ Deno.test("Parfumdreams: from list to list, and past one that is gone", async ()
     PageNotUnderstood,
   );
 });
+
+Deno.test("Parfumdreams: a barcode of 12 digits is one too", () => {
+  const american = sizes.replace(
+    '"gtin13": "3614272648401"',
+    '"gtin12": "022548445563"',
+  );
+  const { offers } = parfumdreams.parsePage(american, libre);
+  assertEquals(offers[0].gtin, "0022548445563");
+});
+
+Deno.test("Parfumdreams: different perfumes stay apart", () => {
+  const classic = ["Baldessarini", "Perfumes para homem", "Classic", ""];
+  assertEquals(
+    named([...classic, "Eau de Cologne Spray"]),
+    "Baldessarini Classic, eau de cologne, m, bottle",
+  );
+  assertEquals(
+    named([...classic, "Eau de Cologne Spray Concentré"]),
+    "Baldessarini Classic Concentree, eau de cologne, m, bottle",
+  );
+  assertEquals(
+    named([
+      "Jean Paul Gaultier",
+      "",
+      "Scandal",
+      "Scandal Absolu",
+      "Spray Parfum Concentré",
+    ]),
+    "Jean Paul Gaultier Scandal Absolu, parfum, , bottle",
+  );
+  // Three scents, and the shop does not say which is which.
+  assertEquals(
+    named(["Otto Kern", "", "Royal Addiction", "", "Eau de Parfum Spray"]),
+    null,
+  );
+});
+
+Deno.test("Parfumdreams: Clinique's Perfume Spray is an Eau de Parfum", () => {
+  assertEquals(
+    named(["Clinique", "Aroma", "Happy", "", "Perfume Spray"]),
+    "Clinique Happy, eau de parfum, , bottle",
+  );
+});
+
+Deno.test("Parfumdreams: a word both parts say is said once", () => {
+  const cases: [string[], string][] = [
+    [
+      ["Versace", "", "Eros Energy", "Energy", "Eau de Parfum Spray"],
+      "Versace Eros Energy, eau de parfum, , bottle",
+    ],
+    [[
+      "Hugo Boss",
+      "",
+      "BOSS Bottled",
+      "Bottled Beyond",
+      "Eau de Toilette Intense",
+    ], "Hugo Boss Bottled Beyond Intense, eau de toilette, , bottle"],
+    [[
+      "Moschino",
+      "",
+      "Toy 2 Bubble Gum",
+      "Pastilha elástica",
+      "Eau de Toilette Spray",
+    ], "Moschino Toy 2 Bubble Gum, eau de toilette, , bottle"],
+    [[
+      "MUGLER",
+      "",
+      "Alien",
+      "Extraintense",
+      "Eau de Parfum Spray Intense - recarregável",
+    ], "Mugler Alien Extraintense, eau de parfum, , bottle"],
+  ];
+  for (const [said, name] of cases) assertEquals(named(said), name);
+});
+
+Deno.test("Parfumdreams: a private collection is a name, a section a gender", () => {
+  assertEquals(
+    named([
+      "Estée Lauder",
+      "Fragrâncias de mulher",
+      "Private Collection",
+      "",
+      "Eau de Parfum Spray",
+    ]),
+    "Estee Lauder Private Collection, eau de parfum, w, bottle",
+  );
+  assertEquals(
+    named([
+      "SISLEY",
+      "Fragrâncias",
+      "Fragrâncias de mulher",
+      "Soir d'Orient",
+      "Eau de Parfum Spray",
+    ]),
+    "Sisley Soir Dorient, eau de parfum, w, bottle",
+  );
+});

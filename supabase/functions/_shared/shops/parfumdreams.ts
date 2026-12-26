@@ -36,7 +36,7 @@ const houseOf = (brand: string) => HOUSES[brand] ?? brand;
 // "Aqua Allegoria" and "Florabloom". Mostly both make the name. These ranges
 // only group perfumes that have names of their own.
 const ONLY_A_SHELF = new RegExp(
-  "collection|cole[cç][aã]o|collector|fragr[aâ]ncias|^perfumes (?:para|unissexo)|" +
+  "(?<!^private )collection|cole[cç][aã]o|collector|fragr[aâ]ncias|^perfumes (?:para|unissexo)|" +
     "classics$|classiques|^cl[aá]ssico$|l[eé]gendaires|mythiques|mati[eè]res|" +
     "^air, sea|^le nobili$|^signatures of the sun$|^as mulheres$|^les males$|^emporio armani you$|" +
     "^les (?:compositions|eaux|essences|fleurs|fra[iî]cheurs|[eé]l[eé]ments)|trilogy$|" +
@@ -60,8 +60,9 @@ const ONLY_SHELVES = new Set([
   "Valjues",
 ].map((house) => house.toLowerCase()));
 
-/** Groups of those houses too, where no version says which perfume it is. */
-const NOT_A_NAME = /^(?:prestige|murano exclusiv|clean & silky)$/i;
+/** Groups too, where no version says which perfume it is. */
+const NOT_A_NAME =
+  /^(?:prestige|murano exclusiv|clean & silky|royal addiction)$/i;
 
 /** Names the shop translated, or writes in its own way. */
 const TRANSLATED: [RegExp, string][] = [
@@ -104,11 +105,12 @@ const CONCENTRATIONS: [RegExp, string][] = [
 ]);
 const INTENSE = /(?<!\p{L})intens[aeo](?!\p{L})/giu;
 /** To a name that says how strong it is the shop's "Intense" adds nothing. */
-const HOW_STRONG = /(?<!\p{L})(?:le parfum|elixir|absolue?|intens\w*)$/iu;
+const HOW_STRONG =
+  /(?<!\p{L})(?:le parfum|elixir|absolue?|(?:extra)?intens\w*)$/iu;
 
 /** The bottle, not the perfume. */
 const FORMAT =
-  /(?<!\p{L})(?:em\s+)?(?:spray|spary|vaporisateur|flakon|concentração\s+de|recarreg[aá]ve(?:l|is)|refillable|nachf[uü]llbar|concentr[eé]e?|gift\s+box|edi[cç][aã]o\s+limitada|limited\s+edition)(?!\p{L})/giu;
+  /(?<!\p{L})(?:em\s+)?(?:spray|spary|frasco\s+grandes\s+quantidades|vaporisateur|flakon|concentração\s+de|recarreg[aá]ve(?:l|is)|refillable|nachf[uü]llbar|concentr[eé]e?|gift\s+box|edi[cç][aã]o\s+limitada|limited\s+edition)(?!\p{L})/giu;
 const REFILL = /(?<!\p{L})(?:recarga|refill)(?!\p{L})/iu;
 const A_SET =
   /(?<!\p{L})(?:(?:gift|holiday|spring)\s+set|geschenkset|set|kit|bundle|pacote|conjunto.*)(?!\p{L})/iu;
@@ -152,6 +154,19 @@ const repeats = (version: string, range: string) =>
   (range.length > 3 && wordsOf(range)[0].length > 3 &&
     wordsOf(version)[0] === wordsOf(range)[0]);
 
+/** The version without the words the range ends with: "Energy" of "Eros Energy",
+ * "Bottled Beyond" of "Boss Bottled". */
+function withoutOverlap(range: string, version: string): string {
+  const [before, words] = [wordsOf(range), version.split(" ")];
+  for (let n = words.length; n > 0; n--) {
+    const same = wordsOf(words.slice(0, n).join(" ")).join(" ");
+    if (same && before.slice(-n).join(" ") === same) {
+      return words.slice(n).join(" ");
+    }
+  }
+  return version;
+}
+
 /** The product in the words parseName() knows; null when it is no perfume, or
  * the shop does not say which one. */
 export function listedName(said: Said): string | null {
@@ -174,6 +189,10 @@ export function listedName(said: Said): string | null {
   }))
     .find(({ at }) => at);
   if (!found) return null;
+  // Its "Perfume Spray" is what every other shop calls an Eau de Parfum.
+  if (said.house === "Clinique" && found.is === "Parfum") {
+    found.is = "Eau de Parfum";
+  }
 
   const house = houseOf(said.house);
   const [range, version] = [said.range, said.version].map((text) =>
@@ -200,10 +219,15 @@ export function listedName(said: Said): string | null {
     repeats(which, range);
   const name = [
     which && grouped ? "" : range,
-    which,
+    grouped ? which : withoutOverlap(range, which),
     which === more ? "" : more,
+    // Of a cologne, another perfume: elsewhere only how it is sold.
+    found.is === "Eau de Cologne" && /concentr[eé]/i.test(text)
+      ? "Concentree"
+      : "",
   ]
     .filter(Boolean).join(" ");
+  const forWhom = `${said.line} ${said.range}`;
   const intense = text.search(INTENSE) >= 0 && !HOW_STRONG.test(name);
   return [
     house,
@@ -211,9 +235,9 @@ export function listedName(said: Said): string | null {
     found.is,
     intense ? "Intense" : "",
     set ? "coffret" : REFILL.test(said.article) ? "refill" : "",
-    FOR_HER.test(said.line)
+    FOR_HER.test(forWhom)
       ? "para mulher"
-      : FOR_HIM.test(said.line)
+      : FOR_HIM.test(forWhom)
       ? "para homem"
       : "",
   ].filter(Boolean).join(" ").replace(/\s+/g, " ");
@@ -294,7 +318,7 @@ function parsePage(html: string, url: string) {
     if (!sku) throw new PageNotUnderstood("a size without a reference");
     return [{
       sku,
-      gtin: gtinOf(variant.gtin13),
+      gtin: gtinOf(variant.gtin13) ?? gtinOf(variant.gtin12),
       ...size,
       priceCents: centsOf(offer.price, offer.priceCurrency),
       inStock: inStock(offer.availability),
