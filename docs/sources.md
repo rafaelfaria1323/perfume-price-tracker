@@ -434,7 +434,7 @@ most of its shops say, each counted once.
   the filters and a list's second page. None of those is asked for.
 - **List**: the houses come from its sitemap of perfumes (209 of them), then a
   page for each, once a week. A page shows at most 56 products: the 8 houses with
-  that many are also read for women and for men, some 225 requests in all. What a
+  that many are also read for women and for men, some 225 pages in all, and the sitemap once in each call. What a
   house has beyond 56 for women or for men is not seen (Guerlain, Saphir).
   Of some 3,500 products the app takes some 2,930, 180 of them gift sets.
 - **Names** are partly translated by a machine ("água doce" for "agua fresca"),
