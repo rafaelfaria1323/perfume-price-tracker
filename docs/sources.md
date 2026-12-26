@@ -143,6 +143,33 @@ checkout (2026-12-25).
   says 5.50 €, free from 60 €, for Italy and Europe alike; the checkout is what
   counts.
 
+## Liberty Niche Boutique (niche houses), read on 2026-12-26
+
+`libertynicheboutique.com`, Portugal. Added for the niche houses the others
+lack: Amouage, Initio, Maison Crivelli, Maison Francis Kurkdjian, Kilian.
+
+- **Terms**: they say nothing about reading, copying or programs. That is
+  silence, not a permission.
+- **robots.txt** opens the product pages and the list to every program.
+- **List**: `/products.json`, 104 products, 77 of them for sale. It does not say
+  the concentration, and an extrait is another perfume than the eau de parfum.
+  The product page does, so once a week the page of each one for sale is read
+  too: about 100 requests, some 12 minutes.
+- **Product page**: size, price, barcode and stock. On all 104, what the app
+  reads agrees with the list.
+- **Pre-orders**: 61 of the 68 the app takes. The shop orders them only once
+  they are bought: about 15 working days, it says. The app shows
+  "Pré-encomenda" wherever it shows their price, alerts and notifications too.
+- **Testers**: "Unboxed" is the same bottle without its box, new, full and with
+  its cap. 1 for sale on that day.
+- **Left out**: 8 whose page says only "Perfumes & Colognes", which does not
+  tell the concentration (Xerjoff Naxos and Alexandria II, three Orto Parisi,
+  two Byredo, Amouage Outlands), and Borntostandout Black Crème, which reads
+  like a cream.
+- **Delivery** to Portugal: 8.45 €, free from 250 €. Its product pages say 8.45 €
+  up to 249.99 € and nothing at 259.99 €; the 250 € is read from that. Not
+  checked at its checkout.
+
 ## Scento (perfume information), read on 2026-12-25
 
 Free, no key, 1,600+ perfumes, notes included. The terms allow looking things

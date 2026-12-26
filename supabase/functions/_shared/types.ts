@@ -1,4 +1,10 @@
-export type ShopId = "primor" | "pc" | "cheprofumo" | "myorigines" | "acque";
+export type ShopId =
+  | "primor"
+  | "pc"
+  | "cheprofumo"
+  | "myorigines"
+  | "acque"
+  | "liberty";
 
 export type OfferType = "bottle" | "tester" | "gift_set" | "refill";
 

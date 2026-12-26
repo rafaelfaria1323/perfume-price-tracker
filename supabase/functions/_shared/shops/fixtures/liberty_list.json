@@ -1,0 +1,68 @@
+{
+ "products": [
+  {
+   "id": 16136328937812,
+   "title": "Maison Francis Kurkdjian Grand Soir",
+   "handle": "maison-francis-kurkdjian-grand-soir",
+   "vendor": "Maison Francis Kurkdjian",
+   "product_type": "Perfume",
+   "tags": [
+    "familia-amadeirado",
+    "ocasiao-especial",
+    "ocasiao-noite",
+    "pre-encomenda"
+   ],
+   "variants": [
+    {
+     "id": 59005527327060,
+     "title": "70 ml",
+     "sku": "MFK-GRAND-SOIR-70-PRE",
+     "available": true,
+     "price": "199.99"
+    }
+   ]
+  },
+  {
+   "id": 15604544766292,
+   "title": "Nishane Wülong Chá - Unboxed",
+   "handle": "nishane-wulong-cha-extrait-unboxed",
+   "vendor": "Nishane",
+   "product_type": "Perfume",
+   "tags": [
+    "envio-24h",
+    "ocasiao-dia-a-dia",
+    "ocasiao-trabalho"
+   ],
+   "variants": [
+    {
+     "id": 56461781664084,
+     "title": "100 ml",
+     "sku": "NISHANE-WULONG-CHA-EXTRAIT-100-T",
+     "available": false,
+     "price": "169.99"
+    }
+   ]
+  },
+  {
+   "id": 15612809019732,
+   "title": "Xerjoff XJ 1861 Naxos",
+   "handle": "xerjoff-naxos",
+   "vendor": "Xerjoff",
+   "product_type": "Perfume",
+   "tags": [
+    "envio-24h",
+    "ocasiao-especial",
+    "ocasiao-noite"
+   ],
+   "variants": [
+    {
+     "id": 56480511361364,
+     "title": "100ml",
+     "sku": "XERJOFF-NAXOS-100-S",
+     "available": true,
+     "price": "174.99"
+    }
+   ]
+  }
+ ]
+}

@@ -47,6 +47,8 @@
   "bottle": "Frasco",
   "tester": "Tester",
   "noCap": "Sem tampa",
+  "preOrder": "Pré-encomenda",
+  "preOrderNote": "Demora semanas a chegar: a loja só o encomenda depois da compra.",
   "giftSet": "Conjunto",
   "refill": "Recarga",
   "size": "{ml} ml",

@@ -12,6 +12,7 @@ How each fact is known:
 - **users**: what buyers wrote in a forum or a review, with where. One person's
   experience, often years old: it warns or reassures, it proves nothing.
 - **Rafael**: checked by Rafael at the shop's checkout, on 2026-12-25.
+- **2026-12-26** beside one of these: known since then, not the day before.
 - **?**: not known. It never means "no".
 
 Delivery is to mainland Portugal: the cost, then the order it is free from.
@@ -27,9 +28,11 @@ Delivery is to mainland Portugal: the cost, then the order it is free from.
    delivery to Portugal for 20 € (Rafael).
 3. **Franyu** and **Almacén de Perfumes Outlet**, both Spanish, come after it,
    if they deliver at all: Franyu's contact page speaks only of Spain.
-4. **Liberty Niche Boutique** is a small candidate: Portuguese, niche
-   brands, 7 unboxed bottles. The one opened was sold out.
-5. The other big sellers need more: Makeup, MyPerfumeShop and El Roble forbid
+4. **Liberty Niche Boutique** is in use since 2026-12-26 (`sources.md`):
+   Portuguese, small, niche houses, mostly pre-orders.
+5. **Scentamor** is the best next one for niche houses, Mind Games included:
+   113 houses, delivery to Portugal for 12.90 €. Rafael reads its terms first.
+6. The other big sellers need more: Makeup, MyPerfumeShop and El Roble forbid
    copying; Worten and JD want permission; most of the others' terms are not
    read yet. Notino and Worten have affiliate programmes, but whether those
    give a price list is known only after joining.
@@ -42,7 +45,7 @@ Delivery is to mainland Portugal: the cost, then the order it is free from.
 | Makeup, `makeupstore.pt` | Poland, Portuguese site | Many, designer and niche; several seen were sold out (search) | Home 4.90 €, free from 25 €; pickup 2.50 €, free from 19 € (read) | Forbidden, rules 12.7 and 13.3 (read); a product page came back empty, as robot checks do | Written yes |
 | Notino, `notino.pt` | Czechia, Portuguese site | Some, on its Spanish site; those seen were sold out (search) | ? | Not read; the site refuses programs (403) | Affiliate programme on CJ (search); one directory lists a feed (search) |
 | Worten marketplace, `worten.pt` | Portugal | At least one, from a partner shop; how many is unknown (read) | Depends on the seller | Texts and images need its permission (read) | Affiliate programme on Awin (read); feed ? |
-| Liberty Niche Boutique | Portugal | Few: 7 of 105 products are "unboxed", new and full; the one opened was sold out (read) | 1 to 2 working days in stock, about 15 for its many pre-orders (read); cost ? | Its terms say nothing about it; robots.txt says product pages may be read (read) | Candidate for direct reading |
+| **Liberty Niche Boutique** | Portugal | Few: 1 unboxed bottle for sale (read, 2026-12-26) | 8.45 €, free from 250 € (read on its product pages, 2026-12-26); 1 to 2 working days in stock, about 15 for its many pre-orders (read) | Its terms say nothing about it; robots.txt says product pages may be read (read) | **In use** (`sources.md`) |
 | MyPerfumeShop | Australia; ships from Sydney, Auckland or Dubai (read) | Many, 75 pages (read) | Delivers (read), but Portugal's cost is not listed (Cyprus: 35 €, free from 175 €); duty and VAT on arrival (read) | Forbidden without written permission (read) | Not worth it: from outside the EU |
 | Perfumerías JD | Spain | About 5 pages, "sin caja", many also without a cap (read) | Does not deliver (Rafael) | "Access does not authorise use" of the site's elements (read) | None |
 | El Roble Perfumado | Spain | Almost only testers (read) | 11 €, free from 160 €; smallest order 110 € (read) | Forbidden without authorisation (read) | Not worth it: the smallest order |
@@ -123,7 +126,8 @@ were seen, unless it says so.
 | Essensio | Portugal | Free from 50 € (search) | ? | To check |
 | Wells | Portugal | From 2.99 €, free from 39 € (search) | ? | To check |
 | Sephora | France, Portuguese site | 2.95 €, free from 39 € (search, 5 years old) | ? | To check |
-| Fnac, El Corte Inglés, Auchan | Portuguese sites | Auchan from 5.90 € (search); the others ? | ? | To check |
+| Fnac, Auchan | Portuguese sites | Auchan from 5.90 € (search); Fnac ? | ? | To check |
+| El Corte Inglés | Spain, Portuguese site | ? | Not read; it refuses programs, even for robots.txt (403, 2026-12-26) | None; do not try again |
 | Perfume's Club | Spain, Portuguese site | ? | Forbidden (`sources.md`) | Its Portuguese programme on Awin seems closed (search) |
 | Douglas | Germany, Portuguese site | Free from 35 €; the cost below that ? (read) | Forbidden (`sources.md`) | Feed, if there is one |
 | Beauty The Shop | Spain, Portuguese site | ? | Terms not read; robots.txt blocks AI training programs, not ordinary readers (read) | Read its terms |
@@ -143,7 +147,10 @@ were seen, unless it says so.
 | ParfuMaria | Netherlands | ? | ? | Niche; Parfumo users recommend it (users, 2021), one has read of testers there; none seen on its front page (read) |
 | Nose, Premiere Avenue | France | ? | ? | Recommended on Parfumo (users, 2021) |
 | Parfas.be | Belgium | ? | ? | Recommended on Parfumo (users, 2021) |
-| Aus Liebe zum Duft, Essenza Nobile | Germany | ? | ? | Niche; praised on Parfumo, for samples too (users) |
+| **Scentamor**, `scentamor.de` | Germany | 12.90 €, free from 250 € (read, 2026-12-26) | robots.txt says products may be read, but closes the terms to programs: **Rafael reads them** (read, 2026-12-26) | Candidate, the best for niche: 1,427 products of 113 houses, some 1,130 fragrances in stock whose text says the concentration, barcodes on the page looked at. 24 Mind Games, 21 in stock, 100 ml at 179, 270 or 360 € (read, 2026-12-26). No testers seen |
+| Fragrance Passion, `fragrancepassion.fr` | France | Free above 130 € abroad, Portugal not named (search) | Terms not read; robots.txt is open (read, 2026-12-26) | At least 1,500 products, 33 Mind Games, those looked at 270 or 360 €. Its Mind Games page sent us to its US site, and most products name the shop as their house (read, 2026-12-26). After Scentamor, if at all |
+| Aus Liebe zum Duft | Germany | ? | ? | Niche; praised on Parfumo, for samples too (users) |
+| Essenza Nobile | Germany | ? | robots.txt is open, but its pages show a robot check (403, 2026-12-26) | None; do not try again. Niche; praised on Parfumo (users) |
 | Parfumswinkel | Netherlands | ? | ? | Good reviews on Trusted Shops (users) |
 | Parfemy.cz | Czechia | ? | ? | 7,210 perfumes; its tester page is gone (read) |
 | Perfume Click | United Kingdom | ? | ? | From outside the EU: duty and VAT |
@@ -185,8 +192,8 @@ the price includes Portuguese VAT.
    Franyu, 1perfumery. Almacén de Perfumes Outlet has to be asked
    (its page gives an email and a telephone).
 4. **Acque Profumeria**: done.
-5. **Add Liberty Niche Boutique** the same way, if its few bottles are worth
-   it. Tell its pre-orders and sold-out bottles apart.
+5. **Liberty Niche Boutique**: done. **Scentamor** next, once Rafael has read
+   its terms.
 6. **Write to Makeup** for permission: many testers, cheap delivery. The
    Tabaccheria della Porta too, once Rafael has read its terms.
 7. **Affiliate networks, only if Rafael decides so**: `sources.md` leaves feeds

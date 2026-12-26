@@ -79,6 +79,7 @@ class const PerfumeRow({
                 children: [
                   if (lowest.type != .bottle)
                     TypeTag(typeName(strings, lowest.type)),
+                  if (lowest.preOrder) TypeTag(strings.preOrder),
                   Text(
                     _what(strings, lowest),
                     style: text.bodySmall,

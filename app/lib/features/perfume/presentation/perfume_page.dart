@@ -379,6 +379,7 @@ class const _OfferRow(final Offer offer, {required final bool cheapest})
                           ),
                           if (offer.type != .bottle)
                             TypeTag(typeName(strings, offer.type)),
+                          if (offer.preOrder) TypeTag(strings.preOrder),
                           if (!offer.inStock)
                             Text(
                               strings.outOfStock,
@@ -394,6 +395,8 @@ class const _OfferRow(final Offer offer, {required final bool cheapest})
                       ),
                       if (contentsText(strings, offer) case final contents?)
                         Text(contents, style: text.bodyMedium),
+                      if (offer.preOrder)
+                        Text(strings.preOrderNote, style: text.bodyMedium),
                       Text(
                         deliveryText(strings, context.language, offer),
                         style: text.bodySmall,

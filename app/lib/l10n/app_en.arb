@@ -26,6 +26,8 @@
   "bottle": "Bottle",
   "tester": "Tester",
   "noCap": "Without its cap",
+  "preOrder": "Pre-order",
+  "preOrderNote": "Takes weeks to arrive: the shop orders it only after you buy.",
   "giftSet": "Gift set",
   "refill": "Refill",
   "size": "{ml} ml",

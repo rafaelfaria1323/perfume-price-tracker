@@ -59,6 +59,7 @@ export class PostgresStore implements Store {
       contents: o.contents,
       price_cents: o.priceCents,
       in_stock: o.inStock,
+      pre_order: o.preOrder ?? false,
     }));
     const [row] = await this.#sql`
       select public.save_page(${product}, ${
@@ -127,9 +128,9 @@ export class PostgresPushStore implements PushStore {
     const rows = await this.#sql<PendingPush[]>`
       select alert::int, perfume::int, brand, name, gender, concentration, offer_type as "offerType", size_ml as "sizeMl",
         shop, total_cents as "totalCents", delivery_known as "deliveryKnown",
-        endpoint, p256dh, auth, language, app
+        endpoint, p256dh, auth, language, app, pre_order as "preOrder"
       from public.pending_pushes() with ordinality as p(alert, perfume, brand, name, gender, concentration, offer_type,
-        size_ml, shop, total_cents, delivery_known, endpoint, p256dh, auth, language, app, place)
+        size_ml, shop, total_cents, delivery_known, endpoint, p256dh, auth, language, app, pre_order, place)
       order by place`;
     return rows.map((row) => ({ ...row }));
   }

@@ -10,6 +10,7 @@ import {
   type ShopAdapter,
 } from "./shops/adapter.ts";
 import { acqueProfumeria } from "./shops/acque_profumeria.ts";
+import { liberty } from "./shops/liberty.ts";
 import { cheProfumo } from "./shops/che_profumo.ts";
 import { myOrigines } from "./shops/my_origines.ts";
 import { perfumesCompanhia } from "./shops/perfumes_companhia.ts";
@@ -100,6 +101,7 @@ const ADAPTERS: Record<ShopId, ShopAdapter> = {
   cheprofumo: cheProfumo,
   myorigines: myOrigines,
   acque: acqueProfumeria,
+  liberty,
 };
 // An Edge Function may run 150 s; a page with all its sizes takes up to 40 s.
 const BUDGET_MS = 90_000;

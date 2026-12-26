@@ -222,6 +222,7 @@ class const _AlertRow(final PriceAlert alert, {required final bool isNew})
                   ),
                   if (alert.type != .bottle)
                     TypeTag(typeName(strings, alert.type)),
+                  if (alert.preOrder) TypeTag(strings.preOrder),
                   if (isNew) Text(strings.alertNew, style: text.labelLarge),
                 ],
               ),

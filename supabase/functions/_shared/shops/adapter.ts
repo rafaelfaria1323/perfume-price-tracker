@@ -7,6 +7,8 @@ export interface ParsedOffer {
   offerType: OfferType;
   priceCents: number;
   inStock: boolean;
+  /** It can be bought, and the shop orders it then: weeks to arrive. */
+  preOrder?: boolean;
   /** What a gift set holds, when the page says it without ambiguity. */
   contents: string | null;
 }
@@ -31,7 +33,7 @@ export interface ShopAdapter {
   id: ShopId;
   origin: string;
   /** The products of the shop's public list from `start` on, and where to go
-   * on: null at the end. One request. */
+   * on: null at the end. Few requests: a run has 90 seconds. */
   readList(
     get: Get,
     start: number,

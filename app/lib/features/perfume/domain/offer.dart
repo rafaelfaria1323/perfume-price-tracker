@@ -17,6 +17,7 @@ const shopNames = {
   'cheprofumo': 'Che Profumo',
   'myorigines': 'My Origines',
   'acque': 'Acque Profumeria',
+  'liberty': 'Liberty Niche Boutique',
 };
 
 /// One size of a perfume in one shop (the view `perfume_offers`).
@@ -37,6 +38,9 @@ class const Offer({
   /// without one.
   final String? contents,
   required final bool inStock,
+
+  /// The shop orders it only once it is bought: weeks to arrive.
+  final bool preOrder = false,
   required final DateTime checkedAt,
 }) extends Equatable {
   factory Offer.fromJson(Map<String, dynamic> json) => Offer(
@@ -49,13 +53,14 @@ class const Offer({
     deliveryCents: json['delivery_cents'] as int?,
     contents: json['contents'] as String?,
     inStock: json['in_stock'] as bool,
+    preOrder: json['pre_order'] as bool,
     checkedAt: DateTime.parse(json['checked_at'] as String),
   );
 
   /// The columns [Offer.fromJson] reads.
   static const columns =
       'offer_id, shop_name, url, size_ml, offer_type, price_cents, '
-      'delivery_cents, contents, in_stock, checked_at';
+      'delivery_cents, contents, in_stock, pre_order, checked_at';
 
   /// What the database writes in [contents] for a bottle without its cap.
   static const noCap = 'no cap';
@@ -74,6 +79,7 @@ class const Offer({
     deliveryCents,
     contents,
     inStock,
+    preOrder,
     checkedAt,
   ];
 }
