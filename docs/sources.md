@@ -43,6 +43,7 @@ shops on 2026-12-26; the pages themselves were not read:
 | Perfume's Club | Mixed: 4.5 of 5, 620 reviews of its Belgian site, 4.1, 217, of its Austrian one, 3.3, 51, of its American one (Trustpilot); Portal da Queixa has it near the bottom of its kind, with 3 of 10 complaints solved: slow refunds, wrong articles, one doubt about a scent | Known and large, but refunds can be slow |
 | Douglas | A large chain with shops in Portugal; 3.8 of 5, 126 reviews (Trustpilot); Portal da Queixa calls it "reasonable": articles missing, slow refunds, a customer service that does not answer | Good, but online orders have complaints |
 | Druni | A large Spanish chain; Portal da Queixa calls it "reasonable": it answers 93 % of the complaints and solves 62 %: articles missing or wrong, late orders, slow refunds, little help in Portuguese. No Trustpilot number found | Known and large, but online orders have complaints |
+| easyCosmetic | 4.8 of 5 (Trusted Shops, number not shown); 4.5, 239 reviews of its Belgian site (Trustpilot); one buyer doubts a perfume. Beauty Perfectionists Ltd., London, with a postal address in Berlin (its own page) | Good, with one complaint |
 | Almacén de Perfumes Outlet | 3.9 of 5, 6 reviews (Trustpilot); claims of fraud on ScamDoc, some perhaps about another shop | **Doubtful: switched off** |
 
 ## 2026-12-25: first check of five shops
@@ -516,3 +517,34 @@ most of its shops say, each counted once.
   the shop has two, both limited editions.
 - **Scent family**: the page names none in its data.
 - **Delivery**: 3.95 €, free from 25 €.
+
+## easyCosmetic (normal bottles, refills and gift sets), read on 2026-12-26
+
+`www.easycosmetic.de`, a German shop run from London.
+
+- **Its legal notice** allows copying only to order or to use the site "as a
+  shopping resource"; anything else needs written permission. Read by Rafael's
+  decision above, not with the shop's permission.
+- **robots.txt** opens the products and names the sitemap, and closes the account,
+  the orders and the reviews. None of those is asked for.
+- **List**: one sitemap has every address of the shop, some 34,600, and one
+  request a week reads it. An address is the house, the line and the product
+  ("dior/sauvage/dior-sauvage-edp-vapo.aspx"): some 6,800 are perfumes.
+- **Names**: the shop writes the line in the name ("Memo Paris Collection Cuirs
+  Nomades African Leather"). Lines called a collection, and a few others the
+  other shops leave out, are dropped. Where they are not, the perfume stays
+  alone until a barcode joins it. "Classic" is an older bottle of the same perfume.
+- **Prices**, sizes, stock and barcodes are in the page's structured data, one
+  for each size. The struck-out price and the lowest of 30 days are not read.
+- **Gift sets**: their address does not say the strength. A set is taken only
+  when the shop sells its perfume in a single one (some 240 of 631 sets, 9 of 9
+  looked at were right); the page says what it holds.
+- **The same perfume at two addresses** is common (refillable, or an older
+  bottle): both are read, and each shows its own prices.
+- **Left out**: hair and body products, solid perfumes, purse sprays, travel sets
+  and minis. It has no testers.
+- **Scent family**: the page names several feelings ("sweet", "spicy"), not a
+  family, so none is taken. **For whom** is only on the page, so the list says it
+  for few.
+- **Delivery**: 9.99 €. The prices are those of the German site; whether they
+  change with Portuguese VAT was not seen.

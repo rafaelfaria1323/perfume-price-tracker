@@ -26,6 +26,7 @@ const shopNames = {
   'perfumesclub': 'Perfume\'s Club',
   'douglas': 'Douglas',
   'druni': 'Druni',
+  'easycosmetic': 'easyCosmetic',
   'almacen': 'Almacén de Perfumes',
 };
 
