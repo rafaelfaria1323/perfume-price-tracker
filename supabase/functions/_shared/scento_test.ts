@@ -52,7 +52,7 @@ Deno.test("Scento: the flat list of notes when there is no pyramid", async () =>
     page: "https://www.scento.com/perfumes/sauvage-dior",
   });
   assertEquals(t.asked, [
-    `${api}/search?q=Sauvage&kind=perfume`,
+    `${api}/search?q=Dior%20Sauvage&kind=perfume`,
     `${api}/perfumes/sauvage-dior`,
   ]);
 });

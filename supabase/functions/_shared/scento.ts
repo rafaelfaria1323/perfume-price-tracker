@@ -39,7 +39,10 @@ export async function lookUpInfo(
   get: (url: string) => Promise<string>,
 ): Promise<PerfumeInfo | null> {
   const search = read(
-    await get(`${API}/search?q=${encodeURIComponent(name)}&kind=perfume`),
+    // With its house: "Femme" alone finds ten others.
+    await get(
+      `${API}/search?q=${encodeURIComponent(`${brand} ${name}`)}&kind=perfume`,
+    ),
   );
   const ofHouse = listOf(search.detail.matches).filter((m) =>
     sameHouse(textOf(m.house), brand) && textOf(m.page).includes("/perfumes/")
