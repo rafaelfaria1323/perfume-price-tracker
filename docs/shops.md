@@ -40,10 +40,9 @@ Delivery is to mainland Portugal: the cost, then the order it is free from.
    2026-12-26).
 8. **Arabic Parfums** has niche testers and delivers to Portugal, but its terms
    forbid scraping, and Rafael chose not to ask for permission (2026-12-26).
-9. **Mister Tester** is the only new name worth a look from the fourth search:
-   Italian, testers, says it sends to Europe. Rafael looks at its checkout for
-   Portugal first. Most buyers say genuine, but one calls its testers diluted
-   and another suspects copies ("The fourth search").
+9. **Mister Tester**, Italian, sends testers to Portugal for 20 € (Rafael,
+   2026-12-26), but its site shows programs a robot check (403): only with its
+   permission ("The fourth search").
 10. The other big sellers need more: Makeup, MyPerfumeShop and El Roble forbid
    copying; Worten and JD want permission; most of the others' terms are not
    read yet. Notino and Worten have affiliate programmes, but whether those
@@ -118,7 +117,7 @@ which was read. What buyers wrote is not proven.
 
 | Shop | Country | Testers | Delivery to Portugal | So |
 |---|---|---|---|---|
-| **Mister Tester**, `profumigrandimarchi.it` | Italy | Its trade. 4.1 of 5, some 1,070 reviews, most of them 4 to 6 years old (Trustpilot); most say genuine, one calls four testers diluted, another suspects copies | "In Italy and in Europe"; the cost to Portugal not found; buyers call the 7 € in Italy dear | **Rafael looks at its checkout**, then its terms |
+| **Mister Tester**, `profumigrandimarchi.it` | Italy | Its trade. 4.1 to 4.5 of 5, some 1,080 reviews, most of those seen 2 to 6 years old (Trustpilot); most say genuine, one calls four testers diluted, another suspects copies | **20 € (Rafael, 2026-12-26)** | **Written yes**: a robot check (403), even for robots.txt and before its terms could be read (2026-12-26); do not try again |
 | Fragrance.com Europe, `eu.fragrance.com` | Netherlands, of FragranceNet | A section of its own | Was 7.95 €, free from 75 € (search) | **Closed**: the pages read say that it no longer sells in Europe (read) |
 | Parfumerie.nl | Netherlands | Some; 4.8 of 5 (Trustpilot) | Sends only within the Netherlands | None |
 | Profi-Parfemy, `profi-parfemy.cz` | Czechia | Many; 97 % (Zboží.cz), 4.6 of 5 from 10,591 reviews on its own page | Only Czech delivery seen | None, unless it turns out to send abroad |
@@ -261,8 +260,7 @@ the price includes Portuguese VAT.
 3. **Almacén de Perfumes Outlet**: built, then switched off.
 4. **Acque Profumeria**: done.
 5. **Liberty Niche Boutique**, **Scentamor** and **ParfumGroup**: done.
-6. **Mister Tester**: Rafael looks at its checkout for Portugal; then its terms
-   and recent reviews.
+6. **Write to Mister Tester** for permission: testers, 20 € to Portugal.
 7. **Write to Makeup** for permission: many testers, cheap delivery, but mixed
    reviews ("Who sells"). The Tabaccheria della Porta too, once Rafael has read
    its terms and something is known of its buyers.
@@ -322,5 +320,6 @@ of ParfumGroup, one at a time and after its robots.txt.
 
 A fourth search on that day, for testers again: 41 searches in twelve
 languages, then robots.txt and four pages of Fragrance.com Europe, which has
-closed. It found one new name worth a look: this way of searching is
+closed, and two requests to Mister Tester, both refused (403); the second should
+not have been sent. It found one new name worth a look: this way of searching is
 nearly used up.
