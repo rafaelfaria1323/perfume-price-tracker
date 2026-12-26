@@ -38,8 +38,9 @@ Never paste these in a chat, an issue or a file: the repository may be public.
 2. **Actions > Catalogue > Run workflow**: reads the shops' lists. Primor
    takes seconds, Acque Profumeria about 1 minute (7 pages), Che Profumo about
    2 (18 pages), Perfumes & Companhia about 5 (21 pages), My Origines about
-   20 (118 pages), Liberty Niche Boutique about 12 (some 100 pages) and
-   Scentamor under 1 (7 pages), politely.
+   20 (118 pages), Liberty Niche Boutique about 12 (some 100 pages),
+   Scentamor under 1 (7 pages) and Almacén de Perfumes about 9 (70 pages),
+   politely.
    It is done when each answers `"next":null`.
 
 ## 4. Cloudflare Pages (stage 2)
@@ -80,6 +81,7 @@ including the key pair for notifications, which it makes once.
 | Fridays, 03:00 | Che Profumo's list |
 | Saturdays, 03:00 | My Origines' lists |
 | Sundays, 03:00 | Scentamor's list |
+| Sundays, 04:00 | Almacén de Perfumes' lists |
 
 **Integrations > Cron** in Supabase shows whether each one ran. On an iPhone,
 notifications work only in the app added to the home screen. **Alertas > Enviar

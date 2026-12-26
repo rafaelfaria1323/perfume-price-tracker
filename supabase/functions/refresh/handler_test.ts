@@ -116,7 +116,14 @@ Deno.test("what is asked must make sense", async () => {
     404,
   );
   for (
-    const catalogue of ["pc", "cheprofumo", "acque", "liberty", "scentamor"]
+    const catalogue of [
+      "pc",
+      "cheprofumo",
+      "acque",
+      "liberty",
+      "scentamor",
+      "almacen",
+    ]
   ) {
     assertEquals(
       (await call({ headers: service, body: { catalogue } })).status,

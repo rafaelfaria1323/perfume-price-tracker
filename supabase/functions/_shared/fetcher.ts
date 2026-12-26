@@ -13,6 +13,7 @@ const ORIGINS: Record<Source, string> = {
   acque: "https://acqueprofumeria.it",
   liberty: "https://libertynicheboutique.com",
   scentamor: "https://www.scentamor.de",
+  almacen: "https://www.almacendeperfumesoutlet.com",
   scento: "https://www.scento.com",
 };
 const USER_AGENT = "perfume-price-tracker/0.1";
