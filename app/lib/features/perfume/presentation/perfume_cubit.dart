@@ -196,8 +196,7 @@ class PerfumeCubit extends Cubit<PerfumeState> {
                 : () => null,
             // The other sizes are read again when they are chosen.
             histories: {
-              if (refreshed.histories[refreshed.shownSize] case final shown?)
-                refreshed.shownSize!: shown,
+              ?refreshed.shownSize: ?refreshed.histories[refreshed.shownSize],
             },
           )
           .tidy,
