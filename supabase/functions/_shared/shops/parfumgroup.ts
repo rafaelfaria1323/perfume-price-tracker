@@ -1,3 +1,4 @@
+import { familyIn } from "../families.ts";
 import { PageGone } from "../fetcher.ts";
 import {
   centsOf,
@@ -146,6 +147,9 @@ function nameOf(product: Json): string | null {
   return `${name} ${TYPE_WORDS[type]} ${forWhom}`.replace(/\s+/g, " ").trim();
 }
 
+// With its colon: it is also the heading of a text about the scent.
+const FAMILY = /Duft(?:richtung|familie)[\s|]*:/;
+
 // The shop's own list of its perfumes, 250 a page, only what is in stock.
 async function readList(get: Get, start: number) {
   const body = await get(
@@ -161,7 +165,13 @@ async function readList(get: Get, start: number) {
   const products = listOf(listed).flatMap((product) => {
     const handle = textOf(product.handle);
     const name = handle && nameOf(product);
-    return name ? [{ url: `${origin}/products/${handle}`, name }] : [];
+    return name
+      ? [{
+        url: `${origin}/products/${handle}`,
+        name,
+        ...familyIn(textOf(product.body_html), FAMILY),
+      }]
+      : [];
   });
   return { products, next: listed.length ? start + 1 : null };
 }

@@ -30,7 +30,7 @@ class const SupabaseAlertsRepository(final SupabaseClient _client)
           name: row['name'] as String,
           concentration: row['concentration'] as String,
           gender: row['gender'] as String,
-          family: ScentFamily.fromScento(row['family'] as String?),
+          family: ScentFamily.fromSaved(row['family'] as String?),
           shopName: row['shop_name'] as String,
           type: OfferType.fromCode(row['offer_type'] as String),
           sizeMl: row['size_ml'] as int?,

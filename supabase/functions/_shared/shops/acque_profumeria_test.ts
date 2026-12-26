@@ -512,3 +512,39 @@ Deno.test("Acque Profumeria: a barcode of 12 digits", () => {
     "0737052352046",
   );
 });
+
+Deno.test("Acque Profumeria: the scent family its list tells", async () => {
+  const { products } = await acqueProfumeria.readList(
+    () => Promise.resolve(list),
+    0,
+  );
+  const families = products.map((
+    p,
+  ) => [p.url.split("/products/")[1], p.family]);
+  assertEquals(families.filter(([, family]) => family), [
+    ["thierry-mugler-angel-eau-de-parfum", "Amber & Resin"],
+  ]);
+  const told = async (body: string) => {
+    const [product] = JSON.parse(list).products;
+    const { products } = await acqueProfumeria.readList(
+      () =>
+        Promise.resolve(
+          JSON.stringify({ products: [{ ...product, body_html: body }] }),
+        ),
+      0,
+    );
+    return products[0].family;
+  };
+  assertEquals(
+    await told("<li>Famiglia olfattiva muschiata floreale, ipnotica</li>"),
+    "Skin Musk",
+  );
+  assertEquals(
+    await told("Genere: Donna<br>✓ Famiglia olfattiva: Floreale Fresco<br>"),
+    "Petal Garden",
+  );
+  assertEquals(
+    await told("<p>La sua famiglia olfattiva unisce note agrumate</p>"),
+    undefined,
+  );
+});

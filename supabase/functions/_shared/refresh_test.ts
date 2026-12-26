@@ -82,6 +82,10 @@ class MemoryStore implements Store {
     }
     return Promise.resolve(7);
   }
+  families: [number, string][] = [];
+  saveFamily = (id: number, family: string) => (
+    this.families.push([id, family]), Promise.resolve()
+  );
   markFailed = (id: number, unreadable: boolean) => (
     this.failures.push([id, unreadable]), Promise.resolve()
   );
@@ -464,4 +468,37 @@ Deno.test("no page is begun for a followed perfume after the run's own time", as
   ))!;
   assertEquals(shops.map((s) => s.status), ["failed", "failed"]);
   assertEquals(t.store.saved.size, 0);
+});
+
+Deno.test("the scent family of a list goes with its product", async () => {
+  const t = setUp({
+    "products.json?limit=250&page=1": await fixture("acque_list.json"),
+    "products.json?limit=250&page=2": '{"products":[]}',
+  });
+  await refreshCatalogue("acque", 0, t.deps);
+  assertEquals(
+    t.store.catalogue[0].filter((p) => p.family).map((p) => [
+      p.title,
+      p.family,
+    ]),
+    [["Mugler Angel", "Amber & Resin"]],
+  );
+});
+
+Deno.test("the scent family of a page is saved with its product", async () => {
+  const tab = 'data-index="2" data-tabset-id="9">';
+  const t = setUp({
+    ...sizes,
+    "/20536M.html": `${pcPage}<span ${tab} Família Olfativa </span>` +
+      `<div ${tab} Floral Feminino<br/>Manga </div>`,
+  });
+  await refreshed(7, t.deps);
+  assertEquals(t.store.families, [[2, "Petal Garden"]]);
+
+  // The prices were saved: a family that was not says nothing about them.
+  t.store.read.clear();
+  t.store.saveFamily = () => Promise.reject(new Error("database"));
+  const { shops } = await refreshed(7, t.deps);
+  assertEquals(shops[1], { shop: "pc", status: "updated" });
+  assertEquals(t.store.failures.filter(([id]) => id === 2), []);
 });

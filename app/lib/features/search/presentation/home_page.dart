@@ -20,6 +20,7 @@ import '../../follows/presentation/follows_cubit.dart';
 import '../../perfume/domain/offer.dart';
 import '../../perfume/presentation/offer_text.dart';
 import '../../perfume/presentation/perfume_row.dart';
+import '../../perfume/presentation/scent_text.dart';
 import '../domain/search_repository.dart';
 import 'search_cubit.dart';
 
@@ -370,6 +371,15 @@ class const _ReachedCard(final Follow follow) extends StatelessWidget {
         const SizedBox(height: 4),
         if (follow.brand case final brand?) Text(brand, style: small),
         Text(follow.name, style: text.titleLarge),
+        Text(
+          perfumeKind(
+            strings,
+            follow.concentration,
+            follow.gender,
+            follow.family,
+          ),
+          style: small,
+        ),
         LargeWords(
           Formatters.price(lowest.cents, context.language),
           style: text.headlineLarge,

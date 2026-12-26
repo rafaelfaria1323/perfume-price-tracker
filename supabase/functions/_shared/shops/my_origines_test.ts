@@ -407,3 +407,15 @@ Deno.test("My Origines: names", () => {
     ]
   ) assertEquals(key("Angel", line), null, line);
 });
+
+Deno.test("My Origines: the scent family, when the page tells it", () => {
+  assertEquals(myOrigines.parsePage(sizes, sizesUrl).family, undefined);
+  // As on its pages on 2026-12-26.
+  const told = `<p class="mo-heading-text">
+    <b>Fam&iacute;lia olfativa:</b> Amadeirado
+  </p>`;
+  assertEquals(
+    myOrigines.parsePage(sizes + told, sizesUrl).family,
+    "Wood & Root",
+  );
+});

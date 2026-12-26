@@ -339,6 +339,36 @@ up and building tools that read from it; not overloading it, nor copying it
 wholesale to rebuild a competing catalogue. Its documentation asks to cache
 answers. So: one lookup per perfume when it is opened, cached, never a bulk copy.
 
+Many perfumes link only to their house; their notes are still at
+`/perfumes/<name>-<house>`, which is asked, and used when its name and house
+are the ones searched for.
+
+Checked on 2026-12-26 with 35 of our perfumes (15 sold by three or more shops,
+20 of any): 3 found, 5 with the addresses above: 4 of the 15 and 1 of the 20.
+So roughly one in four of the popular ones, and by the 20 about 5-10% of our
+10,300 (a small sample).
+
+## Scent families in the shops (read on 2026-12-26)
+
+- ParfumGroup: in the list read every week ("Duftrichtung: Blumig-holzig"),
+  226 of the 250 perfumes looked at; notes in 235.
+- Acque Profumeria: in its list too ("Famiglia olfattiva"), 59 of
+  the 80 perfumes among the 250 products looked at.
+- My Origines: on the product page ("Família olfativa: Floral"), both pages
+  looked at, with notes.
+- Perfumes & Companhia: on the product page, in a tab, both looked at.
+- Primor: notes on the page, no family. Not seen at Che Profumo, Liberty and
+  Parfumdreams; Scentamor has only tags.
+
+Used from the first four: the two lists give it once a week, for the perfumes
+whose text states it, the two pages when a perfume is opened or followed, and no
+request is made for it. Only the family is kept, not the notes. The words are
+turned into Scento's families by `supabase/functions/_shared/families.ts`: the
+first word that names one counts. "Aromatic" (and "fougère"), "fresh" and
+"chypre" are none of Scento's: they are three families of our own, only when no
+other word names one. A perfume shows Scento's family when it has one, else what
+most of its shops say, each counted once.
+
 ## Later, not in the first version (Rafael, 2026-12-25: free sources only)
 
 - Price lookup services (paid), affiliate feeds, and shops that need an

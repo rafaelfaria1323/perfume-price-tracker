@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:perfume_price_tracker/features/perfume/domain/perfume.dart';
 import 'package:perfume_price_tracker/features/perfume/domain/price_history.dart';
+import 'package:perfume_price_tracker/features/perfume/domain/scent_family.dart';
 import 'package:perfume_price_tracker/features/search/domain/search_repository.dart';
 
 import 'support/app.dart';
@@ -56,8 +57,8 @@ void main() {
       name: "L'Interdit",
       concentration: 'eau de parfum',
       gender: 'w',
+      family: .floral,
       notes: PerfumeNotes(
-        family: .floral,
         top: ['Pear', 'Bergamot'],
         heart: ['Tuberose', 'Orange Blossom', 'Jasmine'],
         base: ['Patchouli', 'Vanilla', 'Vetiver'],
@@ -290,6 +291,32 @@ void main() {
     await picture('large_following');
     await show('/alerts');
     await picture('large_alerts');
+  });
+
+  testWidgets('every colour in one list', (tester) async {
+    const found = [
+      ('Lancôme', 'La Vie Est Belle', ScentFamily.floral),
+      ('Prada', 'Luna Rossa', ScentFamily.aromatic),
+      ('Burberry', 'Hero', ScentFamily.woody),
+      ('Versace', 'Eros Energy', ScentFamily.citrus),
+      ('Lattafa', 'Mashrabya', null),
+      ('Giorgio Armani', 'Sì', ScentFamily.chypre),
+    ];
+    final colours = FakeSearch()
+      ..results = [
+        for (final (index, (brand, name, family)) in found.indexed)
+          PerfumeSummary(
+            id: index + 1,
+            brand: brand,
+            name: name,
+            concentration: 'eau de parfum',
+            family: family,
+          ),
+      ];
+    await tester.pumpApp(search: colours, size: phone, pixelRatio: 2);
+    await tester.searchFor('eau de parfum');
+    await tester.settle();
+    await picture('search_colours');
   });
 
   testWidgets('narrow, with a long name', (tester) async {

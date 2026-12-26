@@ -108,7 +108,7 @@ class const PerfumePage({super.key, final AppPlace under = .home})
         chosen: state.chosen,
         // With one size there is nothing to choose, so no size on the page.
         sizeMl: state.sizes.length < 2 ? null : state.sizeMl,
-        liquid: liquidOf(notes?.family),
+        liquid: liquidOf(perfume.family),
         empty: nobody,
         onChosen: context.read<PerfumeCubit>().toggleType,
       ),
@@ -154,7 +154,7 @@ class const _Top(final PerfumeState state, {required final AppPlace under})
     final text = Theme.of(context).textTheme;
     final perfume = state.details?.perfume;
     return ColoredBox(
-      color: liquidOf(perfume?.notes?.family).tile,
+      color: liquidOf(perfume?.family).tile,
       child: SafeArea(
         bottom: false,
         child: PageWidth(
@@ -192,7 +192,7 @@ class const _Top(final PerfumeState state, {required final AppPlace under})
                     strings,
                     perfume.concentration,
                     perfume.gender,
-                    perfume.notes?.family,
+                    perfume.family,
                   ),
                   style: text.bodyMedium,
                 ),
@@ -412,7 +412,7 @@ class _OffersState extends State<_Offers> {
   Widget build(BuildContext context) {
     final strings = context.strings;
     final offers = widget.state.visible;
-    final liquid = liquidOf(widget.state.details?.perfume.notes?.family);
+    final liquid = liquidOf(widget.state.details?.perfume.family);
     final shown = _all || offers.length <= _few
         ? offers
         : offers.take(_few).toList();

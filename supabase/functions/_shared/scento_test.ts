@@ -1,4 +1,5 @@
-import { assertEquals } from "@std/assert";
+import { assertEquals, assertRejects } from "@std/assert";
+import { PageGone } from "./fetcher.ts";
 import { lookUpInfo } from "./scento.ts";
 
 const api = "https://www.scento.com/api/perfume/v1";
@@ -35,7 +36,11 @@ function scento(matches: unknown[]) {
     asked.push(url);
     const slug = url.split("/perfumes/")[1];
     const detail = slug ? portraits[slug] : { matches };
-    const page = slug && { url: `https://www.scento.com/perfumes/${slug}` };
+    const page = slug && {
+      url: slug.endsWith("-burberry")
+        ? "https://www.scento.com/brand/burberry"
+        : `https://www.scento.com/perfumes/${slug}`,
+    };
     return Promise.resolve(JSON.stringify({ detail, scento_page: page }));
   };
   return { asked, get };
@@ -92,13 +97,6 @@ Deno.test("Scento: never the notes of something else", async () => {
     ),
     null,
   );
-  // Known by name only: the link leads to the house.
-  const listed = scento([match("Sauvage", "Dior", "brand/dior")]);
-  assertEquals(
-    await lookUpInfo("Dior", "Sauvage", "eau de toilette", listed.get),
-    null,
-  );
-  assertEquals(listed.asked.length, 1);
   assertEquals(
     await lookUpInfo("Dior", "Sauvage", "eau de toilette", scento([]).get),
     null,
@@ -129,4 +127,84 @@ Deno.test("Scento: a name that says its house's last word", async () => {
     scento(boss).get,
   );
   assertEquals(info?.family, "Sunlit Citrus");
+});
+
+Deno.test("Scento: a perfume whose link leads only to its house", async () => {
+  // As answered on 2026-12-26, trimmed.
+  const hero = match("Hero Eau de Toilette", "Burberry", "brand/burberry");
+  portraits["hero-eau-de-toilette-burberry"] = {
+    name: "Hero Eau de Toilette",
+    house: "Burberry",
+    concentration: "eau de toilette",
+    family: "Wood & Root",
+    pyramid: { top: ["Bergamot"], heart: ["Cedarwood"], base: ["Pepper"] },
+    notes: null,
+  };
+  const t = scento([hero]);
+  const ask = (get: typeof t.get) =>
+    lookUpInfo("Burberry", "Hero", "eau de toilette", get);
+  const info = await ask(t.get);
+  assertEquals([info?.family, info?.top], ["Wood & Root", ["Bergamot"]]);
+  assertEquals(t.asked[1], `${api}/perfumes/hero-eau-de-toilette-burberry`);
+  // The page Scento links to, not the address we made.
+  assertEquals(info?.page, "https://www.scento.com/brand/burberry");
+
+  // Another perfume at the address we made.
+  portraits["hero-eau-de-toilette-burberry"] = {
+    ...portraits["hero-eau-de-toilette-burberry"] as object,
+    name: "Hero",
+  };
+  assertEquals(await ask(scento([hero]).get), null);
+
+  // Nothing there: not known, rather than asked again at every opening.
+  const gone = scento([hero]);
+  assertEquals(
+    await ask((url) =>
+      url.includes("/perfumes/")
+        ? Promise.reject(new PageGone(url))
+        : gone.get(url)
+    ),
+    null,
+  );
+});
+
+Deno.test("Scento: an address we made needs the same house and concentration", async () => {
+  // Linked to the list of perfumes, not even to its house.
+  const plain = match("Pour Homme", "Kenzo", "perfumes");
+  const ask = (detail: unknown) => {
+    portraits["pour-homme-kenzo"] = detail;
+    return lookUpInfo(
+      "Kenzo",
+      "Pour Homme",
+      "eau de toilette",
+      scento([plain]).get,
+    );
+  };
+  const detail = {
+    name: "Pour Homme",
+    house: "Kenzo",
+    concentration: "eau de toilette",
+    family: "Wood & Root",
+  };
+  assertEquals((await ask(detail))?.family, "Wood & Root");
+  assertEquals(await ask({ ...detail, house: "Zara" }), null);
+  assertEquals(await ask({ ...detail, concentration: "parfum" }), null);
+  assertEquals(await ask({ ...detail, concentration: null }), null);
+});
+
+Deno.test("Scento: a linked page that is gone is an error, not an answer", async () => {
+  const t = scento(sauvages);
+  await assertRejects(
+    () =>
+      lookUpInfo(
+        "Dior",
+        "Sauvage",
+        "eau de toilette",
+        (url) =>
+          url.includes("/perfumes/")
+            ? Promise.reject(new PageGone(url))
+            : t.get(url),
+      ),
+    PageGone,
+  );
 });

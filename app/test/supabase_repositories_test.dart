@@ -95,6 +95,7 @@ void main() {
           'name': 'Sauvage',
           'gender': 'm',
           'concentration': 'parfum',
+          'family': 'Wood & Root',
           'info': {
             'family': null,
             'top': ['Bergamot'],
@@ -130,6 +131,15 @@ void main() {
     }, asked);
     final details = await SupabasePerfumeRepository(client).load(1);
     expect(details!.perfume.notes!.top, ['Bergamot']);
+    expect(details.perfume.family, ScentFamily.woody);
+    final perfume = asked.firstWhere(
+      (request) => request.url.path.endsWith('perfumes'),
+    );
+    // Not a column but a function: only what is asked for by name comes.
+    expect(
+      perfume.url.queryParameters['select'],
+      contains('family:scent_family'),
+    );
     expect(details.offers.single.type, OfferType.bottle);
     expect(details.offers.single.preOrder, isTrue);
     expect(details.lowest.single.type, isNull);

@@ -142,12 +142,20 @@ void main() {
       follows: FakeFollows()
         ..follows = [
           follow(2, name: 'Rouge', targetCents: 6000, lowestCents: 6850),
-          follow(1, targetCents: 7500, lowestCents: 7499, preOrder: true),
+          follow(
+            1,
+            targetCents: 7500,
+            lowestCents: 7499,
+            preOrder: true,
+            family: .aromatic,
+          ),
           for (var id = 3; id < 7; id++) follow(id, name: 'P$id'),
         ],
       size: const Size(320, 1600),
     );
     expect(find.text('Alvo atingido'), findsOneWidget);
+    // Its colour is never alone.
+    expect(find.textContaining(', aromático'), findsOneWidget);
     expect(find.text('74,99\u00a0€'), findsOneWidget);
     expect(find.text('80\u00a0ml na Primor'), findsOneWidget);
     expect(find.text('Pré-encomenda'), findsOneWidget);

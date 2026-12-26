@@ -1,6 +1,7 @@
 // A perfume's notes, from Scento's free API (docs/sources.md): one look-up per
 // perfume, when it is opened, then cached. Never a copy of their catalogue.
-import { sameHouse, squash } from "./naming.ts";
+import { PageGone } from "./fetcher.ts";
+import { sameHouse, slugOf, squash } from "./naming.ts";
 import { isObject, type Json, listOf, textOf } from "./structured_data.ts";
 import type { Concentration } from "./types.ts";
 
@@ -45,7 +46,7 @@ export async function lookUpInfo(
     ),
   );
   const ofHouse = listOf(search.detail.matches).filter((m) =>
-    sameHouse(textOf(m.house), brand) && textOf(m.page).includes("/perfumes/")
+    sameHouse(textOf(m.house), brand)
   );
   // "Sauvage Eau de Parfum" is its own entry; "Sauvage" is the original.
   // Ours is "Bottled" where they say "Boss Bottled".
@@ -58,10 +59,27 @@ export async function lookUpInfo(
     .find((found) => found !== undefined);
   if (!match) return null;
 
-  const slug = textOf(match.page).split("/").pop();
-  const { detail, page } = read(await get(`${API}/perfumes/${slug}`));
+  // Many link only to their house, though their notes are where the others' are.
+  const [said, house] = [textOf(match.name), textOf(match.house)];
+  const linked = textOf(match.page).split("/perfumes/")[1];
+  const slug = linked || `${slugOf(said)}-${slugOf(house)}`;
+  let answer: { detail: Json; page: string };
+  try {
+    answer = read(await get(`${API}/perfumes/${slug}`));
+  } catch (error) {
+    if (!linked && error instanceof PageGone) return null;
+    throw error;
+  }
+  const { detail, page } = answer;
+  // An address we made may be another perfume's.
+  const same = squash(textOf(detail.name)) === squash(said) &&
+    sameHouse(textOf(detail.house), house);
+  if (!linked && !same) return null;
   const stated = textOf(detail.concentration).toLowerCase();
   if (stated && stated !== concentration) return null;
+  // Not said there: then the name has to say it.
+  const named = squash(said).endsWith(squash(concentration));
+  if (!linked && !stated && !named) return null;
   const pyramid = isObject(detail.pyramid) ? detail.pyramid : {};
   return {
     family: textOf(detail.family) || null,

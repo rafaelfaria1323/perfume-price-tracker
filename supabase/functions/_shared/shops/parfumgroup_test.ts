@@ -252,3 +252,21 @@ Deno.test("ParfumGroup: the brand fits the name", () => {
     { brand: "Kilian", name: "Angels Share" },
   );
 });
+
+Deno.test("ParfumGroup: the scent family its list tells", async () => {
+  const told = async (body_html: string | null) => {
+    const variants = [{ title: "50 ml", available: true }];
+    const product = { handle: "x", title: "Fame Eau de Parfum", variants };
+    const { products } = await read(
+      JSON.stringify({ products: [{ ...product, body_html }] }),
+    );
+    return products[0].family;
+  };
+  assertEquals(
+    await told("<li>\n<strong>Duftrichtung:</strong> Blumig-holzig</li>"),
+    "Petal Garden",
+  );
+  assertEquals(await told("<p>Duftfamilie: Holzig</p>"), "Wood & Root");
+  assertEquals(await told("<p>Ein blumiger Duft</p>"), undefined);
+  assertEquals(await told(null), undefined);
+});

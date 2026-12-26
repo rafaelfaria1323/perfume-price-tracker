@@ -11,8 +11,9 @@ family. There are no perfume photos and no logos.
 - **The liquid:** floral `#EFA3B4`, fresh `#8CC3D9`, amber `#E0A458`, citrus
   `#C9D66B`; lilac `#B9A9DA` when the family is not known, so no family may use
   it. Grey is only for what is sold out, an empty bottle for a page with
-  nothing. Scento's fourteen families share the four colours
-  (`features/perfume/domain/scent_family.dart`).
+  nothing. Scento's fourteen families and three of the shops' share the four colours
+  (`features/perfume/domain/scent_family.dart`). The family is Scento's, else
+  what most of the perfume's shops write (`scent_family()` in the database).
 - **Other colours** (`app/lib/core/theme.dart`): ink `#1C2A35`, quiet ink
   `#4A5964`, grey surface `#E8EDF0`, warning and "Novo" `#8A2342`.
 - **The price chart** has its own colours, one per type: bottle `#1757AC`,

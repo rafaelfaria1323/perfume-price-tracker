@@ -4,10 +4,11 @@ import 'package:perfume_price_tracker/features/perfume/presentation/note_names.d
 import 'package:perfume_price_tracker/features/perfume/presentation/scent_text.dart';
 
 void main() {
-  test('a family by the name Scento gives it', () {
-    expect(ScentFamily.fromScento('Salt & Mineral'), ScentFamily.marine);
-    expect(ScentFamily.fromScento('Something New'), isNull);
-    expect(ScentFamily.fromScento(null), isNull);
+  test('a family by the name it is saved with', () {
+    expect(ScentFamily.fromSaved('Salt & Mineral'), ScentFamily.marine);
+    expect(ScentFamily.fromSaved('Aromatic'), ScentFamily.aromatic);
+    expect(ScentFamily.fromSaved('Something New'), isNull);
+    expect(ScentFamily.fromSaved(null), isNull);
   });
 
   test('the notes in Portuguese; one without a word stays as it is', () {
