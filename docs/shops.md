@@ -263,8 +263,8 @@ the price includes Portuguese VAT.
    buyers doubt its testers.
 7. **Makeup**: Rafael wrote for permission on 2026-12-26; nothing is read or
    built before a written yes. It has many testers, cheap delivery, but mixed
-   reviews ("Who sells"). The Tabaccheria della Porta too, once Rafael has read
-   its terms and something is known of its buyers.
+   reviews ("Who sells"). Write to the Tabaccheria della Porta too, once Rafael
+   has read its terms and something is known of its buyers.
 8. **Affiliate networks, only if Rafael decides so**: `sources.md` leaves feeds
    for later and allows free sources only. They need an identity and a bank
    account. Awin has Worten, Parfumdreams and Primor, and takes a small deposit
