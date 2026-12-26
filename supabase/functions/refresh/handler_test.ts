@@ -107,10 +107,13 @@ Deno.test("what is asked must make sense", async () => {
       JSON.stringify(body),
     );
   }
-  assertEquals(
-    (await call({ headers: service, body: { catalogue: "notino" } })).status,
-    400,
-  );
+  // Almacén is switched off (docs/sources.md).
+  for (const catalogue of ["notino", "almacen"]) {
+    assertEquals(
+      (await call({ headers: service, body: { catalogue } })).status,
+      400,
+    );
+  }
   assertEquals(
     (await call({ headers: user, body: { perfume: 8 } })).status,
     404,
@@ -122,7 +125,6 @@ Deno.test("what is asked must make sense", async () => {
       "acque",
       "liberty",
       "scentamor",
-      "almacen",
     ]
   ) {
     assertEquals(

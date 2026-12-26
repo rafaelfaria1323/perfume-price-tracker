@@ -5,6 +5,7 @@ import type { FollowedRead, ListRead, Refreshed } from "../_shared/refresh.ts";
 import { sameSecret } from "../_shared/secret.ts";
 import type { ShopId } from "../_shared/types.ts";
 
+// Not "almacen": switched off (docs/sources.md).
 const SHOPS: ReadonlySet<ShopId> = new Set([
   "primor",
   "pc",
@@ -13,7 +14,6 @@ const SHOPS: ReadonlySet<ShopId> = new Set([
   "acque",
   "liberty",
   "scentamor",
-  "almacen",
 ]);
 
 export interface HandlerDeps {
