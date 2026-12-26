@@ -17,7 +17,7 @@
 - A page checked less than 6 h ago is not read again.
 - Money is integer cents, EUR only. Sizes are integer ml.
 - Offer types: `bottle`, `tester`, `gift_set`, `refill`. Always labelled, one ranking, cheapest total first.
-- Unknown delivery is shown as unknown, never as free.
+- Unknown delivery is shown as unknown, never as free (since 2026-12-26: prices without delivery).
 - Every price shows when it was checked.
 - UI text in pt-PT (default, "você") and en-GB. Code, comments and commits in English.
 - Login is private: sign-ups disabled, accounts added by Rafael.

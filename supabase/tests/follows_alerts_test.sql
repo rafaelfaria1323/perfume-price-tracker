@@ -2,7 +2,10 @@ insert into auth.users (id) values
   ('00000000-0000-0000-0000-00000000000a'), ('00000000-0000-0000-0000-00000000000b');
 insert into perfumes (id, brand, name, concentration, match_key) overriding system value values
   (1, 'Dior', 'Un', 'parfum', 'un'), (2, 'Dior', 'Deux', 'parfum', 'deux'), (3, 'Dior', 'Trois', 'parfum', 'trois');
--- Primor: free from 25 €, unknown below. Perfumes & Companhia: 3 €, free from 35 €.
+-- Were delivery ever counted again: Primor free from 25 €, unknown below;
+-- Perfumes & Companhia 3 €, free from 35 €.
+update shops set free_delivery_from_cents = 2500 where id = 'primor';
+update shops set delivery_cents = 300, free_delivery_from_cents = 3500 where id = 'pc';
 insert into shop_products (id, shop_id, url, title, offer_type, perfume_id) overriding system value values
   (1, 'primor', 'https://pt.primor.eu/1', 'Un', 'bottle', 1),
   (2, 'pc', 'https://www.perfumesecompanhia.pt/1', 'Un', 'bottle', 1),

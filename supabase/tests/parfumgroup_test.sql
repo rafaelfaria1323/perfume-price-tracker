@@ -1,4 +1,4 @@
--- Delivery to Portugal: 16.90 €, whatever the amount.
+-- The eighth shop: its own turn.
 do $$
 declare page bigint; perfume bigint;
 begin
@@ -11,6 +11,6 @@ begin
     {"sku": "1", "gtin": null, "size_ml": 50, "offer_type": "bottle", "contents": null, "price_cents": 5000, "in_stock": true},
     {"sku": "2", "gtin": null, "size_ml": 50, "offer_type": "gift_set", "contents": "50 ml + 10 ml", "price_cents": 50000, "in_stock": true}]',
     true, 'Rabanne', 'Fame');
-  assert (select array_agg(total_cents order by price_cents) = '{6690,51690}'
-      and bool_and(shop_name = 'ParfumGroup') from perfume_offers where perfume_id = perfume), 'delivery';
+  assert (select array_agg(price_cents order by price_cents) = '{5000,50000}'
+      and bool_and(shop_name = 'ParfumGroup') from perfume_offers where perfume_id = perfume), 'its offers';
 end $$;

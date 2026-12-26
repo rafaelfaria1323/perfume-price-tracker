@@ -103,6 +103,6 @@ class const PerfumeRow({
   static String _what(AppLocalizations strings, LowestOffer lowest) => [
     if (lowest.type == .bottle) typeName(strings, lowest.type),
     sizeName(strings, lowest.sizeMl),
-    if (!lowest.deliveryKnown) strings.deliveryUnknown,
+    strings.withoutDelivery,
   ].join(', ');
 }

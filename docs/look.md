@@ -6,8 +6,8 @@ label with one thin line inside its edge, as on a box. Choosing a size changes
 the size on the label. Everything else is quiet.
 
 - **Colours** (`app/lib/core/theme.dart`): ink `#1C2A35`, juice `#DDCB62`, pale
-  juice `#F4EFCB` (only behind what to look at first: the cheapest offer, when
-  its delivery is known, and new alerts), glass `#EFF3F4` (the page), label
+  juice `#F4EFCB` (only behind what to look at first: the cheapest offer in
+  stock and new alerts), glass `#EFF3F4` (the page), label
   `#FFFFFF`, warning `#8A2342`.
 - **The price chart** is the only place with other colours, one per type:
   bottle `#1757AC`, tester `#D95A16`, gift set `#00A888`, refill `#A8347A`.

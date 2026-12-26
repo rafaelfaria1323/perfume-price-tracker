@@ -94,19 +94,8 @@
   "refreshFailed": "Não foi possível atualizar os preços. Estes são os da última verificação.",
   "shopsNotRead": "Não foi possível ler os preços das lojas.",
   "refresh": "Atualizar",
-  "freeDelivery": "portes grátis",
-  "withDelivery": "{price} + {delivery} de portes",
-  "@withDelivery": {
-    "placeholders": {
-      "price": {
-        "type": "String"
-      },
-      "delivery": {
-        "type": "String"
-      }
-    }
-  },
-  "deliveryUnknown": "portes desconhecidos",
+  "offersNote": "Os preços não incluem portes de envio. Veja o custo na loja antes de comprar.",
+  "withoutDelivery": "portes não incluídos",
   "notToIslands": "não entrega nas ilhas",
   "outOfStock": "Esgotado",
   "checkedNow": "Verificado agora mesmo",
@@ -143,7 +132,7 @@
     }
   },
   "lowestSeen": "Preço mais baixo visto",
-  "lowestSeenNote": "Sem portes. Pode ter sido de uma pré-encomenda.",
+  "lowestSeenNote": "Portes não incluídos. Pode ter sido de uma pré-encomenda.",
   "lowestOn": "{price} a {date}",
   "@lowestOn": {
     "placeholders": {
@@ -171,7 +160,7 @@
   "followTypes": "Tipos",
   "typeMissing": "Escolha pelo menos um tipo.",
   "target": "Preço-alvo (€)",
-  "targetHelp": "Portes incluídos, quando a loja os indica. Deixe vazio para seguir sem alertas.",
+  "targetHelp": "Portes não incluídos. Deixe vazio para seguir sem alertas.",
   "targetWrong": "Escreva um preço, por exemplo 74,99.",
   "followNote": "Os preços são verificados todas as manhãs. Quando uma loja chega ao preço-alvo, o alerta aparece em Alertas, onde pode ativar as notificações.",
   "save": "Guardar",
@@ -255,7 +244,7 @@
   "historyChoose": "Escolha um tamanho para ver como o preço evoluiu.",
   "historyShort": "Ainda só há preços de um dia.",
   "historyNone": "Sem preços para mostrar.",
-  "historyNote": "O mais baixo de cada dia, sem portes; pode ser de uma pré-encomenda. Entre duas verificações vale o preço da primeira. Toque no gráfico para ver outro dia.",
+  "historyNote": "O mais baixo de cada dia, portes não incluídos; pode ser de uma pré-encomenda. Entre duas verificações vale o preço da primeira. Toque no gráfico para ver outro dia.",
   "historyNoPrice": "sem preço",
   "startFailed": "Não foi possível abrir a aplicação. Verifique a ligação e recarregue a página."
 }

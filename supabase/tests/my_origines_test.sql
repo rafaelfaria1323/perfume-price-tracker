@@ -1,4 +1,4 @@
--- The fourth shop: delivery 4.95 €, free from 59 €, and its own turn.
+-- The fourth shop: its own turn.
 do $$
 declare page bigint;
 begin
@@ -11,7 +11,7 @@ begin
     {"sku": "30", "gtin": null, "size_ml": 30, "offer_type": "bottle", "contents": null, "price_cents": 5899, "in_stock": true},
     {"sku": "50", "gtin": null, "size_ml": 50, "offer_type": "bottle", "contents": null, "price_cents": 5900, "in_stock": true}]',
     true, 'Hermès', 'Terre');
-  assert (select array_agg(total_cents order by size_ml) from perfume_offers) = '{6394,5900}';
+  assert (select array_agg(price_cents order by size_ml) from perfume_offers) = '{5899,5900}';
 end $$;
 
 -- "Yves St Laurent", as the shop writes it, is found.

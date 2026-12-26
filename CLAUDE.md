@@ -60,16 +60,18 @@ by pg_cron (`docs/hosting.md`, 5); `catalogue.yml` reads the lists by hand.
   security.
 - Functions `set search_path = ''` with fully qualified names; executable only
   by whom they are granted to.
-- Money is integer cents (EUR), sizes integer ml. Unknown delivery is null and
-  shown as unknown, never as free.
+- Money is integer cents (EUR), sizes integer ml. Prices are without delivery
+  everywhere, ranking and alerts too: no shop gets a delivery cost (Rafael,
+  2026-12-26).
 
 ## App rules
 
 - Per feature: `domain/` and the cubits are plain Dart (`package:bloc`, no
   Flutter), `data/` talks to Supabase, `presentation/` draws.
+- Delivery is "portes não incluídos", never "sem portes": that can mean free.
 - Texts only from the ARB files (`context.strings`), prices through
   `Formatters`; colours and text styles only from `core/theme.dart`.
-- A price is never shown without what it is for: type, size, whether delivery is
-  known, whether the shop still has to order it, and on the perfume's page when
-  it was checked.
+- A price is never shown without what it is for: type, size, that delivery is
+  not included, whether the shop still has to order it, and on the perfume's
+  page when it was checked.
 - Everything fits 320 px with text at 200 % (the page tests check it).

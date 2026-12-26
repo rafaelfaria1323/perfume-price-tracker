@@ -1,4 +1,4 @@
--- The fifth shop: its 20 € of delivery are always counted, and its own turn.
+-- The fifth shop: its own turn.
 do $$
 declare page bigint;
 begin
@@ -12,6 +12,6 @@ begin
     {"sku": "1", "gtin": null, "size_ml": 100, "offer_type": "tester", "contents": "no cap", "price_cents": 5990, "in_stock": true},
     {"sku": "2", "gtin": null, "size_ml": 200, "offer_type": "bottle", "contents": null, "price_cents": 30000, "in_stock": true}]',
     true, 'Hugo Boss', 'Bottled Night');
-  assert (select array_agg(total_cents order by size_ml) from perfume_offers) = '{7990,32000}';
+  assert (select array_agg(price_cents order by size_ml) from perfume_offers) = '{5990,30000}';
   assert (select array_agg(distinct shop_name) from perfume_offers) = '{Acque Profumeria}';
 end $$;

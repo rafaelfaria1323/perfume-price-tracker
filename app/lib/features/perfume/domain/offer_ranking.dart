@@ -1,8 +1,7 @@
 import 'offer.dart';
 
-/// The offers to show, cheapest first by what is paid; out of stock last. At
-/// the same amount, a known delivery cost comes before an unknown one, and
-/// what the shop has before what it still has to order.
+/// The offers to show, cheapest first; out of stock last. At the same
+/// price, what the shop has comes before what it still has to order.
 /// [sizeMl] also keeps the gift sets that do not state a size.
 List<Offer> rankOffers(
   List<Offer> offers, {
@@ -11,11 +10,8 @@ List<Offer> rankOffers(
 }) {
   int by(Offer a, Offer b) {
     if (a.inStock != b.inStock) return a.inStock ? -1 : 1;
-    final amount = a.amountCents.compareTo(b.amountCents);
-    if (amount != 0) return amount;
-    if ((a.deliveryCents == null) != (b.deliveryCents == null)) {
-      return a.deliveryCents == null ? 1 : -1;
-    }
+    final price = a.priceCents.compareTo(b.priceCents);
+    if (price != 0) return price;
     if (a.preOrder != b.preOrder) return a.preOrder ? 1 : -1;
     return a.id.compareTo(b.id);
   }

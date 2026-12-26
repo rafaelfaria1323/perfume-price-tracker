@@ -15,26 +15,18 @@ class const PerfumeSummary({
   List<Object?> get props => [id, brand, name, concentration, gender, lowest];
 }
 
-/// The cheapest offer in stock, delivery included when it is known.
+/// The cheapest offer in stock, without delivery.
 class const LowestOffer({
   required final int cents,
   required final OfferType type,
   required final int? sizeMl,
-  required final bool deliveryKnown,
 
   /// The shop orders it only once it is bought: weeks to arrive.
   final bool preOrder = false,
   required final DateTime checkedAt,
 }) extends Equatable {
   @override
-  List<Object?> get props => [
-    cents,
-    type,
-    sizeMl,
-    deliveryKnown,
-    preOrder,
-    checkedAt,
-  ];
+  List<Object?> get props => [cents, type, sizeMl, preOrder, checkedAt];
 }
 
 /// The most a search answers with: the `max` of `search_perfumes`.

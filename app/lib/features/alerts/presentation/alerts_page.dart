@@ -217,7 +217,7 @@ class const _AlertRow(final PriceAlert alert, {required final bool isNew})
                 crossAxisAlignment: .center,
                 children: [
                   Text(
-                    Formatters.price(alert.totalCents, context.language),
+                    Formatters.price(alert.priceCents, context.language),
                     style: text.titleMedium,
                   ),
                   if (alert.type != .bottle)
@@ -233,8 +233,7 @@ class const _AlertRow(final PriceAlert alert, {required final bool isNew})
                 ),
                 style: text.bodyMedium,
               ),
-              if (!alert.deliveryKnown)
-                Text(strings.deliveryUnknown, style: text.bodySmall),
+              Text(strings.withoutDelivery, style: text.bodySmall),
               Text(
                 strings.alertOn(Formatters.date(alert.createdAt)),
                 style: text.bodySmall,

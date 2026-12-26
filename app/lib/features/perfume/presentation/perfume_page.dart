@@ -117,14 +117,18 @@ class const PerfumePage({super.key, final String under = ''})
       _Notices(state),
       if (offers.isNotEmpty) ...[
         _SectionTitle(strings.offers),
+        PageWidth(
+          child: SizedBox(
+            width: double.infinity,
+            child: Text(
+              strings.offersNote,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ),
+        ),
         for (final (index, offer) in offers.indexed) ...[
           if (index > 0) const Divider(),
-          _OfferRow(
-            offer,
-            // Unknown delivery may make it the dearest.
-            cheapest:
-                index == 0 && offer.inStock && offer.deliveryCents != null,
-          ),
+          _OfferRow(offer, cheapest: index == 0 && offer.inStock),
         ],
       ] else if (!nothing)
         PageMessage(text: strings.noOffersShown)
@@ -372,7 +376,7 @@ class const _OfferRow(final Offer offer, {required final bool cheapest})
                         children: [
                           Text(
                             Formatters.price(
-                              offer.amountCents,
+                              offer.priceCents,
                               context.language,
                             ),
                             style: text.titleMedium!.copyWith(color: ink),
@@ -398,10 +402,6 @@ class const _OfferRow(final Offer offer, {required final bool cheapest})
                         Text(contents, style: text.bodyMedium),
                       if (offer.inStock && offer.preOrder)
                         Text(strings.preOrderNote, style: text.bodyMedium),
-                      Text(
-                        deliveryText(strings, context.language, offer),
-                        style: text.bodySmall,
-                      ),
                       if (offer.notToIslands)
                         Text(strings.notToIslands, style: text.bodySmall),
                       Text(

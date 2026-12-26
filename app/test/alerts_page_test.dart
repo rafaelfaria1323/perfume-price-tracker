@@ -10,7 +10,7 @@ void main() {
     final alerts = FakeAlerts()
       ..alerts = [
         alert(3),
-        alert(2, type: .giftSet, sizeMl: null, deliveryKnown: false),
+        alert(2, type: .giftSet, sizeMl: null),
         alert(1, type: .bottle, read: true, concentration: 'parfum'),
       ];
     await tester.pumpApp(
@@ -25,7 +25,7 @@ void main() {
     expect(find.text('74,99\u00a0€'), findsNWidgets(3));
     expect(find.text('80\u00a0ml na Primor'), findsNWidgets(2));
     expect(find.text('tamanho não indicado na Primor'), findsOneWidget);
-    expect(find.text('portes desconhecidos'), findsOneWidget);
+    expect(find.text('portes não incluídos'), findsNWidgets(3));
     expect(find.text('Tester'), findsOneWidget);
     expect(find.text('Conjunto'), findsOneWidget);
     expect(find.text('Alerta de 25/12/2026'), findsNWidgets(3));
@@ -194,13 +194,7 @@ void main() {
             ..knowsDevice = knowsDevice
             ..alerts = [
               alert(1),
-              alert(
-                2,
-                type: .giftSet,
-                sizeMl: null,
-                deliveryKnown: false,
-                preOrder: true,
-              ),
+              alert(2, type: .giftSet, sizeMl: null, preOrder: true),
             ],
           push: FakePush()..current = status,
           at: '/alerts',

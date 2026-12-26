@@ -15,9 +15,8 @@ class const PriceAlert({
   required final OfferType type,
   required final int? sizeMl,
 
-  /// Without delivery when that is not known.
-  required final int totalCents,
-  required final bool deliveryKnown,
+  /// Without delivery.
+  required final int priceCents,
 
   /// The shop orders it only once it is bought: weeks to arrive.
   final bool preOrder = false,
@@ -34,8 +33,7 @@ class const PriceAlert({
     shopName: shopName,
     type: type,
     sizeMl: sizeMl,
-    totalCents: totalCents,
-    deliveryKnown: deliveryKnown,
+    priceCents: priceCents,
     preOrder: preOrder,
     createdAt: createdAt,
     read: true,
@@ -52,8 +50,7 @@ class const PriceAlert({
     shopName,
     type,
     sizeMl,
-    totalCents,
-    deliveryKnown,
+    priceCents,
     preOrder,
     createdAt,
     read,

@@ -42,6 +42,9 @@ A few pages per shop, read once with an honest user agent. Not legal advice.
 | Douglas | Yes | Forbids software that copies the site or its content | Not read; only through an official feed |
 | Notino | robots.txt only; the home page answered 403 | Not read | Not read; only through an official feed |
 
+The delivery costs below are what was read then. The app shows none and counts
+none (Rafael, 2026-12-26): its prices are without delivery.
+
 ### The two candidates
 
 - Both publish price, currency, stock status and barcode as structured data
@@ -68,8 +71,8 @@ A few pages per shop, read once with an honest user agent. Not legal advice.
   address in the size buttons.
 - Delivery to mainland Portugal, read on 2026-12-25. Perfumes & Companhia: 3 €,
   free above 35 € (its terms page). Primor: free from 25 € (its product
-  pages); the cost below that is on a help site we do not read, so the app
-  shows it as unknown.
+  pages); the cost below that is on a help site we do not read, so it is
+  unknown.
 
 ## Che Profumo (testers), read on 2026-12-25
 
@@ -99,8 +102,8 @@ Portugal, and agreed to the app reading it (2026-12-25).
 - **Barcodes** are on some pages only (1 of 4 testers looked at), so most
   products meet the other shops' by brand and name: 315 did on that day.
 - **Delivery** to Portugal: 21 €, "standard international shipping" at its
-  checkout (Rafael, 2026-12-25). Whether a large order goes free is not known,
-  so the 21 € are always counted. The 5 €, free from 79.99 €, is for Italy.
+  checkout (Rafael, 2026-12-25). Whether a large order goes free is not known.
+  The 5 €, free from 79.99 €, is for Italy.
 
 ## My Origines (normal bottles, refills and sets), read on 2026-12-25
 
@@ -166,7 +169,7 @@ checkout (2026-12-25).
   Christmas one of 10 % to 30 % until 6 January, is not counted: the shop may
   be cheaper than shown.
 - **Delivery** to Portugal: 20 € (Rafael, 2026-12-25). Whether a large order
-  goes free is not known, so the 20 € are always counted. Its shipping page
+  goes free is not known. Its shipping page
   says 5.50 €, free from 60 €, for Italy and Europe alike; the checkout is what
   counts.
 
@@ -228,8 +231,8 @@ houses.
 
 ## ParfumGroup (designer, Arabic and niche), read on 2026-12-26
 
-`parfumgroup.de`, Germany. Added for the number of its perfumes: a dearer
-delivery only puts it lower in the list (Rafael).
+`parfumgroup.de`, Germany. Added for the number of its perfumes: its
+dearer delivery is no reason to leave it out (Rafael).
 
 - **Terms**: nothing about reading, copying or programs. That is silence, not
   a permission.
@@ -253,7 +256,7 @@ delivery only puts it lower in the list (Rafael).
 - **Delivery** to Portugal: 16.90 €, at the checkout (Rafael) and on its delivery
   page; its shipping policy still says 9.99 €. Not to islands, which the app
   says. Some products ("Gratis Versand") are said to make the order free;
-  whether abroad too is not known, so the 16.90 € are always counted.
+  whether abroad too is not known.
 
 ## Parfumdreams (designer and niche), read on 2026-12-26
 
@@ -327,8 +330,7 @@ for the schedule, and the shop back in the other two.
   a tester), old bottles, samples, several bottles at one price (its "Zona Outlet"), and
   cosmetics.
 - **Delivery** to Portugal: 16 €, also with 150 € in the basket (Rafael,
-  2026-12-26). Whether a larger order goes free is not known, so the 16 € are
-  always counted.
+  2026-12-26). Whether a larger order goes free is not known.
 
 ## Scento (perfume information), read on 2026-12-25
 

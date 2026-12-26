@@ -7,16 +7,16 @@ Items marked **(call)** are the builder's decisions, open to correction.
 ## Intent
 
 Search for a perfume, read its information, and see which shops sell it and
-at what price, delivery included. Our reading of the why: buy at the best
+at what price (delivery included at first; since 2026-12-26 without it, see
+Offers). Our reading of the why: buy at the best
 price and spot fake discounts.
 
 ## Goals
 
 - Search any perfume; its page shows brand, concentration, notes and sizes.
-- Offers per shop, cheapest first, with price, delivery, total, a link and
-  the time of the last check.
+- Offers per shop, cheapest first, with price, a link and the time of the last check.
 - Follow a perfume: daily check, price history, lowest price seen, and an
-  alert when the total drops below the user's target.
+  alert when the price drops below the user's target.
 - Phone-friendly web app, Portuguese (default) and English, private login.
 
 ## Non-goals
@@ -33,14 +33,16 @@ price and spot fake discounts.
 ## Offers
 
 - Every offer has a type: normal bottle, tester or gift set. All three are in
-  one ranking by total price, each clearly labelled; a filter can hide a type.
+  one ranking by price, each clearly labelled; a filter can hide a type.
 - Concentration and size always separate offers. **(call)** A gift set is
   listed under the size of its main bottle and shows what else it contains.
 - **(call)** An offer whose type, size or concentration cannot be read
   reliably is left out of the ranking and marked for review, never guessed.
 - **(call)** History and "lowest seen" are kept per type as well as overall,
   so a one-off tester does not make every normal bottle look expensive.
-- Unknown delivery cost is shown as unknown, never as free.
+- Prices are without delivery, and say so (Rafael, 2026-12-26): it depends on the
+  address, and a wrong amount is worse than none. A shop that is dear to deliver
+  can therefore come first.
 
 - **(call)** Exception: a gift set whose size is not stated is still shown,
   labelled "size not stated", because leaving sets out would hide good prices.
