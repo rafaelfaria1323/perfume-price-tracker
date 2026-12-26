@@ -98,7 +98,7 @@ void main() {
         lowestCents: 6990,
         family: .amber,
       ),
-      follow(3, brand: 'Dior', name: 'Sauvage', family: .fresh),
+      follow(3, brand: 'Dior', name: 'Sauvage', family: .marine),
     ];
   final alerts = FakeAlerts()
     ..alerts = [
