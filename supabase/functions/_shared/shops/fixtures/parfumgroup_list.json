@@ -1,0 +1,185 @@
+{
+ "products": [
+  {
+   "title": "Rabanne 1 Million Eau de Toilette",
+   "handle": "paco-rabanne-1-million-eau-de-toilette",
+   "vendor": "Rabanne",
+   "product_type": "Eau de Toilette",
+   "tags": [
+    "Herrendüfte"
+   ],
+   "variants": [
+    {
+     "id": 55560539210104,
+     "title": "Set 50 ml + 10 ml",
+     "available": true,
+     "price": "58.99"
+    },
+    {
+     "id": 54778406240632,
+     "title": "15 ml",
+     "available": false,
+     "price": "28.99"
+    },
+    {
+     "id": 55231463719288,
+     "title": "Set 50 ml + 10 ml + 150 ml Deodorant Spray",
+     "available": false,
+     "price": "44.99"
+    }
+   ]
+  },
+  {
+   "title": "Donna Karan DKNY Be Delicious Eau de Parfum",
+   "handle": "donna-karan-dkny-be-delicious-eau-de-parfum",
+   "vendor": "Donna Karan",
+   "product_type": "Eau de Parfum",
+   "tags": [
+    "Damendüfte"
+   ],
+   "variants": [
+    {
+     "id": 46384521576739,
+     "title": "15 ml",
+     "available": false,
+     "price": "16.69"
+    },
+    {
+     "id": 46384521445667,
+     "title": "30 ml",
+     "available": true,
+     "price": "28.39"
+    },
+    {
+     "id": 46384521511203,
+     "title": "50 ml",
+     "available": true,
+     "price": "32.49"
+    }
+   ]
+  },
+  {
+   "title": "By Kilian Angels` Share Eau de Parfum",
+   "handle": "by-kilian-angels-share-eau-de-parfum",
+   "vendor": "By Kilian",
+   "product_type": "",
+   "tags": [
+    "Herrendüfte",
+    "Unisexdüfte"
+   ],
+   "variants": [
+    {
+     "id": 48894653399331,
+     "title": "50 ml",
+     "available": true,
+     "price": "183.87"
+    },
+    {
+     "id": 48894653464867,
+     "title": "100 ml",
+     "available": true,
+     "price": "319.99"
+    },
+    {
+     "id": 48894653497635,
+     "title": "50 ml / Nachfüllpackung",
+     "available": false,
+     "price": "200.90"
+    }
+   ]
+  },
+  {
+   "title": "Jo Malone London Cypress & Grapevine Cologne Intense",
+   "handle": "jo-malone-london-cypress-grapevine-cologne-intense",
+   "vendor": "Jo Malone London",
+   "product_type": "Cologne Intense",
+   "tags": [
+    "Unisexdüfte"
+   ],
+   "variants": [
+    {
+     "id": 55598134067576,
+     "title": "10 ml",
+     "available": true,
+     "price": "28.99"
+    },
+    {
+     "id": 55212343296376,
+     "title": "50 ml",
+     "available": true,
+     "price": "109.96"
+    },
+    {
+     "id": 48853549580579,
+     "title": "100 ml",
+     "available": true,
+     "price": "145.89"
+    }
+   ]
+  },
+  {
+   "title": "Lattafa Raghba EDP Geschenkset",
+   "handle": "lattafa-raghba-edp-geschenkset",
+   "vendor": "Lattafa",
+   "product_type": "Geschenkset",
+   "tags": [
+    "Damendüfte",
+    "Herrendüfte"
+   ],
+   "variants": [
+    {
+     "id": 46387257671971,
+     "title": "Set 100 ml + 50 ml Deodorant Spray",
+     "available": true,
+     "price": "23.99"
+    }
+   ]
+  },
+  {
+   "title": "Nishane Ani Haarparfum",
+   "handle": "nishane-ani-haarparfum",
+   "vendor": "Nishane",
+   "product_type": "Haarparfum",
+   "tags": [
+    "Unisexdüfte"
+   ],
+   "variants": [
+    {
+     "id": 54837060862328,
+     "title": "50 ml",
+     "available": true,
+     "price": "59.29"
+    }
+   ]
+  },
+  {
+   "title": "Hugo Boss Woman Eau de Parfum",
+   "handle": "hugo-boss-woman-eau-de-parfum",
+   "vendor": "Hugo Boss",
+   "product_type": "Eau de Parfum",
+   "tags": [
+    "Damendüfte"
+   ],
+   "variants": [
+    {
+     "id": 46384490840355,
+     "title": "50 ml",
+     "available": false,
+     "price": "29.99"
+    },
+    {
+     "id": 46384490807587,
+     "title": "30 ml",
+     "available": false,
+     "price": "36.99"
+    },
+    {
+     "id": 46384490873123,
+     "title": "90 ml",
+     "available": true,
+     "price": "38.99"
+    }
+   ]
+  }
+ ]
+}

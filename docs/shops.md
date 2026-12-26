@@ -34,11 +34,13 @@ Delivery is to mainland Portugal: the cost, then the order it is free from.
    Portuguese, small, niche houses, mostly pre-orders.
 5. **Scentamor** is in use since 2026-12-26 (`sources.md`): German, 113 niche
    houses, Mind Games included.
-6. **Casa del Profumo** has 750 testers but delivers only in Italy (Rafael,
+6. **ParfumGroup** is in use since 2026-12-26 (`sources.md`): German, 2,700
+   perfumes in stock, 16.90 € to Portugal (Rafael), no testers.
+7. **Casa del Profumo** has 750 testers but delivers only in Italy (Rafael,
    2026-12-26).
-7. **Arabic Parfums** has niche testers and delivers to Portugal, but its terms
+8. **Arabic Parfums** has niche testers and delivers to Portugal, but its terms
    forbid scraping, and Rafael chose not to ask for permission (2026-12-26).
-8. The other big sellers need more: Makeup, MyPerfumeShop and El Roble forbid
+9. The other big sellers need more: Makeup, MyPerfumeShop and El Roble forbid
    copying; Worten and JD want permission; most of the others' terms are not
    read yet. Notino and Worten have affiliate programmes, but whether those
    give a price list is known only after joining.
@@ -147,7 +149,7 @@ were seen, unless it says so.
 | Perfumerias.com | Spain | 4.95 €, free from 69 € (search) | ? | Bad reviews: 2.5 of 5 (search) |
 | easyCosmetic | Germany | 9.99 € (search) | ? | To check |
 | Parfum-Zentrum | Germany | 13.70 €, never free: the free delivery from 99 € is for Germany only (read) | ? | None directly: it refused our third page (403). No testers: it sells no display products (search) |
-| ParfumGroup, `parfumgroup.de` | Germany (ParfumGroup GmbH, Büdingen, HRB 9434, tax number shown) | **16.90 €** at the checkout (Rafael, 2026-12-26) and on its delivery page; its shipping policy still says 9.99 € (both read, 2026-12-26). No free delivery abroad, but some products make the whole order free; not to islands; 3 to 5 days on one page, 5 to 7 on the other (read) | Its terms say nothing about copying or programs; robots.txt says products, lists and terms may be read (read, 2026-12-26) | **Not built for now**: with 16.90 € the two bottles compared were dearer (Dior Homme Parfum 125 ml: 162.99 € before delivery, against 152.95 € at Primor), and no testers seen; Rafael decides. Its product pages give every size with price, stock and barcode (a sold-out size may show 0 €), and mix bottles, sets and old versions; 141 list pages in "Parfum", whose JSON-LD repeats page 1, so read the links. No testers seen in the 4,000 addresses of 4 of its 14 product sitemaps. Boss Bottled Night 100 ml at 41.79 €, against 55.53 € delivered at My Origines, our cheapest that day (our database): dearer, 58.69 € with delivery (read, 2026-12-26) |
+| **ParfumGroup**, `parfumgroup.de` | Germany (ParfumGroup GmbH, Büdingen, HRB 9434, tax number shown) | **16.90 €** at the checkout (Rafael, 2026-12-26) and on its delivery page; its shipping policy still says 9.99 € (both read, 2026-12-26). No free delivery abroad, but some products make the whole order free; not to islands; 3 to 5 days on one page, 5 to 7 on the other (read) | Its terms say nothing about copying or programs; robots.txt says products, lists and terms may be read (read, 2026-12-26) | **In use** (`sources.md`): 2,810 products in stock, sizes, prices and barcodes on the page. The two bottles compared were dearer with delivery (Boss Bottled Night 100 ml: 58.69 €, against 55.53 € at My Origines; Dior Homme Parfum 125 ml: 162.99 € before delivery, against 152.95 € at Primor), but a dearer shop does no harm. No testers |
 | Parfumdo | France | 15.80 €, free from 120 € (search) | ? | To check |
 | La Tua Profumeria | Italy | 20 € (search) | ? | To check |
 | Brasty | Czechia | ? Sells in 14 EU countries (search) | ? | Avoid, unless checked again ("Who sells") |
@@ -229,7 +231,7 @@ the price includes Portuguese VAT.
 2. **My Origines**: done.
 3. **Almacén de Perfumes Outlet**: built, then switched off.
 4. **Acque Profumeria**: done.
-5. **Liberty Niche Boutique** and **Scentamor**: done.
+5. **Liberty Niche Boutique**, **Scentamor** and **ParfumGroup**: done.
 6. **Write to Makeup** for permission: many testers, cheap delivery, but mixed
    reviews ("Who sells"). The Tabaccheria della Porta too, once Rafael has read
    its terms and something is known of its buyers.
@@ -284,5 +286,5 @@ Perfumes Outlet once Rafael knew that it delivers. Nothing usable
 came up for Greece, Poland or the Baltic countries.
 
 On the same day, 22 searches for what buyers say of the shops that could still be
-added ("Who sells"). No page was opened. Then some 20 pages
+added ("Who sells"). No page was opened. Then some 40 pages
 of ParfumGroup, one at a time and after its robots.txt.

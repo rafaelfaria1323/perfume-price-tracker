@@ -42,8 +42,8 @@ by pg_cron (`docs/hosting.md`, 5); `catalogue.yml` reads the lists by hand.
 
 - Only `pt.primor.eu`, `www.perfumesecompanhia.pt`, `www.cheprofumo.com`,
   `www.my-origines.com` and `acqueprofumeria.it` (Rafael, 2026-12-25),
-  `libertynicheboutique.com` and `www.scentamor.de` (Rafael, 2026-12-26), and
-  `www.scento.com`. Not `www.almacendeperfumesoutlet.com`: its reader is there,
+  `libertynicheboutique.com`, `www.scentamor.de` and `parfumgroup.de` (Rafael,
+  2026-12-26), and `www.scento.com`. Not `www.almacendeperfumesoutlet.com`: its reader is there,
   but switched off (Rafael, 2026-12-26; `docs/sources.md`).
 - Per shop: never parallel, at least 6 s apart, robots.txt obeyed (read again
   after 24 h). On 403, 429, 503 or a page that is not what was asked for: stop

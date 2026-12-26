@@ -80,6 +80,8 @@ price and spot fake discounts.
   is bought, and the app says so beside the price. Scentamor came on the same
   day, for Mind Games and other niche houses. Almacén de Perfumes was built for
   more testers and switched off before it was read (`docs/sources.md`).
+  ParfumGroup, also on that day, for many more normal bottles and sets; the app
+  says beside its prices that it does not deliver to islands.
   Scento's terms are read and suit this use.
 
 ## How it is built (call)
