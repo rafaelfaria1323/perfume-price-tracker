@@ -167,6 +167,7 @@ void main() {
       offers: [
         offer(1, type: .tester, price: 7000),
         offer(2, price: 9000),
+        offer(3, type: .refill, price: 8000),
       ],
       lowest: [
         lowest(null, 80, 5000),
@@ -197,6 +198,30 @@ void main() {
       ..toggleType(.bottle)
       ..toggleType(.refill);
     expect(cubit.state.aboveLowest, isNull);
+  });
+
+  test('after a refresh, the other sizes are read again too', () async {
+    repository
+      ..saved = details(offers: [offer(1), offer(2, size: 50)])
+      ..points = {
+        80: [point(1, 9000), point(2, 8000)],
+        50: [point(1, 6000), point(2, 6000)],
+      };
+    unawaited(cubit.load());
+    await settle();
+    cubit.selectSize(50);
+    await settle();
+    cubit.selectSize(80);
+    repository
+      ..points = {
+        80: [point(3, 7000)],
+        50: [point(3, 5000)],
+      }
+      ..finish();
+    await settle();
+    cubit.selectSize(50);
+    await settle();
+    expect(cubit.state.history!.last.day, 3);
   });
 
   test('leaving the page before the answer is fine', () async {
