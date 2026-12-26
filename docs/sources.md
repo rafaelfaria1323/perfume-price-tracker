@@ -238,7 +238,8 @@ delivery only puts it lower in the list (Rafael).
 - **Left out**: samples and miniatures under 10 ml, old versions ("Alte
   Vision"), several bottles at one price, hair and home perfumes, products
   that are only a gift set (mostly several perfumes), and "Hugo Boss Woman",
-  the same words as "Hugo Woman".
+  the same words as "Hugo Woman". Two perfumes called "Crème" are lost too,
+  which every shop's reader takes for a cream.
 - **For whom**: from its tags, unless the name says the opposite.
 - **Testers**: none.
 - **Delivery** to Portugal: 16.90 €, at the checkout (Rafael) and on its delivery

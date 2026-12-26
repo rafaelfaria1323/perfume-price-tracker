@@ -1,3 +1,4 @@
+import { PageGone } from "../fetcher.ts";
 import {
   centsOf,
   gtinOf,
@@ -16,6 +17,8 @@ const origin = "https://parfumgroup.de";
 // As the other shops write the house, and without its collections' names.
 const HOUSES: [RegExp, string][] = [
   [/^By Kilian\b/, "Kilian"],
+  // Of the house itself, though the shop says DKNY.
+  [/^Donna Karan DKNY (?=Cashmere)/, "Donna Karan "],
   [/^Donna Karan DKNY\b/, "DKNY"],
   [/^Jo Malone London\b/, "Jo Malone"],
   [/^Maison Francis Kurkdjian Paris\b/, "Maison Francis Kurkdjian"],
@@ -41,7 +44,9 @@ const HERS = /\b(?:femme|donna|women|woman|her|elle|lady)\b/i;
 // The shop's "Parfum" holds these too, and sets of several perfumes, which are
 // sold under none of them.
 const NOT_A_PERFUME =
-  /duftkerze|diffus|raumspray|räucher|körperspray|haarparfum|parfumöl|perfume gel|duftspray|\bmist\b|gesichtspflege|geschenkset|miniature/i;
+  /duftkerze|diffus|raumspray|räucher|körperspray|haarparfum|parfumöl|perfume gel|duftspray|(?:body|perfume) mist|gesichtspflege|geschenkset|miniature/i;
+/** Too small to stand beside the others, or an old version. */
+const LEFT_OUT = /\bsample\b|\balte v|^\d(?:[.,]\d+)? ?ml/i;
 // Not "Hugo Woman", which it sells too, with the same words.
 const SAME_WORDS = "Hugo Boss Woman Eau de Parfum";
 
@@ -53,10 +58,13 @@ export function sizeOf(label: string): {
   offerType: OfferType;
   contents: string | null;
 } | null {
-  const text = label.replaceAll("\u00ad", "").replace(/\s+/g, " ").trim();
+  const text = label.replace(/Â?\u00ad/g, "").replace(/\s+/g, " ").trim();
   const [, size] = text.match(/^(?:set )?(?:ed[pt] )?(\d+) ?ml(?![a-z])/i) ??
     [];
-  if (!size || Number(size) < 10 || /\bsample\b|\balte v/i.test(text)) {
+  if (
+    !size || Number(size) < 10 || LEFT_OUT.test(text) ||
+    / x ?\d+$/i.test(text)
+  ) {
     return null;
   }
   const set = /^set\b|\+/i.test(text);
@@ -95,7 +103,14 @@ function parsePage(html: string, url: string) {
       inStock: sold,
     }];
   });
-  if (offers.length === 0) throw new PageNotUnderstood("no size");
+  if (offers.length === 0) {
+    const unread = listOf(product.offers).some((offer) =>
+      inStock(offer.availability) && !LEFT_OUT.test(textOf(offer.name))
+    );
+    if (unread) throw new PageNotUnderstood("no size");
+    // Sold out: what was saved before is not for sale any more.
+    throw new PageGone(url);
+  }
   const brand = isObject(product.brand) ? textOf(product.brand.name) : "";
   // Two of its houses have a house of their own inside.
   const [inner] =

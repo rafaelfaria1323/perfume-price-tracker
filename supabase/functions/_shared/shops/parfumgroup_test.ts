@@ -1,6 +1,7 @@
 import { assertEquals, assertRejects, assertThrows } from "@std/assert";
 import { brandAndName, parseName } from "../naming.ts";
 import { fixture } from "./fixtures/read.ts";
+import { PageGone } from "../fetcher.ts";
 import { PageNotUnderstood } from "./adapter.ts";
 import { parfumgroup, sizeOf } from "./parfumgroup.ts";
 
@@ -65,6 +66,8 @@ Deno.test("ParfumGroup: what a size may be called", () => {
   assertEquals(type("100  ml / New Vision"), [100, "bottle"]);
   assertEquals(type("30 ml / Nahfüllbar"), [30, "bottle"]);
   assertEquals(type("150 ml / Nachfül\u00adlung"), [150, "refill"]);
+  // As the shop has it once, garbled.
+  assertEquals(type("30 ml / NachÂ\u00adfülÂ\u00adlung"), [30, "refill"]);
   assertEquals(type("125 ml Nachfüllpackung"), [125, "refill"]);
   assertEquals(type("80 ml + 4 ml Travel Spray"), [80, "gift_set"]);
   assertEquals(type("EDT 100 ml + 30 ml"), [100, "gift_set"]);
@@ -77,6 +80,7 @@ Deno.test("ParfumGroup: what a size may be called", () => {
       "50 ml Jewel Charms / Alte Vision",
       "2 x 30 ml",
       "Set 2 x 50 ml",
+      "Set 30 ml X 2",
       "190 g",
       "Set 13 Stk.",
       "",
@@ -96,6 +100,31 @@ Deno.test("ParfumGroup: sold out at 0 € is left out, on sale it is an error", 
     PageNotUnderstood,
     "price",
   );
+});
+
+Deno.test("ParfumGroup: nothing left to buy is sold out, not unreadable", () => {
+  const page = (label: string, price: number, availability: string) => {
+    const url = versionsUrl.replace("https://parfumgroup.de", "") +
+      "?variant=1";
+    const offers = [{
+      name: label,
+      price,
+      priceCurrency: "EUR",
+      availability: `https://schema.org/${availability}`,
+      url,
+    }];
+    const product = { "@type": "Product", name: "X", offers };
+    const html = `<script type="application/ld+json">${
+      JSON.stringify(product)
+    }</script>`;
+    return () => parfumgroup.parsePage(html, versionsUrl);
+  };
+  assertThrows(page("100 ml", 0, "OutOfStock"), PageGone);
+  assertThrows(page("1.8 ml", 3, "InStock"), PageGone);
+  assertThrows(page("10 ml Sample", 3, "InStock"), PageGone);
+  assertThrows(page("50 ml / Alte Vision", 30, "InStock"), PageGone);
+  // For sale under a label we cannot read: someone has to look.
+  assertThrows(page("Groß", 30, "InStock"), PageNotUnderstood, "no size");
 });
 
 Deno.test("ParfumGroup: the page of another product, and no product", () => {
@@ -168,6 +197,11 @@ Deno.test("ParfumGroup: the names as the other shops write them", async () => {
     await title("Roberto Cavalli Uomo New Vision Eau de Toilette"),
     "Roberto Cavalli Uomo",
   );
+  assertEquals(
+    await title("Donna Karan DKNY Cashmere Mist Eau de Parfum"),
+    "Donna Karan Cashmere Mist",
+  );
+  assertEquals(await title("X Y Eau de Parfum Body Mist"), undefined);
   // The shop's "Intense" for a Le Parfum, but not where it is the name.
   assertEquals(
     await title("Jean Paul Gaultier Le Male Le Parfum Eau de Parfum Intense"),
