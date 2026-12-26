@@ -49,7 +49,7 @@ by pg_cron (`docs/hosting.md`, 5); `catalogue.yml` reads the lists by hand.
   `libertynicheboutique.com`, `www.scentamor.de`, `parfumgroup.de` and
   `www.parfumdreams.pt` (Rafael, 2026-12-26), `www.newscent.pt` and
   `arabicparfums.com` (Rafael, 2026-12-26, although their terms forbid copying:
-  `docs/sources.md`), `www.perfumesclub.pt` (the same), and `www.scento.com`. Not `www.almacendeperfumesoutlet.com`: its reader is there,
+  `docs/sources.md`), `www.perfumesclub.pt` and `www.douglas.pt` (the same), and `www.scento.com`. Not `www.almacendeperfumesoutlet.com`: its reader is there,
   but switched off (Rafael, 2026-12-26; `docs/sources.md`).
 - Per shop: never parallel, at least 6 s apart, robots.txt obeyed (read again
   after 24 h). On 403, 429, 503 or a page that is not what was asked for: stop

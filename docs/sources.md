@@ -41,6 +41,7 @@ shops on 2026-12-26; the pages themselves were not read:
 | Newscent | 4.5 of 5, 350 reviews (Trustpilot); does not answer bad ones. Jayesh Champklal Popat Unipessoal Lda, Amadora (its own page) | Good |
 | Arabic Parfums | Mostly good reviews (Trustpilot), for its `.es` address; number not noted | Probably fine |
 | Perfume's Club | Mixed: 4.5 of 5, 620 reviews of its Belgian site, 4.1, 217, of its Austrian one, 3.3, 51, of its American one (Trustpilot); Portal da Queixa has it near the bottom of its kind, with 3 of 10 complaints solved: slow refunds, wrong articles, one doubt about a scent | Known and large, but refunds can be slow |
+| Douglas | A large chain with shops in Portugal; 3.8 of 5, 126 reviews (Trustpilot); Portal da Queixa calls it "reasonable": articles missing, slow refunds, a customer service that does not answer | Good, but online orders have complaints |
 | Almacén de Perfumes Outlet | 3.9 of 5, 6 reviews (Trustpilot); claims of fraud on ScamDoc, some perhaps about another shop | **Doubtful: switched off** |
 
 ## 2026-12-25: first check of five shops
@@ -52,7 +53,7 @@ A few pages per shop, read once with an honest user agent. Not legal advice.
 | Primor | Yes | No ban found in the general conditions of the Spanish site | Candidate |
 | Perfumes & Companhia | Yes | No ban found in the terms page | Candidate |
 | Perfume's Club | Yes | Reproduction of any content forbidden without written agreement | Only with an agreement; has an affiliate programme. In use since 2026-12-26 by Rafael's decision above |
-| Douglas | Yes | Forbids software that copies the site or its content | Not read; only through an official feed |
+| Douglas | Yes | Forbids software that copies the site or its content | Only through an official feed. In use since 2026-12-26 by Rafael's decision above |
 | Notino | robots.txt only; the home page answered 403 | Not read | Not read; only through an official feed |
 
 The delivery costs below are what was read then. The app shows none and counts
@@ -455,3 +456,29 @@ most of its shops say, each counted once.
   order of the alphabet.
 - **Barcodes** are on the pages, one for each size.
 - **Delivery** to Portugal: 3.95 € on a page looked at, 4.95 € on another.
+
+## Douglas (normal bottles, refills and gift sets), read on 2026-12-26
+
+`www.douglas.pt`, the Portuguese site of a German chain.
+
+- **Terms** forbid software that copies the site or its content. Read by Rafael's
+  decision above, not with the shop's permission.
+- **robots.txt** opens the products and the brands' pages, and closes the search,
+  the filters and a list's second page. None of those is asked for.
+- **List**: one sitemap has every product, some 16,600 of all kinds, and the
+  addresses name them. Chanel's do not ("chanel-eau-de-parfum-vaporizador"): its
+  perfumes are named on the pages of its 20 lines. Some 22 requests a week.
+- **One address for each perfume.** Every size has its own, and the page of one
+  shows them all, so only the newest of a name is listed and read. An address
+  that has a newer one on its page counts as gone. Two products with exactly the
+  same name (an older bottle, "Zadig") are seen as one: only the newest shows.
+- **Prices**, sizes and stock are in the page, in what it tells the shop's own
+  search. Only the chosen size has its **barcode** there.
+- **Concentration** comes from the address. A few say only "elixir" or "perfume":
+  the reader knows what they are for some houses, and leaves the others out.
+- **Gift sets** say the size of the bottle, and not what else is in the box.
+- **Left out**: hair and body mists, oils, creams, small rollers, and Chanel's
+  bag-size sprays and their refills.
+- **Scent family** only when the shop names a single one: several come in the
+  order of the alphabet.
+- **Delivery** is free from 35 €; the cost below that was not seen.

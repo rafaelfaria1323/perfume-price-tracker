@@ -18,6 +18,7 @@ const ORIGINS: Record<Source, string> = {
   newscent: "https://www.newscent.pt",
   arabicparfums: "https://arabicparfums.com",
   perfumesclub: "https://www.perfumesclub.pt",
+  douglas: "https://www.douglas.pt",
   almacen: "https://www.almacendeperfumesoutlet.com",
   scento: "https://www.scento.com",
 };
