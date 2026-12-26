@@ -19,6 +19,7 @@ import { newscent } from "./shops/newscent.ts";
 import { perfumesCompanhia } from "./shops/perfumes_companhia.ts";
 import { parfumdreams } from "./shops/parfumdreams.ts";
 import { parfumgroup } from "./shops/parfumgroup.ts";
+import { perfumesClub } from "./shops/perfumes_club.ts";
 import { primor } from "./shops/primor.ts";
 import { scentamor } from "./shops/scentamor.ts";
 import type { Concentration, Gender, OfferType, ShopId } from "./types.ts";
@@ -118,6 +119,7 @@ const ADAPTERS: Record<ShopId, ShopAdapter> = {
   parfumdreams,
   newscent,
   arabicparfums: arabicParfums,
+  perfumesclub: perfumesClub,
   almacen,
 };
 // An Edge Function may run 150 s; a page with all its sizes takes up to 40 s.
