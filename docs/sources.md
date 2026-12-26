@@ -339,6 +339,29 @@ up and building tools that read from it; not overloading it, nor copying it
 wholesale to rebuild a competing catalogue. Its documentation asks to cache
 answers. So: one lookup per perfume when it is opened, cached, never a bulk copy.
 
+Many perfumes link only to their house; their notes are still at
+`/perfumes/<name>-<house>`, which is asked, and used when its name and house
+are the ones searched for.
+
+Checked on 2026-12-26 with 35 of our perfumes (15 sold by three or more shops,
+20 of any): 3 found, 5 or 6 with the addresses above. So about 5-10% of our
+10,300 perfumes can get a scent family here.
+
+## Scent families in the shops (read on 2026-12-26, not used yet)
+
+- ParfumGroup: in the list read every week ("Duftrichtung: Blumig-holzig"),
+  227 of 250 products looked at; notes in 235.
+- Acque Profumeria: in its list too ("Famiglia olfattiva"), 88 of 250
+  products looked at (not only perfumes); notes in 66.
+- My Origines: on the product page ("Família olfativa: Floral"), both pages
+  looked at, with notes.
+- Perfumes & Companhia: on the product page, one of the two looked at.
+- Primor: notes on the page, no family. Not seen at Che Profumo, Liberty and
+  Parfumdreams; Scentamor has only tags.
+
+Their words are the usual ones (floral, woody, oriental...), not Scento's 14
+families: using them needs a table from one to the other.
+
 ## Later, not in the first version (Rafael, 2026-12-25: free sources only)
 
 - Price lookup services (paid), affiliate feeds, and shops that need an

@@ -11,7 +11,7 @@ import type {
 } from "./types.ts";
 
 /** Lower case, no accents, words joined by single hyphens. */
-function slugOf(text: string): string {
+export function slugOf(text: string): string {
   return text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()
     .replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
