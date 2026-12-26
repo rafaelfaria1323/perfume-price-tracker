@@ -158,7 +158,7 @@ were seen, unless it says so.
 | **Primor** | Spain | in `sources.md` | in `sources.md` | **In use** |
 | **Perfumes & Companhia** | Portugal | in `sources.md` | in `sources.md` | **In use** |
 | **My Origines**, `my-origines.com/pt` | France, Portuguese site | CTT 4.95 €, free from 59 €; express 5.95 € (read) | Its terms say nothing about it (Rafael); robots.txt says products and lists may be read (read) | **In use** (`sources.md`). No testers |
-| Parfumdreams, `parfumdreams.pt` | Germany | 5.95 €, free from 49 € (read) | Terms not read | Feed on Awin, a CSV renewed daily (search) |
+| Parfumdreams, `parfumdreams.pt` | Germany (Parfümerie Akzente GmbH, Heilbronn, HRB 581012) | 5.95 €, free from 49 € (read, 2026-12-26) | Its terms (of 2025-07-01) and its information page say nothing about copying or programs; robots.txt says products, lists and the sitemap may be read (read, 2026-12-26) | **Can be built, if Rafael wants it**: sizes, prices, stock and most barcodes on the page, some 2,300 perfume addresses in its sitemap. Of ten sizes compared, all were dearer than at Primor and seven cheaper than at My Origines, before delivery. No testers found (no address in its sitemap says so). Also a feed on Awin (search) |
 | Tendance Parfums | France | Pickup 7 €, 3.90 € from 60 €; home 15.90 €, 9.90 € from 60 € (read) | Needs permission beyond strictly private use; the photos never (read) | Ask. Its "testeurs" page shows mostly small sizes and normal products (read) |
 | Druni | Spain | 3.95 €, free from 25 € (read) | Forbidden (read) | Written yes |
 | Deloox | Netherlands | 5.95 €, 2.95 € from 30 € (read) | No ban found in its terms (read) | Its perfume list and sitemap gave a robot check, so not read directly |
@@ -174,14 +174,15 @@ were seen, unless it says so.
 | Perfumes París | Spain | 4.99 to 6 €, free from 89 € (search) | ? | To check |
 | Don Perfume | Spain | 4.95 €, free from 35 € (search) | ? | To check |
 | Perfumerias.com | Spain | 4.95 €, free from 69 € (search) | ? | Bad reviews: 2.5 of 5 (search) |
-| easyCosmetic | Germany | 9.99 € (search) | ? | To check |
+| easyCosmetic, `easycosmetic.de` | Run by Beauty Perfectionists Ltd., London, with a postal address in Berlin (read) | 9.99 € (read, 2026-12-26) | Its legal notice allows copying only to order or to use the site "as a shopping resource"; anything else needs written permission (read, 2026-12-26) | Ask. Some 3,600 perfumes, by its own count (read) |
 | Parfum-Zentrum | Germany | 13.70 €, never free: the free delivery from 99 € is for Germany only (read) | ? | None directly: it refused our third page (403). No testers: it sells no display products (search) |
 | **ParfumGroup**, `parfumgroup.de` | Germany (ParfumGroup GmbH, Büdingen, HRB 9434, tax number shown) | **16.90 €** at the checkout (Rafael, 2026-12-26) and on its delivery page; its shipping policy still says 9.99 € (both read, 2026-12-26). No free delivery abroad, but some products make the whole order free; not to islands; 3 to 5 days on one page, 5 to 7 on the other (read) | Its terms say nothing about copying or programs; robots.txt says products, lists and terms may be read (read, 2026-12-26) | **In use** (`sources.md`): 2,810 products in stock, sizes, prices and barcodes on the page. The two bottles compared were dearer with delivery (Boss Bottled Night 100 ml: 58.69 €, against 55.53 € at My Origines; Dior Homme Parfum 125 ml: 162.99 € before delivery, against 152.95 € at Primor), but a dearer shop does no harm. No testers |
 | Parfumdo | France | 15.80 €, free from 120 € (search) | ? | To check |
 | La Tua Profumeria | Italy | 20 € (search) | ? | To check |
 | Brasty | Czechia | ? Sells in 14 EU countries (search) | ? | Avoid, unless checked again ("Who sells") |
 | Incenza | France | ? | ? | To check |
-| Soperfumes, Newscent, Perfumes Árabes, CNobre, Loja Glamourosa, Dolce Care | Portugal | ? | ? | Named on Trustpilot (search) |
+| Newscent, `newscent.pt` | Portugal (Jayesh Champklal Popat Unipessoal Lda, Amadora) | Free to the mainland, 5.90 € to the islands (read, 2026-12-26) | Its terms forbid reproducing or copying its material (read, 2026-12-26) | Ask. Shopify, with a readable product list; no testers among the first 250 products (read) |
+| Soperfumes, Perfumes Árabes, CNobre, Loja Glamourosa, Dolce Care | Portugal | ? | ? | Named on Trustpilot (search) |
 | Mazzolari, `mazzolari.com` | Italy | ? Its site is in five languages, prices in dollars for us (read); a Parfumo user trusts it (users, 2021) | ? | Niche. To check |
 | Niche Story, `nichestory.eu` | Germany | "Selected EU countries", cost at the checkout, free from 150 € (read) | robots.txt names Claude's own program among those it blocks (read) | Niche, 75 to 295 € a bottle, no testers seen (read) |
 | ParfuMaria | Netherlands | ? | ? | Niche; Parfumo users recommend it (users, 2021), one has read of testers there; none seen on its front page (read) |
@@ -265,7 +266,9 @@ the price includes Portuguese VAT.
    built before a written yes. It has many testers, cheap delivery, but mixed
    reviews ("Who sells"). Write to the Tabaccheria della Porta too, once Rafael
    has read its terms and something is known of its buyers.
-8. **Affiliate networks, only if Rafael decides so**: `sources.md` leaves feeds
+8. **Parfumdreams**: checked on 2026-12-26 and allowed; Rafael decides whether
+   to build it. **Write to Newscent and easyCosmetic** for permission.
+9. **Affiliate networks, only if Rafael decides so**: `sources.md` leaves feeds
    for later and allows free sources only. They need an identity and a bank
    account. Awin has Worten, Parfumdreams and Primor, and takes a small deposit
    (its pages say 1 € or £5) that comes back with the first payment for sales,
