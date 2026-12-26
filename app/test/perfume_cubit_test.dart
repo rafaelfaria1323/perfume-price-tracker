@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:clock/clock.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:perfume_price_tracker/features/perfume/domain/offer.dart';
 import 'package:perfume_price_tracker/features/perfume/domain/perfume_repository.dart';
 import 'package:perfume_price_tracker/features/perfume/presentation/perfume_cubit.dart';
 
@@ -108,7 +109,7 @@ void main() {
     expect(cubit.state.movedTo, 1);
   });
 
-  test('a size and the hidden types choose what is shown', () async {
+  test('a size and the types choose what is shown', () async {
     repository.saved = details(
       offers: [
         offer(1, size: 35),
@@ -121,8 +122,13 @@ void main() {
     cubit.selectSize(80);
     expect(cubit.state.visible.map((o) => o.id), [2, 3]);
     cubit.toggleType(.tester);
-    expect(cubit.state.visible.map((o) => o.id), [2]);
-    cubit.toggleType(.tester);
+    expect(cubit.state.visible.map((o) => o.id), [3]);
+    cubit.toggleType(.bottle);
+    expect(cubit.state.visible, hasLength(2));
+    // Without testers in the other size, that choice is let go of.
+    cubit.selectSize(35);
+    expect(cubit.state.chosen, {OfferType.bottle});
+    cubit.toggleType(.bottle);
     cubit.selectSize(null);
     expect(cubit.state.visible, hasLength(3));
   });
@@ -137,6 +143,85 @@ void main() {
     await settle();
     expect(cubit.state.sizeMl, isNull);
     expect(cubit.state.visible, hasLength(1));
+  });
+
+  test('a chosen type that is gone after the refresh is let go', () async {
+    repository.saved = details(
+      offers: [
+        offer(1),
+        offer(2, type: .tester),
+      ],
+    );
+    unawaited(cubit.load());
+    await settle();
+    cubit.toggleType(.tester);
+    repository.saved = details(offers: [offer(1)]);
+    repository.finish();
+    await settle();
+    expect(cubit.state.chosen, isEmpty);
+    expect(cubit.state.visible, hasLength(1));
+  });
+
+  test('how far the cheapest is above the lowest of its own kind', () async {
+    repository.saved = details(
+      offers: [
+        offer(1, type: .tester, price: 7000),
+        offer(2, price: 9000),
+        offer(3, type: .refill, price: 8000),
+      ],
+      lowest: [
+        lowest(null, 80, 5000),
+        lowest(.tester, 50, 4000),
+        lowest(.tester, 80, 6900),
+        lowest(.refill, 80, 8000),
+      ],
+    );
+    repository.points = {
+      80: [
+        point(1, 6900, .tester),
+        point(2, 7000, .tester),
+        point(1, 9000),
+        point(2, 9000),
+        point(2, 8000, .refill),
+      ],
+    };
+    unawaited(cubit.load());
+    await settle();
+    cubit.selectSize(80);
+    await settle();
+    expect(cubit.state.aboveLowest, (type: OfferType.tester, cents: 100));
+    // Never seen: nothing to say.
+    cubit.toggleType(.bottle);
+    expect(cubit.state.aboveLowest, isNull);
+    // Only seen today: its own lowest, which says nothing.
+    cubit
+      ..toggleType(.bottle)
+      ..toggleType(.refill);
+    expect(cubit.state.aboveLowest, isNull);
+  });
+
+  test('after a refresh, the other sizes are read again too', () async {
+    repository
+      ..saved = details(offers: [offer(1), offer(2, size: 50)])
+      ..points = {
+        80: [point(1, 9000), point(2, 8000)],
+        50: [point(1, 6000), point(2, 6000)],
+      };
+    unawaited(cubit.load());
+    await settle();
+    cubit.selectSize(50);
+    await settle();
+    cubit.selectSize(80);
+    repository
+      ..points = {
+        80: [point(3, 7000)],
+        50: [point(3, 5000)],
+      }
+      ..finish();
+    await settle();
+    cubit.selectSize(50);
+    await settle();
+    expect(cubit.state.history!.last.day, 3);
   });
 
   test('leaving the page before the answer is fine', () async {

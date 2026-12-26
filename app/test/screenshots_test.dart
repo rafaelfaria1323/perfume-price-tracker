@@ -21,6 +21,7 @@ void main() {
         name: "L'Interdit",
         concentration: 'eau de parfum',
         gender: 'w',
+        family: .floral,
         lowest: LowestOffer(
           cents: 7499,
           type: .tester,
@@ -34,6 +35,7 @@ void main() {
         name: "L'Interdit Rouge",
         concentration: 'eau de parfum',
         gender: 'w',
+        family: .amber,
         lowest: LowestOffer(
           cents: 2295,
           type: .giftSet,
@@ -55,9 +57,9 @@ void main() {
       concentration: 'eau de parfum',
       gender: 'w',
       notes: PerfumeNotes(
-        family: 'Floral',
+        family: .floral,
         top: ['Pear', 'Bergamot'],
-        heart: ['Tuberose', 'Orange blossom', 'Jasmine'],
+        heart: ['Tuberose', 'Orange Blossom', 'Jasmine'],
         base: ['Patchouli', 'Vanilla', 'Vetiver'],
         page: 'https://www.scento.com/',
       ),
@@ -86,7 +88,7 @@ void main() {
 
   final follows = FakeFollows()
     ..follows = [
-      follow(1, targetCents: 7500, lowestCents: 7499),
+      follow(1, targetCents: 7500, lowestCents: 7499, family: .floral),
       follow(
         2,
         name: "L'Interdit Rouge",
@@ -94,14 +96,15 @@ void main() {
         sizeMl: 80,
         types: {.bottle, .tester},
         lowestCents: 6990,
+        family: .amber,
       ),
-      follow(3, brand: 'Dior', name: 'Sauvage'),
+      follow(3, brand: 'Dior', name: 'Sauvage', family: .marine),
     ];
   final alerts = FakeAlerts()
     ..alerts = [
-      alert(3),
-      alert(2, type: .giftSet, sizeMl: null),
-      alert(1, type: .bottle, read: true),
+      alert(3, family: .floral),
+      alert(2, type: .giftSet, sizeMl: null, family: .floral),
+      alert(1, type: .bottle, read: true, family: .floral),
     ];
   // Four months, with a sale, and a tester that sold out for a while.
   final points = [
@@ -148,6 +151,7 @@ void main() {
     await tester.pumpApp(search: search, size: phone, pixelRatio: 2);
     await picture('search_empty');
     await tester.searchFor('interdit');
+    await tester.settle();
     await picture('search');
   });
 
@@ -163,8 +167,11 @@ void main() {
     perfumes.finish({'primor': .updated, 'pc': .paused});
     await tester.settle();
     await picture('perfume');
-    await tester.tap(find.text('Recarga').first);
-    await tester.tap(find.text('80\u00a0ml').last);
+    await tester.tap(find.widgetWithText(ChoiceChip, '80\u00a0ml'));
+    await tester.settle();
+    await tester.tap(find.text('Tester').first);
+    await tester.settle();
+    // The ripple of the tap.
     await tester.settle();
     await picture('perfume_80ml');
   });
@@ -181,7 +188,7 @@ void main() {
       pixelRatio: 2,
     );
     await picture('home');
-    await tester.tap(find.text('A seguir'));
+    await tester.tap(tester.inNav('A seguir'));
     await tester.settle();
     await picture('following');
     await tester.tap(find.text("L'Interdit"));
@@ -203,7 +210,7 @@ void main() {
       pixelRatio: 2,
     );
     perfumes.finish();
-    await tester.tap(find.text('80\u00a0ml').last);
+    await tester.tap(find.widgetWithText(ChoiceChip, '80\u00a0ml'));
     await tester.settle();
     await picture('perfume_history');
   });
@@ -232,9 +239,80 @@ void main() {
       textScale: 2,
     );
     perfumes.finish();
-    await tester.tap(find.text('80\u00a0ml').last);
+    await tester.tap(find.widgetWithText(ChoiceChip, '80\u00a0ml'));
     await tester.settle();
     await picture('large_history');
+  });
+
+  testWidgets('pages with nothing', (tester) async {
+    await tester.pumpApp(at: '/following', size: phone, pixelRatio: 2);
+    await picture('following_empty');
+    await tester.pumpApp(at: '/alerts', size: phone, pixelRatio: 2);
+    await picture('alerts_empty');
+    await tester.pumpApp(size: phone, pixelRatio: 2);
+    await tester.searchFor('zzz');
+    await tester.settle();
+    await picture('search_nothing');
+    final perfumes = FakePerfumes();
+    await tester.pumpApp(
+      perfumes: perfumes,
+      at: '/perfume/1',
+      size: phone,
+      pixelRatio: 2,
+    );
+    await picture('perfume_first_time');
+    perfumes.finish();
+    await tester.settle();
+    await picture('perfume_nobody');
+  });
+
+  testWidgets('the other pages, narrow and large', (tester) async {
+    Future<void> show(String at, {FakeAuth? auth, bool empty = false}) =>
+        tester.pumpApp(
+          auth: auth,
+          search: search,
+          follows: empty ? null : follows,
+          alerts: empty ? null : alerts,
+          at: at,
+          size: const Size(320, 1900),
+          textScale: 2,
+        );
+    await show('/', auth: FakeAuth(signedIn: false));
+    await picture('large_login');
+    await show('/', empty: true);
+    await picture('large_home_empty');
+    await show('/');
+    await picture('large_home');
+    await tester.searchFor('interdit');
+    await tester.settle();
+    await picture('large_search');
+    await show('/following');
+    await picture('large_following');
+    await show('/alerts');
+    await picture('large_alerts');
+  });
+
+  testWidgets('narrow, with a long name', (tester) async {
+    final perfumes = FakePerfumes()
+      ..saved = details(
+        perfume: const Perfume(
+          id: 1,
+          brand: 'Victorio & Lucchino',
+          name: 'Aguas Masculinas Elixir Negro Azabache',
+          concentration: 'eau de toilette',
+          gender: 'm',
+        ),
+        offers: saved.offers,
+      );
+    await tester.pumpApp(
+      perfumes: perfumes,
+      at: '/perfume/1',
+      size: const Size(320, 1700),
+      pixelRatio: 2,
+    );
+    perfumes.finish();
+    await tester.settle();
+    await picture('narrow_perfume');
   });
 
   testWidgets('perfume on a computer, in English', (tester) async {

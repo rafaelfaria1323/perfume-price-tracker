@@ -25,13 +25,15 @@ class const PerfumeState({
   /// The perfume this one turned out to be.
   final int? movedTo,
   final int? sizeMl,
-  final Set<OfferType> hidden = const {},
+
+  /// None: every type is shown.
+  final Set<OfferType> chosen = const {},
 
   /// Of each size that was shown.
   final Map<int, PriceHistory> histories = const {},
 }) extends Equatable {
   List<Offer> get visible =>
-      rankOffers(details?.offers ?? const [], sizeMl: sizeMl, hidden: hidden);
+      rankOffers(details?.offers ?? const [], sizeMl: sizeMl, chosen: chosen);
 
   List<int> get sizes => sizesOf(details?.offers ?? const []);
 
@@ -39,16 +41,37 @@ class const PerfumeState({
   int? get shownSize => sizeMl ?? (sizes.length == 1 ? sizes.single : null);
 
   /// Of [shownSize], once it is read.
-  PriceHistory? get history => histories[shownSize]?.without(hidden);
+  PriceHistory? get history => histories[shownSize]?.only(chosen);
 
-  /// The types on offer, in one fixed order.
-  List<OfferType> get types => [
-    for (final type in OfferType.values)
-      if (details?.offers.any((offer) => offer.type == type) ?? false) type,
-  ];
+  /// The cheapest of each type in the chosen size.
+  List<Offer> get shelf =>
+      cheapestOfEach(details?.offers ?? const [], sizeMl: sizeMl);
+
+  /// Without the chosen types this size does not have: they could not be let
+  /// go of.
+  PerfumeState get tidy => copyWith(
+    chosen: chosen.intersection({for (final offer in shelf) offer.type}),
+  );
+
+  /// How far the cheapest offer in stock is above the lowest price seen of its
+  /// own type and size. Null when that is not known, or that type was only
+  /// seen on one day: it would always be its own lowest.
+  ({OfferType type, int cents})? get aboveLowest {
+    final offer = visible.firstOrNull;
+    if (offer == null || !offer.inStock || offer.sizeMl != shownSize) {
+      return null;
+    }
+    if (!(history?.only({offer.type}).isEnough ?? false)) return null;
+    for (final seen in details?.lowest ?? const <LowestPrice>[]) {
+      if (seen.type != offer.type || seen.sizeMl != offer.sizeMl) continue;
+      final cents = offer.priceCents - seen.cents;
+      return cents < 0 ? null : (type: offer.type, cents: cents);
+    }
+    return null;
+  }
 
   List<LowestPrice> get lowest =>
-      lowestByType(details?.lowest ?? const [], sizeMl: sizeMl, hidden: hidden);
+      lowestByType(details?.lowest ?? const [], sizeMl: sizeMl, chosen: chosen);
 
   PerfumeState copyWith({
     PerfumeDetails? details,
@@ -57,7 +80,7 @@ class const PerfumeState({
     Map<String, ShopStatus>? notRefreshed,
     int? movedTo,
     int? Function()? sizeMl,
-    Set<OfferType>? hidden,
+    Set<OfferType>? chosen,
     Map<int, PriceHistory>? histories,
   }) => PerfumeState(
     status: status,
@@ -67,7 +90,7 @@ class const PerfumeState({
     notRefreshed: notRefreshed ?? this.notRefreshed,
     movedTo: movedTo ?? this.movedTo,
     sizeMl: sizeMl == null ? this.sizeMl : sizeMl(),
-    hidden: hidden ?? this.hidden,
+    chosen: chosen ?? this.chosen,
     histories: histories ?? this.histories,
   );
 
@@ -80,7 +103,7 @@ class const PerfumeState({
     notRefreshed,
     movedTo,
     sizeMl,
-    hidden,
+    chosen,
     histories,
   ];
 }
@@ -164,11 +187,19 @@ class PerfumeCubit extends Cubit<PerfumeState> {
       refreshed = state.copyWith(refreshFailed: true);
     }
     emit(
-      refreshed.copyWith(
-        refreshing: false,
-        // A size no longer on offer would leave nothing to show.
-        sizeMl: refreshed.sizes.contains(refreshed.sizeMl) ? null : () => null,
-      ),
+      refreshed
+          .copyWith(
+            refreshing: false,
+            // A size no longer on offer would leave nothing to show.
+            sizeMl: refreshed.sizes.contains(refreshed.sizeMl)
+                ? null
+                : () => null,
+            // The other sizes are read again when they are chosen.
+            histories: {
+              ?refreshed.shownSize: ?refreshed.histories[refreshed.shownSize],
+            },
+          )
+          .tidy,
     );
     await _readHistory();
   }
@@ -189,7 +220,7 @@ class PerfumeCubit extends Cubit<PerfumeState> {
   }
 
   void selectSize(int? sizeMl) {
-    emit(state.copyWith(sizeMl: () => sizeMl));
+    emit(state.copyWith(sizeMl: () => sizeMl).tidy);
     if (!state.histories.containsKey(state.shownSize)) {
       unawaited(_readHistory());
     }
@@ -210,9 +241,9 @@ class PerfumeCubit extends Cubit<PerfumeState> {
 
   void toggleType(OfferType type) => emit(
     state.copyWith(
-      hidden: state.hidden.contains(type)
-          ? state.hidden.difference({type})
-          : {...state.hidden, type},
+      chosen: state.chosen.contains(type)
+          ? state.chosen.difference({type})
+          : {...state.chosen, type},
     ),
   );
 }

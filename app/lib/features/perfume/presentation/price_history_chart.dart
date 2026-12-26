@@ -2,6 +2,8 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/bottle.dart';
+import '../../../core/dashes.dart';
 import '../../../core/formatters.dart';
 import '../../../core/strings.dart';
 import '../../../core/theme.dart';
@@ -120,14 +122,22 @@ class _PriceHistoryChartState extends State<PriceHistoryChart> {
         ),
         const SizedBox(height: 4),
         ExcludeSemantics(
-          child: Wrap(
-            alignment: .spaceBetween,
-            spacing: 12,
-            children: [
-              Text(Formatters.day(history.first), style: text.bodySmall),
-              Text(Formatters.day(history.last), style: text.bodySmall),
-            ],
-          ),
+          // Under each other the two would not say what they are.
+          child: largeText(context)
+              ? Text(
+                  context.strings.fromTo(
+                    Formatters.day(history.first),
+                    Formatters.day(history.last),
+                  ),
+                  style: text.bodySmall,
+                )
+              : Row(
+                  mainAxisAlignment: .spaceBetween,
+                  children: [
+                    Text(Formatters.day(history.first), style: text.bodySmall),
+                    Text(Formatters.day(history.last), style: text.bodySmall),
+                  ],
+                ),
         ),
         const SizedBox(height: 12),
         // Read out with the chart.
@@ -245,7 +255,7 @@ class const _Painter(final _Plot plot, final DateTime day)
             ..lineTo(plot.x(point.day), plot.y(part[index - 1].cents))
             ..lineTo(plot.x(point.day), plot.y(point.cents));
         }
-        _drawDashed(canvas, path, dashes, stroke);
+        drawDashed(canvas, path, dashes, stroke);
       }
     }
     for (final type in history.types) {
@@ -253,7 +263,7 @@ class const _Painter(final _Plot plot, final DateTime day)
       if (cents == null) continue;
       final at = Offset(plot.x(day), plot.y(cents));
       canvas
-        ..drawCircle(at, 6, Paint()..color = AppColors.glass)
+        ..drawCircle(at, 6, Paint()..color = AppColors.page)
         ..drawCircle(at, 4, Paint()..color = _lineOf(type).color);
     }
   }
@@ -267,7 +277,7 @@ class const _KeyPainter(final OfferType type) extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final (:color, :dashes) = _lineOf(type);
-    _drawDashed(
+    drawDashed(
       canvas,
       Path()
         ..moveTo(0, size.height / 2)
@@ -282,22 +292,4 @@ class const _KeyPainter(final OfferType type) extends CustomPainter {
 
   @override
   bool shouldRepaint(_KeyPainter old) => old.type != type;
-}
-
-/// [dashes]: drawn, skipped, drawn, skipped… Empty: one whole line.
-void _drawDashed(Canvas canvas, Path path, List<double> dashes, Paint paint) {
-  if (dashes.isEmpty) {
-    canvas.drawPath(path, paint);
-    return;
-  }
-  for (final metric in path.computeMetrics()) {
-    var at = 0.0;
-    for (var index = 0; at < metric.length; index++) {
-      final length = dashes[index % dashes.length];
-      if (index.isEven) {
-        canvas.drawPath(metric.extractPath(at, at + length), paint);
-      }
-      at += length;
-    }
-  }
 }

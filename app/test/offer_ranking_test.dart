@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:perfume_price_tracker/features/follows/domain/follow.dart';
 import 'package:perfume_price_tracker/features/perfume/domain/offer.dart';
 import 'package:perfume_price_tracker/features/perfume/domain/offer_ranking.dart';
 
@@ -25,8 +26,11 @@ void main() {
     expect(ids(rankOffers([gone, bottle])), [2, 6]);
   });
 
-  test('hidden types are left out', () {
-    expect(ids(rankOffers([set, bottle, tester], hidden: {.tester})), [2, 3]);
+  test('only the chosen types', () {
+    expect(
+      ids(rankOffers([set, bottle, tester], chosen: {.bottle, .giftSet})),
+      [2, 3],
+    );
   });
 
   test('a size keeps its offers and the sets that do not state one', () {
@@ -54,7 +58,7 @@ void main() {
       (OfferType.tester, 6900),
       (OfferType.giftSet, 7500),
     ]);
-    expect(of(lowestByType(seen, sizeMl: 80, hidden: {.tester})), [
+    expect(of(lowestByType(seen, sizeMl: 80, chosen: {.bottle, .giftSet})), [
       (OfferType.giftSet, 7500),
       (OfferType.bottle, 8000),
     ]);
@@ -79,5 +83,27 @@ void main() {
     expect(read.preOrder, isTrue);
     expect(read.priceCents, 9900);
     expect(read.checkedAt, DateTime.utc(2026, 12, 25, 18, 34, 46));
+  });
+
+  test('the shelf: one of each type, those only sold out last', () {
+    final shelf = cheapestOfEach([
+      offer(1, price: 9000),
+      offer(2, price: 8000),
+      offer(3, type: .tester, price: 1000, inStock: false),
+      offer(4, type: .refill, price: 8500, size: 50),
+    ], sizeMl: 80);
+    expect(ids(shelf), [2, 3]);
+  });
+
+  test('the cheapest of what is followed, as the database picks it', () {
+    final offers = [
+      offer(1, type: .giftSet, price: 1000, size: null),
+      offer(2, type: .tester, price: 2000, inStock: false),
+      offer(3, type: .tester, price: 3000),
+    ];
+    expect(cheapestFor(offers, sizeMl: null, types: allTypes)?.id, 1);
+    // A set that does not state its size is not one of 80 ml.
+    expect(cheapestFor(offers, sizeMl: 80, types: allTypes)?.id, 3);
+    expect(cheapestFor(offers, sizeMl: null, types: {.refill}), isNull);
   });
 }

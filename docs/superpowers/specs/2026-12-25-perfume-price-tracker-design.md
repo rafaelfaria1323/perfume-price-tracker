@@ -33,7 +33,8 @@ price and spot fake discounts.
 ## Offers
 
 - Every offer has a type: normal bottle, tester or gift set. All three are in
-  one ranking by price, each clearly labelled; a filter can hide a type.
+  one ranking by price, each clearly labelled; a filter can show only
+  some types.
 - Concentration and size always separate offers. **(call)** A gift set is
   listed under the size of its main bottle and shows what else it contains.
 - **(call)** An offer whose type, size or concentration cannot be read

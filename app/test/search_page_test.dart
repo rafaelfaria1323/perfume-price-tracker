@@ -14,6 +14,7 @@ final _results = [
     name: "L'Interdit",
     concentration: 'eau de parfum',
     gender: 'w',
+    family: .floral,
     lowest: LowestOffer(
       cents: 7000,
       type: .tester,
@@ -74,15 +75,16 @@ void main() {
 
   testWidgets('results say what their price is for', (tester) async {
     await tester.pumpApp(search: FakeSearch()..results = _results);
-    expect(find.textContaining('quem o vende mais barato'), findsOneWidget);
+    expect(find.text('Procure o seu perfume'), findsOneWidget);
     await tester.searchFor('interdit');
     expect(find.text("L'Interdit"), findsOneWidget);
     expect(find.text('Givenchy'), findsOneWidget);
-    expect(find.text('Eau de Parfum para mulher'), findsOneWidget);
-    expect(find.text('desde 70,00\u00a0€'), findsOneWidget);
+    expect(find.text('Eau de Parfum para mulher, floral'), findsOneWidget);
+    expect(find.text('70,00\u00a0€'), findsOneWidget);
     expect(find.byType(TypeTag), findsOneWidget);
     expect(find.text('Tester'), findsOneWidget);
-    expect(find.text('80\u00a0ml, portes não incluídos'), findsOneWidget);
+    expect(find.text('80\u00a0ml'), findsOneWidget);
+    expect(find.text('Portes não incluídos nos preços.'), findsOneWidget);
     expect(find.text('Verificado a 01/06/2026'), findsOneWidget);
     expect(find.textContaining('até 30 resultados'), findsNothing);
     expect(find.text('Abra para ver os preços'), findsOneWidget);
@@ -114,10 +116,51 @@ void main() {
         ),
       ),
     ];
-    await tester.tap(find.byTooltip('Voltar à pesquisa'));
+    await tester.tap(find.byTooltip('Voltar'));
     await tester.settle();
     expect(find.text('Onde comprar'), findsNothing);
-    expect(find.text('desde 65,00\u00a0€'), findsOneWidget);
+    expect(find.text('65,00\u00a0€'), findsOneWidget);
+  });
+
+  testWidgets('the place one is in, tapped again, ends the search', (
+    tester,
+  ) async {
+    await tester.pumpApp(search: FakeSearch()..results = _results);
+    await tester.searchFor('interdit');
+    expect(find.text('Preços de perfumes'), findsNothing);
+    await tester.tap(tester.inNav('Início'));
+    await tester.settle();
+    expect(find.text('Preços de perfumes'), findsOneWidget);
+    expect(find.text("L'Interdit"), findsNothing);
+    expect(find.text('interdit'), findsNothing);
+  });
+
+  testWidgets('home: the target that was reached, then the others', (
+    tester,
+  ) async {
+    await tester.pumpApp(
+      follows: FakeFollows()
+        ..follows = [
+          follow(2, name: 'Rouge', targetCents: 6000, lowestCents: 6850),
+          follow(1, targetCents: 7500, lowestCents: 7499, preOrder: true),
+          for (var id = 3; id < 7; id++) follow(id, name: 'P$id'),
+        ],
+      size: const Size(320, 1600),
+    );
+    expect(find.text('Alvo atingido'), findsOneWidget);
+    expect(find.text('74,99\u00a0€'), findsOneWidget);
+    expect(find.text('80\u00a0ml na Primor'), findsOneWidget);
+    expect(find.text('Pré-encomenda'), findsOneWidget);
+    expect(find.text('Alvo: 75,00\u00a0€'), findsOneWidget);
+    expect(
+      find.text('8,50\u00a0€ acima do alvo de 60,00\u00a0€'),
+      findsOneWidget,
+    );
+    expect(find.text('P4'), findsOneWidget);
+    expect(find.text('P5'), findsNothing);
+    await tester.tap(find.text('Ver todos'));
+    await tester.settle();
+    expect(find.text('P6'), findsOneWidget);
   });
 
   testWidgets('nothing found, and a failure tried again', (tester) async {

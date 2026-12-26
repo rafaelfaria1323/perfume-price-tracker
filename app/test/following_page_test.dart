@@ -78,7 +78,7 @@ void main() {
     );
     await tester.tap(find.byTooltip('A seguir. Alterar'));
     await tester.settle();
-    await tester.tap(find.widgetWithText(FilterChip, 'Tester').last);
+    await tester.tap(find.widgetWithText(FilterChip, 'Tester'));
     await tester.settle();
     await tester.tap(find.text('Guardar'));
     await tester.settle();
@@ -106,11 +106,18 @@ void main() {
       follows: follows,
       size: const Size(320, 1600),
     );
-    expect(find.text('3 perfumes'), findsOneWidget);
-    await tester.tap(find.text('A seguir'));
+    await tester.tap(tester.inNav('A seguir'));
     await tester.settle();
-    expect(find.text('Alvo atingido: 75,00\u00a0€'), findsOneWidget);
-    expect(find.text('Alvo: 60,00\u00a0€'), findsOneWidget);
+    expect(
+      find.text('3 perfumes. Portes não incluídos nos preços.'),
+      findsOneWidget,
+    );
+    expect(find.text('Alvo atingido'), findsOneWidget);
+    expect(find.text('75,00\u00a0€'), findsOneWidget);
+    expect(
+      find.text('9,90\u00a0€ acima do alvo de 60,00\u00a0€'),
+      findsOneWidget,
+    );
     expect(find.text('Sem preço-alvo, 80\u00a0ml, Tester'), findsOneWidget);
     expect(find.text('Verificado há 2 h'), findsNWidgets(2));
     expect(find.text('Pré-encomenda'), findsOneWidget);
@@ -125,9 +132,48 @@ void main() {
     await tester.settle();
     expect(find.text('Absolu'), findsOneWidget);
     expect(find.text('Rouge'), findsNothing);
-    await tester.tap(find.byTooltip('Voltar à pesquisa'));
+    expect(find.textContaining('1 perfume.'), findsOneWidget);
+  });
+
+  testWidgets('the target, on the page of the perfume, and what is cheapest', (
+    tester,
+  ) async {
+    await tester.pumpApp(
+      perfumes: FakePerfumes()
+        ..saved = details(
+          offers: [
+            offer(1),
+            offer(2, type: .tester, price: 7000),
+          ],
+        ),
+      follows: FakeFollows()..follows = [follow(1, targetCents: 7500)],
+      at: '/perfume/1',
+      size: const Size(320, 1800),
+    );
+    expect(find.text('Alvo: 75,00\u00a0€, atingido'), findsOneWidget);
+    expect(find.text('Qualquer tamanho, todos os tipos'), findsOneWidget);
+    expect(
+      find.text('Tester de 80\u00a0ml na Primor, a 70,00\u00a0€'),
+      findsOneWidget,
+    );
+    // On the card, and on the two offers.
+    expect(find.text('Verificado há 3 min'), findsNWidgets(3));
+    await tester.tap(find.text('Alterar'));
     await tester.settle();
-    expect(find.text('1 perfume'), findsOneWidget);
+    expect(find.text('Verificado há 3 min'), findsNWidgets(4));
+    expect(
+      find.textContaining('esta escolha: tester de 80\u00a0ml, 70,00\u00a0€'),
+      findsOneWidget,
+    );
+    await tester.tap(find.widgetWithText(FilterChip, 'Tester'));
+    await tester.settle();
+    expect(
+      find.textContaining('esta escolha: frasco de 80\u00a0ml, 90,00\u00a0€'),
+      findsOneWidget,
+    );
+    await tester.tap(find.widgetWithText(FilterChip, 'Frasco'));
+    await tester.settle();
+    expect(find.textContaining('esta escolha'), findsNothing);
   });
 
   testWidgets('an empty list, and one that cannot be read', (tester) async {
@@ -246,6 +292,11 @@ void main() {
         ..points = {
           80: [point(1, 123400), point(2, 80000, .refill)],
         };
+      await tester.pumpApp(
+        textScale: 2,
+        size: const Size(320, 6000),
+        language: language,
+      );
       for (final at in ['/', '/following', '/perfume/1']) {
         await tester.pumpApp(
           perfumes: saved,

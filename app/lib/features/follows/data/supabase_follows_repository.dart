@@ -1,6 +1,7 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../perfume/domain/offer.dart';
+import '../../perfume/domain/scent_family.dart';
 import '../../search/domain/search_repository.dart';
 import '../domain/follow.dart';
 import '../domain/follows_repository.dart';
@@ -10,7 +11,7 @@ class const SupabaseFollowsRepository(final SupabaseClient _client)
   static const _columns =
       'perfume_id, brand, name, gender, concentration, size_ml, target_cents, '
       'types, lowest_cents, lowest_type, lowest_size_ml, '
-      'lowest_pre_order, lowest_checked_at';
+      'lowest_pre_order, lowest_checked_at, lowest_shop_name, family';
 
   @override
   Future<List<Follow>> load() async {
@@ -26,6 +27,7 @@ class const SupabaseFollowsRepository(final SupabaseClient _client)
           name: row['name'] as String,
           concentration: row['concentration'] as String,
           gender: row['gender'] as String,
+          family: ScentFamily.fromScento(row['family'] as String?),
           choice: FollowChoice(
             sizeMl: row['size_ml'] as int?,
             targetCents: row['target_cents'] as int?,
@@ -40,6 +42,7 @@ class const SupabaseFollowsRepository(final SupabaseClient _client)
               type: OfferType.fromCode(row['lowest_type'] as String),
               sizeMl: row['lowest_size_ml'] as int?,
               preOrder: row['lowest_pre_order'] as bool,
+              shopName: row['lowest_shop_name'] as String,
               checkedAt: DateTime.parse(row['lowest_checked_at'] as String),
             ),
             _ => null,

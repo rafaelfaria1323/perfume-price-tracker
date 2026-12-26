@@ -2,6 +2,7 @@ import 'package:clock/clock.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../perfume/domain/offer.dart';
+import '../../perfume/domain/scent_family.dart';
 import '../domain/alerts_repository.dart';
 import '../domain/device_push.dart';
 
@@ -10,7 +11,7 @@ class const SupabaseAlertsRepository(final SupabaseClient _client)
   static const _columns =
       'id, perfume_id, brand, name, gender, concentration, shop_name, '
       'offer_type, size_ml, total_cents, pre_order, '
-      'created_at, read_at';
+      'created_at, read_at, family';
 
   @override
   Future<List<PriceAlert>> load() async {
@@ -29,6 +30,7 @@ class const SupabaseAlertsRepository(final SupabaseClient _client)
           name: row['name'] as String,
           concentration: row['concentration'] as String,
           gender: row['gender'] as String,
+          family: ScentFamily.fromScento(row['family'] as String?),
           shopName: row['shop_name'] as String,
           type: OfferType.fromCode(row['offer_type'] as String),
           sizeMl: row['size_ml'] as int?,

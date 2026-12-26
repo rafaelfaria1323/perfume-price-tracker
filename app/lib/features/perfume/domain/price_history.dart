@@ -35,9 +35,10 @@ class const PriceHistory(final List<PricePoint> points) extends Equatable {
   /// Whether there is anything to compare.
   bool get isEnough => points.isNotEmpty && first != last;
 
-  PriceHistory without(Set<OfferType> hidden) => PriceHistory([
+  /// None [chosen]: every type.
+  PriceHistory only(Set<OfferType> chosen) => PriceHistory([
     for (final point in points)
-      if (!hidden.contains(point.type)) point,
+      if (chosen.isEmpty || chosen.contains(point.type)) point,
   ]);
 
   /// The line of [type], in as many parts as days without a price make it.

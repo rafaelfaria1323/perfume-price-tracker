@@ -4,12 +4,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/app_nav.dart';
+import '../../../core/bottle.dart';
 import '../../../core/formatters.dart';
 import '../../../core/strings.dart';
 import '../../../core/theme.dart';
 import '../../../core/widgets.dart';
-import '../../perfume/domain/perfume.dart';
 import '../../perfume/presentation/offer_text.dart';
+import '../../perfume/presentation/perfume_row.dart';
 import '../domain/alerts_repository.dart';
 import 'alerts_cubit.dart';
 
@@ -53,44 +55,53 @@ class _AlertsPageState extends State<AlertsPage> {
   Widget build(BuildContext context) {
     final strings = context.strings;
     return Scaffold(
+      bottomNavigationBar: const AppNav(.alerts),
       body: OnShow(
         onShow: () => unawaited(_show()),
-        child: BlocBuilder<AlertsCubit, AlertsState>(
-          builder: (context, state) => ListView(
-            padding: EdgeInsets.only(
-              bottom: 32 + MediaQuery.paddingOf(context).bottom,
-            ),
-            children: [
-              PageHeader(strings.alerts),
-              _Notifications(state),
-              ...switch (state) {
-                AlertsState(status: .loading) => const [
-                  LinearProgressIndicator(),
-                ],
-                AlertsState(status: .failed) => [
-                  PageMessage(
-                    text: strings.alertsFailed,
-                    action: strings.retry,
-                    onAction: () => unawaited(_show()),
-                  ),
-                ],
-                AlertsState(alerts: []) => [
-                  PageMessage(
-                    text: strings.alertsEmpty,
-                    help: strings.alertsEmptyHelp,
-                  ),
-                ],
-                AlertsState(:final alerts) => [
-                  for (final alert in alerts) ...[
-                    _AlertRow(
-                      alert,
-                      isNew: !alert.read || _new.contains(alert.id),
-                    ),
-                    const Divider(),
+        child: SafeArea(
+          child: BlocBuilder<AlertsCubit, AlertsState>(
+            builder: (context, state) => ListView(
+              padding: const EdgeInsets.only(bottom: 24),
+              children: [
+                PageTitle(
+                  strings.alerts,
+                  note: state.alerts.isEmpty
+                      ? null
+                      : strings.withoutDeliveryAll,
+                ),
+                _Notifications(state),
+                const SizedBox(height: 14),
+                ...switch (state) {
+                  AlertsState(status: .loading) => const [
+                    LinearProgressIndicator(),
                   ],
-                ],
-              },
-            ],
+                  AlertsState(status: .failed) => [
+                    PageMessage(
+                      text: strings.alertsFailed,
+                      action: strings.retry,
+                      onAction: () => unawaited(_show()),
+                    ),
+                  ],
+                  AlertsState(alerts: []) => [
+                    PageMessage(
+                      drawing: const BottleDrawing(
+                        liquid: AppColors.empty,
+                        width: 84,
+                      ),
+                      text: strings.alertsEmpty,
+                      help: strings.alertsEmptyHelp,
+                    ),
+                  ],
+                  AlertsState(:final alerts) => [
+                    for (final alert in alerts)
+                      _AlertRow(
+                        alert,
+                        isNew: !alert.read || _new.contains(alert.id),
+                      ),
+                  ],
+                },
+              ],
+            ),
           ),
         ),
       ),
@@ -112,73 +123,66 @@ class const _Notifications(final AlertsState state) extends StatelessWidget {
       .lost => strings.pushTestLost,
       .failed => strings.pushTestFailed,
     };
-    return Column(
-      crossAxisAlignment: .stretch,
-      children: [
-        PageWidth(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
-          child: Column(
-            crossAxisAlignment: .stretch,
-            children: [
-              // Not beside the news that they no longer arrive.
-              if (push != .on || state.test != .lost)
-                Text(switch (push) {
-                  .on => strings.pushOn,
-                  .off => strings.pushOff,
-                  .denied => strings.pushDenied,
-                  .needsHomeScreen => strings.pushNeedsHomeScreen,
-                  .unsupported => strings.pushUnsupported,
-                }, style: text.bodyMedium),
-              if (state.pushFailed)
-                Semantics(
-                  liveRegion: true,
-                  child: Text(
-                    strings.pushFailed,
-                    style: text.bodyMedium!.copyWith(color: AppColors.warning),
-                  ),
+    return PageCard(
+      child: Column(
+        crossAxisAlignment: .stretch,
+        children: [
+          // Not beside the news that they no longer arrive.
+          if (push != .on || state.test != .lost)
+            Text(switch (push) {
+              .on => strings.pushOn,
+              .off => strings.pushOff,
+              .denied => strings.pushDenied,
+              .needsHomeScreen => strings.pushNeedsHomeScreen,
+              .unsupported => strings.pushUnsupported,
+            }, style: text.bodyMedium),
+          if (state.pushFailed)
+            Semantics(
+              liveRegion: true,
+              child: Text(
+                strings.pushFailed,
+                style: text.bodyMedium!.copyWith(color: AppColors.warning),
+              ),
+            ),
+          if (push == .off) ...[
+            const SizedBox(height: 10),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: FilledButton(
+                onPressed: state.pushBusy ? null : cubit.turnOn,
+                child: Text(strings.pushTurnOn),
+              ),
+            ),
+          ],
+          if (push == .on) ...[
+            Wrap(
+              spacing: 24,
+              children: [
+                TextButton(
+                  onPressed: state.pushBusy || state.test == .sending
+                      ? null
+                      : cubit.test,
+                  child: Text(strings.pushTest),
                 ),
-              if (push == .off) ...[
-                const SizedBox(height: 10),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: FilledButton(
-                    onPressed: state.pushBusy ? null : cubit.turnOn,
-                    child: Text(strings.pushTurnOn),
-                  ),
+                TextButton(
+                  onPressed: state.pushBusy ? null : cubit.turnOff,
+                  child: Text(strings.pushTurnOff),
                 ),
               ],
-              if (push == .on) ...[
-                Wrap(
-                  spacing: 8,
-                  children: [
-                    TextButton(
-                      onPressed: state.pushBusy || state.test == .sending
-                          ? null
-                          : cubit.test,
-                      child: Text(strings.pushTest),
-                    ),
-                    TextButton(
-                      onPressed: state.pushBusy ? null : cubit.turnOff,
-                      child: Text(strings.pushTurnOff),
-                    ),
-                  ],
+            ),
+            if (tested != null)
+              Semantics(
+                liveRegion: true,
+                child: Text(
+                  tested,
+                  style: state.test == .sent
+                      ? text.bodyMedium
+                      : text.bodyMedium!.copyWith(color: AppColors.warning),
                 ),
-                if (tested != null)
-                  Semantics(
-                    liveRegion: true,
-                    child: Text(
-                      tested,
-                      style: state.test == .sent
-                          ? text.bodyMedium
-                          : text.bodyMedium!.copyWith(color: AppColors.warning),
-                    ),
-                  ),
-              ],
-            ],
-          ),
-        ),
-        const Divider(),
-      ],
+              ),
+          ],
+        ],
+      ),
     );
   }
 }
@@ -188,60 +192,30 @@ class const _AlertRow(final PriceAlert alert, {required final bool isNew})
   @override
   Widget build(BuildContext context) {
     final strings = context.strings;
-    final text = Theme.of(context).textTheme;
-    return Material(
-      color: isNew ? AppColors.paleJuice : Colors.transparent,
-      child: InkWell(
-        onTap: () => context.go('/alerts/perfume/${alert.perfumeId}'),
-        child: PageWidth(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-          child: Column(
-            crossAxisAlignment: .stretch,
-            children: [
-              Text(
-                [?alert.brand, alert.name].join(' '),
-                style: text.titleSmall,
-              ),
-              Text(
-                perfumeKind(
-                  strings,
-                  concentrationName(alert.concentration),
-                  alert.gender,
-                ),
-                style: text.bodySmall,
-              ),
-              const SizedBox(height: 2),
-              Wrap(
-                spacing: 10,
-                runSpacing: 4,
-                crossAxisAlignment: .center,
-                children: [
-                  Text(
-                    Formatters.price(alert.priceCents, context.language),
-                    style: text.titleMedium,
-                  ),
-                  if (alert.type != .bottle)
-                    TypeTag(typeName(strings, alert.type)),
-                  if (alert.preOrder) TypeTag(strings.preOrder),
-                  if (isNew) Text(strings.alertNew, style: text.labelLarge),
-                ],
-              ),
-              Text(
-                strings.alertWhere(
-                  sizeName(strings, alert.sizeMl),
-                  alert.shopName,
-                ),
-                style: text.bodyMedium,
-              ),
-              Text(strings.withoutDelivery, style: text.bodySmall),
-              Text(
-                strings.alertOn(Formatters.date(alert.createdAt)),
-                style: text.bodySmall,
-              ),
-            ],
+    return PerfumeRow(
+      brand: alert.brand,
+      name: alert.name,
+      concentration: alert.concentration,
+      gender: alert.gender,
+      family: alert.family,
+      type: alert.type,
+      cents: alert.priceCents,
+      onTap: () => context.go('/alerts/perfume/${alert.perfumeId}'),
+      lines: [
+        TaggedText(
+          tags: offerTags(strings, alert.type, preOrder: alert.preOrder),
+          text: strings.atShop(
+            sizeAndType(strings, alert.type, alert.sizeMl),
+            alert.shopName,
           ),
         ),
-      ),
+        TaggedText(
+          tags: [
+            if (isNew) NewsTag(strings.alertNew, color: AppColors.warning),
+          ],
+          text: strings.alertOn(Formatters.date(alert.createdAt)),
+        ),
+      ],
     );
   }
 }

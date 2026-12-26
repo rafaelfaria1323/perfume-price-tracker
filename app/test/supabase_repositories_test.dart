@@ -12,6 +12,7 @@ import 'package:perfume_price_tracker/features/perfume/data/supabase_perfume_rep
 import 'package:perfume_price_tracker/features/perfume/domain/offer.dart';
 import 'package:perfume_price_tracker/features/perfume/domain/perfume_repository.dart';
 import 'package:perfume_price_tracker/features/perfume/domain/price_history.dart';
+import 'package:perfume_price_tracker/features/perfume/domain/scent_family.dart';
 import 'package:perfume_price_tracker/features/search/data/supabase_search_repository.dart';
 import 'package:perfume_price_tracker/features/search/domain/search_repository.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -49,6 +50,7 @@ void main() {
           'lowest_size_ml': null,
           'lowest_pre_order': true,
           'lowest_checked_at': '2026-06-01T10:00:00+00:00',
+          'family': 'White Bloom',
         },
         {
           'id': 2,
@@ -61,6 +63,7 @@ void main() {
           'lowest_size_ml': null,
           'lowest_pre_order': null,
           'lowest_checked_at': null,
+          'family': 'A new word',
         },
       ],
     }, asked);
@@ -78,6 +81,8 @@ void main() {
     );
     expect(found.last.lowest, isNull);
     expect(found.last.brand, isNull);
+    expect(found.first.family, ScentFamily.whiteFlowers);
+    expect(found.last.family, isNull);
   });
 
   test('a perfume with its offers, lowest prices and notes', () async {
@@ -197,6 +202,8 @@ void main() {
           'lowest_size_ml': null,
           'lowest_pre_order': null,
           'lowest_checked_at': null,
+          'lowest_shop_name': null,
+          'family': 'Sunlit Citrus',
         },
       ],
       'follows': null,
@@ -212,6 +219,7 @@ void main() {
       ),
     );
     expect(follow.lowest, isNull);
+    expect(follow.family, ScentFamily.citrus);
     await repository.save(1, follow.choice);
     // The follow of the same perfume is changed, not made twice.
     expect(asked.last.url.queryParameters['on_conflict'], 'user_id,perfume_id');
@@ -244,6 +252,7 @@ void main() {
           'pre_order': true,
           'created_at': '2026-12-25T08:05:00+00:00',
           'read_at': null,
+          'family': 'Oud Court',
         },
       ],
       'alerts': null,
@@ -257,6 +266,7 @@ void main() {
     expect(alert.type, OfferType.refill);
     expect(alert.concentration, 'eau de toilette');
     expect(alert.read, isFalse);
+    expect(alert.family, ScentFamily.oud);
     expect(alert.preOrder, isTrue);
     expect(alert.createdAt, DateTime.utc(2026, 12, 25, 8, 5));
     await repository.markRead([4]);
