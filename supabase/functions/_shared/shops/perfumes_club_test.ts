@@ -137,6 +137,127 @@ Deno.test("Perfume's Club: names a machine translated", async () => {
   ) assertEquals(await named(card({ name, house, slug, kind })), [expected]);
 });
 
+Deno.test("Perfume's Club: a parfum, or a name that says parfum", async () => {
+  for (
+    const [name, house, slug, kind, expected] of [
+      // Parfums filed under "Eau de Parfum".
+      [
+        "SCANDAL LE PARFUM POUR HOMME",
+        "JPG",
+        "x",
+        "Parfum",
+        "Jpg Scandal pour Homme | parfum",
+      ],
+      [
+        "SCANDAL ELIXIR PARFUM FOR HIM",
+        "JPG",
+        "x",
+        "Parfum",
+        "Jpg Scandal Elixir For Him | parfum",
+      ],
+      [
+        "INVICTUS ELIXIR PARFUM ELIXIR",
+        "Rabanne",
+        "x",
+        "Parfum",
+        "Rabanne Invictus Elixir | parfum",
+      ],
+      [
+        "FAME IN LOVE PARFUM ELIXIR",
+        "Rabanne",
+        "x",
+        "Parfum",
+        "Rabanne Fame In Love Elixir | parfum",
+      ],
+      [
+        "BOSS BOTTLED ELIXIR",
+        "Hugo Boss",
+        "boss-bottled-elixir-parfum-intense",
+        "Parfum",
+        "Hugo Boss Bottled Elixir | parfum",
+      ],
+      [
+        "LOVEME o vaporizador de perfume Onyx",
+        "Tous",
+        "loveme-the-onyx-parfum-vaporizador",
+        "Parfum",
+        "Tous Loveme The Onyx | parfum",
+      ],
+      // No parfum: the word is in the name.
+      [
+        "LE PARFUM",
+        "Elie Saab",
+        "x",
+        "Parfum",
+        "Elie Saab le Parfum | eau de parfum",
+      ],
+      [
+        "LE PARFUM IN WHITE",
+        "Elie Saab",
+        "x",
+        "Parfum",
+        "Elie Saab le Parfum In White | eau de parfum",
+      ],
+      [
+        "LALIQUE LE PARFUM",
+        "Lalique",
+        "x",
+        "Parfum",
+        "Lalique le Parfum | eau de parfum",
+      ],
+      [
+        "MON PREMIER PARFUM",
+        "Lolita Lempicka",
+        "x",
+        "Parfum",
+        "Lolita Lempicka Mon Premier Parfum | eau de parfum",
+      ],
+      [
+        "TERRACOTTA LE PARFUM",
+        "Guerlain",
+        "x",
+        "Toilette",
+        "Guerlain Terracotta le Parfum | eau de toilette",
+      ],
+      [
+        "L’Eau de Parfum",
+        "Tous",
+        "x",
+        "Parfum",
+        "Tous Leau de Parfum | eau de parfum",
+      ],
+      [
+        "BAD BOY ELIXIR",
+        "Carolina Herrera",
+        "x",
+        "Parfum",
+        "Carolina Herrera Bad Boy Elixir | eau de parfum",
+      ],
+    ]
+  ) {
+    assertEquals(
+      await named(card({ name, house, slug, kind: `Eau de ${kind}` })),
+      [expected],
+    );
+  }
+  // Its set is written the same way in the address.
+  assertEquals(
+    await named(
+      card({
+        name: "SCANDAL LE PARFUM POUR HOMME",
+        kind: "Eau de Parfum",
+        slug: "x",
+      }),
+      card({
+        name: "CASO",
+        kind: "Coffret de perfume",
+        slug: "scandal-le-parfum-pour-homme-lote",
+      }),
+    ),
+    ["Dior Scandal pour Homme | parfum", "Dior Scandal pour Homme | parfum"],
+  );
+});
+
 Deno.test("Perfume's Club: what is no perfume is left out", async () => {
   for (
     const [name, kind] of [
@@ -169,6 +290,26 @@ Deno.test("Perfume's Club: a set only with a bottle to tell what it is", async (
     "Dior Sauvage | eau de toilette",
     "Dior Sauvage | eau de toilette",
   ]);
+});
+
+Deno.test("Perfume's Club: a parfum's set is not the eau de parfum's", async () => {
+  const parfum = card({
+    name: "EROS PARFUM",
+    kind: "Eau de Parfum",
+    slug: "eros-parfum-eau-de-parfum-vaporizador",
+  });
+  const weaker = card({
+    name: "EROS",
+    kind: "Eau de Parfum",
+    slug: "eros-eau-de-parfum-vaporizador",
+  });
+  const box = card({
+    name: "CASO",
+    kind: "Caixa de perfumes",
+    slug: "eros-parfum-lote",
+  });
+  assertEquals((await named(weaker, box)).length, 1);
+  assertEquals((await named(weaker, parfum, box)).at(-1), "Dior Eros | parfum");
 });
 
 Deno.test("Perfume's Club: a scent family only when it is alone", async () => {

@@ -65,6 +65,7 @@ const OTHER_THINGS =
 
 // The shop has its names translated by a machine.
 const WRITTEN: [RegExp, string][] = [
+  [/\bo vaporizador de perfume onyx\b/i, "The Onyx Parfum"],
   [/\b(?:vaporizador|vapor|vapo)\b/gi, " "],
   [
     /\b(?:extrait|extract|extrato)(?: de)?(?: (?:parfum|perfume))?(?!\p{L})/giu,
@@ -82,10 +83,15 @@ const WRITTEN: [RegExp, string][] = [
   // "Nº 5" is "N5" elsewhere.
   [/\bn\s?[º°.]\s?(?=\d)/gi, "N"],
 ];
-/** The name says its concentration itself: it is a parfum, or an extrait, and
- * the shop files those under "Eau de Parfum" too. */
-const SAYS_IT =
-  /\bextrait de parfum\b|\b(?:parfum|parfum intense|eau de (?:parfum|toilette|cologne))$/i;
+// The shop files a parfum under "Eau de Parfum" too; its name then says it.
+const PARFUM: [RegExp, string][] = [
+  [/\b(?:elixir parfum(?: elixir)?|parfum elixir)\b/i, "Elixir"],
+  [/\ble parfum(?= pour homme$)/i, ""],
+  [/(?<!\beau de )\b(?:le )?parfum$/i, ""],
+  [/(?<!\beau de )\bparfum intense$/i, "Intense"],
+];
+/** "Lalique Le Parfum", and this one, are eaux de parfum with that name. */
+const MON_PREMIER = /\bmon premier parfum$/i;
 
 /** The last part of an address: "sauvage-parfum-vaporizador". */
 const slugIn = (url: string) => decodeURIComponent(url.split("/")[5]);
@@ -102,23 +108,37 @@ function nameOf(card: Card): string | null {
   // Sometimes only the address has the rest of the name.
   const intense = /(?:eau-de-(?:parfum|toilette)|ed[pt])-intense(?!-elixir)/
     .test(slug) && !/intens/i.test(name);
-  const parfum = filed === "Eau de Parfum" &&
-    /(?<!eau-de|le|de)-parfum-vaporizador$/.test(slug);
-  const written = (concentration: string) =>
-    [
-      card.house,
-      name,
-      intense ? "Intense" : "",
-      concentration,
-      REFILL.test(card.kind) ? "refill" : "",
-      card.forWhom,
-    ].filter(Boolean).join(" ");
-  const saysIt = SAYS_IT.test(name) ||
-    (/\belixir$/i.test(name) && !/\belixir$/i.test(card.name));
-  // "L'Eau de Toilette" is a name, not a concentration.
-  return saysIt && parseName(written(""))
-    ? written("")
-    : written(parfum ? "Parfum" : filed);
+  const [said, concentration] = strengthOf(card, name, filed, slug);
+  return [
+    card.house,
+    said,
+    intense ? "Intense" : "",
+    concentration,
+    REFILL.test(card.kind) ? "refill" : "",
+    card.forWhom,
+  ].filter(Boolean).join(" ");
+}
+
+/** The name without its concentration, and the concentration. */
+function strengthOf(card: Card, name: string, filed: string, slug: string) {
+  // "Sauvage elixir de perfume", and an extrait, say it with that one word.
+  if (/\belixir de (?:parfum|perfume)\b/i.test(card.name)) return [name, ""];
+  if (/\bextrait de parfum\b/i.test(name)) return [name, ""];
+  // "L'Eau de Toilette" is a name.
+  const own = name.match(/(?<!l')\beau de (?:parfum|toilette|cologne)$/i);
+  if (own?.index) return [name.slice(0, own.index).trim(), own[0]];
+  if (filed !== "Eau de Parfum") return [name, filed];
+  const pattern = MON_PREMIER.test(name)
+    ? undefined
+    : PARFUM.find(([pattern]) => pattern.test(name));
+  if (pattern) {
+    const rest = name.replace(...pattern).replace(/\s+/g, " ").trim();
+    const house = slugOf(card.house);
+    return rest && slugOf(rest) !== house ? [rest, "Parfum"] : [name, filed];
+  }
+  const parfum = /(?<!eau-de|le|de)-parfum-vaporizador$|-elixir-parfum(?:-|$)/
+    .test(slug);
+  return [name, parfum ? "Parfum" : filed];
 }
 
 /** A set as its bottle, with the concentration the bottle has: the set's own
@@ -134,8 +154,15 @@ function setOf(card: Card, bottles: Card[]): ListedProduct | null {
     const perfume = name && parseName(name);
     if (!perfume) continue;
     const { title, matchKey, concentration } = perfume;
-    const same = parseName(`${card.house} ${slug} ${concentration}`);
-    if (same?.matchKey !== matchKey) continue;
+    const named = nameOf({
+      ...card,
+      name: slug.replaceAll("-", " "),
+      kind: bottle.kind,
+    });
+    const same = named && parseName(named);
+    if (!same || same.matchKey !== matchKey) continue;
+    // "eros-parfum-lote" is not the eau de parfum's.
+    if (same.concentration === "parfum" && concentration !== "parfum") continue;
     // parsePage() compares it with what the box holds.
     found.set(concentration, {
       url: `${card.url}#${slugOf(concentration)}`,

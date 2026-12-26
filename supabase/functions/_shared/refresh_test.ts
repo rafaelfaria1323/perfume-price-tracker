@@ -286,6 +286,20 @@ Deno.test("a list that names its products itself", async () => {
   });
 });
 
+Deno.test("what a list asks for first is asked for once in a run", async () => {
+  const house = (name: string) =>
+    `/pt/perfume_tipo-de-perfume/${name}/fm/</loc>`;
+  const page = await fixture("perfumesclub_list.html");
+  const t = setUp({
+    "sitemap-FM.xml": `<urlset>${house("armani")}${house("dior")}</urlset>`,
+    "/pt/perfume/armani/fm/": page,
+    "/pt/perfume/dior/fm/": page,
+  });
+  const { next } = await refreshCatalogue("perfumesclub", 0, t.deps);
+  assertEquals(next, null);
+  assertEquals(t.asked.length, 3);
+});
+
 Deno.test("a list stops before the worker does, after a part at least", async () => {
   const page = await fixture("che_list.json");
   const t = setUp({

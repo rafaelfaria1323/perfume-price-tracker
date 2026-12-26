@@ -264,9 +264,11 @@ export async function refreshCatalogue(
 ): Promise<ListRead> {
   const until = Math.min(now() + BUDGET_MS, stoppedAt - PART_MS);
   const read: ListRead = { listed: 0, added: 0, next: start };
-  const readPart = async (shop: ShopId, from: number) => {
+  // The same one for every part: an adapter may keep what it got with it.
+  const getOf = (url: string) => get(shop, url);
+  const readPart = async (from: number) => {
     try {
-      return await ADAPTERS[shop].readList((url) => get(shop, url), from);
+      return await ADAPTERS[shop].readList(getOf, from);
     } catch (error) {
       // Not a list any more: asked for again next week, not in five minutes.
       if (
@@ -279,7 +281,7 @@ export async function refreshCatalogue(
     }
   };
   while (read.next !== null) {
-    const { products, next } = await readPart(shop, read.next);
+    const { products, next } = await readPart(read.next);
     const listed = products.flatMap((product) => listedAs(shop, product));
     for (let i = 0; i < listed.length; i += BATCH) {
       read.added += await store.saveCatalogue(shop, listed.slice(i, i + BATCH));

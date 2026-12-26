@@ -441,10 +441,14 @@ most of its shops say, each counted once.
   and its addresses are sometimes another product's: the reader puts right what
   it knows. An odd name can remain, as a perfume of its own.
 - **Concentration**: a parfum is filed under "Eau de Parfum" too. The name says
-  it, or else the address.
+  it, or else the address; where neither does ("The Scent Elixir"), it stays an
+  eau de parfum, apart from the other shops' parfum.
 - **Gift sets** tell their concentration only on their own page. One is taken
-  when a bottle of the same name has a single concentration, and its page is
-  refused when the box holds another; the others, some 200, are left out.
+  when the bottles of the same name have a single concentration; the others, some
+  200, are left out. Its page is refused when the box holds an eau de toilette or
+  a cologne and the bottle is stronger, or the other way round. An eau de parfum
+  and a parfum cannot be told apart there: the shop writes "Eau de Parfum" for
+  both.
 - **Left out** too: body and hair mists, gels, solid perfumes, baby colognes,
   perfumed oils.
 - **Scent family** only when the shop names a single one: several come in the
