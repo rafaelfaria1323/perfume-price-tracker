@@ -41,8 +41,8 @@ Never paste these in a chat, an issue or a file: the repository may be public.
    20 (118 pages), Liberty Niche Boutique about 12 (some 100 pages),
    Scentamor under 1 (7 pages), ParfumGroup about 2 (13 pages),
    Parfumdreams about 15 (113 pages), Newscent about 1 (5 pages), Arabic
-   Parfums about 3 (fewer than 20 pages) and Perfume's Club about 30 (some
-   225 pages), politely.
+   Parfums about 3 (fewer than 20 pages), Perfume's Club about 30 (some
+   225 pages) and Douglas about 3 (some 23 pages), politely.
    It is done when each answers `"next":null`.
 
 ## 4. Cloudflare Pages (stage 2)
@@ -79,6 +79,7 @@ including the key pair for notifications, which it makes once.
 | Mondays, 03:00 | Primor's list |
 | Mondays, 04:00 | Parfumdreams' lists |
 | Tuesdays, 03:00 | Acque Profumeria's list |
+| Tuesdays, 04:00 | Douglas's list |
 | Wednesdays, 03:00 | Perfumes & Companhia's list |
 | Wednesdays, 04:00 | Newscent's list |
 | Thursdays, 00:00 | Perfume's Club's houses |

@@ -130,6 +130,7 @@ Deno.test("what is asked must make sense", async () => {
       "newscent",
       "arabicparfums",
       "perfumesclub",
+      "douglas",
     ]
   ) {
     assertEquals(

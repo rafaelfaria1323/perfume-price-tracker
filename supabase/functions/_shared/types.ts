@@ -10,6 +10,7 @@ export type ShopId =
   | "parfumdreams"
   | "newscent"
   | "arabicparfums"
+  | "douglas"
   | "perfumesclub"
   | "almacen";
 
