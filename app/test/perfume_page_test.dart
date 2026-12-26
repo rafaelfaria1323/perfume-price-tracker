@@ -72,7 +72,10 @@ void main() {
     await open(
       tester,
       saved: details(
-        offers: [offer(1, shop: 'parfumgroup', delivery: 1690), offer(2)],
+        offers: [
+          offer(1, shop: 'parfumgroup', delivery: 1690),
+          offer(2),
+        ],
       ),
       textScale: 2,
     );
