@@ -15,6 +15,7 @@ import { cheProfumo } from "./shops/che_profumo.ts";
 import { myOrigines } from "./shops/my_origines.ts";
 import { perfumesCompanhia } from "./shops/perfumes_companhia.ts";
 import { primor } from "./shops/primor.ts";
+import { scentamor } from "./shops/scentamor.ts";
 import type { Concentration, Gender, OfferType, ShopId } from "./types.ts";
 
 export interface Product {
@@ -73,6 +74,8 @@ export interface Deps {
   /** Fetcher.get. */
   get(source: Source, url: string): Promise<string>;
   now(): number;
+  /** When this worker is stopped, whatever it is doing. */
+  stoppedAt?: number;
 }
 
 export interface ListRead {
@@ -102,9 +105,12 @@ const ADAPTERS: Record<ShopId, ShopAdapter> = {
   myorigines: myOrigines,
   acque: acqueProfumeria,
   liberty,
+  scentamor,
 };
 // An Edge Function may run 150 s; a page with all its sizes takes up to 40 s.
 const BUDGET_MS = 90_000;
+// The longest part of a list.
+const PART_MS = 40_000;
 const BATCH = 500;
 
 export async function refreshPerfume(
@@ -234,9 +240,9 @@ export async function refreshFollowed(deps: Deps): Promise<FollowedRead> {
 export async function refreshCatalogue(
   shop: ShopId,
   start: number,
-  { store, get, now }: Deps,
+  { store, get, now, stoppedAt = Infinity }: Deps,
 ): Promise<ListRead> {
-  const until = now() + BUDGET_MS;
+  const until = Math.min(now() + BUDGET_MS, stoppedAt - PART_MS);
   const read: ListRead = { listed: 0, added: 0, next: start };
   const readPart = async (shop: ShopId, from: number) => {
     try {

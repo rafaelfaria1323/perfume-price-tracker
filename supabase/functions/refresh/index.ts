@@ -19,6 +19,10 @@ const env = (name: string): string => {
   return value;
 };
 
+// Supabase stops a worker 150 seconds after it starts, and a second request may
+// reach it while it is still at the first.
+const stoppedAt = Date.now() + 150_000;
+
 const sql = connect(env("SUPABASE_DB_URL"));
 const fetcher = new Fetcher({
   state: new PostgresFetchState(sql),
@@ -29,6 +33,7 @@ const deps: Deps = {
   store: new PostgresStore(sql),
   get: (source, url) => fetcher.get(source, url),
   now: Date.now,
+  stoppedAt,
 };
 
 Deno.serve(handler({

@@ -4,7 +4,8 @@ export type ShopId =
   | "cheprofumo"
   | "myorigines"
   | "acque"
-  | "liberty";
+  | "liberty"
+  | "scentamor";
 
 export type OfferType = "bottle" | "tester" | "gift_set" | "refill";
 

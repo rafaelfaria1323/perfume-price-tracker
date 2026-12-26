@@ -162,8 +162,12 @@ export function parseName(written: string): ParsedName | null {
     slug = slug.replace(pattern, "-");
   }
   for (const [pattern, brand] of SPELLINGS) slug = slug.replace(pattern, brand);
-  // "l-interdit" and "j-adore" are written "linterdit" and "jadore" elsewhere.
-  slug = slugOf(slug).replace(/(?<![a-z0-9])([ldj])-(?=[a-z])/g, "$1");
+  // "l-interdit" and "j-adore" are written "linterdit" and "jadore" elsewhere;
+  // the extrait of "Mangomina D" is no such word.
+  slug = slugOf(slug).replace(
+    /(?<![a-z0-9])([ldj])-(?!extrait(?![a-z]))(?=[a-z])/g,
+    "$1",
+  );
 
   const words = withoutRepeatedBrand(slug.split("-").filter(Boolean)).join("-")
     .replace(HOUSE_THEN_ITS_LAST_WORD, "$1").replace(SAID_TWICE, "$1")

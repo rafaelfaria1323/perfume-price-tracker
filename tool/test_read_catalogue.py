@@ -1,0 +1,47 @@
+"""read_catalogue.sh against a stand-in for curl."""
+import os
+import pathlib
+import subprocess
+import tempfile
+import unittest
+
+SCRIPT = pathlib.Path(__file__).with_name("read_catalogue.sh")
+CURL = """#!/usr/bin/env bash
+echo "$*" >> asked
+line=$(sed -n "$(wc -l < asked)p" answers)
+echo "${line#* }"
+[ "${line%% *}" = 200 ] || { echo "curl: (22) error: ${line%% *}" >&2; exit 22; }
+"""
+
+
+def read(*answers):
+    """The exit status, and from where each part was asked."""
+    with tempfile.TemporaryDirectory() as folder:
+        path = pathlib.Path(folder)
+        (path / "curl").write_text(CURL)
+        (path / "curl").chmod(0o755)
+        (path / "answers").write_text("\n".join(answers) + "\n")
+        done = subprocess.run(
+            [SCRIPT, "https://x.test", "acque"], cwd=folder, capture_output=True,
+            env={**os.environ, "PATH": f"{folder}:{os.environ['PATH']}",
+                 "REFRESH_SECRET": "s", "WAIT": "0"}, timeout=20)
+        asked = (path / "asked").read_text().splitlines()
+        return done.returncode, [a.split('"from":')[1].split("}")[0] for a in asked]
+
+
+class ReadCatalogue(unittest.TestCase):
+    def test_goes_on_until_the_end(self):
+        self.assertEqual(read('200 {"next":3}', '200 {"next":null}'), (0, ["0", "3"]))
+
+    def test_a_part_cut_off_is_asked_for_once_more(self):
+        cut = '546 {"code":"WORKER_RESOURCE_LIMIT"}'
+        self.assertEqual(
+            read('200 {"next":3}', cut, '200 {"next":null}'), (0, ["0", "3", "3"]))
+        self.assertEqual(read(cut, cut)[0], 1)
+
+    def test_any_other_failure_ends_it(self):
+        self.assertEqual(read('500 {"error":"failed"}'), (1, ["0"]))
+
+
+if __name__ == "__main__":
+    unittest.main()

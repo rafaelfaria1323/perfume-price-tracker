@@ -176,6 +176,29 @@ lack: Amouage, Initio, Maison Crivelli, Maison Francis Kurkdjian, Kilian.
   up to 249.99 € and nothing at 259.99 €; the 250 € is read from that. Not
   checked at its checkout.
 
+## Scentamor (niche houses), read on 2026-12-26
+
+`www.scentamor.de`, Germany. Added for Mind Games, and a hundred more niche
+houses.
+
+- **Terms**: robots.txt closes them to programs, so Rafael read them: nothing
+  about reading, copying or programs. That is silence, not a permission.
+- **robots.txt** opens the product pages and the list to every program.
+- **List**: `/products.json` of the German shop, 1,427 products in 7 requests.
+  The English one translates the names too: "Wisent" is "European bison" there.
+- **Concentration**: in the first line of each product's text. The page files
+  extraits under "Eau de Parfum" as well, so that is not used.
+- **Product page**: size, price, barcode and stock. On the 8 looked at, they
+  agree with the list.
+- **Taken**: 1,060 perfumes in stock, 19 of them Mind Games.
+- **Left out**: samples ("Abfüllung") and discovery sets; 23 eaux de parfum
+  whose text calls them an extrait further down (Mind Games Prodigy); those
+  whose first line has no concentration (Mind Games Gambit); three of Jan Barba,
+  a name that reads as "beard"; a night serum; Nuit Vagabonde Cuir de Peau, the same words as
+  its Peau de Cuir.
+- **Testers**: none seen.
+- **Delivery** to Portugal: 12.90 €, free from 250 €, as its delivery page says.
+
 ## Scento (perfume information), read on 2026-12-25
 
 Free, no key, 1,600+ perfumes, notes included. The terms allow looking things

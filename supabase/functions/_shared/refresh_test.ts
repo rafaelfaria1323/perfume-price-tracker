@@ -282,6 +282,22 @@ Deno.test("a list that names its products itself", async () => {
   });
 });
 
+Deno.test("a list stops before the worker does, after a part at least", async () => {
+  const page = await fixture("che_list.json");
+  const t = setUp({
+    "products.json?limit=250&page=1": page,
+    "products.json?limit=250&page=2": page,
+  });
+  // Another shop's list began on this worker 80 seconds before.
+  const deps = { ...t.deps, now: () => 80_000, stoppedAt: 150_000 };
+  const { next } = await refreshCatalogue("cheprofumo", 0, {
+    ...deps,
+    now: () => t.asked.length ? 111_000 : 80_000,
+  });
+  assertEquals(next, 1);
+  assertEquals(t.store.progress, [1]);
+});
+
 Deno.test("a list that is no list is not asked for again and again", async () => {
   for (const body of ["<html></html>", '{"errors":"no"}']) {
     const t = setUp({ "products.json?limit=250&page=1": body });
