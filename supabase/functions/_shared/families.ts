@@ -7,7 +7,7 @@ import { slugOf } from "./naming.ts";
 const word = (pattern: string) => new RegExp(`(?<![a-z])(?:${pattern})`);
 
 const CLEAR: [RegExp, string][] = [
-  [word("blumig|floral|floreal"), "Petal Garden"],
+  [word("blumig|flora[li]|floreal"), "Petal Garden"],
   [word("zitr|citr|agrum|hesperid"), "Sunlit Citrus"],
   [word("frucht|frut"), "Orchard Fruit"],
   [word("grun|verde"), "Green Leaf"],
@@ -18,7 +18,7 @@ const CLEAR: [RegExp, string][] = [
   [word("holzig|legnos|amadeirad"), "Wood & Root"],
   [word("leder|cuoi|couro"), "Smoke & Leather"],
   [word("orient|ambra|ambar|amber"), "Amber & Resin"],
-  [word("gourmand|vanil|baunilh"), "Velvet Sweet"],
+  [word("gourmand|vanil|baunilh|doce(?![a-z])"), "Velvet Sweet"],
   [word("oud(?![a-z])"), "Oud Court"],
 ];
 // None of Scento's, and said beside a clearer word more often than alone.

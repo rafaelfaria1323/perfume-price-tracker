@@ -26,6 +26,8 @@ Deno.test("a shop's words for a family, in its three languages", () => {
       ["Almíscar", "Skin Musk"],
       ["Couro", "Smoke & Leather"],
       ["Oud", "Oud Court"],
+      ["Notas florais", "Petal Garden"],
+      ["Doce", "Velvet Sweet"],
     ]
   ) assertEquals(familyOf(text), family, text);
 });

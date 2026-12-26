@@ -25,6 +25,18 @@ begin
     where p.name = 'Aa';
   assert (select scent_family(p) = 'Petal Garden' from perfumes p where name = 'Aa');
 
+  -- Each shop once, however many of its products say it.
+  insert into shop_products (shop_id, url, title, offer_type, perfume_id, family)
+    select 'parfumgroup', 'https://parfumgroup.de/products/a' || n, 'Aa', 'tester', p.id, 'Wood & Root'
+    from perfumes p, generate_series(1, 5) n where p.name = 'Aa';
+  assert (select scent_family(p) = 'Petal Garden' from perfumes p where name = 'Aa');
+  -- As many for each: not the vague one.
+  update shop_products set family = 'Aromatic' where shop_id in ('acque', 'myorigines');
+  update shop_products set family = 'Wood & Root' where shop_id = 'pc';
+  assert (select scent_family(p) = 'Wood & Root' from perfumes p where name = 'Aa');
+  update shop_products set family = 'Petal Garden' where shop_id in ('acque', 'myorigines');
+  update shop_products set family = null where shop_id = 'pc';
+
   -- The same in the three lists.
   insert into offers (shop_product_id, sku, size_ml, offer_type, price_cents, in_stock, checked_at)
     select id, 'a', 50, 'bottle', 5000, true, now() from shop_products where shop_id = 'acque';

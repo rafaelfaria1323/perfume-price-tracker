@@ -195,7 +195,11 @@ async function refreshProduct(
         name,
       ),
     );
-    if (page.family) await store.saveFamily(product.id, page.family);
+    if (page.family) {
+      // The prices are saved: they are what this page was read for.
+      await store.saveFamily(product.id, page.family)
+        .catch((error) => console.error(`${product.url}, family: ${error}`));
+    }
     if (problem === null) return "updated";
     console.error(`${product.url}, in part: ${problem}`);
     return problem instanceof SourcePaused ? "paused" : "failed";

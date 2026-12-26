@@ -161,7 +161,7 @@ function parsePage(html: string, url: string): ParsedPage {
     brand: brand.replace(ST_LAURENT, "Yves Saint Laurent"),
     offers,
     moreUrls: [],
-    ...familyIn(html, /família olfativa/i),
+    ...familyIn(html, /família olfativa\s*:/i),
   };
 }
 

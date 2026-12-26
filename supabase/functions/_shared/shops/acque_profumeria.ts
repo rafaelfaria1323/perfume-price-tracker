@@ -276,6 +276,9 @@ const LISTED_AS: Record<OfferType, string> = {
   refill: "refill",
 };
 
+// Where a line begins, with a colon or without; not within a sentence.
+const FAMILY = /(?:^|\|)[^\p{L}|]*famiglia olfattiva/iu;
+
 // The shop's own list, 250 products a page, cosmetics included: it says what
 // each size is and whether it is in stock.
 async function readList(get: Get, start: number) {
@@ -307,7 +310,7 @@ async function readList(get: Get, start: number) {
       ? [{
         url: `${origin}/products/${handle}`,
         name: `${read.name} ${LISTED_AS[first.offerType]}`.trim(),
-        ...familyIn(textOf(product.body_html), /famiglia olfattiva/i),
+        ...familyIn(textOf(product.body_html), FAMILY),
       }]
       : [];
   });

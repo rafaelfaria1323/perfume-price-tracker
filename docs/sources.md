@@ -351,23 +351,23 @@ So roughly one in four of the popular ones, and by the 20 about 5-10% of our
 ## Scent families in the shops (read on 2026-12-26)
 
 - ParfumGroup: in the list read every week ("Duftrichtung: Blumig-holzig"),
-  227 of 250 products looked at; notes in 235.
-- Acque Profumeria: in its list too ("Famiglia olfattiva"), 88 of 250
-  products looked at (not only perfumes); notes in 66.
+  226 of the 250 perfumes looked at; notes in 235.
+- Acque Profumeria: in its list too ("Famiglia olfattiva"), 59 of
+  the 80 perfumes among the 250 products looked at.
 - My Origines: on the product page ("Família olfativa: Floral"), both pages
   looked at, with notes.
-- Perfumes & Companhia: on the product page, one of the two looked at.
+- Perfumes & Companhia: on the product page, in a tab, both looked at.
 - Primor: notes on the page, no family. Not seen at Che Profumo, Liberty and
   Parfumdreams; Scentamor has only tags.
 
-Used from the first four: the two lists give it to every perfume in them once
-a week, the two pages when a perfume is opened or followed, and no request is
-made for it. Only the family is kept, not the notes. The words are turned into
-Scento's families by `supabase/functions/_shared/families.ts`: the first word
-that names one counts. "Aromatic" (and "fougère"), "fresh" and "chypre" are
-none of Scento's: they are three families of our own, only when no other word
-names one. A perfume shows Scento's family when it has one, else what most
-of its shops say.
+Used from the first four: the two lists give it once a week, for the perfumes
+whose text states it, the two pages when a perfume is opened or followed, and no
+request is made for it. Only the family is kept, not the notes. The words are
+turned into Scento's families by `supabase/functions/_shared/families.ts`: the
+first word that names one counts. "Aromatic" (and "fougère"), "fresh" and
+"chypre" are none of Scento's: they are three families of our own, only when no
+other word names one. A perfume shows Scento's family when it has one, else what
+most of its shops say, each counted once.
 
 ## Later, not in the first version (Rafael, 2026-12-25: free sources only)
 

@@ -488,9 +488,17 @@ Deno.test("the scent family of a list goes with its product", async () => {
 Deno.test("the scent family of a page is saved with its product", async () => {
   const tab = 'data-index="2" data-tabset-id="9">';
   const t = setUp({
+    ...sizes,
     "/20536M.html": `${pcPage}<span ${tab} Família Olfativa </span>` +
       `<div ${tab} Floral Feminino<br/>Manga </div>`,
   });
   await refreshed(7, t.deps);
   assertEquals(t.store.families, [[2, "Petal Garden"]]);
+
+  // The prices were saved: a family that was not says nothing about them.
+  t.store.read.clear();
+  t.store.saveFamily = () => Promise.reject(new Error("database"));
+  const { shops } = await refreshed(7, t.deps);
+  assertEquals(shops[1], { shop: "pc", status: "updated" });
+  assertEquals(t.store.failures.filter(([id]) => id === 2), []);
 });

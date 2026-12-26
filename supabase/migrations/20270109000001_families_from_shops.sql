@@ -3,15 +3,19 @@
 -- supabase/functions/_shared/families.ts.
 alter table public.shop_products add column family text;
 
--- Scento's when it knows the perfume, else what most of its shops say. The app
--- reads it as a column of the perfume too.
+-- Scento's when it knows the perfume, else what most of its shops say,
+-- each counted once; as many for each: a clear word before a vague one, then by
+-- the alphabet. The app reads it as a column of the perfume too.
 create function public.scent_family(perfume public.perfumes) returns text
 language sql stable
 set search_path = ''
 as $$
   select coalesce(perfume.info ->> 'family', (
-    select mode() within group (order by s.family)
-    from public.shop_products s where s.perfume_id = perfume.id))
+    select s.family from public.shop_products s
+    where s.perfume_id = perfume.id and s.family is not null
+    group by s.family
+    order by count(distinct s.shop_id) desc, s.family in ('Aromatic', 'Fresh', 'Chypre'), s.family
+    limit 1))
 $$;
 revoke all on function public.scent_family(public.perfumes) from public, anon, authenticated;
 grant execute on function public.scent_family(public.perfumes) to authenticated, service_role;
