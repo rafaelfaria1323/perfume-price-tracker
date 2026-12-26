@@ -15,7 +15,7 @@ const origin = "https://www.almacendeperfumesoutlet.com";
 const SIZE = /(?<!\d|\d[.,])(\d+)\s?ml?\b/gi;
 const SMALLEST_ML = 10;
 const CONCENTRATION = /\b(?:eau de parfum|eau de toilette|ed[ptc]|parfum)\b/i;
-const TESTER = /\*|\bsin (?:caja|tap[oó]n)\b/i;
+const TESTER = /\*|\bsin (?:caja|tap[oó]n)\b|\bs\/c\b/i;
 const NO_CAP = /\bsin tap[oó]n\b/i;
 /** Several for one price, a sample, an old bottle: not like the others. */
 const NOT_LIKE_THE_OTHERS =
@@ -129,7 +129,15 @@ const WRITTEN: Record<string, string> = {
 const WORDS: [RegExp, string][] = [
   // parseName() reads "l'eau de parfum" as a parfum; so was the nectar saved.
   [/\bl'eau de parfum\b(?! nectar)/i, "edp"],
-  [/\bl'eau de toli?lette\b/i, "edt"],
+  [/\bl'eau de toilette\b/i, "edt"],
+  // Another perfume of the house than "Juicy Couture"; parseName() counts a
+  // word once.
+  [/^Juicy Couture couture\b/i, "Juicy Couture Couturecouture"],
+  // In its women's section. The men's have the same name elsewhere.
+  [/^(Jimmy Choo) (?=edt\b)/i, "$1 para mulher "],
+  [/^(Dolce Gabbana the one) (?=edp\b)/i, "$1 para mulher "],
+  [/^(Dolce Gabbana light blue) (?=edt\b)/i, "$1 para mulher "],
+  [/^Dolce Gabbana light blue men\b/i, "Dolce Gabbana Light Blue pour Homme"],
   [/^Adolfo Dominguez bambu men\b/i, "Adolfo Dominguez Agua de Bambu Man"],
   [/^Angel Schlesser (magique )?woman\b/i, "Angel Schlesser Femme $1"],
   [/\bgenletman\b/i, "gentleman"],
@@ -288,7 +296,8 @@ export function readTitle(written: string): ReadTitle | null {
   const size = [...bottle.matchAll(SIZE)].at(-1);
   if (!size || Number(size[1]) < SMALLEST_ML) return null;
   // After the size, only remarks: "* NUEVO FORMATO", "UNISEX/CAJA SIN CELOFAN".
-  let name = bottle.slice(0, size.index).replace(/\./g, " ").trim();
+  let name = bottle.slice(0, size.index).replace(/\./g, " ")
+    .replace(/\btolilette\b/i, "toilette").trim();
   const house = HOUSES.find(([begins]) => begins.test(name));
   if (!house || !CONCENTRATION.test(name)) return null;
   name = `${house[1]} ${name.replace(house[0], "").trim()}`;

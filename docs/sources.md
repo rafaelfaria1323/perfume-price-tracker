@@ -218,13 +218,13 @@ houses.
   and the rest.
 - **Names**: houses by their initials ("P R", "H B", "J P G"), and many
   misspelt. `almacen.ts` holds the houses it knows and the other shops' words
-  for the names; on that day 527 of the 692 different names led to a perfume
+  for the names; on that day 528 of the 693 different names led to a perfume
   the app already had. A house it does not know is left out.
-- **Taken**: 695 products: 525 testers, 149 bottles, 20 sets and a refill.
+- **Taken**: 696 products: 527 testers, 148 bottles, 20 sets and a refill.
 - **Testers**: an asterisk. "New and full, in a plain box or none, some without a
   cap", its pages say. "SIN CAJA" without the asterisk counts as one too.
-- **Left out**: names without a size or a concentration, damaged boxes, old
-  bottles, samples, several bottles at one price (its "Zona Outlet"), and
+- **Left out**: names without a size or a concentration, damaged boxes (unless
+  a tester), old bottles, samples, several bottles at one price (its "Zona Outlet"), and
   cosmetics.
 - **Delivery** to Portugal: 16 €, also with 150 € in the basket (Rafael,
   2026-12-26). Whether a larger order goes free is not known, so the 16 € are

@@ -125,6 +125,40 @@ Deno.test("Almacén: its names in the words of the other shops", () => {
   );
 });
 
+Deno.test("Almacén: perfumes that share a name are told apart", () => {
+  const whose = (title: string) => {
+    const perfume = parseName(readTitle(title)?.name ?? "");
+    return [perfume?.matchKey, perfume?.gender];
+  };
+  assertEquals(whose("Juicy  Couture edp 100 ml*"), ["couture juicy", ""]);
+  assertEquals(
+    whose("Juicy Couture Couture edp 100 ml")[0],
+    "couture couturecouture juicy",
+  );
+  // Its women's section has them; the men's have the same name.
+  assertEquals(whose("Jimmy Choo edt 100 ml *"), ["choo jimmy", "w"]);
+  assertEquals(whose("D&G The One edp 75 ml"), ["dolce gabbana one the", "w"]);
+  assertEquals(whose("D G Light blue edt 100 ml"), [
+    "blue dolce gabbana light",
+    "w",
+  ]);
+  assertEquals(whose("D&G Light blue men edt 125 ml *"), [
+    "blue dolce gabbana homme light pour",
+    "m",
+  ]);
+});
+
+Deno.test("Almacén: misspelt, but said: the concentration and no box", () => {
+  assertEquals(nameOf("Lancome Idole l´eau de tolilette 50 ml *"), [
+    "Lancome Idole",
+    "eau de toilette",
+  ]);
+  assertEquals(
+    read("Bennetton united dreams stay positive edt 15 ml s/c")?.[4],
+    "tester",
+  );
+});
+
 Deno.test("Almacén: men and woman are not the name, unless they are", () => {
   assertEquals(read("Armani code men edt 75 ml *"), [
     "Armani Code",
