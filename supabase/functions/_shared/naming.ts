@@ -182,19 +182,23 @@ export function brandAndName(
   brand: string,
 ): { brand: string; name: string } {
   const words = title.split(" ");
-  for (let n = words.length - 1; n > 0; n--) {
-    if (!sameHouse(brand, words.slice(0, n).join(" "))) continue;
-    const name = words.slice(n).join(" ");
-    // One shop shouts its brands.
-    const written = brand === brand.toUpperCase()
-      ? brand.toLowerCase().replace(
-        /(?<!\p{L})\p{L}/gu,
-        (letter) => letter.toUpperCase(),
-      )
-      : brand;
-    return { brand: written, name: name[0].toUpperCase() + name.slice(1) };
-  }
-  return { brand: "", name: title };
+  const begins = (n: number) => words.slice(0, n).join(" ");
+  const lengths = words.slice(1).map((_, i) => i + 1);
+  // The whole house first: "Rocco" alone already ends "Rocco Barocco".
+  const n = squash(brand) === ""
+    ? undefined
+    : lengths.find((n) => squash(begins(n)).endsWith(squash(brand))) ??
+      lengths.find((n) => sameHouse(brand, begins(n)));
+  if (n === undefined) return { brand: "", name: title };
+  const name = words.slice(n).join(" ");
+  // One shop shouts its brands.
+  const written = brand === brand.toUpperCase()
+    ? brand.toLowerCase().replace(
+      /(?<!\p{L})\p{L}/gu,
+      (letter) => letter.toUpperCase(),
+    )
+    : brand;
+  return { brand: written, name: name[0].toUpperCase() + name.slice(1) };
 }
 
 function decodeURIComponentSafely(text: string): string {

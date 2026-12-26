@@ -32,8 +32,8 @@ const REFILL = /\bricaric(?:a|he)\b|\brefill\b/i;
 // samples, miniatures, old bottles, part-used ones, damaged boxes.
 const NOT_LIKE_THE_OTHERS =
   /campioncin|miniatur|\bvintage\b|flacone\s+vecchio|\bpien[oa]\s+al\b|danneggiat|\d\s*x\s*\d/i;
-const NOT_PERFUME =
-  /\b(?:corpo|lozione|crema|deodorante|doccia|bagnoschiuma|dopobarba|ambiente|candela|sapone|capelli|int[eé]rieur|lait\s+corporel|teint\s+idole|cushion)\b/i;
+export const NOT_PERFUME =
+  /\b(?:corpo|lozione|crema|deodorante|doccia|bagnoschiuma|bagnodoccia|dopobarba|ambiente|candela|sapone|capelli|int[eé]rieur|lait\s+corporel|teint\s+idole|cushion)\b/i;
 // Between two concentrations: neither would be true.
 const UNKNOWN_CONCENTRATION = /\bparfum\s+de\s+toilette\b/i;
 

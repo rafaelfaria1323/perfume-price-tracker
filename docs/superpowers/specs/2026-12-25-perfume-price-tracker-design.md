@@ -59,8 +59,8 @@ price and spot fake discounts.
 - **Free sources only for now (Rafael, 2026-12-25).** Start with Primor and
   Perfumes & Companhia, read from their public product lists and pages.
 - Later, not in this version: paid price lookup services, affiliate feeds and
-  shops that need an agreement. More testers than Che Profumo's (added on the
-  same day, `docs/sources.md`) depend mostly on these.
+  shops that need an agreement. More testers than Che Profumo's and Acque
+  Profumeria's (added on the same day, `docs/sources.md`) depend mostly on these.
 - A shop is added only after its robots.txt and terms have been read and
   recorded in `docs/sources.md`.
 - Perfume information: Scento's free API, looked up per perfume, cached and
@@ -74,7 +74,8 @@ price and spot fake discounts.
   product lists; opening a perfume then reads its product pages.
 - Neither candidate names any tester in its product list, so testers need a
   further source: Che Profumo, added on the same day (`docs/sources.md`).
-  My Origines came with it, for normal bottles and sets.
+  My Origines came with it, for normal bottles and sets, and then Acque
+  Profumeria, for more testers.
   Scento's terms are read and suit this use.
 
 ## How it is built (call)

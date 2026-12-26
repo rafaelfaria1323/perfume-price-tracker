@@ -107,6 +107,42 @@ Portugal, and agreed to the app reading it (2026-12-25).
   barcodes join more once pages are opened.
 - **Delivery** to Portugal by CTT: 4.95 €, free from 59 € (its delivery page).
 
+## Acque Profumeria (testers and normal bottles), read on 2026-12-25
+
+`acqueprofumeria.it`, Italy. Rafael saw the delivery to Portugal at its
+checkout (2026-12-25).
+
+- **Terms**: its conditions of sale say nothing about reading, copying or
+  programs. That is silence, not a permission.
+- **robots.txt** opens the product pages and the list to every program, as at
+  Che Profumo. `agents.md` says that reading store data needs no
+  authentication.
+- **List**: `/products.json`, 250 products a page, 7 requests once a week. It
+  names each size and says whether it is in stock. 1,278 products, cosmetics
+  included; the app takes 510 perfumes: 292 as testers, 202 bottles, 15 sets
+  and 1 refill. A perfume with several sizes counts as the first in stock.
+- **Product page**: every size on one page, with its price, stock and barcode.
+- **Testers**: most say "PROMO/SENZA SCATOLA" in the size: new and unused,
+  without the box, "from remainders, stocks or samples". "PROMO/SCARTATO" is
+  taken as the same: 3 of the 23 such pages say "questo articolo è un tester",
+  the others say nothing. Without its cap
+  (only in the description) it is shown as "Sem tampa". "SENZA CELLOPHANE" is
+  a new bottle in its box, opened.
+- **Barcodes**: the shop often repeats one size's barcode on the others. When
+  two sizes share one, neither keeps it.
+- **Left out**: miniatures and bottles under 10 ml, vintage, what has no size
+  anywhere, a size marked only "PROMO", and a perfume whose title, label and
+  text disagree on the size (1 in stock on that day) or the concentration (2).
+- **By brand and name**: of the well-known houses' perfumes, about four in five
+  were in the app already.
+- **Price**: the listed one. A discount taken off in the basket, such as the
+  Christmas one of 10 % to 30 % until 6 January, is not counted: the shop may
+  be cheaper than shown.
+- **Delivery** to Portugal: 20 € (Rafael, 2026-12-25). Whether a large order
+  goes free is not known, so the 20 € are always counted. Its shipping page
+  says 5.50 €, free from 60 €, for Italy and Europe alike; the checkout is what
+  counts.
+
 ## Scento (perfume information), read on 2026-12-25
 
 Free, no key, 1,600+ perfumes, notes included. The terms allow looking things
@@ -117,5 +153,6 @@ answers. So: one lookup per perfume when it is opened, cached, never a bulk copy
 ## Later, not in the first version (Rafael, 2026-12-25: free sources only)
 
 - Price lookup services (paid), affiliate feeds, and shops that need an
-  agreement. More testers than Che Profumo's depend mostly on these.
+  agreement. More testers than Che Profumo's and Acque
+  Profumeria's depend mostly on these.
 - Every other shop found, with testers, delivery and terms: `shops.md`.

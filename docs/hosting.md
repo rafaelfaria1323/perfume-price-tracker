@@ -36,8 +36,9 @@ Never paste these in a chat, an issue or a file: the repository may be public.
    It also runs by itself on every merge. Without the secrets it deploys
    nothing and says so.
 2. **Actions > Catalogue > Run workflow**: reads the shops' lists. Primor
-   takes seconds, Che Profumo about 2 minutes (18 pages), Perfumes &
-   Companhia about 5 (21 pages) and My Origines about 20 (118 pages), politely.
+   takes seconds, Acque Profumeria about 1 minute (7 pages), Che Profumo about
+   2 (18 pages), Perfumes & Companhia about 5 (21 pages) and My Origines about
+   20 (118 pages), politely.
    It is done when each answers `"next":null`.
 
 ## 4. Cloudflare Pages (stage 2)
@@ -72,6 +73,7 @@ including the key pair for notifications, which it makes once.
 | every day, 05:00 to 07:50 | the followed perfumes' prices |
 | every day, 08:05 | the alerts, and from 08:10 their notifications |
 | Mondays, 03:00 | Primor's list |
+| Tuesdays, 03:00 | Acque Profumeria's list |
 | Wednesdays, 03:00 | Perfumes & Companhia's list |
 | Fridays, 03:00 | Che Profumo's list |
 | Saturdays, 03:00 | My Origines' lists |

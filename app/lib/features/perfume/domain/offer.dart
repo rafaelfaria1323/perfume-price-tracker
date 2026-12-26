@@ -16,6 +16,7 @@ const shopNames = {
   'pc': 'Perfumes & Companhia',
   'cheprofumo': 'Che Profumo',
   'myorigines': 'My Origines',
+  'acque': 'Acque Profumeria',
 };
 
 /// One size of a perfume in one shop (the view `perfume_offers`).

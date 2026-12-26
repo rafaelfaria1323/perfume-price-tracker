@@ -251,3 +251,25 @@ Deno.test("a name said twice may be another perfume", () => {
     key("Margot & Tita Les Secrets de Tita Eau de Parfum"),
   );
 });
+
+Deno.test("a house named twice is cut off once", () => {
+  assertEquals(brandAndName("Burberry My Burberry Blush", "BURBERRY"), {
+    brand: "Burberry",
+    name: "My Burberry Blush",
+  });
+  assertEquals(brandAndName("Dior Miss Dior", "Dior").name, "Miss Dior");
+  // Its own first word is not yet the house.
+  assertEquals(brandAndName("Rocco Barocco For Me", "Rocco Barocco"), {
+    brand: "Rocco Barocco",
+    name: "For Me",
+  });
+  assertEquals(brandAndName("Miu Miu Leau Rosee", "MIU MIU"), {
+    brand: "Miu Miu",
+    name: "Leau Rosee",
+  });
+  assertEquals(brandAndName("Armani My Way", "Giorgio Armani").name, "My Way");
+  assertEquals(brandAndName("Hugo Boss Boss Bottled", "Hugo Boss"), {
+    brand: "Hugo Boss",
+    name: "Boss Bottled",
+  });
+});
