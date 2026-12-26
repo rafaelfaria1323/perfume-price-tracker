@@ -261,7 +261,8 @@ the price includes Portuguese VAT.
 5. **Liberty Niche Boutique**, **Scentamor** and **ParfumGroup**: done.
 6. **Write to Mister Tester** for permission: testers, 20 € to Portugal. Two
    buyers doubt its testers.
-7. **Write to Makeup** for permission: many testers, cheap delivery, but mixed
+7. **Makeup**: Rafael wrote for permission on 2026-12-26; nothing is read or
+   built before a written yes. It has many testers, cheap delivery, but mixed
    reviews ("Who sells"). The Tabaccheria della Porta too, once Rafael has read
    its terms and something is known of its buyers.
 8. **Affiliate networks, only if Rafael decides so**: `sources.md` leaves feeds
