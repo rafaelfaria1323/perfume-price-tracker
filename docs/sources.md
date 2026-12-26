@@ -364,8 +364,9 @@ Used from the first four: the two lists give it to every perfume in them once
 a week, the two pages when a perfume is opened or followed, and no request is
 made for it. Only the family is kept, not the notes. The words are turned into
 Scento's families by `supabase/functions/_shared/families.ts`: the first word
-that names one counts; "aromatic", "fresh", "fougère" and "chypre" only when
-no other does. A perfume shows Scento's family when it has one, else what most
+that names one counts. "Aromatic" (and "fougère"), "fresh" and "chypre" are
+none of Scento's: they are three families of our own, only when no other word
+names one. A perfume shows Scento's family when it has one, else what most
 of its shops say.
 
 ## Later, not in the first version (Rafael, 2026-12-25: free sources only)

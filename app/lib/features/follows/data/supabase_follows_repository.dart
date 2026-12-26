@@ -27,7 +27,7 @@ class const SupabaseFollowsRepository(final SupabaseClient _client)
           name: row['name'] as String,
           concentration: row['concentration'] as String,
           gender: row['gender'] as String,
-          family: ScentFamily.fromScento(row['family'] as String?),
+          family: ScentFamily.fromSaved(row['family'] as String?),
           choice: FollowChoice(
             sizeMl: row['size_ml'] as int?,
             targetCents: row['target_cents'] as int?,

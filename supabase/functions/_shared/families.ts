@@ -1,5 +1,6 @@
 // The scent family a shop writes ("Blumig-holzig", "Floreale fruttata"), as
-// one of Scento's, which the app knows (scent_family.dart).
+// one of Scento's or one of three more, all known to the app
+// (scent_family.dart).
 import { decodeEntities } from "./html.ts";
 import { slugOf } from "./naming.ts";
 
@@ -20,10 +21,11 @@ const CLEAR: [RegExp, string][] = [
   [word("gourmand|vanil|baunilh"), "Velvet Sweet"],
   [word("oud(?![a-z])"), "Oud Court"],
 ];
-// Said beside a clearer word more often than alone.
+// None of Scento's, and said beside a clearer word more often than alone.
 const VAGUE: [RegExp, string][] = [
-  [word("aromat|foug|frisch|fresc"), "Green Leaf"],
-  [word("chypre|chipre"), "Wood & Root"],
+  [word("aromat|foug"), "Aromatic"],
+  [word("frisch|fresc"), "Fresh"],
+  [word("chypre|chipre"), "Chypre"],
 ];
 
 /** The first family it names; null when it names none we know. */

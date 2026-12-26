@@ -213,7 +213,7 @@
   "loginIntro": "Veja quem vende mais barato: frasco, tester, conjunto ou recarga.",
   "seeAll": "Ver todos",
   "findPerfumes": "Procurar perfumes",
-  "familyName": "{family, select, citrus{cítrico} fruity{frutado} green{verde} marine{marinho} musk{almiscarado} floral{floral} whiteFlowers{flores brancas} powdery{atalcado} spicy{especiado} woody{amadeirado} leather{couro} amber{âmbar} sweet{doce} oud{oud} other{}}",
+  "familyName": "{family, select, citrus{cítrico} fruity{frutado} green{verde} marine{marinho} musk{almiscarado} floral{floral} whiteFlowers{flores brancas} powdery{atalcado} spicy{especiado} woody{amadeirado} leather{couro} amber{âmbar} sweet{doce} oud{oud} aromatic{aromático} fresh{fresco} chypre{chipre} other{}}",
   "@familyName": {
     "placeholders": {
       "family": {

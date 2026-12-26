@@ -112,7 +112,7 @@
   "loginIntro": "See who sells it for less: bottle, tester, gift set or refill.",
   "seeAll": "See all",
   "findPerfumes": "Find perfumes",
-  "familyName": "{family, select, citrus{citrus} fruity{fruity} green{green} marine{marine} musk{musk} floral{floral} whiteFlowers{white flowers} powdery{powdery} spicy{spicy} woody{woody} leather{leather} amber{amber} sweet{sweet} oud{oud} other{}}",
+  "familyName": "{family, select, citrus{citrus} fruity{fruity} green{green} marine{marine} musk{musk} floral{floral} whiteFlowers{white flowers} powdery{powdery} spicy{spicy} woody{woody} leather{leather} amber{amber} sweet{sweet} oud{oud} aromatic{aromatic} fresh{fresh} chypre{chypre} other{}}",
   "atShop": "{what} at {shop}",
   "typeOfSize": "{type}, {size}",
   "cheapest": "Cheapest",

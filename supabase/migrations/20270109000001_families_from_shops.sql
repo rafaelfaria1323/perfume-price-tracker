@@ -1,5 +1,6 @@
 -- Some shops write the scent family of what they sell, for many more perfumes
--- than Scento knows. It is kept with the shop's product, in Scento's words.
+-- than Scento knows. It is kept with the shop's product, in the words of
+-- supabase/functions/_shared/families.ts.
 alter table public.shop_products add column family text;
 
 -- Scento's when it knows the perfume, else what most of its shops say. The app

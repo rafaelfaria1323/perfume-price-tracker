@@ -32,11 +32,11 @@ Deno.test("a shop's words for a family, in its three languages", () => {
 
 Deno.test("a vague word counts only when nothing says more", () => {
   assertEquals(familyOf("Aromatisch Holzig"), "Wood & Root");
-  assertEquals(familyOf("Fresca aromatica"), "Green Leaf");
+  assertEquals(familyOf("Fresca aromatica"), "Fresh");
   assertEquals(familyOf("Fougère ambrata legnosa"), "Amber & Resin");
   assertEquals(familyOf("Chypre-artig-blumig"), "Petal Garden");
-  assertEquals(familyOf("Chipre Feminino"), "Wood & Root");
-  assertEquals(familyOf("Aromatisch"), "Green Leaf");
+  assertEquals(familyOf("Chipre Feminino"), "Chypre");
+  assertEquals(familyOf("Aromatisch Fougere"), "Aromatic");
 });
 
 Deno.test("no family from words that are not one", () => {

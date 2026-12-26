@@ -21,7 +21,7 @@ class const Perfume({
     name: json['name'] as String,
     concentration: json['concentration'] as String,
     gender: json['gender'] as String,
-    family: ScentFamily.fromScento(json['family'] as String?),
+    family: ScentFamily.fromSaved(json['family'] as String?),
     notes: switch (json['info']) {
       final Map<String, dynamic> info => PerfumeNotes.fromJson(info),
       _ => null,
