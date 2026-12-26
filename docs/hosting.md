@@ -37,8 +37,9 @@ Never paste these in a chat, an issue or a file: the repository may be public.
    nothing and says so.
 2. **Actions > Catalogue > Run workflow**: reads the shops' lists. Primor
    takes seconds, Acque Profumeria about 1 minute (7 pages), Che Profumo about
-   2 (18 pages), Perfumes & Companhia about 5 (21 pages) and My Origines about
-   20 (118 pages), politely.
+   2 (18 pages), Perfumes & Companhia about 5 (21 pages), My Origines about
+   20 (118 pages) and Liberty Niche Boutique about 12 (some 100 pages),
+   politely.
    It is done when each answers `"next":null`.
 
 ## 4. Cloudflare Pages (stage 2)
@@ -75,6 +76,7 @@ including the key pair for notifications, which it makes once.
 | Mondays, 03:00 | Primor's list |
 | Tuesdays, 03:00 | Acque Profumeria's list |
 | Wednesdays, 03:00 | Perfumes & Companhia's list |
+| Thursdays, 03:00 | Liberty Niche Boutique's list |
 | Fridays, 03:00 | Che Profumo's list |
 | Saturdays, 03:00 | My Origines' lists |
 

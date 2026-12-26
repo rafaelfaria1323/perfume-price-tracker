@@ -20,6 +20,7 @@ Offer offer(
   bool inStock = true,
   String shop = 'primor',
   String? contents,
+  bool preOrder = false,
   Duration age = const Duration(minutes: 3),
 }) => Offer(
   id: id,
@@ -31,6 +32,7 @@ Offer offer(
   deliveryCents: delivery,
   contents: contents,
   inStock: inStock,
+  preOrder: preOrder,
   checkedAt: clock.now().subtract(age),
 );
 
@@ -106,6 +108,7 @@ Follow follow(
   int? targetCents,
   Set<OfferType> types = allTypes,
   int? lowestCents,
+  bool preOrder = false,
 }) => Follow(
   perfumeId: perfumeId,
   brand: brand,
@@ -120,6 +123,7 @@ Follow follow(
           type: .tester,
           sizeMl: 80,
           deliveryKnown: true,
+          preOrder: preOrder,
           checkedAt: clock.now().subtract(const Duration(hours: 2)),
         ),
 );
@@ -169,6 +173,7 @@ PriceAlert alert(
   OfferType type = .tester,
   int? sizeMl = 80,
   bool deliveryKnown = true,
+  bool preOrder = false,
   bool read = false,
 }) => PriceAlert(
   id: id,
@@ -182,6 +187,7 @@ PriceAlert alert(
   sizeMl: sizeMl,
   totalCents: 7499,
   deliveryKnown: deliveryKnown,
+  preOrder: preOrder,
   createdAt: DateTime(2026, 12, 25, 8, 5),
   read: read,
 );

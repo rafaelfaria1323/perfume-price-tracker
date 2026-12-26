@@ -47,6 +47,15 @@ void main() {
     expect(find.text('nenhum novo'), findsOneWidget);
   });
 
+  testWidgets('an alert says when the shop still has to order it', (
+    tester,
+  ) async {
+    final alerts = FakeAlerts()..alerts = [alert(2, preOrder: true), alert(1)];
+    await tester.pumpApp(alerts: alerts, at: '/alerts');
+    await tester.settle();
+    expect(find.text('Pré-encomenda'), findsOneWidget);
+  });
+
   testWidgets('one that arrives while the page is open is read too', (
     tester,
   ) async {
@@ -185,7 +194,13 @@ void main() {
             ..knowsDevice = knowsDevice
             ..alerts = [
               alert(1),
-              alert(2, type: .giftSet, sizeMl: null, deliveryKnown: false),
+              alert(
+                2,
+                type: .giftSet,
+                sizeMl: null,
+                deliveryKnown: false,
+                preOrder: true,
+              ),
             ],
           push: FakePush()..current = status,
           at: '/alerts',

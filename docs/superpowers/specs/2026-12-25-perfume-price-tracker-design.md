@@ -75,7 +75,9 @@ price and spot fake discounts.
 - Neither candidate names any tester in its product list, so testers need a
   further source: Che Profumo, added on the same day (`docs/sources.md`).
   My Origines came with it, for normal bottles and sets, and then Acque
-  Profumeria, for more testers.
+  Profumeria, for more testers. Liberty Niche Boutique was added on
+  2026-12-26, for niche houses; most of what it sells it orders only once it
+  is bought, and the app says so beside the price.
   Scento's terms are read and suit this use.
 
 ## How it is built (call)

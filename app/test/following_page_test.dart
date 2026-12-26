@@ -92,7 +92,13 @@ void main() {
     final follows = FakeFollows()
       ..follows = [
         follow(1, targetCents: 7500, lowestCents: 7499),
-        follow(2, name: 'Rouge', targetCents: 6000, lowestCents: 6990),
+        follow(
+          2,
+          name: 'Rouge',
+          targetCents: 6000,
+          lowestCents: 6990,
+          preOrder: true,
+        ),
         follow(3, name: 'Absolu', sizeMl: 80, types: {.tester}),
       ];
     await tester.pumpApp(
@@ -107,6 +113,7 @@ void main() {
     expect(find.text('Alvo: 60,00\u00a0€'), findsOneWidget);
     expect(find.text('Sem preço-alvo, 80\u00a0ml, Tester'), findsOneWidget);
     expect(find.text('Verificado há 2 h'), findsNWidgets(2));
+    expect(find.text('Pré-encomenda'), findsOneWidget);
     expect(find.textContaining('Sem preços, neste momento'), findsOneWidget);
 
     await tester.tap(find.text('Rouge'));
@@ -227,7 +234,13 @@ void main() {
     ) async {
       final follows = FakeFollows()
         ..follows = [
-          follow(1, targetCents: 123456, sizeMl: 80, lowestCents: 123400),
+          follow(
+            1,
+            targetCents: 123456,
+            sizeMl: 80,
+            lowestCents: 123400,
+            preOrder: true,
+          ),
         ];
       final saved = perfumes()
         ..points = {

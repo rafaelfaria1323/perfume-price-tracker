@@ -36,6 +36,7 @@ const alert = {
   shop: "Primor",
   totalCents: 7499,
   deliveryKnown: true,
+  preOrder: false,
 };
 
 function store(pending: PendingPush[]) {
@@ -54,6 +55,14 @@ Deno.test("the text: perfume, type, size, shop and total", () => {
     const { title, body } = message({ ...alert, ...phone, ...over });
     return `${title}|${body}`;
   };
+  assertEquals(
+    text({ preOrder: true }).split("|")[1],
+    "Tester 100\u00a0ml na Primor: 74,99\u00a0€ (pré-encomenda)",
+  );
+  assertEquals(
+    text({ preOrder: true, language: "en" }).split("|")[1],
+    "Tester 100\u00a0ml at Primor: €74.99 (pre-order)",
+  );
   assertEquals(
     text({}),
     "Givenchy L'Interdit Eau de Parfum para mulher|Tester 100\u00a0ml na Primor: 74,99\u00a0€",

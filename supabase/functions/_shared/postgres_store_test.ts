@@ -62,14 +62,16 @@ Deno.test({ name: "the store, on a real database", ignore: !url }, async () => {
       await store.claimProduct(page),
       await store.claimProduct(page),
     ], ["read", "reading"]);
-    assertEquals(await store.savePage(page, [offer], true, "Dior", "Un"), id);
+    const ordered = { ...offer, preOrder: true };
+    assertEquals(await store.savePage(page, [ordered], true, "Dior", "Un"), id);
     const [saved] =
-      await sql`select price_cents, size_ml, offer_type, gtin from offers`;
+      await sql`select price_cents, size_ml, offer_type, gtin, pre_order from offers`;
     assertEquals({ ...saved }, {
       price_cents: 8000,
       size_ml: 80,
       offer_type: "bottle",
       gtin: "0000000000080",
+      pre_order: true,
     });
 
     // Its notes: due, then cached; "not known" is asked again sooner.
@@ -158,6 +160,7 @@ Deno.test({ name: "the store, on a real database", ignore: !url }, async () => {
       shop: "Primor",
       totalCents: 8000,
       deliveryKnown: true,
+      preOrder: true,
     });
     await push.markPushed(alert.alert);
     assertEquals(await push.pending(), []);

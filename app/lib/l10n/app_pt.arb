@@ -47,6 +47,8 @@
   "bottle": "Frasco",
   "tester": "Tester",
   "noCap": "Sem tampa",
+  "preOrder": "Pré-encomenda",
+  "preOrderNote": "Demora semanas a chegar: a loja só o encomenda depois da compra.",
   "giftSet": "Conjunto",
   "refill": "Recarga",
   "size": "{ml} ml",
@@ -140,7 +142,7 @@
     }
   },
   "lowestSeen": "Preço mais baixo visto",
-  "lowestSeenNote": "Sem portes.",
+  "lowestSeenNote": "Sem portes. Pode ter sido de uma pré-encomenda.",
   "lowestOn": "{price} a {date}",
   "@lowestOn": {
     "placeholders": {
@@ -252,7 +254,7 @@
   "historyChoose": "Escolha um tamanho para ver como o preço evoluiu.",
   "historyShort": "Ainda só há preços de um dia.",
   "historyNone": "Sem preços para mostrar.",
-  "historyNote": "O mais baixo de cada dia, sem portes. Entre duas verificações vale o preço da primeira. Toque no gráfico para ver outro dia.",
+  "historyNote": "O mais baixo de cada dia, sem portes; pode ser de uma pré-encomenda. Entre duas verificações vale o preço da primeira. Toque no gráfico para ver outro dia.",
   "historyNoPrice": "sem preço",
   "startFailed": "Não foi possível abrir a aplicação. Verifique a ligação e recarregue a página."
 }

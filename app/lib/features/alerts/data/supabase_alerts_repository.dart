@@ -9,7 +9,8 @@ class const SupabaseAlertsRepository(final SupabaseClient _client)
     implements AlertsRepository {
   static const _columns =
       'id, perfume_id, brand, name, gender, concentration, shop_name, '
-      'offer_type, size_ml, total_cents, delivery_known, created_at, read_at';
+      'offer_type, size_ml, total_cents, delivery_known, pre_order, '
+      'created_at, read_at';
 
   @override
   Future<List<PriceAlert>> load() async {
@@ -33,6 +34,7 @@ class const SupabaseAlertsRepository(final SupabaseClient _client)
           sizeMl: row['size_ml'] as int?,
           totalCents: row['total_cents'] as int,
           deliveryKnown: row['delivery_known'] as bool,
+          preOrder: row['pre_order'] as bool,
           createdAt: DateTime.parse(row['created_at'] as String),
           read: row['read_at'] != null,
         ),

@@ -41,8 +41,8 @@ by pg_cron (`docs/hosting.md`, 5); `catalogue.yml` reads the lists by hand.
 ## Fetching rules (do not loosen without asking Rafael)
 
 - Only `pt.primor.eu`, `www.perfumesecompanhia.pt`, `www.cheprofumo.com`,
-  `www.my-origines.com` and `acqueprofumeria.it` (Rafael, 2026-12-25), and
-  `www.scento.com`.
+  `www.my-origines.com` and `acqueprofumeria.it` (Rafael, 2026-12-25),
+  `libertynicheboutique.com` (Rafael, 2026-12-26), and `www.scento.com`.
 - Per shop: never parallel, at least 6 s apart, robots.txt obeyed (read again
   after 24 h). On 403, 429, 503 or a page that is not what was asked for: stop
   and pause the shop 24 h, no retry. Honest user agent.
@@ -68,5 +68,6 @@ by pg_cron (`docs/hosting.md`, 5); `catalogue.yml` reads the lists by hand.
 - Texts only from the ARB files (`context.strings`), prices through
   `Formatters`; colours and text styles only from `core/theme.dart`.
 - A price is never shown without what it is for: type, size, whether delivery is
-  known, and on the perfume's page when it was checked.
+  known, whether the shop still has to order it, and on the perfume's page when
+  it was checked.
 - Everything fits 320 px with text at 200 % (the page tests check it).

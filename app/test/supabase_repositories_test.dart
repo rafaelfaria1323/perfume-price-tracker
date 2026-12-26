@@ -48,6 +48,7 @@ void main() {
           'lowest_type': 'gift_set',
           'lowest_size_ml': null,
           'lowest_delivery_known': false,
+          'lowest_pre_order': true,
           'lowest_checked_at': '2026-06-01T10:00:00+00:00',
         },
         {
@@ -60,6 +61,7 @@ void main() {
           'lowest_type': null,
           'lowest_size_ml': null,
           'lowest_delivery_known': null,
+          'lowest_pre_order': null,
           'lowest_checked_at': null,
         },
       ],
@@ -73,6 +75,7 @@ void main() {
         type: .giftSet,
         sizeMl: null,
         deliveryKnown: false,
+        preOrder: true,
         checkedAt: DateTime.utc(2026, 6, 1, 10),
       ),
     );
@@ -111,6 +114,7 @@ void main() {
           'delivery_cents': 0,
           'contents': null,
           'in_stock': true,
+          'pre_order': true,
           'checked_at': '2026-12-25T18:00:00+00:00',
         },
       ],
@@ -126,6 +130,7 @@ void main() {
     final details = await SupabasePerfumeRepository(client).load(1);
     expect(details!.perfume.notes!.top, ['Bergamot']);
     expect(details.offers.single.type, OfferType.bottle);
+    expect(details.offers.single.preOrder, isTrue);
     expect(details.lowest.single.type, isNull);
     final offers = asked.firstWhere(
       (request) => request.url.path.endsWith('perfume_offers'),
@@ -195,6 +200,7 @@ void main() {
           'lowest_type': null,
           'lowest_size_ml': null,
           'lowest_delivery_known': null,
+          'lowest_pre_order': null,
           'lowest_checked_at': null,
         },
       ],
@@ -241,6 +247,7 @@ void main() {
           'size_ml': null,
           'total_cents': 6500,
           'delivery_known': false,
+          'pre_order': true,
           'created_at': '2026-12-25T08:05:00+00:00',
           'read_at': null,
         },
@@ -256,6 +263,7 @@ void main() {
     expect(alert.type, OfferType.refill);
     expect(alert.concentration, 'eau de toilette');
     expect(alert.read, isFalse);
+    expect(alert.preOrder, isTrue);
     expect(alert.createdAt, DateTime.utc(2026, 12, 25, 8, 5));
     await repository.markRead([4]);
     expect(asked.last.method, 'PATCH');

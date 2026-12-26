@@ -26,6 +26,8 @@
   "bottle": "Bottle",
   "tester": "Tester",
   "noCap": "Without its cap",
+  "preOrder": "Pre-order",
+  "preOrderNote": "Takes weeks to arrive: the shop orders it only after you buy.",
   "giftSet": "Gift set",
   "refill": "Refill",
   "size": "{ml} ml",
@@ -53,7 +55,7 @@
   "checkedOn": "Checked on {date}",
   "openShop": "Open the page at {shop}",
   "lowestSeen": "Lowest price seen",
-  "lowestSeenNote": "Without delivery.",
+  "lowestSeenNote": "Without delivery. It may have been a pre-order.",
   "lowestOn": "{price} on {date}",
   "notes": "Notes",
   "family": "Family",
@@ -110,7 +112,7 @@
   "historyChoose": "Choose a size to see how the price changed.",
   "historyShort": "There are prices from only one day so far.",
   "historyNone": "No prices to show.",
-  "historyNote": "The lowest of each day, without delivery. Between two checks, the price of the first holds. Tap the chart to see another day.",
+  "historyNote": "The lowest of each day, without delivery; it may be a pre-order. Between two checks, the price of the first holds. Tap the chart to see another day.",
   "historyNoPrice": "no price",
   "startFailed": "Could not open the app. Check your connection and reload the page."
 }

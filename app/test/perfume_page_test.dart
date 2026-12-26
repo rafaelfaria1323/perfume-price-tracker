@@ -176,6 +176,34 @@ void main() {
     expect(find.text('no cap'), findsNothing);
   });
 
+  testWidgets('one the shop orders only once it is bought says so', (
+    tester,
+  ) async {
+    await open(
+      tester,
+      saved: details(
+        offers: [
+          offer(1, shop: 'liberty', preOrder: true),
+          offer(2, price: 9500),
+          offer(3, inStock: false, preOrder: true),
+        ],
+        lowest: [lowest(.bottle, 80, 8000)],
+      ),
+    );
+    expect(find.text('Liberty Niche Boutique, 80\u00a0ml'), findsOneWidget);
+    expect(find.text('Pré-encomenda'), findsOneWidget);
+    expect(
+      find.text(
+        'Demora semanas a chegar: a loja só o encomenda depois da compra.',
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.text('Sem portes. Pode ter sido de uma pré-encomenda.'),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('a perfume that is gone, or did not open', (tester) async {
     final perfumes = FakePerfumes()..saved = null;
     await tester.pumpApp(perfumes: perfumes, at: '/perfume/9');
@@ -210,7 +238,10 @@ void main() {
           gender: 'm',
           notes: PerfumeNotes(all: ['Bergamot', 'Patchouli', 'Sandalwood']),
         ),
-        offers: _offers,
+        offers: [
+          ..._offers,
+          offer(9, type: .tester, shop: 'liberty', preOrder: true),
+        ],
         lowest: [lowest(.bottle, 80, 8000), lowest(.tester, 80, 6900)],
       ),
     );

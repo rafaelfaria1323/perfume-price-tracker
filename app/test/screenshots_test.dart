@@ -76,6 +76,7 @@ void main() {
         contents: 'EDP 80 ml + leite corporal 75 ml',
       ),
       offer(5, type: .refill, price: 2290, size: 100, delivery: null),
+      offer(7, price: 9290, shop: 'liberty', preOrder: true),
       offer(6, price: 9900, size: 100, inStock: false),
     ],
     lowest: [

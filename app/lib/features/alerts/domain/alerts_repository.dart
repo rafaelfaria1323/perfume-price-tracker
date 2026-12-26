@@ -18,6 +18,9 @@ class const PriceAlert({
   /// Without delivery when that is not known.
   required final int totalCents,
   required final bool deliveryKnown,
+
+  /// The shop orders it only once it is bought: weeks to arrive.
+  final bool preOrder = false,
   required final DateTime createdAt,
   required final bool read,
 }) extends Equatable {
@@ -33,6 +36,7 @@ class const PriceAlert({
     sizeMl: sizeMl,
     totalCents: totalCents,
     deliveryKnown: deliveryKnown,
+    preOrder: preOrder,
     createdAt: createdAt,
     read: true,
   );
@@ -50,6 +54,7 @@ class const PriceAlert({
     sizeMl,
     totalCents,
     deliveryKnown,
+    preOrder,
     createdAt,
     read,
   ];

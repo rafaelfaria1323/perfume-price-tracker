@@ -25,6 +25,8 @@ export interface PendingPush extends Device {
   /** Without delivery when that is not known. */
   totalCents: number;
   deliveryKnown: boolean;
+  /** Weeks to arrive. */
+  preOrder: boolean;
 }
 
 export interface PushStore {
@@ -95,9 +97,10 @@ export function message(
     ...(push.sizeMl === null ? [] : [`${push.sizeMl}${SPACE}ml`]),
   ].join(" ");
   const delivery = push.deliveryKnown ? "" : pt ? " + portes" : " + delivery";
+  const wait = !push.preOrder ? "" : pt ? " (pré-encomenda)" : " (pre-order)";
   const body = `${what} ${pt ? "na" : "at"} ${push.shop}: ${
     price(push.totalCents, language)
-  }${delivery}`;
+  }${delivery}${wait}`;
   return {
     title,
     body,
