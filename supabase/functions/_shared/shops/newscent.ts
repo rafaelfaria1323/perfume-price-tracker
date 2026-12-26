@@ -27,9 +27,16 @@ const SHORT: [RegExp, string][] = [
   [/^JPG\b/i, "Jean Paul Gaultier"],
   [/^JLO\b/i, "Jennifer Lopez"],
   [/^Yves Sant\b/i, "Yves Saint"],
+  // Houses as the other shops write them.
+  [/^Wom[ae]n['’]?s?\s?['’]?\s?Secret\b/i, "Women S Secret"],
+  [/^Montblanc\b/i, "Mont Blanc"],
+  [/^Pepe Jeans London\b/i, "Pepe Jeans"],
+  [/\bunissexo?\b|\brechargeable\b/gi, " "],
 ];
 const CONCENTRATION = String
   .raw`(?:Eau\s+(?:de|du)\s|EDP\b|EDT\b|EDC\b|Extrait\b|Parfum\b)`;
+const ANY_CONCENTRATION =
+  /\bEau\s+(?:de|du)\s+(?:Parfum|Toilette|Cologne)\b|\bED[PTC]\b|\bExtrait(?:\s+de\s+Parfum)?\b|\bParfum\b/i;
 const FOR_WHOM = new RegExp(
   String
     .raw`(?<!\b(?:for|pour|by|the|a))\s+(?:H|Homem|Homen|Man|Men|Woman|Women)(?=\s+${CONCENTRATION})`,
@@ -56,17 +63,37 @@ export function readTitle(
     set ? title.split("+")[0].replace(/\bcoff(?:ret)?\b/i, " ") : title,
   ).replace(/\s+/g, " ").trim();
   const told = name.match(FOR_WHOM);
-  // "Bvlgari Man" is the perfume's name; "Chevignon H" is Chevignon, for him.
-  if (
-    told && (/^\s+h$/i.test(told[0]) ||
-      squash(name.slice(0, told.index)) !== squash(house))
-  ) {
-    name = name.replace(FOR_WHOM, "");
-  }
-  const [her, him] = [tags.includes("Senhoras"), tags.includes("Homens")];
+  const word = told?.[0].trim() ?? "";
+  // "Bvlgari Man" is the perfume's name, unless its name comes after the
+  // concentration; "Chevignon H" is Chevignon, for him.
+  const isTheName = told !== null && !/^h$/i.test(word) &&
+    (/club de nuit intense$/i.test(name.slice(0, told.index)) ||
+      squash(name.slice(0, told.index)) === squash(houseOf(house, title)) &&
+        !/[a-z]/i.test(
+          name.slice(told.index! + told[0].length)
+            .replace(ANY_CONCENTRATION, " ").replace(SIZE, " "),
+        ));
+  if (told && !isTheName) name = name.replace(FOR_WHOM, "");
+  // The shop's label is wrong once in a while; its own word is not.
+  const her = told ? /^wom/i.test(word) : tags.some((t) => /^senhora/i.test(t));
+  const him = told ? !her : tags.some((t) => /^homem|^homens/i.test(t));
   name += set ? " coffret" : "";
   name += her === him ? "" : her ? " para mulher" : " para homem";
   return parseName(name) ? name : null;
+}
+
+/** The house as the name writes it: the shop's label says "HugoBoss". */
+function houseOf(vendor: string, title: string): string {
+  const label = squash(vendor).replace(/^pepejeanslondon$/, "pepejeans")
+    .replace(/^womens?secret$/, "womenssecret");
+  const words = SHORT.reduce(
+    (text, [short, long]) => text.replace(short, long),
+    title,
+  ).split(/\s+/);
+  const n = words.findIndex((_, i) =>
+    squash(words.slice(0, i + 1).join("")) === label
+  );
+  return n < 0 ? vendor : words.slice(0, n + 1).join(" ");
 }
 
 const tagsOf = (value: unknown): string[] =>
@@ -93,7 +120,8 @@ function parsePage(html: string, url: string): ParsedPage {
     throw new PageNotUnderstood(`the page of ${textOf(product.url)}`);
   }
   const title = textOf(product.name);
-  const brand = isObject(product.brand) ? textOf(product.brand.name) : "";
+  const vendor = isObject(product.brand) ? textOf(product.brand.name) : "";
+  const brand = houseOf(vendor, title);
   const name = readTitle(brand, title, []);
   if (!name) throw new PageNotUnderstood(`not a new perfume: ${title}`);
   const offerType = offerTypeOf(name);
@@ -122,7 +150,7 @@ function parsePage(html: string, url: string): ParsedPage {
   return { brand, offers, moreUrls: [] };
 }
 
-// The shop's own list, 250 products a page: 4 pages.
+// The shop's own list, 250 products a page: 4 pages and an empty one.
 async function readList(get: Get, start: number) {
   const body = await get(`${origin}/products.json?limit=250&page=${start + 1}`);
   let listed: unknown;

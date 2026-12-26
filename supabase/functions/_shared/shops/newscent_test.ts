@@ -19,7 +19,8 @@ const named = (title: string, tags: string[] = []) => {
 
 Deno.test("Newscent: every size with its price, stock and barcode", () => {
   const { brand, offers } = newscent.parsePage(sizes, `${at}dior-poison-et`);
-  assertEquals(brand, "Dior");
+  // Saved as "Dior": brandAndName() lowers capitals.
+  assertEquals(brand, "DIOR");
   assertEquals(
     offers.map((o) => [o.sku, o.gtin, o.sizeMl, o.priceCents, o.inStock]),
     [
@@ -89,7 +90,7 @@ Deno.test("Newscent: a set, by its bottle", () => {
     named(
       "Paco Rabanne Paco Man Eau de Toilette 100ml + Desodorizante Spray 150ml Coffret",
     ),
-    ["Rabanne Paco", "eau de toilette", "", "gift_set"],
+    ["Rabanne Paco", "eau de toilette", "m", "gift_set"],
   );
 });
 
@@ -139,4 +140,64 @@ Deno.test("Newscent: a page we cannot trust is refused", () => {
       sizes.replaceAll("DIOR POISON ET", "DIOR POISON DESODORIZANTE"),
     ]
   ) assertThrows(() => newscent.parsePage(html, url), PageNotUnderstood);
+});
+
+Deno.test("Newscent: the house as its name writes it, not in one word", () => {
+  const house = (vendor: string, title: string) =>
+    newscent.parsePage(
+      sizes.replace('"Dior"', JSON.stringify(vendor))
+        .replaceAll("DIOR POISON ET", title),
+      `${at}dior-poison-et`,
+    ).brand;
+  assertEquals(house("HugoBoss", "Hugo Boss Deep Red Ep"), "Hugo Boss");
+  assertEquals(
+    house("EstéeLauder", "Estée Lauder Beautiful EP"),
+    "Estée Lauder",
+  );
+  assertEquals(house("chanel", "Chanel Chance ET"), "Chanel");
+  assertEquals(house("MontBlanc", "MONTBLANC LEGEND ET"), "Mont Blanc");
+  assertEquals(
+    house("PepeJeansLondon", "Pepe Jeans For Her  Ep"),
+    "Pepe Jeans",
+  );
+  // The shop's own name, or another house: the name does not fit either.
+  assertEquals(house("NewScent", "CUBA OURO ET"), "NewScent");
+});
+
+Deno.test("Newscent: the word decides for whom, not a wrong label", () => {
+  assertEquals(
+    named("Jovan Black Musk Woman Eau de Cologne", ["Homens"])?.slice(0, 3),
+    ["Jovan Black Musk", "eau de cologne", "w"],
+  );
+  assertEquals(named("Georges Rech Mon Amour EP", ["SENHORA"])?.[2], "w");
+});
+
+Deno.test("Newscent: Man before the concentration, and the name after it", () => {
+  const title = (house: string, text: string) =>
+    parseName(readTitle(house, text, [])!)?.title;
+  assertEquals(
+    title("Dolce & Gabbana", "Dolce & Gabbana Man EDT K By D&G (Original)"),
+    "Dolce Gabbana K By Dg",
+  );
+  assertEquals(
+    title("Bvlgari", "BVLGARI MAN ET 100ml (Original)"),
+    "Bvlgari Man",
+  );
+  // Its name in every shop.
+  assertEquals(
+    title("LATTAFA", "Armaf Club de Nuit Intense Man Eau de Toilette 105ml"),
+    "Armaf Club de Nuit Intense Man",
+  );
+});
+
+Deno.test("Newscent: houses as the other shops write them", () => {
+  for (const women of ["Woman Secret", "WOMEN SECRET", "Women's Secret"]) {
+    assertEquals(named(`${women} Intimate Ep`)?.[0], "Women S Secret Intimate");
+  }
+  assertEquals(named("Montblanc Legend Et")?.[0], "Mont Blanc Legend");
+  assertEquals(named("Lattafa Maahir Unissex EP")?.[0], "Lattafa Maahir");
+  assertEquals(
+    named("Pepe Jeans So Bold For Him Eau de Parfum Rechargeable")?.[0],
+    "Pepe Jeans So Bold For Him",
+  );
 });

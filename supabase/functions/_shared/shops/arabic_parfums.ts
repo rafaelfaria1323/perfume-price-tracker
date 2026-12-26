@@ -32,13 +32,15 @@ const escaped = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /** "Khamrah" and the house as other shops write it; null when the name tells
  * another house than the shop does. */
-function apart(vendor: string, title: string): [string, string] | null {
+function apart(vendor: string, written: string): [string, string] | null {
+  const title = written.replace(/\bARD AL ZAFARAN\b/i, "ARD AL ZAAFARAN")
+    .replace(/\bClub de Nuit Intense Men\b/i, "Club de Nuit Intense Man");
   const words = vendor.split(/\s+/).filter(Boolean);
   // "MILESTONE PERFUMES" is only "MILESTONE" in the name.
   for (let n = words.length; n > 0; n--) {
     const house = escaped(words.slice(0, n).join(" "));
     const found = new RegExp(
-      `(?<!\\p{L})${house}( prestige)?(?!\\p{L})`,
+      `(?<!\\p{L})${house}( prestige)?(?: london| budapest| elite)?(?!\\p{L})`,
       "iu",
     );
     const match = title.match(found);
@@ -132,7 +134,7 @@ async function readList(get: Get, start: number) {
     const [her, him] = [
       tags.includes("Femme Parfums"),
       tags.includes("Homme Parfums"),
-    ];
+    ].map((said) => said && !tags.includes("Unisex Parfums"));
     const [house, rest] = split;
     const name = [
       house,

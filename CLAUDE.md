@@ -44,7 +44,6 @@ by pg_cron (`docs/hosting.md`, 5); `catalogue.yml` reads the lists by hand.
   (Rafael, 2026-12-26). A refusal does: no robot check, 403 or robots.txt is
   ever worked around. Before the app earns money or is opened to others, the
   shops are asked, and those that say no are switched off.
-
 - Only `pt.primor.eu`, `www.perfumesecompanhia.pt`, `www.cheprofumo.com`,
   `www.my-origines.com` and `acqueprofumeria.it` (Rafael, 2026-12-25),
   `libertynicheboutique.com`, `www.scentamor.de`, `parfumgroup.de` and

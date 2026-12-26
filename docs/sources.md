@@ -1,7 +1,8 @@
 # Data sources
 
 Rule: before anything reads a source regularly, its access is checked and
-recorded here. robots.txt is not permission; the terms of use decide.
+recorded here. robots.txt is not permission. The terms of use decided until 2026-12-26; what
+decides since is below.
 Read the legal notice too (Impressum, "aviso legal", "ficha técnica"): Parfumdreams
 and easyCosmetic limit copying there, not in their terms. Looked for again at the
 shops in use on 2026-12-26: those of ParfumGroup and Liberty forbid nothing, Che

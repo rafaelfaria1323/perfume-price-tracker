@@ -139,3 +139,25 @@ Deno.test("Arabic Parfums: a page we cannot trust is refused", () => {
     );
   }
 });
+
+Deno.test("Arabic Parfums: all of the house leaves the name", async () => {
+  const title = async (vendor: string, title: string) =>
+    (await named({ vendor, title }))?.[0];
+  assertEquals(
+    await title("ARD AL ZAAFARAN", "Riqqa ARD AL ZAFARAN 100ml"),
+    "Ard Al Zaafaran Riqqa",
+  );
+  assertEquals(
+    await title("ANFAR", "Midnight Frost ANFAR LONDON 100ml"),
+    "Anfar Midnight Frost",
+  );
+  assertEquals(
+    await title("ARMAF", "Club de Nuit Intense Men ARMAF 105ml"),
+    "Armaf Club de Nuit Intense Man",
+  );
+});
+
+Deno.test("Arabic Parfums: unisex and for him at once is not for him", async () => {
+  const tags = ["Unisex Parfums", "Homme Parfums"];
+  assertEquals((await named({ tags }))?.[2], "");
+});

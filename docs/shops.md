@@ -291,9 +291,9 @@ the price includes Portuguese VAT.
 
 ## Reading pages directly ("scraping"), for later
 
-- What decides is `sources.md`: the shop's terms, then its robots.txt. A shop
-  that forbids copying, shows a robot check or answers 403 is not read, and its
-  check is not worked around.
+- What decides is `sources.md`: since 2026-12-26 its robots.txt and whether it
+  refuses us, no longer its terms while the app is personal. A shop that shows a
+  robot check or answers 403 is not read, and its check is not worked around.
 - Che Profumo and Liberty run on Shopify, and their robots.txt and `agents.md`
   are its standard text (read). So is Acque Profumeria's robots.txt; its
   `agents.md` says that only reading needs no authentication (read). The others'
