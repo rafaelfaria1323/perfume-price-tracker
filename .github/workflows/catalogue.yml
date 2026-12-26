@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shop: [primor, pc, cheprofumo, myorigines, acque, liberty, scentamor]
+        shop: [primor, pc, cheprofumo, myorigines, acque, liberty, scentamor, almacen]
     env:
       SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
       REFRESH_SECRET: ${{ secrets.REFRESH_SECRET }}

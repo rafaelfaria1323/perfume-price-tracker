@@ -199,6 +199,37 @@ houses.
 - **Testers**: none seen.
 - **Delivery** to Portugal: 12.90 €, free from 250 €, as its delivery page says.
 
+## Almacén de Perfumes Outlet (testers), read on 2026-12-26
+
+`www.almacendeperfumesoutlet.com`, Spain. Added for its testers. The app calls it
+"Almacén de Perfumes".
+
+- **Terms**: Rafael read them (2026-12-26): nothing about reading, copying or
+  programs. That is silence, not a permission. The window they open in refuses
+  our program, so it is never asked for them.
+- **robots.txt** opens everything to every program.
+- **List**: the pages of its men's, women's and gift set sections, 12 products
+  each: 70 requests, about 9 minutes a week, and the same products as its
+  sitemap. A page past the last one is the first one again, so the number of
+  products says where to stop. `/print/` has everything in one page, but no
+  addresses.
+- **Product page**: name, price, reference and how many can be ordered. No
+  barcode and no brand: one product is one bottle, and its name says the size
+  and the rest.
+- **Names**: houses by their initials ("P R", "H B", "J P G"), and many
+  misspelt. `almacen.ts` holds the houses it knows and the other shops' words
+  for the names; on that day 528 of the 693 different names led to a perfume
+  the app already had. A house it does not know is left out.
+- **Taken**: 696 products: 527 testers, 148 bottles, 20 sets and a refill.
+- **Testers**: an asterisk. "New and full, in a plain box or none, some without a
+  cap", its pages say. "SIN CAJA" without the asterisk counts as one too.
+- **Left out**: names without a size or a concentration, damaged boxes (unless
+  a tester), old bottles, samples, several bottles at one price (its "Zona Outlet"), and
+  cosmetics.
+- **Delivery** to Portugal: 16 €, also with 150 € in the basket (Rafael,
+  2026-12-26). Whether a larger order goes free is not known, so the 16 € are
+  always counted.
+
 ## Scento (perfume information), read on 2026-12-25
 
 Free, no key, 1,600+ perfumes, notes included. The terms allow looking things
@@ -209,6 +240,6 @@ answers. So: one lookup per perfume when it is opened, cached, never a bulk copy
 ## Later, not in the first version (Rafael, 2026-12-25: free sources only)
 
 - Price lookup services (paid), affiliate feeds, and shops that need an
-  agreement. More testers than Che Profumo's and Acque
-  Profumeria's depend mostly on these.
+  agreement. More testers than Che Profumo's, Acque
+  Profumeria's and Almacén de Perfumes' depend mostly on these.
 - Every other shop found, with testers, delivery and terms: `shops.md`.

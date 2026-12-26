@@ -19,6 +19,7 @@ const shopNames = {
   'acque': 'Acque Profumeria',
   'liberty': 'Liberty Niche Boutique',
   'scentamor': 'Scentamor',
+  'almacen': 'Almacén de Perfumes',
 };
 
 /// One size of a perfume in one shop (the view `perfume_offers`).

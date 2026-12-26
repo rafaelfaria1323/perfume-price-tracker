@@ -5,7 +5,8 @@ export type ShopId =
   | "myorigines"
   | "acque"
   | "liberty"
-  | "scentamor";
+  | "scentamor"
+  | "almacen";
 
 export type OfferType = "bottle" | "tester" | "gift_set" | "refill";
 
