@@ -28,17 +28,18 @@ const word = (pattern: string) =>
 const END = new RegExp(
   "-(?<strength>eau-(?:de-)?(?:parfum|perfume|toilette|cologne|colonia)|agua-(?:de-)?colonia|" +
     "extrait-de-parfum|extrato-de-perfume|(?:le-)?parfum|perfume)" +
-    "(?<more>(?:-(?:intens[aeo]|extreme|elixir|infinissime|concentrada|masculino|feminino|recarregavel|" +
-    "vaporizador|spray|sem-aacutelcool|para|homem|homme|hombre|mulher|femme|mujer|uniss?exo?|" +
+    "(?<more>(?:-(?:intens[aeo]|extreme|elixir|infinissime|concentrada|masculin[ao]|feminin[ao]|recarregavel|refil|" +
+    "vaporizador|spray|sem-aacutelcool|para|homem|homens|homme|hombre|mulher(?:es)?|femme|mujer|uniss?exo?|" +
     "infantil|criancas|menin[ao]s))*)$",
 );
 const OTHER_THINGS = word(
-  "s[ei][mn]-perfume|body-(?:spray|mist)|bruma|locao-corporal|cabelo|hair|bebes?|babys?|barra|mini|calendario|atomizador|dinterieur|deodorant|" +
+  "s[ei][mn]-perfume|body-(?:spray|mist)|bruma|locao-corporal|cabelo|hair|bebes?|(?<!cherry-)babys?|barra|mini|calendario|atomizador|dinterieur|deodorant|" +
     "gel|creme?|locion|locao|serum|oleo|aceite",
 );
 
 // Houses the addresses write in another way than the shop's own list.
 const HOUSES: Record<string, string> = {
+  "agatha-ruiz-prada": "agatha-ruiz-de-la-prada",
   "agua-sevilla": "agua-de-sevilla",
   "aire-sevilla": "aire-de-sevilla",
   "flor-mayo": "flor-de-mayo",
@@ -54,12 +55,14 @@ const HOUSES: Record<string, string> = {
 
 /** What the names say besides the name. */
 const NOT_THE_NAME = word(
-  "[ep][tpcf]-\\d+(?:-?ml)?|\\d+-?ml|ed[tp]|eau-(?:de-)?(?:parfum|toilette)|recargable|refillable|" +
+  "[ep][tpcf]-\\d+(?:-?ml)?|\\d+-?ml|ed[tp]|ep|eau-(?:de-)?(?:parfum|toilette)|recargable|refillable|" +
     "edicion-limitada|limited-edition|infantil",
 );
 const AT_ITS_END = /-(?:new|30|50|60|75|80|90|100|120|125|150|200)$/;
-const SET = word("estuche|cofre|set|neceser|pack|bolso");
-const REFILL = word("recar(?:ga|regue)?|refill");
+const SET = word(
+  "estuche|cofre|set|neceser|pack|bolso|mochila|bandolera|canastilla|happy-box",
+);
+const REFILL = word("recar(?:ga|regue)?|refill?|recharge(?=-pour-)");
 // The shop calls some of them "eau de parfum" too.
 const PARFUM: [RegExp, string][] = [
   [/-(?:parfum-elixir|elixir-parfum)$/, "-elixir"],
@@ -80,6 +83,12 @@ const WRITTEN: [RegExp, string][] = [
   [/^(marc-jacobs-daisy(?:-wild)?)-so(?![a-z])/, "$1-eau-so"],
   [/^(bvlgari)-((?:glacial|rain|wood)-essence)/, "$1-man-$2"],
 ];
+
+/** Addresses that leave out what their page says. */
+const UNSAID: Record<string, string> = {
+  "scandal-jean-paul-gaultier-eau-parfum-intense-mulher":
+    "scandal-le-parfum-jean-paul-gaultier-eau-parfum-intense-mulher",
+};
 
 /** The product in the words parseName() knows: null when it is no perfume.
  * An address is the name, the house, the strength and for whom. */
@@ -112,17 +121,18 @@ function nameOf(slug: string, houses: Set<string>): string | null {
   if (rest && slugOf(rest) !== house) {
     [name, is, extra] = [rest, "parfum", ""];
   }
-  const whom = /homem|homme|hombre|masculino/.test(more)
+  const whom = /home[mn]|homme|hombre|masculin/.test(more)
     ? "homem"
-    : /mulher|femme|mujer|feminino/.test(more)
+    : /mulher|femme|mujer|feminin/.test(more)
     ? "mulher"
     : "";
   if (house === "valentino" && whom) {
     // "Born in Roma" is two perfumes.
-    name = name.replace(
-      /^-born-in-roma/,
-      whom === "homem" ? "-uomo-born-in-roma" : "-donna-born-in-roma",
-    );
+    name = name.replace(/^(-born-in-roma.*)-(?:uomo|donna)(?![a-z])/, "$1")
+      .replace(
+        /^-born-in-roma/,
+        whom === "homem" ? "-uomo-born-in-roma" : "-donna-born-in-roma",
+      );
   }
   const written = WRITTEN.reduce(
     (text, [theirs, ours]) => text.replace(theirs, ours),
@@ -151,7 +161,9 @@ async function readList(get: Get, _start: number) {
   );
   const products = new Map<string, ListedProduct>();
   for (const path of paths) {
-    const name = path.includes("/") ? null : nameOf(path, houses);
+    const name = path.includes("/")
+      ? null
+      : nameOf(UNSAID[path] ?? path, houses);
     if (name) products.set(path, { url: `${origin}/${path}`, name });
   }
   if (products.size === 0) throw new PageNotUnderstood("no products");
@@ -190,7 +202,9 @@ function parsePage(html: string, url: string): ParsedPage {
       sizeMl: Number(ml) || null,
       offerType: isSet
         ? "gift_set"
-        : offerTypeOf(`${slug} ${name}`.replaceAll("recar-", "recarga-")),
+        : slug.search(REFILL) >= 0
+        ? "refill"
+        : offerTypeOf(name),
       priceCents: centsOf(offer.price, offer.priceCurrency),
       inStock: inStock(offer.availability),
       contents: null,

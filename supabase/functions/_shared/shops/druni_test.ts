@@ -14,7 +14,8 @@ const setUrl = `${shop}/estuche-fame-50ml-rabanne-eau-de-parfum-para-mulher`;
 
 const HOUSES = "rabanne|armani|gucci|dior|hugo-boss|valentino|dolce-gabbana|" +
   "jean-paul-gaultier|elie-saab|mugler|versace|yves-saint-laurent|" +
-  "karl-lagerfeld|lancome|marc-jacobs|issey-miyake";
+  "karl-lagerfeld|lancome|marc-jacobs|issey-miyake|prada|moncler|" +
+  "adidas|barbie|flor-de-mayo|sabrina-carpenter";
 
 async function listed(...paths: string[]) {
   const asked: string[] = [];
@@ -141,6 +142,55 @@ Deno.test("Druni: names, with the house in front", async () => {
       [
         "gold-swiss-arabian-eau-parfum",
         "Gold Swiss Arabian | eau de parfum  bottle",
+      ],
+      // Its page says "Scandal", and only the text "Scandal Le Parfum".
+      [
+        "scandal-jean-paul-gaultier-eau-parfum-intense-mulher",
+        "Jean Paul Gaultier Scandal le Parfum Intense | eau de parfum w bottle",
+      ],
+      [
+        "scandal-intense-jean-paul-gaultier-eau-de-parfum-para-mulher",
+        "Jean Paul Gaultier Scandal Intense | eau de parfum w bottle",
+      ],
+      [
+        "flor-agatha-ruiz-prada-eau-toilette-mulher",
+        "Agatha Ruiz de la Prada Flor | eau de toilette w bottle",
+      ],
+      [
+        "recharge-pour-homme-moncler-eau-de-parfum",
+        "Moncler pour Homme | eau de parfum  refill",
+      ],
+      [
+        "full-recharge-adidas-eau-de-parfum-para-homem",
+        "Adidas Full Recharge | eau de parfum m bottle",
+      ],
+      [
+        "mochila-barbie-barbie-eau-de-toilette-infantil",
+        "Barbie | eau de toilette  gift_set",
+      ],
+      [
+        "bottled-beyond-refill-hugo-boss-eau-de-parfum-refil",
+        "Hugo Boss Bottled Beyond | eau de parfum  refill",
+      ],
+      [
+        "core-adidas-eau-de-toilette-para-mulheres",
+        "Adidas Core | eau de toilette w bottle",
+      ],
+      [
+        "touche-flor-de-mayo-eau-de-parfum-para-homens",
+        "Flor de Mayo Touche | eau de parfum m bottle",
+      ],
+      [
+        "my-way-florale-recargable-ep-armani-eau-de-parfum-para-mulher",
+        "Armani My Way Florale | eau de parfum w bottle",
+      ],
+      [
+        "born-in-roma-yellow-dream-uomo-valentino-eau-toilette-homem",
+        "Valentino Uomo Born In Roma Yellow Dream | eau de toilette m bottle",
+      ],
+      [
+        "cherry-baby-sabrina-carpenter-eau-de-parfum-para-mulher",
+        "Sabrina Carpenter Cherry Baby | eau de parfum w bottle",
       ],
     ]
   ) {
