@@ -7,7 +7,8 @@ and easyCosmetic limit copying there, not in their terms. Looked for again at th
 shops in use on 2026-12-26: those of ParfumGroup and Liberty forbid nothing, Che
 Profumo's is empty, and Primor, Perfumes & Companhia, My Origines and Acque
 Profumeria link to none on the pages looked at. Scentamor's is closed to programs:
-Rafael has yet to read it. All this is silence, not a permission.
+Rafael read it that day, and it says nothing about copying. All this is silence,
+not a permission.
 
 ## Who sells: checked before a shop is built
 

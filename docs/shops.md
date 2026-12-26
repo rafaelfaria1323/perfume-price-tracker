@@ -271,9 +271,8 @@ the price includes Portuguese VAT.
    reviews ("Who sells"). Write to the Tabaccheria della Porta too, once Rafael
    has read its terms and something is known of its buyers.
 8. **Write to Newscent and easyCosmetic** for permission.
-9. **Scentamor's Impressum**: Rafael reads it, as it is closed to programs. If it
-   limits copying, whether the shop stays in use is his decision, as it was
-   with Parfumdreams.
+9. **Scentamor's Impressum**: done. Rafael read it (2026-12-26): nothing about
+   copying, so the shop stays.
 10. **Affiliate networks, only if Rafael decides so**: `sources.md` leaves feeds
    for later and allows free sources only. They need an identity and a bank
    account. Awin has Worten, Parfumdreams and Primor, and takes a small deposit
