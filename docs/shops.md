@@ -52,14 +52,16 @@ Delivery is to mainland Portugal: the cost, then the order it is free from.
    testers.
 12. **Douglas** is in use since 2026-12-26 (`sources.md`), by the same decision:
    some 1,560 perfumes, gift sets and refills, no testers.
-13. **The next to build**, by the same decision: Druni, easyCosmetic and Tendance
+13. **Druni** is in use since 2026-12-26 (`sources.md`), by the same decision:
+   some 3,600 perfumes, gift sets and refills, no testers.
+14. **The next to build**, by the same decision: easyCosmetic and Tendance
    Parfums. On 2026-12-26 each opened its robots.txt, sitemap and the
    pages looked at to our reader. Worten's sitemap opens too, but its products
    are of every kind. **Coloniastock** is left for later (Rafael, 2026-12-26): it
    sends to Portugal for some 6 € (Rafael), but of its 60 testers in stock only
    some 14 are perfumes the app knows; most are old drugstore colognes.
    **Profumi Tester Online** delivers only in Italy (Rafael, 2026-12-26): out.
-14. The others need more. Before that decision: Makeup, MyPerfumeShop and El Roble forbid
+15. The others need more. Before that decision: Makeup, MyPerfumeShop and El Roble forbid
    copying; Worten and JD want permission; most of the others' terms are not
    read yet. Notino and Worten have affiliate programmes, but whether those
    give a price list is known only after joining.
@@ -176,7 +178,7 @@ were seen, unless it says so.
 | **My Origines**, `my-origines.com/pt` | France, Portuguese site | CTT 4.95 €, free from 59 €; express 5.95 € (read) | Its terms say nothing about it (Rafael); robots.txt says products and lists may be read (read) | **In use** (`sources.md`). No testers |
 | **Parfumdreams**, `www.parfumdreams.pt` | Germany (Parfümerie Akzente GmbH, Heilbronn, HRB 581012) | 5.95 €, free from 49 € (read, 2026-12-26) | Its legal notice ("Impresso") allows copying "only for personal purposes" and wants consent for any other use; its terms say nothing (read, 2026-12-26). Rafael decided that a personal project may read it (2026-12-26): his reading, not the shop's permission | **In use** (`sources.md`). Of ten sizes of three perfumes, all were dearer than at Primor and seven cheaper than at My Origines, before delivery. No testers found. Also a feed on Awin (search) |
 | Tendance Parfums | France | Pickup 7 €, 3.90 € from 60 €; home 15.90 €, 9.90 € from 60 € (read) | Needs permission beyond strictly private use; the photos never (read) | Ask. Its "testeurs" page shows mostly small sizes and normal products (read) |
-| Druni | Spain | 3.95 €, free from 25 € (read) | Forbidden (read) | Written yes |
+| **Druni** | Spain, Portuguese site | 3.95 €, free from 25 € (read) | Forbidden (`sources.md`) | **In use** (`sources.md`) |
 | Deloox | Netherlands | 5.95 €, 2.95 € from 30 € (read) | No ban found in its terms (read) | Its perfume list and sitemap gave a robot check, so not read directly |
 | Perfumário | Portugal | 3.95 €, free from 50 € (search) | Not read; refused (403) | Ask |
 | Essensio | Portugal | Free from 50 € (search) | ? | To check |
@@ -282,8 +284,8 @@ San Marino shares the EU's customs but not its VAT (search). Ask its shops
    built before a written yes. It has many testers, cheap delivery, but mixed
    reviews ("Who sells"). Write to the Tabaccheria della Porta too, once Rafael
    has read its terms and something is known of its buyers.
-8. **Newscent**, **Arabic Parfums**, **Perfume's Club** and **Douglas**: done.
-   Then the shops of "The short answer", 13.
+8. **Newscent**, **Arabic Parfums**, **Perfume's Club**, **Douglas** and **Druni**:
+   done. Then the shops of "The short answer", 14.
 9. **Scentamor's Impressum**: done. Rafael read it (2026-12-26): nothing about
    copying, so the shop stays.
 10. **Affiliate networks, only if Rafael decides so**: `sources.md` leaves feeds
