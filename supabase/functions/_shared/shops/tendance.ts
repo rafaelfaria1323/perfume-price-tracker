@@ -29,7 +29,7 @@ const OTHER_THINGS = word(
     "micelar|micellaire|demaquillante|dynamisante|jeunesse|tratamento|cuidado|soin|rosto|labios|" +
     "batom|miniaturas?|interieur|difusor|brume|bruma|bolsa|senteur|seringa|collection-cristal|" +
     "flacon-(?!coeur)[a-z]+|anti-idade|hidratante|nevoa|mist|espuma|mousse|douche|duche|geis|(?<!dent-de-)lait|" +
-    "confit|viagem|travel|pochette|aquafitness|\\d+-gr|e-a-sua",
+    "confit|viagem|travel|pochette|aquafitness|\\d+-gr",
 );
 const SET = word("coffret|cofre|conjunto");
 const REFILL = word("recarga|recharge|refill");
@@ -83,6 +83,20 @@ const UNSAID: Record<string, string | null> = {
     "coffret-perfume-myslf-eau-de-parfum-yves-saint-laurent",
   "coffret-light-blue-pour-homme-dolce-gabbana":
     "coffret-light-blue-pour-homme-eau-de-toilette-dolce-gabbana",
+  // Parfums, by the shop's own numbers or titles.
+  "boss-bottled-elixir-eau-de-parfum-hugo-boss":
+    "boss-bottled-elixir-parfum-hugo-boss",
+  "explorer-extreme-eau-de-parfum-montblanc":
+    "explorer-extreme-parfum-montblanc",
+  "legend-elixir-eau-de-parfum-montblanc": "legend-elixir-parfum-montblanc",
+  "the-scent-her-elixir-eau-de-parfum-hugo-boss":
+    "the-scent-her-elixir-parfum-hugo-boss",
+  "h24-eau-de-parfum-e-recarga-hermes": "h24-eau-de-parfum-hermes",
+  "h24-eau-de-toilette-e-a-sua-recarga-hermes": "h24-eau-de-toilette-hermes",
+  "l-heure-bleue-coffret-eau-de-parfum-rouge-g-guerlain":
+    "l-heure-bleue-coffret-eau-de-parfum-guerlain",
+  "gentleman-society-sport-coffret-eau-de-parfum-100-ml-vaporizador-12-5-ml-givenchy":
+    "gentleman-society-sport-coffret-eau-de-parfum-givenchy",
   "invictus-elixir-rabanne": "invictus-elixir-parfum-rabanne",
   "libre-leau-nue-yves-saint-laurent":
     "libre-leau-nue-parfum-yves-saint-laurent",
@@ -208,24 +222,25 @@ function parsePage(html: string, url: string): ParsedPage {
     const [offer] = listOf(size.offers);
     const sku = textOf(size.sku);
     if (!offer || !sku) return [];
-    const box = set ? boxOf(html, sku) : null;
-    // A page of bottles has their refill too: "Recharge 200 ml".
-    const says = box ?? textOf(size.size);
+    const says = (set && boxOf(html, sku)) || textOf(size.size);
+    // Some pages of bottles sell one with its refill, at one price.
+    const several = set || says.includes("+");
     const ml = says.match(/(?<![\d.,])(\d+) ?ml(?![a-z])/i)?.[1];
     if (!ml && !set) return [];
     return [{
       sku,
       gtin: gtinOf(size.gtin13),
       sizeMl: Number(ml) || null,
-      offerType: set
+      offerType: several
         ? "gift_set"
+        // A page of bottles has their refill too: "Recharge 200 ml".
         : says.toLowerCase().search(REFILL) >= 0
         ? "refill"
-        : offerTypeOf(says),
+        : offerTypeOf(says.replace(/testeur/i, "tester")),
       priceCents: centsOf(offer.price, offer.priceCurrency),
       inStock: inStock(offer.availability),
       // "Vapo 100 ml + 2 pdts": the description may say which.
-      contents: box && !/pdts/.test(box) ? box : null,
+      contents: several && says && !/pdts/.test(says) ? says : null,
     }];
   });
   if (offers.length === 0) throw new PageNotUnderstood("no size");

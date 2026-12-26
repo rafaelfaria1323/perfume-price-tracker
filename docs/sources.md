@@ -572,6 +572,10 @@ most of its shops say, each counted once.
   name stays at the end of the perfume's.
 - **Prices**, sizes, stock and barcodes are in the page's structured data, one for
   each size. A page of bottles often has the refill too ("Recharge 200 ml").
+  A bottle sold with its refill at one price ("Vapo 30 ml + Recharge 125 ml") is
+  shown as a gift set, with what it holds.
+- **Strengths**: four parfums are called "eau de parfum" in their address (two by
+  Montblanc, two by Hugo Boss). They are corrected in the code.
 - **Gift sets**: the address seldom says the strength. A set is taken only when
   the shop sells its perfume in a single one, and that is not a parfum: of ten
   such sets looked at, six of the seven others were right, and the three

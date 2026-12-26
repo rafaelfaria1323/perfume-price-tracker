@@ -119,6 +119,35 @@ Deno.test("Tendance: names, with the house in front", async () => {
         "dent-de-lait-eau-de-parfum-serge-lutens",
         "Serge Lutens Dent de Lait | eau de parfum  bottle",
       ],
+      // The address says one strength, the shop's number another.
+      [
+        "explorer-extreme-eau-de-parfum-montblanc",
+        "Montblanc Explorer Extreme | parfum  bottle",
+      ],
+      [
+        "legend-elixir-eau-de-parfum-montblanc",
+        "Montblanc Legend Elixir | parfum  bottle",
+      ],
+      [
+        "boss-bottled-elixir-eau-de-parfum-hugo-boss",
+        "Hugo Boss Bottled Elixir | parfum  bottle",
+      ],
+      [
+        "the-scent-her-elixir-eau-de-parfum-hugo-boss",
+        "Hugo Boss The Scent For Her Elixir | parfum  bottle",
+      ],
+      [
+        "h24-eau-de-toilette-e-a-sua-recarga-hermes",
+        "Hermes H24 | eau de toilette  bottle",
+      ],
+      [
+        "l-heure-bleue-coffret-eau-de-parfum-rouge-g-guerlain",
+        "Guerlain Lheure Bleue | eau de parfum  gift_set",
+      ],
+      [
+        "gentleman-society-sport-coffret-eau-de-parfum-100-ml-vaporizador-12-5-ml-givenchy",
+        "Givenchy Gentleman Society Sport | eau de parfum  gift_set",
+      ],
       [
         "coffret-terre-d-hermes-parfum",
         "Hermes Terre Dhermes | parfum  gift_set",
@@ -290,6 +319,20 @@ Deno.test("Tendance: what each gift set holds", () => {
   );
   const unsaid = set.replace("contenance", "other");
   assertEquals(tendance.parsePage(unsaid, setUrl).offers[0].sizeMl, null);
+});
+
+Deno.test("Tendance: a bottle with its refill, and a tester", () => {
+  const sold = (size: string) => {
+    const [offer] =
+      tendance.parsePage(one.replace("Vapo 50 ml", size), oneUrl).offers;
+    return [offer.offerType, offer.sizeMl, offer.contents];
+  };
+  assertEquals(sold("Vapo 30 ml + Recharge 125 ml"), [
+    "gift_set",
+    30,
+    "Vapo 30 ml + Recharge 125 ml",
+  ]);
+  assertEquals(sold("Testeur 100 ml"), ["tester", 100, null]);
 });
 
 Deno.test("Tendance: pages that are not understood", () => {
