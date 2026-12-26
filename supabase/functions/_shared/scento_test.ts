@@ -1,4 +1,4 @@
-import { assertEquals } from "@std/assert";
+import { assertEquals, assertRejects } from "@std/assert";
 import { PageGone } from "./fetcher.ts";
 import { lookUpInfo } from "./scento.ts";
 
@@ -165,5 +165,46 @@ Deno.test("Scento: a perfume whose link leads only to its house", async () => {
         : gone.get(url)
     ),
     null,
+  );
+});
+
+Deno.test("Scento: an address we made needs the same house and concentration", async () => {
+  // Linked to the list of perfumes, not even to its house.
+  const plain = match("Pour Homme", "Kenzo", "perfumes");
+  const ask = (detail: unknown) => {
+    portraits["pour-homme-kenzo"] = detail;
+    return lookUpInfo(
+      "Kenzo",
+      "Pour Homme",
+      "eau de toilette",
+      scento([plain]).get,
+    );
+  };
+  const detail = {
+    name: "Pour Homme",
+    house: "Kenzo",
+    concentration: "eau de toilette",
+    family: "Wood & Root",
+  };
+  assertEquals((await ask(detail))?.family, "Wood & Root");
+  assertEquals(await ask({ ...detail, house: "Zara" }), null);
+  assertEquals(await ask({ ...detail, concentration: "parfum" }), null);
+  assertEquals(await ask({ ...detail, concentration: null }), null);
+});
+
+Deno.test("Scento: a linked page that is gone is an error, not an answer", async () => {
+  const t = scento(sauvages);
+  await assertRejects(
+    () =>
+      lookUpInfo(
+        "Dior",
+        "Sauvage",
+        "eau de toilette",
+        (url) =>
+          url.includes("/perfumes/")
+            ? Promise.reject(new PageGone(url))
+            : t.get(url),
+      ),
+    PageGone,
   );
 });

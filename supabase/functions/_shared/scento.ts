@@ -77,6 +77,9 @@ export async function lookUpInfo(
   if (!linked && !same) return null;
   const stated = textOf(detail.concentration).toLowerCase();
   if (stated && stated !== concentration) return null;
+  // Not said there: then the name has to say it.
+  const named = squash(said).endsWith(squash(concentration));
+  if (!linked && !stated && !named) return null;
   const pyramid = isObject(detail.pyramid) ? detail.pyramid : {};
   return {
     family: textOf(detail.family) || null,

@@ -344,8 +344,9 @@ Many perfumes link only to their house; their notes are still at
 are the ones searched for.
 
 Checked on 2026-12-26 with 35 of our perfumes (15 sold by three or more shops,
-20 of any): 3 found, 5 or 6 with the addresses above. So about 5-10% of our
-10,300 perfumes can get a scent family here.
+20 of any): 3 found, 5 with the addresses above: 4 of the 15 and 1 of the 20.
+So roughly one in four of the popular ones, and by the 20 about 5-10% of our
+10,300 (a small sample).
 
 ## Scent families in the shops (read on 2026-12-26, not used yet)
 
