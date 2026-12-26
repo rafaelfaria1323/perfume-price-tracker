@@ -30,8 +30,8 @@ Delivery is to mainland Portugal: the cost, then the order it is free from.
    if they deliver at all: Franyu's contact page speaks only of Spain.
 4. **Liberty Niche Boutique** is in use since 2026-12-26 (`sources.md`):
    Portuguese, small, niche houses, mostly pre-orders.
-5. **Scentamor** is the best next one for niche houses, Mind Games included:
-   113 houses, delivery to Portugal for 12.90 €. Rafael reads its terms first.
+5. **Scentamor** is in use since 2026-12-26 (`sources.md`): German, 113 niche
+   houses, Mind Games included.
 6. The other big sellers need more: Makeup, MyPerfumeShop and El Roble forbid
    copying; Worten and JD want permission; most of the others' terms are not
    read yet. Notino and Worten have affiliate programmes, but whether those
@@ -147,7 +147,7 @@ were seen, unless it says so.
 | ParfuMaria | Netherlands | ? | ? | Niche; Parfumo users recommend it (users, 2021), one has read of testers there; none seen on its front page (read) |
 | Nose, Premiere Avenue | France | ? | ? | Recommended on Parfumo (users, 2021) |
 | Parfas.be | Belgium | ? | ? | Recommended on Parfumo (users, 2021) |
-| **Scentamor**, `scentamor.de` | Germany | 12.90 €, free from 250 € (read, 2026-12-26) | robots.txt says products may be read, but closes the terms to programs: **Rafael reads them** (read, 2026-12-26) | Candidate, the best for niche: 1,427 products of 113 houses, some 1,130 fragrances in stock whose text says the concentration, barcodes on the page looked at. 24 Mind Games, 21 in stock, 100 ml at 179, 270 or 360 € (read, 2026-12-26). No testers seen |
+| **Scentamor**, `scentamor.de` | Germany | 12.90 €, free from 250 € (read, 2026-12-26) | robots.txt says products may be read, but closes the terms to programs: Rafael read them, and they say nothing about copying or programs (2026-12-26) | **In use** (`sources.md`): 1,427 products of 113 houses, some 1,130 fragrances in stock whose text says the concentration, barcodes on the page looked at. 24 Mind Games, 21 in stock, 100 ml at 179, 270 or 360 € (read, 2026-12-26). No testers seen |
 | Fragrance Passion, `fragrancepassion.fr` | France | Free above 130 € abroad, Portugal not named (search) | Terms not read; robots.txt is open (read, 2026-12-26) | At least 1,500 products, 33 Mind Games, those looked at 270 or 360 €. Its Mind Games page sent us to its US site, and most products name the shop as their house (read, 2026-12-26). After Scentamor, if at all |
 | Aus Liebe zum Duft | Germany | ? | ? | Niche; praised on Parfumo, for samples too (users) |
 | Essenza Nobile | Germany | ? | robots.txt is open, but its pages show a robot check (403, 2026-12-26) | None; do not try again. Niche; praised on Parfumo (users) |
@@ -192,8 +192,7 @@ the price includes Portuguese VAT.
    Franyu, 1perfumery. Almacén de Perfumes Outlet has to be asked
    (its page gives an email and a telephone).
 4. **Acque Profumeria**: done.
-5. **Liberty Niche Boutique**: done. **Scentamor** next, once Rafael has read
-   its terms.
+5. **Liberty Niche Boutique** and **Scentamor**: done.
 6. **Write to Makeup** for permission: many testers, cheap delivery. The
    Tabaccheria della Porta too, once Rafael has read its terms.
 7. **Affiliate networks, only if Rafael decides so**: `sources.md` leaves feeds

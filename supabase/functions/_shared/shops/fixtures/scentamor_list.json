@@ -1,0 +1,174 @@
+{
+  "products": [
+    {
+      "id": 9956380246300,
+      "title": "Blockade",
+      "handle": "mind-games-blockade",
+      "body_html": "<h2 class=\"PDq2pG_selectionAnchorContainer\">Mind Games BLOCKADE Extrait de Parfum<span class=\"PDq2pG_selectionAnchor\"></span>\n</h2>",
+      "vendor": "Mind Games",
+      "product_type": "Duft",
+      "variants": [
+        {
+          "id": 50645445804316,
+          "title": "100 ml",
+          "price": "270.00",
+          "available": true
+        },
+        {
+          "id": 50645445771548,
+          "title": "Abfüllung 2,5 ml",
+          "price": "9.00",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": 10575529115932,
+      "title": "Rose Magnetic by Sophie Labbé",
+      "handle": "essential-uarfums-rose-magnetic-by-sophie-labbe",
+      "body_html": "<h2 data-start=\"361\" data-end=\"429\"><strong data-start=\"364\" data-end=\"429\">Essential Parfums ROSE MAGNETIC Eau de Parfum by Sophie Labbé</strong></h2>",
+      "vendor": "Essential Parfums",
+      "product_type": "Duft",
+      "variants": [
+        {
+          "id": 52850130256156,
+          "title": "100 ml",
+          "price": "89.90",
+          "available": true
+        },
+        {
+          "id": 52850130288924,
+          "title": "Refill 150 ml",
+          "price": "79.90",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": 9956039360796,
+      "title": "Wisent",
+      "handle": "wolf-brothers-wisent",
+      "body_html": "<p class=\"\" data-end=\"376\" data-start=\"261\"><strong data-end=\"301\" data-start=\"261\">WOLF BROTHERS  WISENT Eau de Parfum<br></strong><br data-end=\"304\" data-start=\"301\">Der Duft der Wiese, Kraft, Selbstvertrauen, Stolz und Selbstbeherrschung</p>",
+      "vendor": "Wolf Brothers",
+      "product_type": "Duft",
+      "variants": [
+        {
+          "id": 50645336752412,
+          "title": "50 ml",
+          "price": "116.00",
+          "available": true
+        },
+        {
+          "id": 50645336719644,
+          "title": "Abfüllung 2,5 ml",
+          "price": "8.00",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": 10067422576924,
+      "title": "No. 8 Fragrance",
+      "handle": "fischersund-no-8-fragrance",
+      "body_html": "<h2 data-start=\"156\" data-end=\"193\">Fischersund NO. 8 Eau de Parfum</h2>",
+      "vendor": "Fischersund",
+      "product_type": "Duft",
+      "variants": [
+        {
+          "id": 54061525401884,
+          "title": "50 ml transparent",
+          "price": "189.00",
+          "available": true
+        },
+        {
+          "id": 51293177020700,
+          "title": "Abfüllung 2,5 ml",
+          "price": "13.00",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": 10604787990812,
+      "title": "Albâtre Sépia",
+      "handle": "premiere-peau-albatre-sepia",
+      "body_html": "<h2><strong>Première Peau ALBÂTRE SÉPIA Extrait de Parfum </strong></h2>",
+      "vendor": "Première Peau",
+      "product_type": "Duft",
+      "variants": [
+        {
+          "id": 52976792863004,
+          "title": "45 ml",
+          "price": "240.00",
+          "available": false
+        },
+        {
+          "id": 53055369609500,
+          "title": "2 ml (Hersteller Probe)",
+          "price": "13.00",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": 9956389978396,
+      "title": "Gambit",
+      "handle": "mind-games-gambit",
+      "body_html": "<h2 data-pm-slice=\"1 1 []\">Mind Games Gambit: Taktik mit Stil und Tiefe</h2>",
+      "vendor": "Mind Games",
+      "product_type": "Duft",
+      "variants": [
+        {
+          "id": 50645449244956,
+          "title": "100 ml",
+          "price": "270.00",
+          "available": true
+        },
+        {
+          "id": 50645449212188,
+          "title": "Abfüllung 2,5 ml",
+          "price": "9.00",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": 11024822305052,
+      "title": "Natale Duftkerze",
+      "handle": "linari-natale-duftkerze",
+      "body_html": "<h2>Linari NATALE Duftkerze</h2>",
+      "vendor": "LINARI",
+      "product_type": "Duftkerze",
+      "variants": [
+        {
+          "id": 54769328128284,
+          "title": "190 g",
+          "price": "59.50",
+          "available": true
+        },
+        {
+          "id": 54769332781340,
+          "title": "1000 g",
+          "price": "129.50",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": 11018936090908,
+      "title": "Capuani Discovery Set",
+      "handle": "capuani-discovery-set",
+      "body_html": "<h2>Capuani DISCOVERY SET Extrait de Parfum</h2>",
+      "vendor": "capuani",
+      "product_type": "Duft",
+      "variants": [
+        {
+          "id": 54740838285596,
+          "title": "3 x 3 ml",
+          "price": "55.00",
+          "available": true
+        }
+      ]
+    }
+  ]
+}

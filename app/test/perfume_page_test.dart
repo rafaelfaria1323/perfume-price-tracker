@@ -184,13 +184,14 @@ void main() {
       saved: details(
         offers: [
           offer(1, shop: 'liberty', preOrder: true),
-          offer(2, price: 9500),
+          offer(2, price: 9500, shop: 'scentamor'),
           offer(3, inStock: false, preOrder: true),
         ],
         lowest: [lowest(.bottle, 80, 8000)],
       ),
     );
     expect(find.text('Liberty Niche Boutique, 80\u00a0ml'), findsOneWidget);
+    expect(find.text('Scentamor, 80\u00a0ml'), findsOneWidget);
     expect(find.text('Pré-encomenda'), findsOneWidget);
     expect(
       find.text(

@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Free sources only: `pt.primor.eu`, `www.perfumesecompanhia.pt`, `www.scento.com`. No other host is ever requested. (Since then also `www.cheprofumo.com`, `www.my-origines.com`, `acqueprofumeria.it` and `libertynicheboutique.com`: `CLAUDE.md` holds the list.)
+- Free sources only: `pt.primor.eu`, `www.perfumesecompanhia.pt`, `www.scento.com`. No other host is ever requested. (Since then also `www.cheprofumo.com`, `www.my-origines.com`, `acqueprofumeria.it`, `libertynicheboutique.com` and `www.scentamor.de`: `CLAUDE.md` holds the list.)
 - Per shop: requests never parallel, at least 6 s apart; robots.txt obeyed and re-read after 24 h; on 403, 429, 503 or a non-HTML page, stop and pause that shop 24 h. No retry after those. User agent `perfume-price-tracker/0.1`.
 - A page checked less than 6 h ago is not read again.
 - Money is integer cents, EUR only. Sizes are integer ml.
