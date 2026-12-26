@@ -147,7 +147,7 @@ were seen, unless it says so.
 | Perfumerias.com | Spain | 4.95 €, free from 69 € (search) | ? | Bad reviews: 2.5 of 5 (search) |
 | easyCosmetic | Germany | 9.99 € (search) | ? | To check |
 | Parfum-Zentrum | Germany | 13.70 €, never free: the free delivery from 99 € is for Germany only (read) | ? | None directly: it refused our third page (403). No testers: it sells no display products (search) |
-| ParfumGroup | Germany | 13.90 € (search) | ? | To check |
+| ParfumGroup, `parfumgroup.de` | Germany (ParfumGroup GmbH, Büdingen, HRB 9434, tax number shown) | **Its pages disagree**: 16.90 € on its delivery page, 9.99 € on its shipping policy (both read, 2026-12-26), 13.90 € before (search). No free delivery abroad, but some products make the whole order free; not to islands; 3 to 5 days (read) | Its terms say nothing about copying or programs; robots.txt says products, lists and terms may be read (read, 2026-12-26) | **Candidate**, once Rafael sees the cost at the checkout. Its product pages give every size with price, stock and barcode; 141 list pages in "Parfum". No testers seen. Boss Bottled Night 100 ml at 41.79 €, against 55.53 € delivered at our cheapest shop that day: dearer with 16.90 €, cheaper with 9.99 € (read, 2026-12-26) |
 | Parfumdo | France | 15.80 €, free from 120 € (search) | ? | To check |
 | La Tua Profumeria | Italy | 20 € (search) | ? | To check |
 | Brasty | Czechia | ? Sells in 14 EU countries (search) | ? | Avoid, unless checked again ("Who sells") |
@@ -284,4 +284,5 @@ Perfumes Outlet once Rafael knew that it delivers. Nothing usable
 came up for Greece, Poland or the Baltic countries.
 
 On the same day, 22 searches for what buyers say of the shops that could still be
-added ("Who sells"). No page was opened.
+added ("Who sells"). No page was opened. Then some 20 pages
+of ParfumGroup, one at a time and after its robots.txt.
