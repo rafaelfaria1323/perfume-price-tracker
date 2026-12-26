@@ -15,6 +15,7 @@ const SHOPS: ReadonlySet<ShopId> = new Set([
   "liberty",
   "scentamor",
   "parfumgroup",
+  "parfumdreams",
 ]);
 
 export interface HandlerDeps {

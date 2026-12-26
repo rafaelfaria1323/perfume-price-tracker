@@ -36,14 +36,17 @@ Delivery is to mainland Portugal: the cost, then the order it is free from.
    houses, Mind Games included.
 6. **ParfumGroup** is in use since 2026-12-26 (`sources.md`): German, 2,700
    perfumes in stock, 16.90 € to Portugal (Rafael), no testers.
-7. **Casa del Profumo** has 750 testers but delivers only in Italy (Rafael,
+7. **Parfumdreams** is in use since 2026-12-26 (`sources.md`): German, some
+   2,190 products in stock, 5.95 € to Portugal, no testers. Read by Rafael's
+   decision, for a personal project; the shop was not asked.
+8. **Casa del Profumo** has 750 testers but delivers only in Italy (Rafael,
    2026-12-26).
-8. **Arabic Parfums** has niche testers and delivers to Portugal, but its terms
+9. **Arabic Parfums** has niche testers and delivers to Portugal, but its terms
    forbid scraping, and Rafael chose not to ask for permission (2026-12-26).
-9. **Mister Tester**, Italian, sends testers to Portugal for 20 € (Rafael,
+10. **Mister Tester**, Italian, sends testers to Portugal for 20 € (Rafael,
    2026-12-26), but its site shows programs a robot check (403): only with its
    permission ("The fourth search").
-10. The other big sellers need more: Makeup, MyPerfumeShop and El Roble forbid
+11. The other big sellers need more: Makeup, MyPerfumeShop and El Roble forbid
    copying; Worten and JD want permission; most of the others' terms are not
    read yet. Notino and Worten have affiliate programmes, but whether those
    give a price list is known only after joining.
@@ -158,7 +161,7 @@ were seen, unless it says so.
 | **Primor** | Spain | in `sources.md` | in `sources.md` | **In use** |
 | **Perfumes & Companhia** | Portugal | in `sources.md` | in `sources.md` | **In use** |
 | **My Origines**, `my-origines.com/pt` | France, Portuguese site | CTT 4.95 €, free from 59 €; express 5.95 € (read) | Its terms say nothing about it (Rafael); robots.txt says products and lists may be read (read) | **In use** (`sources.md`). No testers |
-| Parfumdreams, `parfumdreams.pt` | Germany (Parfümerie Akzente GmbH, Heilbronn, HRB 581012) | 5.95 €, free from 49 € (read, 2026-12-26) | Its legal notice ("Impresso") allows copying "only for personal purposes" and forbids any other processing, duplication or distribution without consent; the sentence before speaks of "commercial purposes"; its terms say nothing (read, 2026-12-26) | Ask. Sizes, prices, stock and most barcodes on the page, some 3,000 perfume addresses in its sitemap. Of ten sizes of three perfumes, all were dearer than at Primor and seven cheaper than at My Origines, before delivery and without its code for 11 % off; Perfumes & Companhia was not compared. No testers found (no address in its sitemap says so). Also a feed on Awin (search) |
+| **Parfumdreams**, `www.parfumdreams.pt` | Germany (Parfümerie Akzente GmbH, Heilbronn, HRB 581012) | 5.95 €, free from 49 € (read, 2026-12-26) | Its legal notice ("Impresso") allows copying "only for personal purposes" and wants consent for any other use; its terms say nothing (read, 2026-12-26). Rafael decided that a personal project may read it (2026-12-26): his reading, not the shop's permission | **In use** (`sources.md`). Of ten sizes of three perfumes, all were dearer than at Primor and seven cheaper than at My Origines, before delivery. No testers found. Also a feed on Awin (search) |
 | Tendance Parfums | France | Pickup 7 €, 3.90 € from 60 €; home 15.90 €, 9.90 € from 60 € (read) | Needs permission beyond strictly private use; the photos never (read) | Ask. Its "testeurs" page shows mostly small sizes and normal products (read) |
 | Druni | Spain | 3.95 €, free from 25 € (read) | Forbidden (read) | Written yes |
 | Deloox | Netherlands | 5.95 €, 2.95 € from 30 € (read) | No ban found in its terms (read) | Its perfume list and sitemap gave a robot check, so not read directly |
@@ -259,18 +262,18 @@ the price includes Portuguese VAT.
 2. **My Origines**: done.
 3. **Almacén de Perfumes Outlet**: built, then switched off.
 4. **Acque Profumeria**: done.
-5. **Liberty Niche Boutique**, **Scentamor** and **ParfumGroup**: done.
+5. **Liberty Niche Boutique**, **Scentamor**, **ParfumGroup** and
+   **Parfumdreams**: done.
 6. **Write to Mister Tester** for permission: testers, 20 € to Portugal. Two
    buyers doubt its testers.
 7. **Makeup**: Rafael wrote for permission on 2026-12-26; nothing is read or
    built before a written yes. It has many testers, cheap delivery, but mixed
    reviews ("Who sells"). Write to the Tabaccheria della Porta too, once Rafael
    has read its terms and something is known of its buyers.
-8. **Write to Parfumdreams, Newscent and easyCosmetic** for permission. Rafael
-   had asked for Parfumdreams to be built (2026-12-26), before its legal notice
-   was read; nothing was built.
+8. **Write to Newscent and easyCosmetic** for permission.
 9. **Scentamor's Impressum**: Rafael reads it, as it is closed to programs. If it
-   forbids copying, the shop, in use now, is to be treated like Parfumdreams.
+   limits copying, whether the shop stays in use is his decision, as it was
+   with Parfumdreams.
 10. **Affiliate networks, only if Rafael decides so**: `sources.md` leaves feeds
    for later and allows free sources only. They need an identity and a bank
    account. Awin has Worten, Parfumdreams and Primor, and takes a small deposit
@@ -333,5 +336,7 @@ nearly used up.
 
 Then Parfumdreams (some 20 pages and two sitemaps), easyCosmetic (6) and
 Newscent (6), and three pages each of Primor, My Origines and Perfumes &
-Companhia for the prices. Parfumdreams' ban is in its legal notice, not in its
-terms, and a second agent noticed that it had not been read.
+Companhia for the prices. Parfumdreams' limit on copying is in its legal notice, not in its
+terms, and a second agent noticed that it had not been read. To
+build its reader, its list pages (113), 12 more products and its delivery page
+were read once, at least 6 s apart.

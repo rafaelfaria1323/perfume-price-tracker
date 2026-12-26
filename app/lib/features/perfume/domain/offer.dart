@@ -20,6 +20,7 @@ const shopNames = {
   'liberty': 'Liberty Niche Boutique',
   'scentamor': 'Scentamor',
   'parfumgroup': 'ParfumGroup',
+  'parfumdreams': 'Parfumdreams',
   'almacen': 'Almacén de Perfumes',
 };
 

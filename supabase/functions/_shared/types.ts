@@ -7,6 +7,7 @@ export type ShopId =
   | "liberty"
   | "scentamor"
   | "parfumgroup"
+  | "parfumdreams"
   | "almacen";
 
 export type OfferType = "bottle" | "tester" | "gift_set" | "refill";
