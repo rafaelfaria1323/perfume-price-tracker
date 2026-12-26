@@ -102,7 +102,7 @@ Deno.test("My Origines: the list gives brand, name and what it is", async () => 
     products.map((p) => [p.url.slice(shop.length + 1), parseName(p.name!)]),
     [
       ["boss-bottled-absolu-11117X16.html", {
-        title: "Hugo Boss Boss Bottled Absolu Intense",
+        title: "Hugo Boss Bottled Absolu Intense",
         matchKey: "absolu boss bottled hugo intense",
         gender: "m",
         concentration: "parfum",

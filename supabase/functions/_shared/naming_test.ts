@@ -268,8 +268,31 @@ Deno.test("a house named twice is cut off once", () => {
     name: "Leau Rosee",
   });
   assertEquals(brandAndName("Armani My Way", "Giorgio Armani").name, "My Way");
-  assertEquals(brandAndName("Hugo Boss Boss Bottled", "Hugo Boss"), {
-    brand: "Hugo Boss",
-    name: "Boss Bottled",
+  // The whole title is the house.
+  assertEquals(brandAndName("Miu Miu", "MIU MIU"), {
+    brand: "",
+    name: "Miu Miu",
   });
+});
+
+Deno.test("a word said twice by mistake is said once, a double name stays", () => {
+  for (
+    const [written, title] of [
+      ["Hugo Boss Boss Bottled Night", "Hugo Boss Bottled Night"],
+      ["Hugo Boss Hugo Boss Boss Alive", "Hugo Boss Alive"],
+      ["Jean Paul Gaultier Gaultier Divine", "Jean Paul Gaultier Divine"],
+      ["Cerruti 1881 1881 Silver", "Cerruti 1881 Silver"],
+      ["Roberto Cavalli Cavalli", "Roberto Cavalli"],
+      ["Gucci Guilty Intense Intense", "Gucci Guilty Intense"],
+      ["Tous Tous Tous", "Tous"],
+      ["Dior Dior Dior Addict", "Dior Addict"],
+      ["Miu Miu Miu Miu", "Miu Miu"],
+      ["Miu Miu Leau Rosee", "Miu Miu Leau Rosee"],
+      ["Cacharel Amor Amor", "Cacharel Amor Amor"],
+      ["Viktor Rolf Bon Bon", "Viktor Rolf Bon Bon"],
+      ["Lacoste L 12 12 Blanc", "Lacoste L 12 12 Blanc"],
+    ]
+  ) {
+    assertEquals(parseName(`${written} Eau de Parfum`)?.title, title, written);
+  }
 });
