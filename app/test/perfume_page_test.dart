@@ -13,9 +13,9 @@ import 'support/app.dart';
 import 'support/fixtures.dart';
 
 final _offers = [
-  offer(1, type: .tester, price: 7000, delivery: 499),
+  offer(1, type: .tester, price: 7000),
   offer(2, price: 8750, age: const Duration(hours: 5)),
-  offer(3, price: 2000, delivery: null, size: 35, shop: 'pc'),
+  offer(3, price: 2000, size: 35, shop: 'pc'),
   offer(
     4,
     type: .giftSet,
@@ -49,10 +49,8 @@ void main() {
     tester,
   ) async {
     await open(tester);
-    expect(find.text('74,99\u00a0€'), findsOneWidget);
-    expect(find.text('70,00\u00a0€ + 4,99\u00a0€ de portes'), findsOneWidget);
-    expect(find.text('portes desconhecidos'), findsOneWidget);
-    expect(find.text('portes grátis'), findsNWidgets(3));
+    expect(find.text('70,00\u00a0€'), findsOneWidget);
+    expect(find.textContaining('Preços sem portes de envio'), findsOneWidget);
     expect(find.text('Verificado há 3 min'), findsNWidgets(4));
     expect(find.text('Verificado há 5 h'), findsOneWidget);
     expect(find.text('Esgotado'), findsOneWidget);
@@ -73,7 +71,7 @@ void main() {
       tester,
       saved: details(
         offers: [
-          offer(1, shop: 'parfumgroup', delivery: 1690),
+          offer(1, shop: 'parfumgroup'),
           offer(2),
         ],
       ),
@@ -89,11 +87,11 @@ void main() {
     await tester.tap(find.text('80\u00a0ml').last);
     await tester.settle();
     expect(find.text('20,00\u00a0€'), findsNothing);
-    expect(find.text('74,99\u00a0€'), findsOneWidget);
+    expect(find.text('70,00\u00a0€'), findsOneWidget);
     expect(find.text('80\u00a0ml'), findsNWidgets(2));
     await tester.tap(find.text('Tester').first);
     await tester.settle();
-    expect(find.text('74,99\u00a0€'), findsNothing);
+    expect(find.text('70,00\u00a0€'), findsNothing);
     expect(find.text('87,50\u00a0€'), findsOneWidget);
   });
 
@@ -133,7 +131,7 @@ void main() {
       find.textContaining('atualizar a Perfumes & Companhia'),
       findsNothing,
     );
-    expect(find.text('74,99\u00a0€'), findsOneWidget);
+    expect(find.text('70,00\u00a0€'), findsOneWidget);
     expect(find.text('Verificado há 3 min'), findsNWidgets(4));
   });
 
@@ -262,7 +260,7 @@ void main() {
     );
     perfumes.finish({'primor': .failed, 'pc': .reading});
     await tester.settle();
-    expect(find.text('74,99\u00a0€'), findsOneWidget);
+    expect(find.text('70,00\u00a0€'), findsOneWidget);
   });
 
   testWidgets('nothing saved and a shop not read: no false claims', (
@@ -310,16 +308,14 @@ void main() {
     expect(perfumes.refreshed, [1, 1]);
   });
 
-  testWidgets('the cheapest is marked only when its delivery is known', (
-    tester,
-  ) async {
+  testWidgets('the cheapest is marked, unless it is sold out', (tester) async {
     Finder marked() => find.byWidgetPredicate(
       (widget) => widget is Material && widget.color == AppColors.paleJuice,
       description: 'the pale mark',
     );
-    await open(tester, saved: details(offers: [offer(1)]));
+    await open(tester, saved: details(offers: [offer(1), offer(2)]));
     expect(marked(), findsOneWidget);
-    await open(tester, saved: details(offers: [offer(1, delivery: null)]));
+    await open(tester, saved: details(offers: [offer(1, inStock: false)]));
     expect(marked(), findsNothing);
   });
 

@@ -25,7 +25,6 @@ void main() {
           cents: 7499,
           type: .tester,
           sizeMl: 80,
-          deliveryKnown: true,
           checkedAt: DateTime.now(),
         ),
       ),
@@ -39,7 +38,6 @@ void main() {
           cents: 2295,
           type: .giftSet,
           sizeMl: null,
-          deliveryKnown: false,
           checkedAt: DateTime(2026, 11, 3),
         ),
       ),
@@ -65,7 +63,7 @@ void main() {
       ),
     ),
     offers: [
-      offer(1, type: .tester, price: 7000, delivery: 499),
+      offer(1, type: .tester, price: 7000),
       offer(2, price: 8750),
       offer(3, price: 5495, size: 35, shop: 'pc'),
       offer(
@@ -75,7 +73,7 @@ void main() {
         shop: 'pc',
         contents: 'EDP 80 ml + leite corporal 75 ml',
       ),
-      offer(5, type: .refill, price: 2290, size: 100, delivery: null),
+      offer(5, type: .refill, price: 2290, size: 100),
       offer(7, price: 9290, shop: 'liberty', preOrder: true),
       offer(6, price: 9900, size: 100, inStock: false),
     ],
@@ -102,7 +100,7 @@ void main() {
   final alerts = FakeAlerts()
     ..alerts = [
       alert(3),
-      alert(2, type: .giftSet, sizeMl: null, deliveryKnown: false),
+      alert(2, type: .giftSet, sizeMl: null),
       alert(1, type: .bottle, read: true),
     ];
   // Four months, with a sale, and a tester that sold out for a while.

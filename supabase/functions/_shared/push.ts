@@ -22,7 +22,7 @@ export interface PendingPush extends Device {
   offerType: OfferType;
   sizeMl: number | null;
   shop: string;
-  /** Without delivery when that is not known. */
+  /** Without delivery, unless it is known: no shop's is, today. */
   totalCents: number;
   deliveryKnown: boolean;
   /** Weeks to arrive. */

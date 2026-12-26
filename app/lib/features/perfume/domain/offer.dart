@@ -33,10 +33,9 @@ class const Offer({
   /// Null for a gift set whose page does not say it.
   required final int? sizeMl,
   required final OfferType type,
-  required final int priceCents,
 
-  /// Null when it is not known: never shown as free.
-  required final int? deliveryCents,
+  /// Without delivery, which depends on the address.
+  required final int priceCents,
 
   /// What a gift set holds, when the page says it; [noCap] for a tester
   /// without one.
@@ -54,7 +53,6 @@ class const Offer({
     sizeMl: json['size_ml'] as int?,
     type: OfferType.fromCode(json['offer_type'] as String),
     priceCents: json['price_cents'] as int,
-    deliveryCents: json['delivery_cents'] as int?,
     contents: json['contents'] as String?,
     inStock: json['in_stock'] as bool,
     preOrder: json['pre_order'] as bool,
@@ -64,16 +62,13 @@ class const Offer({
   /// The columns [Offer.fromJson] reads.
   static const columns =
       'offer_id, shop_name, url, size_ml, offer_type, price_cents, '
-      'delivery_cents, contents, in_stock, pre_order, checked_at';
+      'contents, in_stock, pre_order, checked_at';
 
   /// What the database writes in [contents] for a bottle without its cap.
   static const noCap = 'no cap';
 
   /// Its delivery page leaves islands out.
   bool get notToIslands => shopName == shopNames['parfumgroup'];
-
-  /// What is paid: with delivery when that is known.
-  int get amountCents => priceCents + (deliveryCents ?? 0);
 
   @override
   List<Object?> get props => [
@@ -83,7 +78,6 @@ class const Offer({
     sizeMl,
     type,
     priceCents,
-    deliveryCents,
     contents,
     inStock,
     preOrder,

@@ -42,6 +42,9 @@ A few pages per shop, read once with an honest user agent. Not legal advice.
 | Douglas | Yes | Forbids software that copies the site or its content | Not read; only through an official feed |
 | Notino | robots.txt only; the home page answered 403 | Not read | Not read; only through an official feed |
 
+The delivery costs below are what was read then. The app shows none and counts
+none (Rafael, 2026-12-26): its prices are without delivery.
+
 ### The two candidates
 
 - Both publish price, currency, stock status and barcode as structured data
@@ -68,8 +71,8 @@ A few pages per shop, read once with an honest user agent. Not legal advice.
   address in the size buttons.
 - Delivery to mainland Portugal, read on 2026-12-25. Perfumes & Companhia: 3 €,
   free above 35 € (its terms page). Primor: free from 25 € (its product
-  pages); the cost below that is on a help site we do not read, so the app
-  shows it as unknown.
+  pages); the cost below that is on a help site we do not read, so it is
+  unknown.
 
 ## Che Profumo (testers), read on 2026-12-25
 
@@ -228,8 +231,8 @@ houses.
 
 ## ParfumGroup (designer, Arabic and niche), read on 2026-12-26
 
-`parfumgroup.de`, Germany. Added for the number of its perfumes: a dearer
-delivery only puts it lower in the list (Rafael).
+`parfumgroup.de`, Germany. Added for the number of its perfumes: its
+dearer delivery is no reason to leave it out (Rafael).
 
 - **Terms**: nothing about reading, copying or programs. That is silence, not
   a permission.

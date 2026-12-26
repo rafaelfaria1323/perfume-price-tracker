@@ -10,7 +10,7 @@ class const FollowChoice({
   /// Null: any size.
   final int? sizeMl,
 
-  /// To pay at most, delivery included. Null: followed, without alerts.
+  /// The price to be told at, without delivery. Null: followed, without alerts.
   final int? targetCents,
   final Set<OfferType> types = allTypes,
 }) extends Equatable {

@@ -1,4 +1,3 @@
-import '../../../core/app_language.dart';
 import '../../../core/formatters.dart';
 import '../../../core/strings.dart';
 import '../domain/offer.dart';
@@ -16,20 +15,6 @@ String sizeName(AppLocalizations strings, int? sizeMl) =>
 /// What a set holds, in the shop's words, or that the bottle has no cap.
 String? contentsText(AppLocalizations strings, Offer offer) =>
     offer.contents == Offer.noCap ? strings.noCap : offer.contents;
-
-/// What the delivery adds: nothing is free unless the shop says so.
-String deliveryText(
-  AppLocalizations strings,
-  AppLanguage language,
-  Offer offer,
-) => switch (offer.deliveryCents) {
-  null => strings.deliveryUnknown,
-  0 => strings.freeDelivery,
-  final delivery => strings.withDelivery(
-    Formatters.price(offer.priceCents, language),
-    Formatters.price(delivery, language),
-  ),
-};
 
 String checkedText(AppLocalizations strings, DateTime checkedAt, DateTime now) {
   final age = now.difference(checkedAt);

@@ -1,11 +1,11 @@
--- The sixth shop: delivery free from 250 €, and perfumes it orders only once
--- they are bought, which say so wherever their price is shown.
+-- The sixth shop: perfumes it orders only once they are bought, which say so
+-- wherever their price is shown.
 do $$
 declare
   page bigint;
   me constant uuid := '00000000-0000-0000-0000-00000000000a';
   offers_read constant jsonb := '[
-    {"sku": "1", "gtin": null, "size_ml": 100, "offer_type": "bottle", "contents": null, "price_cents": 24999, "in_stock": true, "pre_order": true},
+    {"sku": "1", "gtin": null, "size_ml": 100, "offer_type": "bottle", "contents": null, "price_cents": 25001, "in_stock": true, "pre_order": true},
     {"sku": "2", "gtin": null, "size_ml": 50, "offer_type": "bottle", "contents": null, "price_cents": 25000, "in_stock": true}]';
 begin
   assert claim_fetch('liberty') = 0, 'it has its own turn';
@@ -14,7 +14,7 @@ begin
      "match_key": "amouage guidance", "gender": "", "concentration": "eau de parfum", "offer_type": "bottle"}]');
   select id into strict page from shop_products;
   perform save_page(page, offers_read, true, 'Amouage', 'Guidance');
-  assert (select array_agg(total_cents order by size_ml) from perfume_offers) = '{25000,25844}';
+  assert (select array_agg(price_cents order by size_ml) from perfume_offers) = '{25000,25001}';
   assert (select array_agg(pre_order order by size_ml) from perfume_offers) = '{f,t}',
     'a shop that does not say it has it';
 
@@ -40,7 +40,7 @@ begin
   assert (select not lowest_pre_order from search_perfumes('guidance')), 'the search, in stock';
   assert (select not lowest_pre_order from my_follows), 'the followed, in stock';
   perform make_alerts();
-  assert (select not pre_order from my_alerts where total_cents = 20845), 'the alert, in stock';
+  assert (select not pre_order from my_alerts where total_cents = 20000), 'the alert, in stock';
 
   -- It arrived.
   perform save_page(page, offers_read #- '{0,pre_order}', true, 'Amouage', 'Guidance');

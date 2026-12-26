@@ -10,7 +10,7 @@ class const SupabaseFollowsRepository(final SupabaseClient _client)
   static const _columns =
       'perfume_id, brand, name, gender, concentration, size_ml, target_cents, '
       'types, lowest_cents, lowest_type, lowest_size_ml, '
-      'lowest_delivery_known, lowest_pre_order, lowest_checked_at';
+      'lowest_pre_order, lowest_checked_at';
 
   @override
   Future<List<Follow>> load() async {
@@ -39,7 +39,6 @@ class const SupabaseFollowsRepository(final SupabaseClient _client)
               cents: cents,
               type: OfferType.fromCode(row['lowest_type'] as String),
               sizeMl: row['lowest_size_ml'] as int?,
-              deliveryKnown: row['lowest_delivery_known'] as bool,
               preOrder: row['lowest_pre_order'] as bool,
               checkedAt: DateTime.parse(row['lowest_checked_at'] as String),
             ),
