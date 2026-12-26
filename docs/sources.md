@@ -2,6 +2,12 @@
 
 Rule: before anything reads a source regularly, its access is checked and
 recorded here. robots.txt is not permission; the terms of use decide.
+Read the legal notice too (Impressum, "aviso legal", "ficha técnica"): Parfumdreams
+and easyCosmetic forbid copying there, not in their terms. Looked for again at the
+shops in use on 2026-12-26: those of ParfumGroup and Liberty forbid nothing, Che
+Profumo's is empty, and Primor, Perfumes & Companhia, My Origines and Acque
+Profumeria link to none on the pages looked at. Scentamor's is closed to programs:
+Rafael has yet to read it.
 
 ## Who sells: checked before a shop is built
 
