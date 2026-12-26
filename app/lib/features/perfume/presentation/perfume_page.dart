@@ -254,43 +254,44 @@ class const _Target(final PerfumeState state) extends StatelessWidget {
         final FollowChoice(:targetCents, :sizeMl, :types) = choice;
         final offer = cheapestFor(offers, sizeMl: sizeMl, types: types);
         String price(int cents) => Formatters.price(cents, context.language);
+        final words = Column(
+          crossAxisAlignment: .start,
+          children: [
+            Text(switch (targetCents) {
+              null => strings.noTarget,
+              final target when offer != null && offer.priceCents <= target =>
+                strings.targetIsReached(price(target)),
+              final target => strings.targetIs(price(target)),
+            }, style: text.labelLarge),
+            if (offer != null)
+              Text(
+                _sentence(
+                  strings.atShopFor(
+                    typeOfSize(strings, offer),
+                    offer.shopName,
+                    price(offer.priceCents),
+                  ),
+                ),
+                style: text.bodySmall,
+              )
+            else if (offers.isNotEmpty)
+              Text(strings.followNoPrice, style: text.bodySmall),
+          ],
+        );
+        final change = TextButton(
+          onPressed: () => openFollowSheet(context, perfume.id),
+          child: Text(strings.change),
+        );
         return PageCard(
-          child: Wrap(
-            alignment: .spaceBetween,
-            crossAxisAlignment: .center,
-            spacing: 16,
-            children: [
-              Column(
-                crossAxisAlignment: .start,
-                children: [
-                  Text(switch (targetCents) {
-                    null => strings.noTarget,
-                    final target
-                        when offer != null && offer.priceCents <= target =>
-                      strings.targetIsReached(price(target)),
-                    final target => strings.targetIs(price(target)),
-                  }, style: text.labelLarge),
-                  if (offer != null)
-                    Text(
-                      _sentence(
-                        strings.atShopFor(
-                          typeOfSize(strings, offer),
-                          offer.shopName,
-                          price(offer.priceCents),
-                        ),
-                      ),
-                      style: text.bodySmall,
-                    )
-                  else if (offers.isNotEmpty)
-                    Text(strings.followNoPrice, style: text.bodySmall),
-                ],
-              ),
-              TextButton(
-                onPressed: () => openFollowSheet(context, perfume.id),
-                child: Text(strings.change),
-              ),
-            ],
-          ),
+          child: largeText(context)
+              ? Column(crossAxisAlignment: .start, children: [words, change])
+              : Row(
+                  children: [
+                    Expanded(child: words),
+                    const SizedBox(width: 16),
+                    change,
+                  ],
+                ),
         );
       },
     );

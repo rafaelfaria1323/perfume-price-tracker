@@ -48,12 +48,16 @@ class const AppNav(
             label: strings.following,
           ),
           NavigationDestination(
-            icon: Badge.count(
-              count: unread,
-              isLabelVisible: unread > 0,
-              backgroundColor: AppColors.warning,
-              textColor: AppColors.page,
-              child: const Icon(Icons.notifications_none),
+            // Large text would hide the bell under its number.
+            icon: MediaQuery.withClampedTextScaling(
+              maxScaleFactor: 1.3,
+              child: Badge.count(
+                count: unread,
+                isLabelVisible: unread > 0,
+                backgroundColor: AppColors.warning,
+                textColor: AppColors.page,
+                child: const Icon(Icons.notifications_none),
+              ),
             ),
             label: strings.alerts,
           ),

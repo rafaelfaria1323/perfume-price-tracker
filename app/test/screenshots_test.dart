@@ -151,6 +151,7 @@ void main() {
     await tester.pumpApp(search: search, size: phone, pixelRatio: 2);
     await picture('search_empty');
     await tester.searchFor('interdit');
+    await tester.settle();
     await picture('search');
   });
 
@@ -166,8 +167,11 @@ void main() {
     perfumes.finish({'primor': .updated, 'pc': .paused});
     await tester.settle();
     await picture('perfume');
-    await tester.tap(find.text('Recarga').first);
     await tester.tap(find.widgetWithText(ChoiceChip, '80\u00a0ml'));
+    await tester.settle();
+    await tester.tap(find.text('Tester').first);
+    await tester.settle();
+    // The ripple of the tap.
     await tester.settle();
     await picture('perfume_80ml');
   });
@@ -247,6 +251,7 @@ void main() {
     await picture('alerts_empty');
     await tester.pumpApp(size: phone, pixelRatio: 2);
     await tester.searchFor('zzz');
+    await tester.settle();
     await picture('search_nothing');
     final perfumes = FakePerfumes();
     await tester.pumpApp(
@@ -279,6 +284,7 @@ void main() {
     await show('/');
     await picture('large_home');
     await tester.searchFor('interdit');
+    await tester.settle();
     await picture('large_search');
     await show('/following');
     await picture('large_following');

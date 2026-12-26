@@ -43,8 +43,13 @@ void main() {
     expect(find.text('Onde comprar'), findsOneWidget);
     await tester.tap(find.byTooltip('Voltar'));
     await tester.settle();
-    expect(find.text('Novo'), findsNothing);
     expect(tester.inNav('2'), findsNothing);
+    await tester.tap(tester.inNav('Início'));
+    await tester.settle();
+    await tester.tap(tester.inNav('Alertas'));
+    await tester.settle();
+    expect(find.text('Alerta de 25/12/2026'), findsNWidgets(3));
+    expect(find.text('Novo'), findsNothing);
   });
 
   testWidgets('an alert says when the shop still has to order it', (

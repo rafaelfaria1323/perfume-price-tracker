@@ -195,6 +195,7 @@ abstract final class AppTheme {
             borderRadius: BorderRadius.all(Radius.circular(4)),
           ),
           padding: EdgeInsets.zero,
+          minimumSize: const Size(0, 48),
           textStyle: text.labelLarge!.copyWith(
             decoration: TextDecoration.underline,
           ),
