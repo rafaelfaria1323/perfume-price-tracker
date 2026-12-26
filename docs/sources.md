@@ -17,7 +17,7 @@ shops on 2026-12-26; the pages themselves were not read:
 | Perfumes & Companhia | A known Portuguese chain; Portal da Queixa has complaints of late orders, and one doubt about authenticity | Good |
 | Primor | A large chain with shops; complaints of orders and refunds that never came (Trustpilot, Portal da Queixa) | Good, but deliveries can fail |
 | My Origines | Some 186,000 reviews (Trustpilot); mostly praised elsewhere, one complaint of a scam (Test-Achats) | Good, with complaints |
-| Acque Profumeria | 4.4 of 5, 352 reviews (Trustpilot), for its `.com` address: not confirmed that it is the same shop as the `.it` we read | Probably fine |
+| Acque Profumeria | 4.4 of 5, 352 reviews (Trustpilot), for its `.com` address: not confirmed that it is the same shop as the `.it` we read. Complaints of damaged bottles, and of testers not announced as such | Probably fine, with complaints |
 | Liberty Niche Boutique | No independent review found | Unproven |
 | Almacén de Perfumes Outlet | 3.9 of 5, 6 reviews (Trustpilot); claims of fraud on ScamDoc, some perhaps about another shop | **Doubtful: switched off** |
 
@@ -221,10 +221,11 @@ houses.
 
 **Switched off on 2026-12-26 (Rafael), before its lists were ever read by the
 app**: few reviews, claims of fraud, and pages that name a person, an industrial
-estate and a Gmail address but no tax number (its terms could not be read). A
-buyer on Fragrantica's forum got a perfume that seemed authentic. The reader
+estate and a Gmail address but no tax number (our program could not open its
+terms, which Rafael read). A buyer on Fragrantica's forum got a perfume that seemed authentic. The reader
 (`almacen.ts`) stays, unused: it has no schedule, `catalogue.yml` leaves it out
-and `refresh` refuses it. To switch it on, undo those three, with Rafael's word.
+and `refresh` refuses it. To switch it on, with Rafael's word: a new migration
+for the schedule, and the shop back in the other two.
 
 `www.almacendeperfumesoutlet.com`, Spain. Built for its testers.
 
