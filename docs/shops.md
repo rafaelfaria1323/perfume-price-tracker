@@ -69,7 +69,7 @@ Delivery is to mainland Portugal: the cost, then the order it is free from.
    sends to Portugal for some 6 € (Rafael), but of its 60 testers in stock only
    some 14 are perfumes the app knows; most are old drugstore colognes.
    **Profumi Tester Online** delivers only in Italy (Rafael, 2026-12-26): out.
-19. The others need more. Before that decision: Makeup, MyPerfumeShop and El Roble forbid
+19. The others need more. Makeup and MyPerfumeShop forbid
    copying; Worten and JD want permission; most of the others' terms are not
    read yet. Notino and Worten have affiliate programmes, but whether those
    give a price list is known only after joining.
