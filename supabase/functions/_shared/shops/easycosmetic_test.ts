@@ -153,7 +153,7 @@ Deno.test("easyCosmetic: perfumes of the same name stay apart", async () => {
       "Roja Enigma w",
       "Armani Code m",
       "Givenchy Gentleman ",
-      "Hugo Boss Hugo Woman ",
+      "Hugo Boss Hugo Woman w",
     ],
   );
 });

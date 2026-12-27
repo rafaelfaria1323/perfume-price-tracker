@@ -158,7 +158,7 @@ Deno.test("Druni: names, with the house in front", async () => {
       ],
       [
         "recharge-pour-homme-moncler-eau-de-parfum",
-        "Moncler pour Homme | eau de parfum  refill",
+        "Moncler pour Homme | eau de parfum m refill",
       ],
       [
         "full-recharge-adidas-eau-de-parfum-para-homem",

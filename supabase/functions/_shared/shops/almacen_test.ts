@@ -147,7 +147,7 @@ Deno.test("Almacén: perfumes that share a name are told apart", () => {
     "w",
   ]);
   assertEquals(whose("D&G Light blue men edt 125 ml *"), [
-    "blue dolce gabbana homme light pour",
+    "blue dolce gabbana light|m",
     "m",
   ]);
 });

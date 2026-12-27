@@ -296,3 +296,98 @@ Deno.test("a word said twice by mistake is said once, a double name stays", () =
     assertEquals(parseName(`${written} Eau de Parfum`)?.title, title, written);
   }
 });
+
+const keyOf = (name: string) => parseName(name)?.matchKey;
+
+Deno.test("the shop's words for a gift set are not the perfume's name", () => {
+  const titles = {
+    "hermes-coffret-presente-terre-d-hermes-parfum": "Hermes Terre Dhermes",
+    "guerlain-habit-rouge-eau-de-toilette-em-estojo-para-oferta":
+      "Guerlain Habit Rouge",
+    "hello-kitty-coffret-unicornio-arco-iris-eau-de-parfum-de-oferta":
+      "Hello Kitty Unicornio Arco Iris",
+    "gucci-gucci-guilty-pour-homme-eau-de-parfum-coffret-de-oferta-de-ferias-para-homem":
+      "Gucci Guilty pour Homme",
+    "yves-saint-laurent-y-eau-de-parfum-coffret-dia-do-pai":
+      "Yves Saint Laurent Y",
+    "gucci-coffret-guilty-eau-de-parfum-pour-homme-para-o-dia-do-pai":
+      "Gucci Guilty pour Homme",
+    "armani-coffret-de-natal-armani-code-le-parfum": "Armani Code",
+    "marc-jacobs-perfect-eau-de-parfum-estuche-de-regalo":
+      "Marc Jacobs Perfect",
+    "police-potion-for-him-eau-de-parfum-caixa-de-oferta":
+      "Police Potion For Him",
+    "jimmy-choo-rose-passion-eau-de-parfum-set-de-regalo":
+      "Jimmy Choo Rose Passion",
+  };
+  for (const [slug, title] of Object.entries(titles)) {
+    const read = parseName(slug);
+    assertEquals([read?.title, read?.offerType], [title, "gift_set"]);
+  }
+  // A bottle's name may speak of Christmas.
+  assertEquals(
+    parseName("sentio-feliz-natal-eau-de-parfum")?.title,
+    "Sentio Feliz Natal",
+  );
+});
+
+Deno.test("small words, houses and apostrophes written in several ways", () => {
+  for (
+    const [a, b] of [
+      ["Montale Paris So Amber Unissex", "Montale Paris So Amber"],
+      ["Roja Parfums Amber Aoud", "Roja Amber Aoud"],
+      ["Kilian Paris Angels Share", "Kilian Angels' Share"],
+      ["Mont Blanc Explorer", "Montblanc Explorer"],
+      ["Ralph Lauren Ralph's Club", "Ralph Lauren Ralph s Club"],
+      ["Hermes Un Jardin Sur Lagune", "Hermès Un Jardin sur la Lagune"],
+      ["Hermes cofre Terre Intense", "Hermès Terre d'Hermès Intense"],
+    ]
+  ) assertEquals(keyOf(`${a} edp`), keyOf(`${b} edp`), a);
+  for (
+    const [a, b] of [
+      ["Juicy Couture Couture La La", "Juicy Couture"],
+      ["Antonio Banderas The Icon", "Antonio Banderas Icon"],
+      ["Lolita Lempicka Le Parfum", "Lolita Lempicka Parfum"],
+      ["Yves Saint Laurent Y", "Yves Saint Laurent"],
+    ]
+  ) assertNotEquals(keyOf(`${a} edp`), keyOf(`${b} edp`), a);
+});
+
+Deno.test("for men, pour homme and man are one, in a name long enough", () => {
+  const key = "cool davidoff water|m";
+  for (const him of ["For Men", "Men", "Man", "pour Homme", "Homme"]) {
+    const read = parseName(`Davidoff Cool Water ${him} edt`);
+    assertEquals([read?.matchKey, read?.gender], [key, "m"], him);
+  }
+  assertEquals(
+    keyOf("Gucci Guilty pour Femme edp"),
+    keyOf("Gucci Guilty Woman edp"),
+  );
+  assertEquals(
+    keyOf("Calvin Klein Eternity For Men Amber edp"),
+    keyOf("Calvin Klein Eternity Amber For Men edp"),
+  );
+  // What the shop files it under counts more than a word of the name.
+  assertEquals(
+    parseName("Davidoff Cool Water Man edt mulher")?.gender,
+    "w",
+  );
+  // Only the gender tells these from another: kept apart in save_catalogue().
+  assertEquals(keyOf("Davidoff Cool Water edt homem"), "cool davidoff water");
+});
+
+Deno.test("a short name keeps its words for him and for her", () => {
+  for (
+    const [a, b] of [
+      ["Versace Man", "Versace pour Homme"],
+      ["Bvlgari Man", "Bvlgari pour Homme"],
+      ["Hugo Boss Hugo Woman", "Hugo Boss Femme"],
+      ["Karl Lagerfeld For Her", "Karl Lagerfeld pour Femme"],
+      ["Narciso Rodriguez For Her", "Narciso Rodriguez Narciso"],
+      ["Burberry Her", "Burberry Women"],
+      ["Rochas Femme", "Rochas"],
+    ]
+  ) assertNotEquals(keyOf(`${a} edp`), keyOf(`${b} edp`), a);
+  assertEquals(keyOf("Coach For Men edt"), keyOf("Coach Man edt"));
+  assertEquals(keyOf("Kenzo Homme edt"), keyOf("Kenzo pour Homme edt"));
+});

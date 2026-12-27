@@ -211,7 +211,7 @@ Deno.test("Newscent: houses as the other shops write them", () => {
   for (const women of ["Woman Secret", "WOMEN SECRET", "Women's Secret"]) {
     assertEquals(named(`${women} Intimate Ep`)?.[0], "Women S Secret Intimate");
   }
-  assertEquals(named("Montblanc Legend Et")?.[0], "Mont Blanc Legend");
+  assertEquals(named("Montblanc Legend Et")?.[0], "Montblanc Legend");
   assertEquals(named("Lattafa Maahir Unissex EP")?.[0], "Lattafa Maahir");
   assertEquals(
     named("Pepe Jeans So Bold For Him Eau de Parfum Rechargeable")?.[0],
