@@ -1,9 +1,9 @@
 """read_catalogue.sh against a stand-in for curl."""
 import os
 import pathlib
+import re
 import subprocess
 import tempfile
-import re
 import unittest
 
 SCRIPT = pathlib.Path(__file__).with_name("read_catalogue.sh")
