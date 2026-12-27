@@ -60,8 +60,8 @@ Delivery is to mainland Portugal: the cost, then the order it is free from.
    decision: French, some 1,550 perfumes and gift sets, no testers.
 16. **Beauty The Shop** is in use since 2026-12-27 (`sources.md`), by the same
     decision: Spanish, some 1,450 perfumes, mostly niche, no testers.
-17. **El Roble Perfumado**, looked at again on 2026-12-27: **not built, Rafael
-    decides**. Its front page links one file with its whole stock and prices, some
+17. **El Roble Perfumado**, looked at again on 2026-12-27: **left out**
+    (Rafael, 2026-12-27). Its front page links one file with its whole stock and prices, some
     890 lines, mostly testers. But its terms are an unfilled template, so nobody
     says who sells ("Who sells").
 18. **For later**: Worten's sitemap opens, but its products are of every kind.
@@ -85,7 +85,7 @@ Delivery is to mainland Portugal: the cost, then the order it is free from.
 | **Liberty Niche Boutique** | Portugal | Few: 1 unboxed bottle for sale (read, 2026-12-26) | 8.45 €, free from 250 € (read on its product pages, 2026-12-26); 1 to 2 working days in stock, about 15 for its many pre-orders (read) | Its terms say nothing about it; robots.txt says product pages may be read (read) | **In use** (`sources.md`) |
 | MyPerfumeShop | Australia; ships from Sydney, Auckland or Dubai (read) | Many, 75 pages (read) | Delivers (read), but Portugal's cost is not listed (Cyprus: 35 €, free from 175 €); duty and VAT on arrival (read) | Forbidden without written permission (read) | Not worth it: from outside the EU |
 | Perfumerías JD | Spain | About 5 pages, "sin caja", many also without a cap (read) | Does not deliver (Rafael) | "Access does not authorise use" of the site's elements (read) | None |
-| El Roble Perfumado | Spain | Almost only testers (read) | 11 €, free from 160 €; smallest order 110 € (read) | Forbidden without authorisation (read) | One file has its whole stock, opened bottles too ("90% CONTENIDO") (read, 2026-12-27). Rafael decides: who sells is not known, and the smallest order is high |
+| El Roble Perfumado | Spain | Almost only testers (read) | 11 €, free from 160 €; smallest order 110 € (read) | Forbidden without authorisation (read) | One file has its whole stock, opened bottles too ("90% CONTENIDO") (read, 2026-12-27). Left out (Rafael, 2026-12-27): who sells is not known, and the smallest order is high |
 | Perfumerías Chic | Spain | Yes, designer and niche (search) | ? | Not read; it says our address is on its blocked list (403) | Ask by email; do not try again |
 | Tabaccheria della Porta | San Marino | Yes, the classics: One Million, Boss Bottled, Le Male, Light Blue (read) | 16 €; free from 3 products, not said if abroad too (read) | Terms not read. robots.txt blocks a list of named programs, Claude's among them; its general rule is switched off (read) | **Rafael reads its terms first**, then ask |
 | Outlet del Profumo | San Marino (read) | Yes, a section of its own (read) | Does not deliver (Rafael) | Not read | None |
@@ -295,7 +295,7 @@ San Marino shares the EU's customs but not its VAT (search). Ask its shops
    has read its terms and something is known of its buyers.
 8. **Newscent**, **Arabic Parfums**, **Perfume's Club**, **Douglas**, **Druni**,
    **easyCosmetic**, **Tendance Parfums** and **Beauty The Shop**: done. Then the shops of "The short
-   answer", 17 and 18.
+   answer", 18.
 9. **Scentamor's Impressum**: done. Rafael read it (2026-12-26): nothing about
    copying, so the shop stays.
 10. **Affiliate networks, only if Rafael decides so**: `sources.md` leaves feeds
