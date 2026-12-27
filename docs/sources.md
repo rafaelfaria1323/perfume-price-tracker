@@ -44,6 +44,7 @@ shops on 2026-12-26; the pages themselves were not read:
 | Douglas | A large chain with shops in Portugal; 3.8 of 5, 126 reviews (Trustpilot); Portal da Queixa calls it "reasonable": articles missing, slow refunds, a customer service that does not answer | Good, but online orders have complaints |
 | Druni | A large Spanish chain; Portal da Queixa calls it "reasonable": it answers 93 % of the complaints and solves 62 %: articles missing or wrong, late orders, slow refunds, little help in Portuguese. No Trustpilot number found | Known and large, but online orders have complaints |
 | easyCosmetic | 4.8 of 5 (Trusted Shops, number not shown); 4.5, 239 reviews of its Belgian site (Trustpilot); one buyer doubts a perfume. Beauty Perfectionists Ltd., London, with a postal address in Berlin (its own page) | Good, with one complaint |
+| Tendance Parfums | 3.9 of 5, 319 reviews (Trustpilot); a parcel lost | Probably fine |
 | Almacén de Perfumes Outlet | 3.9 of 5, 6 reviews (Trustpilot); claims of fraud on ScamDoc, some perhaps about another shop | **Doubtful: switched off** |
 
 ## 2026-12-25: first check of five shops
@@ -553,3 +554,41 @@ most of its shops say, each counted once.
   for few.
 - **Delivery**: 9.99 €. The prices are those of the German site; whether they
   change with Portuguese VAT was not seen.
+
+## Tendance Parfums (normal bottles, refills and gift sets), read on 2026-12-26
+
+`www.tendance-parfums.com`, a French shop with Portuguese pages under `/pt/`.
+
+- **Its terms** want permission for any copying beyond strictly private use, and
+  never allow the photos. Read by Rafael's decision above, not with the shop's
+  permission; no photo is read.
+- **robots.txt** opens the products and the sitemap, and closes its `/api/`, the
+  account and the orders. None of those is asked for: its list pages get their
+  products from that `/api/`, so they are of no use here.
+- **List**: the Portuguese sitemap has every product, some 3,700, and one request
+  a week reads it. An address is the name, the strength and the house
+  ("spicebomb-extreme-eau-de-parfum-viktor-rolf.html"): some 1,550 are perfumes.
+  The houses are a list in the code; a new one is found all the same, but its
+  name stays at the end of the perfume's.
+- **Prices**, sizes, stock and barcodes are in the page's structured data, one for
+  each size. A page of bottles often has the refill too ("Recharge 200 ml").
+  A bottle sold with its refill at one price ("Vapo 30 ml + Recharge 125 ml") is
+  shown as a gift set, with what it holds.
+- **Strengths**: four parfums are called "eau de parfum" in their address (two by
+  Montblanc, two by Hugo Boss). They are corrected in the code.
+- **Gift sets**: the address seldom says the strength. A set is taken only when
+  the shop sells its perfume in a single one, and that is not a parfum: of ten
+  such sets looked at, six of the seven others were right, and the three
+  "parfums" were eau de parfum on their page. Three of the four wrong ones are
+  written in the code. What a box holds is only in the page's own
+  data, partly in French, not in the structured data.
+- **Perfumes of the same name** stay apart: "Y" for men and for women, "Light
+  Blue" for women and for men. "Ricci Ricci" is left out, as its name counts the
+  same words as "Nina", and so is a "Boss Man" we could not tell apart.
+- **Left out**: hair and body products, mists, solid perfumes, travel sizes, sets
+  named after their shower gel, Lalique's crystal bottles, and what has no
+  strength in its address, except a few whose strength is known. It has no testers.
+- **Scent family**: the page names one ("Amadeirado Especiado").
+- **For whom** is on neither the page's data nor most addresses.
+- **Delivery**: to a pickup point 7 €, 3.90 € from 60 €; home 15.90 €, 9.90 € from
+  60 €.
