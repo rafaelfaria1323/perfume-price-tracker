@@ -123,6 +123,35 @@ Deno.test("Incenza: names as the other shops write them", async () => {
         "parfum-oscar-de-la-renta/parfum-homme-oscar-de-la-renta/pour-lui/125193-pour-lui-eau-de-toilette-90-ml",
         "Oscar de la Renta pour Lui | eau de toilette m bottle",
       ],
+      // The box holds Le Parfum, the bottle's address another perfume.
+      [
+        "parfum-jean-paul-gaultier/parfum-homme-jean-paul-gaultier/scandal-pour-homme/180908-scandal-pour-homme-coffret-eau-de-parfum-intense",
+        "Jean Paul Gaultier Scandal pour Homme le Parfum Intense | eau de parfum m gift_set",
+      ],
+      [
+        "parfum-jean-paul-gaultier/parfum-homme-jean-paul-gaultier/scandal-pour-homme/167675-scandal-pour-homme-intense-eau-de-parfum-intense",
+        "Jean Paul Gaultier Scandal pour Homme Intense | eau de parfum m bottle",
+      ],
+      [
+        "parfum-dior/parfum-femme-dior/j-adore/167441-j-adore-eau-de-parfum-pour-femme-notes-solaires-et-florales",
+        "Dior Jadore | eau de parfum w bottle",
+      ],
+      [
+        "parfum-etat-libre-d-orange/73224-noel-au-balcon-eau-de-parfum",
+        "Etat Libre Dorange Noel Au Balcon | eau de parfum  bottle",
+      ],
+      [
+        "parfum-etat-libre-d-orange/1-divin-enfant-eau-de-parfum",
+        "Etat Libre Dorange Divin Enfant | eau de parfum  bottle",
+      ],
+      [
+        "parfum-la-maison-de-la-vanille/les-absolus-d-orient/170192-vanille-patchouli-eau-de-parfum-la-maison-de-la-vanille",
+        "La Maison de la Vanille Vanille Patchouli | eau de parfum  bottle",
+      ],
+      [
+        "parfum-alyssa-ashley/parfum-mixte-alyssa-ashley/white-patchouli/132836-white-patchouli-eau-de-parfum-AA",
+        "Alyssa Ashley White Patchouli | eau de parfum  bottle",
+      ],
       [
         "parfum-police/parfum-homme-police/to-be/140415-to-be-super-pure-eau-de-toilette",
         "Police To Be Super Pure | eau de toilette  bottle",
@@ -146,6 +175,11 @@ Deno.test("Incenza: what is not one perfume is left out", async () => {
       "parfum-creed/parfum-homme-creed/1-inspiration-homme-coffret-d-echantillons-eau-de-parfum",
       "parfum-moschino/1-toy-coffret-miniatures-eau-de-parfum-5x5-ml-noel-2026",
       "parfum-hermes/terre-d-hermes/1-terre-d-hermes",
+      // A bottle and its refill at one price.
+      "parfum-hermes/parfum-homme-hermes/terre-d-hermes-/67379-terre-d-hermes-eau-de-toilette-vaporisateur-30-ml-recharge-125-ml",
+      // Several perfumes.
+      "parfum-lt-piver/parfum-mixte-lt-piver/triple-etheree/172182-trio-historique-coffret-eau-de-cologne",
+      "parfum-maison-margiela/147570-replica-coffret-eau-de-toilette",
       // No house in the address.
       "148117-wild-mint-lavandin-eau-de-parfum",
       "parfum-homme/1-blanc-eau-de-parfum",

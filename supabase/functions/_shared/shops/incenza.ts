@@ -20,17 +20,20 @@ const word = (pattern: string) =>
   new RegExp(`(?<![a-z0-9])(?:${pattern})(?![a-z0-9])`, "g");
 
 const OTHER_THINGS = word(
-  "savons?|laits?|deodorant|gel|douche|gommage|huile|creme|baume|lotion|bougies?|diffuseur|maison|" +
-    "voiture|interieur|ambiance|solide|cheveux|corps|brume|lessive|talc|poudre-(?:de|pour|parfumee)|mains|bain|" +
-    "apres-rasage|roll-on|stylo|roller-pearl|parfum-de-toilette|linge|oreiller|textile|bijou|enfants?|d-echantillons|layering-kit|accessoire|trousse|vanity",
+  "savons?|laits?|deodorant|gel|douche|gommage|huile|creme|baume|lotion|bougies?|diffuseur|(?<!la-)maison|" +
+    "voiture|interieur|ambiance|solide|cheveux|(?<!a-)corps(?!-cuivre)|brume|lessive|talc|poudre-(?:de|pour|parfumee)|mains|bain|" +
+    "apres-rasage|roll-on|stylo|roller-pearl|parfum-de-toilette|linge|oreiller|textile|bijou|(?<!divin-)enfants?|d-echantillons|layering-kit|accessoire|trousse|vanity",
 );
 const SMALL_SET = word("miniatures?|decouverte|malette|\\d+-?x-?\\d+(?:-ml)?");
+// A bottle and its refill at one price, or several perfumes.
+const TOGETHER =
+  /\d-ml-recharge-\d+-ml|^(?:.*-)?trio-.*coffret|play-(?:duo|trio)|^replica-coffret/;
 const SET = word("coffret");
 const REFILL = word("recharge");
 // After the strength: the bottle, the year, the number of the address.
 const NOT_THE_NAME = word(
   "flacon-recharge|recharge|vaporisateur-de-sac|vaporisateur|format-(?:voyage|nomade)|rechargeable|vapo|" +
-    "de-voyage|(?:non-)?ressourcable(?:-voyage)?|exclu-web|(?:\\d{4}-)?noel(?:-\\d{4})?|edition-limitee|tres-grand-format|(?:\\d+-(?:et-)?)?\\d+-ml",
+    "de-voyage|(?:non-)?ressourcable(?:-voyage)?|exclu-web|(?:\\d{4}-)?noel(?:-\\d{4})?(?!-au-balcon)|edition-limitee|tres-grand-format|(?:\\d+-(?:et-)?)?\\d+-ml",
 );
 // What else a set holds, or its occasion, is told last: "Éclat" there is
 // still the perfume's name.
@@ -44,6 +47,14 @@ const STRENGTH =
 const SCENT =
   /^((?:dior|kenzo|mugler|prada|valentino)-.*?)-(?:notes-.*|(?:floral|floralea?|florale|fougere|gourmande|boisee)(?:-(?:ambre|ambree|boisee|musquee))*)$/;
 const WRITTEN: [RegExp, string][] = [
+  // The box holds Le Parfum; the bottle of this name says "intense" twice.
+  [
+    /^(jean-paul-gaultier-scandal-pour-homme)-(eau-de-parfum-intense)$/,
+    "$1-le-parfum-$2",
+  ],
+  [/^(dior-j-adore-eau-de-parfum)-pour-femme/, "$1"],
+  [/^(la-maison-de-la-vanille-.*)-la-maison-de-la-vanille$/, "$1"],
+  [/-(?:aa|vca)$/, ""],
   // Its eau de parfum, in a box of perfume.
   [/^(frederic-malle-portrait-of-a-lady)--?parfum/, "$1-eau-de-parfum"],
   [/-eaude-/, "-eau-de-"],
@@ -74,11 +85,12 @@ const HOUSES: Record<string, string> = {
  * parfum": the house, for whom, a line of its own and the name. */
 function nameOf(path: string): string | null {
   const folders = path.split("/");
-  const slug = folders.pop()!.replace(/^\d+-/, "");
+  const slug = folders.pop()!.replace(/^\d+-/, "").toLowerCase();
   const [, house] = folders[0]?.match(/^parfum-(.+)$/) ?? [];
   if (
     !house || /^(?:femme|homme|mixte|rare|enfant|pour-les-enfants)$/.test(house)
   ) return null;
+  if (TOGETHER.test(slug)) return null;
   const set = slug.search(SET) >= 0;
   let name = slug.replace(SET, "-");
   if (name.search(SMALL_SET) >= 0) return null;
@@ -125,7 +137,7 @@ async function readList(get: Get, start: number) {
   const xml = await get(SITEMAPS[start]);
   const products = [
     ...xml.matchAll(
-      /<loc><!\[CDATA\[(https:\/\/www\.incenza\.com\/parfums\/([a-z0-9/-]+)\.html)\]\]><\/loc>/g,
+      /<loc><!\[CDATA\[(https:\/\/www\.incenza\.com\/parfums\/([A-Za-z0-9/-]+)\.html)\]\]><\/loc>/g,
     ),
   ].flatMap(([, url, path]) => {
     const name = nameOf(path);
