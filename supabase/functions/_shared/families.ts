@@ -14,18 +14,18 @@ const CLEAR: [RegExp, string][] = [
   [word("aquat|acquat|marin"), "Salt & Mineral"],
   [word("moschus|muschiat|almisc"), "Skin Musk"],
   [word("pudr|cipriat|atalc"), "Powder Veil"],
-  [word("wurzig|speziat|especiad"), "Spice Route"],
+  [word("wurzig|speziat|especiad|temperad"), "Spice Route"],
   [word("holzig|legnos|amadeirad"), "Wood & Root"],
   [word("leder|cuoi|couro"), "Smoke & Leather"],
   [word("orient|ambra|ambar|amber"), "Amber & Resin"],
-  [word("gourmand|vanil|baunilh|doce(?![a-z])"), "Velvet Sweet"],
+  [word("gourm|vanil|baunilh|doce(?![a-z])"), "Velvet Sweet"],
   [word("oud(?![a-z])"), "Oud Court"],
 ];
 // None of Scento's, and said beside a clearer word more often than alone.
 const VAGUE: [RegExp, string][] = [
   [word("aromat|foug"), "Aromatic"],
   [word("frisch|fresc"), "Fresh"],
-  [word("chypre|chipre"), "Chypre"],
+  [word("chypre|chipre|cyprus"), "Chypre"],
 ];
 
 /** The first family it names; null when it names none we know. */

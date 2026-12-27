@@ -16,6 +16,7 @@ import { douglas } from "./shops/douglas.ts";
 import { druni } from "./shops/druni.ts";
 import { easycosmetic } from "./shops/easycosmetic.ts";
 import { tendance } from "./shops/tendance.ts";
+import { beautytheshop } from "./shops/beautytheshop.ts";
 import { liberty } from "./shops/liberty.ts";
 import { cheProfumo } from "./shops/che_profumo.ts";
 import { myOrigines } from "./shops/my_origines.ts";
@@ -128,6 +129,7 @@ const ADAPTERS: Record<ShopId, ShopAdapter> = {
   druni,
   easycosmetic,
   tendance,
+  beautytheshop,
   almacen,
 };
 // An Edge Function may run 150 s; a page with all its sizes takes up to 40 s.
