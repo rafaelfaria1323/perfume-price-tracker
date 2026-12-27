@@ -327,7 +327,16 @@ Deno.test("Tendance: a bottle with its refill, and a tester", () => {
       tendance.parsePage(one.replace("Vapo 50 ml", size), oneUrl).offers;
     return [offer.offerType, offer.sizeMl, offer.contents];
   };
-  assertEquals(sold("Vapo 30 ml + Recharge 125 ml"), [
+  // The page of H24: a bottle's address, and the size only in the page's data.
+  const duo = one.replace('"size": "Vapo 50 ml",', "").replace(
+    "</html>",
+    String
+      .raw`<script>{\"sku\":\"92W-17-235-36-H24 EDP DUO\",\"name\":\"H24\",` +
+      String
+        .raw`\"contenance\":\"Vapo 30 ml + Recharge 125 ml\"}</script></html>`,
+  );
+  const [offer] = tendance.parsePage(duo, oneUrl).offers;
+  assertEquals([offer.offerType, offer.sizeMl, offer.contents], [
     "gift_set",
     30,
     "Vapo 30 ml + Recharge 125 ml",

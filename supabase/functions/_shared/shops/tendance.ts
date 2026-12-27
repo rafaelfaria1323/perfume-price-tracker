@@ -83,7 +83,8 @@ const UNSAID: Record<string, string | null> = {
     "coffret-perfume-myslf-eau-de-parfum-yves-saint-laurent",
   "coffret-light-blue-pour-homme-dolce-gabbana":
     "coffret-light-blue-pour-homme-eau-de-toilette-dolce-gabbana",
-  // Parfums, by the shop's own numbers or titles.
+  // Parfums, by the shop's own numbers or titles; Boss Bottled Elixir by the
+  // other shops.
   "boss-bottled-elixir-eau-de-parfum-hugo-boss":
     "boss-bottled-elixir-parfum-hugo-boss",
   "explorer-extreme-eau-de-parfum-montblanc":
@@ -222,7 +223,8 @@ function parsePage(html: string, url: string): ParsedPage {
     const [offer] = listOf(size.offers);
     const sku = textOf(size.sku);
     if (!offer || !sku) return [];
-    const says = (set && boxOf(html, sku)) || textOf(size.size);
+    const says = (set && boxOf(html, sku)) || textOf(size.size) ||
+      boxOf(html, sku) || "";
     // Some pages of bottles sell one with its refill, at one price.
     const several = set || says.includes("+");
     const ml = says.match(/(?<![\d.,])(\d+) ?ml(?![a-z])/i)?.[1];
