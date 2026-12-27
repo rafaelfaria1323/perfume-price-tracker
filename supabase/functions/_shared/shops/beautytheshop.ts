@@ -45,21 +45,22 @@ const WRITTEN: [RegExp, string][] = [
   ],
   // Of one strength, said in more words.
   [/(eau-de-parfum)-concentree/, "$1"],
-  [/^(penhaligon-s-.*eau-de-parfum)-intense/, "$1"],
   // All its eaux de parfum are "Intense" elsewhere.
   [
     /^(simone-andreoli-.*?)(?:-intense)?-eau-de-parfum(?:-intense)?/,
     "$1-intense-eau-de-parfum",
   ],
   [/^(maison-margiela)-(?!replica-)/, "$1-replica-"],
-  // His and hers have one name; the pages say whose each is.
-  [/^(jean-paul-gaultier-scandal)-(?=le-parfum-)/, "$1-pour-homme-"],
+  // His and hers have one name: only the sizes known to be of one.
+  [/^(jean-paul-gaultier-scandal)-(?=le-parfum-.*-100ml)/, "$1-pour-homme-"],
   [
-    /^(jean-paul-gaultier-scandal-(?:absolu|elixir|intense)-(?!.*homme).*|carolina-herrera-ch-eau-de-toilette.*)/,
+    /^(jean-paul-gaultier-scandal-(?:absolu-(?!.*homme).*-50ml|(?:elixir|intense)-(?!.*homme).*-80ml)|carolina-herrera-ch-eau-de-toilette.*)/,
     "$1-para-mulher",
   ],
+  [/^goldfield-and-banks-australia-/, "goldfield-and-banks-"],
+  [/^perris-montecarlo-/, "perris-monte-carlo-"],
   [/^quelques-fleurs-/, "houbigant-quelques-fleurs-"],
-  [/^(roja-.*)-essence-de-parfum/, "$1-parfum"],
+  [/^(roja-.*)-essence-de-parfum/, "$1-eau-de-parfum"],
   [/^(?=love-in-white-|royal-water-|tabarome-)/, "creed-"],
   [/^(?=juniper-sling-)/, "penhaligon-s-"],
   [/^(kilian-her-majesty)-by-kilian/, "$1"],
@@ -124,6 +125,8 @@ function parsePage(html: string, url: string): ParsedPage {
   const ml = name.match(/(?<![\d.,x])(\d+) ?ml(?![a-z])/i)?.[1];
   const set = SET.test(slugOf(name));
   if (!offer || (!ml && !set)) throw new PageNotUnderstood("no size or price");
+  const sku = String(product.sku ?? "");
+  if (!sku) throw new PageNotUnderstood("no number");
   const house = textOf(listOf(product.brand)[0]?.name);
   const family = familyOf(
     listOf(product.additionalProperty)
@@ -133,7 +136,7 @@ function parsePage(html: string, url: string): ParsedPage {
   return {
     brand: HOUSES.find(([theirs]) => theirs.test(slugOf(house)))?.[1] ?? house,
     offers: [{
-      sku: String(product.sku ?? ""),
+      sku,
       gtin: gtinOf(product.gtin13),
       sizeMl: Number(ml) || null,
       offerType: set ? "gift_set" : offerTypeOf(name),

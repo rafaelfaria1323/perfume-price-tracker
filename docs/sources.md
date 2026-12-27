@@ -633,8 +633,9 @@ with Portuguese pages under `/pt/`.
 - **Prices**, stock and barcodes are in the page's structured data. What a gift set
   holds is its description, one thing a line.
 - **For whom**: only when the name says it, for the shop files under "women" what is
-  for everybody. Jean Paul Gaultier's Scandals and Carolina Herrera's "CH", his and
-  hers under one name, follow their pages (four read).
+  for everybody. Jean Paul Gaultier's Scandals and Carolina Herrera's "CH" have one
+  name for his and hers: the sizes it sells today are marked by hand, from its pages
+  and the other shops. Another size of a Scandal is marked as nobody's.
 - **Left out**: samples, bottles under 10 ml, sets of small ones, hair perfumes,
   candles, and what has no strength in its address. It has no testers.
 - **Scent family**: the first "Perfil Olfativo" that we know.

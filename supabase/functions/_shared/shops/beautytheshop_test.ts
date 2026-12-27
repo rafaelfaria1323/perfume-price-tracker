@@ -146,7 +146,24 @@ Deno.test("Beauty The Shop: names as the other shops write them", async () => {
       ],
       [
         "roja-elixir-pour-femme-essence-de-parfum-spray-100ml-10",
+        "Roja Elixir pour Femme | eau de parfum w bottle",
+      ],
+      [
+        "roja-elixir-pour-femme-parfum-spray-50ml-10",
         "Roja Elixir pour Femme | parfum w bottle",
+      ],
+      [
+        "penhaligon-s-changing-constance-eau-de-parfum-intense-spray-75ml-17",
+        "Penhaligon S Changing Constance Intense | eau de parfum  bottle",
+      ],
+      // A size not seen yet may be the other's.
+      [
+        "jean-paul-gaultier-scandal-le-parfum-eau-de-parfum-intense-spray-80ml-12",
+        "Jean Paul Gaultier Scandal le Parfum Intense | eau de parfum  bottle",
+      ],
+      [
+        "jean-paul-gaultier-scandal-intense-eau-de-parfum-spray-100ml-12",
+        "Jean Paul Gaultier Scandal Intense | eau de parfum  bottle",
       ],
       [
         "love-in-white-eau-de-perfume-spray-75ml-10",
@@ -256,6 +273,7 @@ Deno.test("Beauty The Shop: refuses what it does not understand", () => {
       [one.replace('"EUR"', '"USD"'), oneUrl],
       [one.replace("Spray 30ml", "Spray"), oneUrl],
       [one.replace('"86.44"', '"0"'), oneUrl],
+      [one.replace('"sku": 358521', '"sku": null'), oneUrl],
     ]
   ) {
     assertThrows(() => beautytheshop.parsePage(html, url), PageNotUnderstood);
