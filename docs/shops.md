@@ -58,12 +58,18 @@ Delivery is to mainland Portugal: the cost, then the order it is free from.
    decision: German, some 6,800 perfumes, refills and gift sets, no testers.
 15. **Tendance Parfums** is in use since 2026-12-26 (`sources.md`), by the same
    decision: French, some 1,550 perfumes and gift sets, no testers.
-16. **For later**: Worten's sitemap opens, but its products are of every kind.
+16. **Beauty The Shop** is in use since 2026-12-27 (`sources.md`), by the same
+    decision: Spanish, some 1,450 perfumes, mostly niche, no testers.
+17. **El Roble Perfumado**, looked at again on 2026-12-27: **not built, Rafael
+    decides**. Its front page links one file with its whole stock and prices, some
+    890 lines, mostly testers. But its terms are an unfilled template, so nobody
+    says who sells ("Who sells").
+18. **For later**: Worten's sitemap opens, but its products are of every kind.
    **Coloniastock** is left for later (Rafael, 2026-12-26): it
    sends to Portugal for some 6 € (Rafael), but of its 60 testers in stock only
    some 14 are perfumes the app knows; most are old drugstore colognes.
    **Profumi Tester Online** delivers only in Italy (Rafael, 2026-12-26): out.
-17. The others need more. Before that decision: Makeup, MyPerfumeShop and El Roble forbid
+19. The others need more. Before that decision: Makeup, MyPerfumeShop and El Roble forbid
    copying; Worten and JD want permission; most of the others' terms are not
    read yet. Notino and Worten have affiliate programmes, but whether those
    give a price list is known only after joining.
@@ -79,7 +85,7 @@ Delivery is to mainland Portugal: the cost, then the order it is free from.
 | **Liberty Niche Boutique** | Portugal | Few: 1 unboxed bottle for sale (read, 2026-12-26) | 8.45 €, free from 250 € (read on its product pages, 2026-12-26); 1 to 2 working days in stock, about 15 for its many pre-orders (read) | Its terms say nothing about it; robots.txt says product pages may be read (read) | **In use** (`sources.md`) |
 | MyPerfumeShop | Australia; ships from Sydney, Auckland or Dubai (read) | Many, 75 pages (read) | Delivers (read), but Portugal's cost is not listed (Cyprus: 35 €, free from 175 €); duty and VAT on arrival (read) | Forbidden without written permission (read) | Not worth it: from outside the EU |
 | Perfumerías JD | Spain | About 5 pages, "sin caja", many also without a cap (read) | Does not deliver (Rafael) | "Access does not authorise use" of the site's elements (read) | None |
-| El Roble Perfumado | Spain | Almost only testers (read) | 11 €, free from 160 €; smallest order 110 € (read) | Forbidden without authorisation (read) | Not worth it: the smallest order |
+| El Roble Perfumado | Spain | Almost only testers (read) | 11 €, free from 160 €; smallest order 110 € (read) | Forbidden without authorisation (read) | One file has its whole stock, opened bottles too ("90% CONTENIDO") (read, 2026-12-27). Rafael decides: who sells is not known, and the smallest order is high |
 | Perfumerías Chic | Spain | Yes, designer and niche (search) | ? | Not read; it says our address is on its blocked list (403) | Ask by email; do not try again |
 | Tabaccheria della Porta | San Marino | Yes, the classics: One Million, Boss Bottled, Le Male, Light Blue (read) | 16 €; free from 3 products, not said if abroad too (read) | Terms not read. robots.txt blocks a list of named programs, Claude's among them; its general rule is switched off (read) | **Rafael reads its terms first**, then ask |
 | Outlet del Profumo | San Marino (read) | Yes, a section of its own (read) | Does not deliver (Rafael) | Not read | None |
@@ -96,7 +102,7 @@ Delivery is to mainland Portugal: the cost, then the order it is free from.
 | Sobelia, `www.sobelia.com` | ? The company is an LLC, sent by USPS, TNT or DHL (read, 2026-12-26) | Yes (read, 2026-12-26) | ? | Forbidden without written consent (read, 2026-12-26) | Not worth it |
 | **Franyu**, `franyu.es` | Spain (Plasencia) | Mostly testers and unboxed bottles, among 450+ products; some boxed ones and cosmetics too. Manifesto 90 ml at 109.90 €, with the batch codes and dates of its bottles (read). 4 of 5, only 3 reviews (users, Trustpilot) | **Does not deliver to Portugal (Rafael, 2026-12-26)** | Reproduction and commercial use need permission "when legally necessary"; robots.txt says product pages may be read (read) | None |
 | **Almacén de Perfumes Outlet**, `www.almacendeperfumesoutlet.com` | Spain | 592 products of 1,053 carry the asterisk that marks a tester in their name, 588 of them with a size in ml: Dior, Hugo Boss, Rabanne, Kenzo, Guerlain, Hermès, such as Phantom Parfum 100 ml at 66.42 € and J'adore Infinissime 100 ml at 85.50 €. "New and full, in a plain box or none, some without a cap" (read, 2026-12-26). A user complains that PayPal is refused (users, Trustpilot) | **16 €, and still 16 € with 150 € in the basket (Rafael, 2026-12-26)**. Mainland Spain 6 € (read) | They say nothing about copying or programs (Rafael, 2026-12-26). They open in a window that answers our program "access denied", so do not try again; robots.txt allows all (read, 2026-12-26) | **Switched off** (`sources.md`). One page, `/print/`, lists every product with its price: one request. It has no links, barcodes or stock, and shortens house names ("P R", "C K", "H B") (read, 2026-12-26). Its "Zona Outlet" prices are for two bottles (read) |
-| Coloniastock, `coloniastock.com` | Spain | 70, mostly older and cheaper names: Cabotine 100 ml at 16 € (read). 4.7 of 5, some 35 reviews (users, Trustpilot) | Some 6 € (Rafael, 2026-12-26); free from 25 € in mainland Spain only (read) | Forbidden without authorisation (read) | For later ("The short answer", 16) |
+| Coloniastock, `coloniastock.com` | Spain | 70, mostly older and cheaper names: Cabotine 100 ml at 16 € (read). 4.7 of 5, some 35 reviews (users, Trustpilot) | Some 6 € (Rafael, 2026-12-26); free from 25 € in mainland Spain only (read) | Forbidden without authorisation (read) | For later ("The short answer", 18) |
 | Europarfemy, `europarfemy.cz` | Czechia | A section of its own (read) | Czechia and Slovakia only (read) | A word search of its terms found nothing (read) | None |
 | 1perfumery, `1perfumery.co.uk` | United Kingdom, sends from Poland (search) | A section for men and one for women (search) | **Does not deliver to Portugal (Rafael, 2026-12-26)**; its pages said all the EU (search) | Not read: the connection was cut | None |
 | Profumino, `profumino.it` | Italy, sent from Slovenia (users) | Yes (users) | ? | ? | Leave out: on Parfumo, about its closed German site, three were satisfied and two not, one calling the tester diluted (users, 2018 and 2019); Trustpilot has a similar complaint (users) |
@@ -190,7 +196,7 @@ were seen, unless it says so.
 | El Corte Inglés | Spain, Portuguese site | ? | Not read; it refuses programs, even for robots.txt (403, 2026-12-26) | None; do not try again |
 | **Perfume's Club** | Spain, Portuguese site | 3.95 to 4.95 € on the pages looked at (read) | Forbidden (`sources.md`) | **In use** (`sources.md`) |
 | **Douglas** | Germany, Portuguese site | Free from 35 €; the cost below that ? (read) | Forbidden (`sources.md`) | **In use** (`sources.md`) |
-| Beauty The Shop | Spain, Portuguese site | ? | Terms not read; robots.txt blocks AI training programs, not ordinary readers (read) | Read its terms |
+| Beauty The Shop | Spain, Portuguese site | 4.90 €, free from 199 €; not to Madeira or the Azores (read) | Forbidden without authorisation (read) | **In use** (`sources.md`) |
 | Perfumes París | Spain | 4.99 to 6 €, free from 89 € (search) | ? | To check |
 | Don Perfume | Spain | 4.95 €, free from 35 € (search) | ? | To check |
 | Perfumerias.com | Spain | 4.95 €, free from 69 € (search) | ? | Bad reviews: 2.5 of 5 (search) |
@@ -247,7 +253,8 @@ were not searched this time; the tables above have buyers' opinions of some.
 | ParfumGroup | 4.6 of 5, some 43,000 reviews (Trustpilot); 4,239 more on Trusted Shops | Good |
 | easyCosmetic | 4.8 of 5 (Trusted Shops, number not shown); 4.5, 239 reviews of its Belgian site (Trustpilot); one buyer doubts a perfume | Good, with one complaint |
 | Parfumdreams | 4.5 of 5, 49,310 reviews (erfahrungen.com); 3.5 to 4 on Trustpilot, by country; late or lost parcels | Good, but deliveries can fail |
-| Beauty The Shop | 4.3 of 5, 4,119 reviews (Trustpilot) | Good |
+| Beauty The Shop | 4.3 of 5, 4,119 reviews (Trustpilot); some complaints of broken or wrong bottles, slow refunds, and one of a fake. Buyin Exclusive, S.L., Albolote, Granada (its own page) | Good, with complaints |
+| El Roble Perfumado | Its terms name the company "NOMBRE_TIENDA", tax number A-12345678; it asks for PayPal between friends, which does not protect the buyer (read, 2026-12-27). Buyers of 2015 to 2017 mostly good, a few of a tampered or weak bottle (users, search) | **Not known who sells** |
 | Newscent | 4.5 of 5, 350 reviews (Trustpilot); does not answer bad ones | Good |
 | Incenza | 4.2 of 5, 689 reviews (Trustpilot); 4.68, 585 (iGraal); complaints of its service | Good, with complaints |
 | Parfumdo | 4.61 of 5, 66 reviews (iGraal); one report of a fake (ScamDoc), which also warns of copies of its site | Probably fine; only `parfumdo.com` |
@@ -287,8 +294,8 @@ San Marino shares the EU's customs but not its VAT (search). Ask its shops
    reviews ("Who sells"). Write to the Tabaccheria della Porta too, once Rafael
    has read its terms and something is known of its buyers.
 8. **Newscent**, **Arabic Parfums**, **Perfume's Club**, **Douglas**, **Druni**,
-   **easyCosmetic** and **Tendance Parfums**: done. Then the shops of "The short
-   answer", 16.
+   **easyCosmetic**, **Tendance Parfums** and **Beauty The Shop**: done. Then the shops of "The short
+   answer", 17 and 18.
 9. **Scentamor's Impressum**: done. Rafael read it (2026-12-26): nothing about
    copying, so the shop stays.
 10. **Affiliate networks, only if Rafael decides so**: `sources.md` leaves feeds

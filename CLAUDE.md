@@ -50,7 +50,8 @@ by pg_cron (`docs/hosting.md`, 5); `catalogue.yml` reads the lists by hand.
   `www.parfumdreams.pt` (Rafael, 2026-12-26), `www.newscent.pt` and
   `arabicparfums.com` (Rafael, 2026-12-26, although their terms forbid copying:
   `docs/sources.md`), `www.perfumesclub.pt`, `www.douglas.pt`, `www.druni.pt`,
-  `www.easycosmetic.de` and `www.tendance-parfums.com` (the same), and
+  `www.easycosmetic.de`, `www.tendance-parfums.com` and
+  `www.beautytheshop.com` (the same), and
   `www.scento.com`. Not `www.almacendeperfumesoutlet.com`: its reader is there,
   but switched off
   (Rafael, 2026-12-26; `docs/sources.md`).

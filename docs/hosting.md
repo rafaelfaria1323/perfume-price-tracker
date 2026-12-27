@@ -42,8 +42,8 @@ Never paste these in a chat, an issue or a file: the repository may be public.
    Scentamor under 1 (7 pages), ParfumGroup about 2 (13 pages),
    Parfumdreams about 15 (113 pages), Newscent about 1 (5 pages), Arabic
    Parfums about 3 (fewer than 20 pages), Perfume's Club about 30 (some
-   225 pages), Douglas about 3 (some 23 pages), Druni, easyCosmetic
-   and Tendance Parfums seconds (one page each), politely.
+   225 pages), Douglas about 3 (some 23 pages), Druni, easyCosmetic,
+   Tendance Parfums and Beauty The Shop seconds (one page each), politely.
    It is done when each answers `"next":null`.
 
 ## 4. Cloudflare Pages (stage 2)
@@ -90,6 +90,7 @@ including the key pair for notifications, which it makes once.
 | Fridays, 02:00 | Tendance Parfums' list |
 | Fridays, 03:00 | Che Profumo's list |
 | Fridays, 04:00 | Arabic Parfums' list |
+| Saturdays, 02:00 | Beauty The Shop's list |
 | Saturdays, 03:00 | My Origines' lists |
 | Sundays, 03:00 | Scentamor's list |
 | Sundays, 04:00 | ParfumGroup's list |

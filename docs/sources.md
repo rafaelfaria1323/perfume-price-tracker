@@ -64,6 +64,7 @@ shops on 2026-12-26; the pages themselves were not read:
 | Druni | A large Spanish chain; Portal da Queixa calls it "reasonable": it answers 93 % of the complaints and solves 62 %: articles missing or wrong, late orders, slow refunds, little help in Portuguese. No Trustpilot number found | Known and large, but online orders have complaints |
 | easyCosmetic | 4.8 of 5 (Trusted Shops, number not shown); 4.5, 239 reviews of its Belgian site (Trustpilot); one buyer doubts a perfume. Beauty Perfectionists Ltd., London, with a postal address in Berlin (its own page) | Good, with one complaint |
 | Tendance Parfums | 3.9 of 5, 319 reviews (Trustpilot); a parcel lost | Probably fine |
+| Beauty The Shop | 4.3 of 5, 4,119 reviews (Trustpilot); some complaints of broken or wrong bottles, slow refunds, and one of a fake | Good, with complaints |
 | Almacén de Perfumes Outlet | 3.9 of 5, 6 reviews (Trustpilot); claims of fraud on ScamDoc, some perhaps about another shop | **Doubtful: switched off** |
 
 ## 2026-12-25: first check of five shops
@@ -611,3 +612,30 @@ most of its shops say, each counted once.
 - **For whom** is on neither the page's data nor most addresses.
 - **Delivery**: to a pickup point 7 €, 3.90 € from 60 €; home 15.90 €, 9.90 € from
   60 €.
+
+## Beauty The Shop (normal bottles, refills and gift sets), read on 2026-12-27
+
+`www.beautytheshop.com`, a Spanish shop (Buyin Exclusive, S.L., Albolote, Granada)
+with Portuguese pages under `/pt/`.
+
+- **Its terms** forbid copying without permission. Read by Rafael's decision of
+  2026-12-26, for personal use, not with the shop's permission; no photo is read.
+- **robots.txt** opens the products and the sitemap to programs in general, closes
+  the basket, the account and the search, and refuses a list of named programs,
+  those that train AI among them. Ours is none of them.
+- **List**: the Portuguese sitemap has every product, some 5,500, in one request.
+  An address is the house, the name, the strength and the size
+  ("memo-paris-marfa-eau-de-parfum-spray-75ml-10"; the last number tells nothing).
+  Some 1,830 are perfumes, 1,450 different ones, 860 of which the app knew. Each
+  size has its own address.
+- **Names**: some houses are written as the other shops write them (Memo Paris,
+  Ramon Monegal, Tauer Perfumes), and "limited edition 2026" is taken off.
+- **Prices**, stock and barcodes are in the page's structured data. What a gift set
+  holds is its description, one thing a line.
+- **For whom**: only when the name says it, for the shop files under "women" what is
+  for everybody. Jean Paul Gaultier's Scandals and Carolina Herrera's "CH", his and
+  hers under one name, follow their pages (four read).
+- **Left out**: samples, bottles under 10 ml, sets of small ones, hair perfumes,
+  candles, and what has no strength in its address. It has no testers.
+- **Scent family**: the first "Perfil Olfativo" that we know.
+- **Delivery**: 4.90 €, free from 199 €, not to Madeira or the Azores.
