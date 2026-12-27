@@ -48,10 +48,15 @@ begin
   assert (select offer_type from public.shop_products where perfume_id = 913) = 'gift_set';
 end $$;
 
--- A new address finds its perfume by the same rules.
+-- A new address finds its perfume by the same rules. (The migration above put
+-- back its own save_catalogue(): a later one that changes it tests its own.)
+insert into public.perfumes (id, name, concentration, match_key, gender) overriding system value values
+  (920, 'Versace Eros', 'eau de parfum', 'eros versace', 'm'),
+  (921, 'Versace Eros pour Femme', 'eau de parfum', 'eros versace|w', 'w');
 select public.save_catalogue('druni', '[
   {"url": "https://x/1", "title": "Davidoff Cool Water Men", "match_key": "cool davidoff water|m", "gender": "m", "concentration": "eau de toilette", "offer_type": "bottle"},
   {"url": "https://x/2", "title": "Bond No 9 The Scent of Peace", "match_key": "9 bond no peace scent the", "gender": "m", "concentration": "eau de parfum", "offer_type": "bottle"},
+  {"url": "https://x/4", "title": "Versace Eros", "match_key": "eros versace", "gender": "", "concentration": "eau de parfum", "offer_type": "bottle"},
   {"url": "https://x/3", "title": "Montale Paris So Amber For Men", "match_key": "amber montale paris so|m", "gender": "m", "concentration": "eau de parfum", "offer_type": "bottle"}]');
 do $$
 begin
@@ -59,4 +64,6 @@ begin
   assert (select perfume_id from public.shop_products where url = 'https://x/2') = 910,
     'the one for him, not the one for nobody in particular';
   assert (select perfume_id from public.shop_products where url = 'https://x/3') <> 911, 'may be another';
+  assert (select perfume_id from public.shop_products where url = 'https://x/4') not in (920, 921),
+    'his or hers, nobody says';
 end $$;

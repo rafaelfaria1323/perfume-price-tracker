@@ -208,6 +208,9 @@ export function parseName(written: string): ParsedName | null {
   return { title, matchKey, gender, concentration, offerType };
 }
 
+const HOUSES_OF_THREE =
+  /^(jean-paul-gaultier|yves-saint-laurent|van-cleef-arpels|comme-des-garcons|jean-louis-scherrer|agatha-ruiz)-/;
+
 /** What tells a perfume from the others, and whom it is for. "|m" and "|w" end
  * the key of a name that says it: save_catalogue() then joins it only with one
  * its shop files under the same. The names saved before had the same rules in
@@ -233,7 +236,11 @@ function keyOf(
     return { matchKey: wordsOf(name).join(" "), gender: filed };
   }
   const rest = wordsOf(name.replace(him ? SAYS_HIM : SAYS_HER, ""));
-  const enough = HOUSES_OF_ONE_WORD.has(name.split("-")[0]) ? 2 : 3;
+  const enough = HOUSES_OF_ONE_WORD.has(name.split("-")[0])
+    ? 2
+    : HOUSES_OF_THREE.test(name)
+    ? 4
+    : 3;
   if (rest.length >= enough) {
     return { matchKey: `${rest.join(" ")}|${says}`, gender: says };
   }

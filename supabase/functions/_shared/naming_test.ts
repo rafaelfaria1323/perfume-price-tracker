@@ -382,6 +382,7 @@ Deno.test("a short name keeps its words for him and for her", () => {
       ["Versace Man", "Versace pour Homme"],
       ["Bvlgari Man", "Bvlgari pour Homme"],
       ["Hugo Boss Hugo Woman", "Hugo Boss Femme"],
+      ["Yves Saint Laurent Men", "Yves Saint Laurent pour Homme"],
       ["Karl Lagerfeld For Her", "Karl Lagerfeld pour Femme"],
       ["Narciso Rodriguez For Her", "Narciso Rodriguez Narciso"],
       ["Burberry Her", "Burberry Women"],

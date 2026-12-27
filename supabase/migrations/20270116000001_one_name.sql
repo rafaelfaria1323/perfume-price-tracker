@@ -32,7 +32,8 @@ begin
         and (p.match_key = item.match_key
             and (p.gender in ('', item.gender) or item.gender = '' and not exists (
               select from public.perfumes other
-              where other.match_key = p.match_key and other.concentration = p.concentration
+              where other.match_key in (p.match_key, p.match_key || '|m', p.match_key || '|w')
+                and other.concentration = p.concentration
                 and other.gender <> p.gender))
           or p.match_key in (item.plain_key, item.plain_key || '|' || item.gender)
             and p.gender = item.gender and item.gender <> '')
@@ -94,7 +95,9 @@ begin
   rest := pg_temp.words_of(regexp_replace(name, case says when 'm' then him else her end, ''));
   if cardinality(rest) >= (case when split_part(name, '-', 1) = any (string_to_array(
       'armaf armani azzaro boucheron burberry cerruti dsquared2 givenchy gucci guess kenzo lacoste '
-      || 'lanvin lattafa montblanc prada rabanne valentino versace', ' ')) then 2 else 3 end) then
+      || 'lanvin lattafa montblanc prada rabanne valentino versace', ' ')) then 2
+      when name ~ '^(jean-paul-gaultier|yves-saint-laurent|van-cleef-arpels|comme-des-garcons|jean-louis-scherrer|agatha-ruiz)-' then 4
+      else 3 end) then
     key := array_to_string(rest, ' ') || '|' || says;
   else
     name := regexp_replace(name, '-(?:for-)?(wo)?m[ae]n$', '-\1men');
@@ -147,7 +150,7 @@ select pg_temp.join_all($$
 select pg_temp.join_all($$
   select a.id, b.id from named a join named b using (key, concentration)
   where a.gender <> '' and b.gender = '' and not exists (select from named c
-    where c.key = a.key and c.concentration = a.concentration and c.gender not in ('', a.gender))$$);
+    where c.plain = a.plain and c.concentration = a.concentration and c.gender not in ('', a.gender))$$);
 select pg_temp.join_all($$
   select a.id, b.id from named a join named b using (plain, concentration, gender)
   where a.key = a.plain and b.key <> b.plain and a.gender <> ''$$);
