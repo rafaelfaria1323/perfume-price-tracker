@@ -22,7 +22,12 @@ const has = (slug: string, pattern: RegExp) => slug.search(pattern) >= 0;
 
 const TESTER = word("testers?|sem-caixa|sin-caja");
 const GIFT_SET = word(
-  "coffrets?|estojos?(-de-(presente|oferta))?|cofres?|conjuntos?|estuches?|gift-sets?",
+  "coffrets?|estojos?(-de-(presente|oferta))?|cofres?|conjuntos?|estuches?|gift-sets?|" +
+    "caixa-de-(oferta|brinde)|set-de-regalo",
+);
+// What the set is for, left once the word for a set is gone.
+const SET_WORDS = word(
+  "((em|de|para)-)*(oferta|presente|regalo)(-de-(ferias|primavera))?|de-natal|(para-)?(o-)?dia-do-pai",
 );
 const REFILL = word("recargas?|ricariche|ricarica|refil|refills?|reffils?");
 
@@ -65,7 +70,7 @@ const FOR_HIM = word("para-ele|homem|homens|hombre|masculino");
 const FOR_HER = word("para-ela|mulher|mulheres|mujer|feminino");
 const GENDER_AND_FORMAT = word(
   "para-(ele|ela)|para|homem|homens|mulher|mulheres|hombre|mujer|masculino|feminino|perfume|" +
-    "unisex|unisexo|unissexo|\\d+-?ml|vap|spray|vaporizador|recarregave(l|is)|refillable",
+    "unisex|unisexo|unissexo?|\\d+-?ml|vap|spray|vaporizador|recarregave(l|is)|refillable",
 );
 // One brand or name, several spellings; search_perfumes() knows them too.
 const SPELLINGS: [RegExp, string][] = [
@@ -83,9 +88,27 @@ const SPELLINGS: [RegExp, string][] = [
   [word("secrets-de-tita"), "secretsdetita"],
   [word("bulgari"), "bvlgari"],
   [word("thierry-mugler"), "mugler"],
+  [word("mont-blanc"), "montblanc"],
+  [word("kilian-paris"), "kilian"],
+  // Druni's sets.
+  [word("hermes-terre(?!-d-?hermes)"), "hermes-terre-dhermes"],
   [word("yves-saint-laurent-ysl|yves-st-laurent(-ysl)?"), "yves-saint-laurent"],
 ];
-const FILLER = new Set(["de", "da", "do", "di", "and", "e"]);
+// "the" is not one: The Icon, for him, is not Icon, for her.
+const FILLER = new Set(
+  "de da do di du la le les of and e parfums".split(" "),
+);
+// "For Men", "pour Homme" and a "Man" at the end say one thing, except where
+// little else is left: Versace Man is not Versace pour Homme. So the house and
+// two words more are needed, or one after these houses.
+const SAYS_HIM =
+  /-(?:(?:for|pour)-(?:men|man|him|homme)(?![a-z0-9])|(?:homme|men|man|uomo)$)/;
+const SAYS_HER =
+  /-(?:(?:for|pour)-(?:women|woman|her|femme)(?![a-z0-9])|(?:femme|women|woman|donna)$)/;
+const HOUSES_OF_ONE_WORD = new Set(
+  ("armaf armani azzaro boucheron burberry cerruti dsquared2 givenchy gucci guess kenzo lacoste " +
+    "lanvin lattafa montblanc prada rabanne valentino versace").split(" "),
+);
 const LOWER_IN_TITLES = new Set([
   "de",
   "da",
@@ -157,10 +180,13 @@ export function parseName(written: string): ParsedName | null {
   }
 
   const [him, her] = [has(slug, FOR_HIM), has(slug, FOR_HER)];
-  const gender: Gender = him === her ? "" : him ? "m" : "w";
-  for (const pattern of [TESTER, GIFT_SET, REFILL, GENDER_AND_FORMAT]) {
+  const filed: Gender = him === her ? "" : him ? "m" : "w";
+  for (const pattern of [TESTER, GIFT_SET, REFILL]) {
     slug = slug.replace(pattern, "-");
   }
+  slug = slugOf(slug);
+  if (offerType === "gift_set") slug = slugOf(slug.replace(SET_WORDS, "-"));
+  slug = slug.replace(GENDER_AND_FORMAT, "-");
   for (const [pattern, brand] of SPELLINGS) slug = slug.replace(pattern, brand);
   // "l-interdit" and "j-adore" are written "linterdit" and "jadore" elsewhere;
   // the extrait of "Mangomina D" is no such word.
@@ -172,14 +198,55 @@ export function parseName(written: string): ParsedName | null {
   const words = withoutRepeatedBrand(slug.split("-").filter(Boolean)).join("-")
     .replace(HOUSE_THEN_ITS_LAST_WORD, "$1").replace(SAID_TWICE, "$1")
     .split("-").filter(Boolean);
-  const key = [...new Set(words)].filter((w) => !FILLER.has(w)).sort();
-  if (key.length === 0) return null;
+  const { matchKey, gender } = keyOf(words.join("-"), filed);
+  if (!matchKey) return null;
   const title = words
     .map((w, i) =>
       i > 0 && LOWER_IN_TITLES.has(w) ? w : w[0].toUpperCase() + w.slice(1)
     )
     .join(" ");
-  return { title, matchKey: key.join(" "), gender, concentration, offerType };
+  return { title, matchKey, gender, concentration, offerType };
+}
+
+const HOUSES_OF_THREE =
+  /^(jean-paul-gaultier|yves-saint-laurent|van-cleef-arpels|comme-des-garcons|jean-louis-scherrer|agatha-ruiz)-/;
+
+/** What tells a perfume from the others, and whom it is for. "|m" and "|w" end
+ * the key of a name that says it: save_catalogue() then joins it only with one
+ * its shop files under the same. The names saved before had the same rules in
+ * the migration 20270116000001_one_name.sql. */
+function keyOf(
+  name: string,
+  filed: Gender,
+): { matchKey: string; gender: Gender } {
+  const wordsOf = (slug: string) =>
+    [
+      ...new Set(
+        // "Ralph's" is written "ralph-s" too, and "La La" and
+        // "Le Parfum" are names.
+        slug.replace(/(?<=[a-z]{2})-([st])(?![a-z0-9])/g, "$1")
+          .replace(/(?<![a-z0-9])(la-la|le-parfum)(?![a-z0-9])/g, "$1=")
+          .split(/-(?!la=|parfum=)/),
+      ),
+    ].filter((w) => w && !FILLER.has(w)).sort();
+
+  const [him, her] = [SAYS_HIM.test(name), SAYS_HER.test(name)];
+  const says: Gender = him === her ? "" : him ? "m" : "w";
+  if (!says || (filed && filed !== says)) {
+    return { matchKey: wordsOf(name).join(" "), gender: filed };
+  }
+  const rest = wordsOf(name.replace(him ? SAYS_HIM : SAYS_HER, ""));
+  const enough = HOUSES_OF_ONE_WORD.has(name.split("-")[0])
+    ? 2
+    : HOUSES_OF_THREE.test(name)
+    ? 4
+    : 3;
+  if (rest.length >= enough) {
+    return { matchKey: `${rest.join(" ")}|${says}`, gender: says };
+  }
+  const short = name.replace(/-(?:for-)?(wo)?m[ae]n$/, "-$1men")
+    .replace(/-pour-(homme|femme)$/, "-$1");
+  return { matchKey: wordsOf(short).join(" "), gender: says };
 }
 
 /** Text without accents, capitals, spaces or punctuation, to compare names. */

@@ -336,7 +336,7 @@ Deno.test("Acque Profumeria: its names", () => {
     [
       'Moschino "Uomo?" Eau de Toilette Unisex – Profumo Legnoso 75ml 125ml',
       "Moschino",
-      ["Moschino Uomo", "eau de toilette", ""],
+      ["Moschino Uomo", "eau de toilette", "m"],
     ],
     [
       "Azzaro Pour Homme Eau de Toilette per uomo",
@@ -390,7 +390,7 @@ Deno.test("Acque Profumeria: its names", () => {
     [
       "Christian Dior Dior Homme Eau de Toilette 100ml",
       "Dior",
-      ["Dior Homme", "eau de toilette", ""],
+      ["Dior Homme", "eau de toilette", "m"],
     ],
     [
       "Mont Blanc Legend Eau de Toilette 100 ml",
@@ -415,7 +415,7 @@ Deno.test("Acque Profumeria: its names", () => {
     [
       "Gucci Guilty Elixir de Parfum Pour Femme 60 ml",
       "GUCCI",
-      ["Gucci Guilty Elixir pour Femme", "parfum", ""],
+      ["Gucci Guilty Elixir pour Femme", "parfum", "w"],
     ],
     // Its house is the shop's own word, or missing from the title.
     [
@@ -426,7 +426,7 @@ Deno.test("Acque Profumeria: its names", () => {
     [
       "Cipria Pour Femme Eau de Toilette 100ml",
       "Levco Group",
-      ["Levco Group Cipria pour Femme", "eau de toilette", ""],
+      ["Levco Group Cipria pour Femme", "eau de toilette", "w"],
     ],
   ];
   for (const [title, vendor, expected] of cases) {

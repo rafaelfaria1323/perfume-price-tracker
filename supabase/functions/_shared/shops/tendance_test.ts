@@ -84,7 +84,7 @@ Deno.test("Tendance: names, with the house in front", async () => {
       ],
       [
         "the-scent-le-parfum-for-her-hugo-boss",
-        "Hugo Boss The Scent For Her | parfum  bottle",
+        "Hugo Boss The Scent For Her | parfum w bottle",
       ],
       [
         "the-scent-him-parfum-hugo-boss",
@@ -92,15 +92,15 @@ Deno.test("Tendance: names, with the house in front", async () => {
       ],
       [
         "the-scent-her-magnetic-eau-de-parfum-hugo-boss",
-        "Hugo Boss The Scent For Her Magnetic | eau de parfum  bottle",
+        "Hugo Boss The Scent For Her Magnetic | eau de parfum w bottle",
       ],
       [
         "guilty-femme-eau-de-toilette-gucci",
-        "Gucci Guilty pour Femme | eau de toilette  bottle",
+        "Gucci Guilty pour Femme | eau de toilette w bottle",
       ],
       [
         "guilty-pour-homme-parfum-gucci",
-        "Gucci Guilty pour Homme | parfum  bottle",
+        "Gucci Guilty pour Homme | parfum m bottle",
       ],
       [
         "aura-mugler-eau-de-parfum-mugler",
@@ -134,7 +134,7 @@ Deno.test("Tendance: names, with the house in front", async () => {
       ],
       [
         "the-scent-her-elixir-eau-de-parfum-hugo-boss",
-        "Hugo Boss The Scent For Her Elixir | parfum  bottle",
+        "Hugo Boss The Scent For Her Elixir | parfum w bottle",
       ],
       [
         "h24-eau-de-toilette-e-a-sua-recarga-hermes",
@@ -202,7 +202,7 @@ Deno.test("Tendance: perfumes of the same name stay apart", async () => {
       "Yves Saint Laurent Y | eau de toilette m bottle",
       "Yves Saint Laurent Y | eau de toilette w bottle",
       "Dolce Gabbana Light Blue | eau de toilette w bottle",
-      "Dolce Gabbana Light Blue pour Homme | eau de toilette  bottle",
+      "Dolce Gabbana Light Blue pour Homme | eau de toilette m bottle",
     ],
   );
   // "Ricci Ricci" would count the words of "Nina".

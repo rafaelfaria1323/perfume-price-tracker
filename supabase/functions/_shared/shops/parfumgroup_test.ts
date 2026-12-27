@@ -213,15 +213,15 @@ Deno.test("ParfumGroup: the names as the other shops write them", async () => {
   );
 });
 
-Deno.test("ParfumGroup: for whom, unless its tags contradict the name", async () => {
+Deno.test("ParfumGroup: for whom, the name before its tags", async () => {
   const forWhom = async (title: string, ...tags: string[]) =>
     (await named(`${title} Eau de Parfum`, tags))?.[2];
   assertEquals(await forWhom("X Y", "Herrendüfte"), "m");
   assertEquals(await forWhom("X Y", "Damendüfte"), "w");
   assertEquals(await forWhom("X Y", "Damendüfte", "Herrendüfte"), "");
   assertEquals(await forWhom("X Y", "Damendüfte", "Unisexdüfte"), "");
-  assertEquals(await forWhom("X Pour Femme", "Herrendüfte"), "");
-  assertEquals(await forWhom("X For Men", "Damendüfte"), "");
+  assertEquals(await forWhom("X Pour Femme", "Herrendüfte"), "w");
+  assertEquals(await forWhom("X For Men", "Damendüfte"), "m");
 });
 
 Deno.test("ParfumGroup: only a refill or a set in stock", async () => {

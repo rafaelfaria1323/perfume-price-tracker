@@ -20,6 +20,25 @@ robots.txt obeyed, and a shop that refuses (a robot check, 403) is left alone.
 Before the app earns money or is opened to others, each of these shops is asked,
 and one that says no is switched off.
 
+## One perfume, many names
+
+Until a page's barcode is read, only the name tells that two shops sell the same
+perfume. `_shared/naming.ts` makes the names alike; a join cannot be undone, so
+what is not certain stays apart:
+
+- A set's own words ("Presente", "Estojo de Oferta"), "unissex", "Parfums" and the
+  small words (de, la, le...) never count. "The" does: Antonio Banderas' The Icon
+  is for him, Icon for her.
+- "For Men", "pour Homme", "For Him" and a "Man" at the end are one thing, but only
+  when enough of the name is left without them: Versace Man is not Versace pour
+  Homme, nor Hugo Woman Boss Femme.
+- Such a name is joined with one that does not say it ("Cool Water") only where a
+  shop files that one under the same people. Filed under nobody, it stays apart:
+  Bond No 9's The Scent of Peace and the one for Him are two perfumes.
+- A change of these rules needs a migration that puts the saved names right, as
+  `20270116000001_one_name.sql` did: a shop's address keeps the perfume it was
+  first given.
+
 ## Who sells: checked before a shop is built
 
 Since 2026-12-26 (Rafael asked). Look for buyers' reviews, their number as well

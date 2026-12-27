@@ -117,7 +117,7 @@ Deno.test("My Origines: the list gives brand, name and what it is", async () => 
       }],
       ["la-vie-est-belle-l-elixir-very-cherry-53313X2D.html", {
         title: "Lancome la Vie Est Belle Very Cherry Intense",
-        matchKey: "belle cherry est intense la lancome very vie",
+        matchKey: "belle cherry est intense lancome very vie",
         gender: "w",
         concentration: "eau de parfum",
         offerType: "bottle",
