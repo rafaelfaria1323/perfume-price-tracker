@@ -35,16 +35,18 @@ Never paste these in a chat, an issue or a file: the repository may be public.
 1. **Actions > Deploy > Run workflow**: creates the tables and the function.
    It also runs by itself on every merge. Without the secrets it deploys
    nothing and says so.
-2. **Actions > Catalogue > Run workflow**: reads the shops' lists. Primor
-   takes seconds, Acque Profumeria about 1 minute (7 pages), Che Profumo about
-   2 (18 pages), Perfumes & Companhia about 5 (21 pages), My Origines about
+2. **Actions > Catalogue > Run workflow**, then choose a shop: reads that
+   shop's list, and no other's. Once for each shop on a new installation;
+   later only for a new shop that should not wait for its day (5), since
+   every list is read once a week by itself. Primor takes seconds,
+   Acque Profumeria about 1 minute (7 pages), Che Profumo about 2 (18 pages), Perfumes & Companhia about 5 (21 pages), My Origines about
    20 (118 pages), Liberty Niche Boutique about 12 (some 100 pages),
    Scentamor under 1 (7 pages), ParfumGroup about 2 (13 pages),
    Parfumdreams about 15 (113 pages), Newscent about 1 (5 pages), Arabic
    Parfums about 3 (fewer than 20 pages), Perfume's Club about 30 (some
    225 pages), Douglas about 3 (some 23 pages), Druni, easyCosmetic,
    Tendance Parfums and Beauty The Shop seconds (one page each), politely.
-   It is done when each answers `"next":null`.
+   It is done when it answers `"next":null`.
 
 ## 4. Cloudflare Pages (stage 2)
 

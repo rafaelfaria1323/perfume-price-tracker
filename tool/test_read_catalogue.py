@@ -3,6 +3,7 @@ import os
 import pathlib
 import subprocess
 import tempfile
+import re
 import unittest
 
 SCRIPT = pathlib.Path(__file__).with_name("read_catalogue.sh")
@@ -41,6 +42,27 @@ class ReadCatalogue(unittest.TestCase):
 
     def test_any_other_failure_ends_it(self):
         self.assertEqual(read('500 {"error":"failed"}'), (1, ["0"]))
+
+
+class Workflow(unittest.TestCase):
+    """catalogue.yml reads one shop, chosen by hand: a new shop must not cost
+    the others' requests."""
+
+    ROOT = pathlib.Path(__file__).resolve().parent.parent
+    TEXT = (ROOT / ".github/workflows/catalogue.yml").read_text()
+
+    def test_offers_every_shop(self):
+        handler = (self.ROOT / "supabase/functions/refresh/handler.ts").read_text()
+        shops = re.search(r"SHOPS[^[]*\[([^]]*)\]", handler)[1]
+        self.assertEqual(
+            re.findall(r"^          - (\w+)$", self.TEXT, re.M),
+            re.findall(r'"(\w+)"', shops),
+        )
+
+    def test_reads_only_the_chosen_one(self):
+        self.assertNotIn("matrix", self.TEXT)
+        self.assertEqual(self.TEXT.count("read_catalogue.sh"), 1)
+        self.assertIn("SHOP: ${{ inputs.shop }}", self.TEXT)
 
 
 if __name__ == "__main__":
