@@ -15,6 +15,7 @@ export type ShopId =
   | "easycosmetic"
   | "tendance"
   | "beautytheshop"
+  | "incenza"
   | "perfumesclub"
   | "almacen";
 

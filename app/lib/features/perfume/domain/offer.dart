@@ -29,6 +29,7 @@ const shopNames = {
   'easycosmetic': 'easyCosmetic',
   'tendance': 'Tendance Parfums',
   'beautytheshop': 'Beauty The Shop',
+  'incenza': 'Incenza',
   'almacen': 'Almacén de Perfumes',
 };
 

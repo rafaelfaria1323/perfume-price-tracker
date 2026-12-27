@@ -57,8 +57,8 @@ end $$;
 
 do $$ begin
   assert (select array_agg(jobname order by jobname) from cron.job where jobname <> 'push')
-    = '{alerts,followed,list-acque,list-arabicparfums,list-beautytheshop,list-cheprofumo,list-douglas,list-druni,list-easycosmetic,list-liberty,list-myorigines,list-newscent,list-parfumdreams,list-parfumgroup,list-pc,list-perfumesclub,list-primor,list-scentamor,list-tendance}';
-  assert (select count(distinct schedule) = 17 and count(*) = 17
+    = '{alerts,followed,list-acque,list-arabicparfums,list-beautytheshop,list-cheprofumo,list-douglas,list-druni,list-easycosmetic,list-incenza,list-liberty,list-myorigines,list-newscent,list-parfumdreams,list-parfumgroup,list-pc,list-perfumesclub,list-primor,list-scentamor,list-tendance}';
+  assert (select count(distinct schedule) = 18 and count(*) = 18
       and bool_and(command = format('select public.ask_list(''%s'')', substr(jobname, 6)))
     from cron.job where jobname like 'list-%'), 'each its own hour, and Almacén, switched off, none';
   assert not has_function_privilege('authenticated', 'ask_function(text, jsonb)', 'execute')
