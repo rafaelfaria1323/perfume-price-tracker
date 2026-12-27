@@ -23,6 +23,7 @@ const ORIGINS: Record<Source, string> = {
   easycosmetic: "https://www.easycosmetic.de",
   tendance: "https://www.tendance-parfums.com",
   beautytheshop: "https://www.beautytheshop.com",
+  incenza: "https://www.incenza.com",
   almacen: "https://www.almacendeperfumesoutlet.com",
   scento: "https://www.scento.com",
 };

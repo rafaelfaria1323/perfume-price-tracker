@@ -45,8 +45,8 @@ Never paste these in a chat, an issue or a file: the repository may be public.
    under 1 (7 pages), ParfumGroup about 2 (13 pages), Parfumdreams about 15
    (113 pages), Newscent about 1 (5 pages), Arabic Parfums about 3 (fewer
    than 20 pages), Perfume's Club about 30 (some 225 pages), Douglas about 3
-   (some 23 pages), Druni, easyCosmetic, Tendance Parfums and Beauty The Shop
-   seconds (one page each), politely. It is done when it answers
+   (some 23 pages), Druni, easyCosmetic, Tendance Parfums, Beauty The Shop
+   and Incenza seconds (one page each, Incenza two), politely. It is done when it answers
    `"next":null`.
 
 ## 4. Cloudflare Pages (stage 2)
@@ -80,6 +80,7 @@ including the key pair for notifications, which it makes once.
 |---|---|
 | every day, 05:00 to 07:50 | the followed perfumes' prices |
 | every day, 08:05 | the alerts, and from 08:10 their notifications |
+| Mondays, 02:00 | Incenza's list |
 | Mondays, 03:00 | Primor's list |
 | Mondays, 04:00 | Parfumdreams' lists |
 | Tuesdays, 02:00 | Druni's list |

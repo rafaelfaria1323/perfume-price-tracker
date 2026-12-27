@@ -65,6 +65,7 @@ shops on 2026-12-26; the pages themselves were not read:
 | easyCosmetic | 4.8 of 5 (Trusted Shops, number not shown); 4.5, 239 reviews of its Belgian site (Trustpilot); one buyer doubts a perfume. Beauty Perfectionists Ltd., London, with a postal address in Berlin (its own page) | Good, with one complaint |
 | Tendance Parfums | 3.9 of 5, 319 reviews (Trustpilot); a parcel lost | Probably fine |
 | Beauty The Shop | 4.3 of 5, 4,119 reviews (Trustpilot); some complaints of broken or wrong bottles, slow refunds, and one of a fake | Good, with complaints |
+| Incenza | 4.2 of 5, 689 reviews (Trustpilot); 4.68, 585 (iGraal); complaints of late parcels. France Diffusion Parfums SAS, Marseille (its own page) | Good, with complaints |
 | Almacén de Perfumes Outlet | 3.9 of 5, 6 reviews (Trustpilot); claims of fraud on ScamDoc, some perhaps about another shop | **Doubtful: switched off** |
 
 ## 2026-12-25: first check of five shops
@@ -640,3 +641,36 @@ with Portuguese pages under `/pt/`.
   candles, and what has no strength in its address. It has no testers.
 - **Scent family**: the first "Perfil Olfativo" that we know.
 - **Delivery**: 4.90 €, free from 199 €, not to Madeira or the Azores.
+
+## Incenza (normal bottles, refills and gift sets), read on 2026-12-27
+
+`www.incenza.com`, a French shop (France Diffusion Parfums SAS, 99 avenue du Prado,
+Marseille).
+
+- **Its terms** and legal notice forbid copying without written permission. Read by
+  Rafael's decision of 2026-12-26, for personal use, not with the shop's permission;
+  no photo is read.
+- **robots.txt** opens the products to programs in general and closes the search, the
+  basket, the account and the English pages. It asks programs of AI to wait 3 s
+  between pages: ours waits 6 s.
+- **List**: two sitemaps, two requests, some 4,300 addresses of its perfume shelf.
+  Some 3,000 are perfumes, 2,490 different ones, 1,800 of which the app knew. The
+  house is the first folder ("parfum-hermes"), for whom the second
+  ("parfum-homme-hermes"), the name and the strength the last part.
+- **Names**: what an address says of the scent after the strength ("notes boisées",
+  "florale ambrée") is taken off at Dior, Kenzo, Mugler, Prada and Valentino, where
+  it is no name. "Ambrée" stays at Givenchy, where it is one. "Coffret parfum" is a set
+  of the parfum, as the shop's own bottles show, but for Portrait of a Lady.
+- **For whom**: the folder, except where the other shops say otherwise, by hand (Yes I
+  Do, To Be Super Pure, Jean Marie Farina, two of Carven), and an Eros set, his by
+  its own page.
+- **Prices**: one page has every size and refill, each with its own price and stock, in
+  the page's text. The price is today's, not the one crossed out, and has to be within
+  the lowest and the highest of the page's structured data. No barcodes: the shop
+  writes its own numbers in most of their places.
+- **Gift sets**: what they hold is the list after "contient".
+- **Left out**: several bottles at one price ("3 x 10 ml"), sets of samples or
+  miniatures or of several perfumes, a bottle sold with its refill, home and hair
+  perfumes, Jo Malone (its addresses say only "cologne"), and what names no house. It has no testers.
+- **Scent family**: the first "Famille olfactive" that we know.
+- **Delivery**: 14.40 € to the door, 9.60 € to a pickup point, 1 to 3 days.

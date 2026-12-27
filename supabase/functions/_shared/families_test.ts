@@ -1,7 +1,7 @@
 import { assertEquals } from "@std/assert";
 import { familyIn, familyOf } from "./families.ts";
 
-Deno.test("a shop's words for a family, in its three languages", () => {
+Deno.test("a shop's words for a family, in its languages", () => {
   for (
     const [text, family] of [
       ["Blumig-holzig", "Petal Garden"],
@@ -28,6 +28,16 @@ Deno.test("a shop's words for a family, in its three languages", () => {
       ["Oud", "Oud Court"],
       ["Notas florais", "Petal Garden"],
       ["Doce", "Velvet Sweet"],
+      ["Boisé - Épicé", "Wood & Root"],
+      ["Epicé sec", "Spice Route"],
+      ["Hespéridé - Frais", "Sunlit Citrus"],
+      ["Cuiré - Floral", "Smoke & Leather"],
+      ["Ambré - Boisé", "Amber & Resin"],
+      ["Fruité", "Orchard Fruit"],
+      ["Vert", "Green Leaf"],
+      ["Musqué", "Skin Musk"],
+      ["Poudré", "Powder Veil"],
+      ["Frais", "Fresh"],
     ]
   ) assertEquals(familyOf(text), family, text);
 });
